@@ -1,0 +1,12 @@
+@* Bannière : change avec le mode (clair = rose texturé, sombre = ciel étoilé). Voir site.css. *@
+<div class="banner">
+    <div class="clock" data-clock data-tz="America/Toronto" data-hour12="false" title="Heure">
+        <span class="clock__tile" data-clock-h>--</span>
+        <span class="clock__tile" data-clock-m>--</span>
+    </div>
+    <partial name="_LanguageSelector" />
+    <div class="pill pill--gold">10 crédits</div>
+    <div class="pill">Rose</div>
+    <button type="button" class="pill" data-theme-toggle title="Mode clair / sombre">Mode</button>
+    <a class="pill pill--icon" href="/settings/preferences" title="Paramètres">Réglages</a>
+</div>

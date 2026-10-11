@@ -1,0 +1,1 @@
+Mettre ici les images de bannière (ex. rose-texture.jpg, nuit-etoilee.jpg) si vous remplacez les dégradés CSS.
