@@ -1,7 +1,16 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\Sleeptrack\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{891A1095-DF05-6B75-4B17-509945031E99}|Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj|c:\\users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\sleeptrack\\sleeptrack_saas\\sleeptrack_saas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{891A1095-DF05-6B75-4B17-509945031E99}|Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj|solutionrelative:sleeptrack_saas\\sleeptrack_saas.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{891A1095-DF05-6B75-4B17-509945031E99}|Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj|c:\\users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\sleeptrack\\sleeptrack_saas\\resources\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{891A1095-DF05-6B75-4B17-509945031E99}|Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj|solutionrelative:sleeptrack_saas\\resources\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,8 +18,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Sleeptrack_SaaS",
+              "DocumentMoniker": "C:\\Users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\Sleeptrack\\Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj",
+              "RelativeDocumentMoniker": "Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj",
+              "ToolTip": "C:\\Users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\Sleeptrack\\Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj",
+              "RelativeToolTip": "Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-11T23:03:25.145Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "C:\\Users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\Sleeptrack\\Sleeptrack_SaaS\\Resources\\.gitkeep",
+              "RelativeDocumentMoniker": "Sleeptrack_SaaS\\Resources\\.gitkeep",
+              "ToolTip": "C:\\Users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\Sleeptrack\\Sleeptrack_SaaS\\Resources\\.gitkeep",
+              "RelativeToolTip": "Sleeptrack_SaaS\\Resources\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-11T23:01:49.339Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
@@ -18,6 +53,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
             }
           ]
         }
