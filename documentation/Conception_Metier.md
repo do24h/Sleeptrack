@@ -2,28 +2,26 @@
 
 Description des traitements complexes propres au projet : scoring, recalcul en temps réel, crédits et paiements, génération de rapports, assistance IA, données personnelles et multilinguisme.
 
-> **Légende.** Les règles marquées **[Client]** viennent du cahier des charges. Les règles marquées **[À valider]** sont des propositions de l'équipe : le cahier parle d'un « barème client » sans le détailler. Elles doivent être confirmées avec le représentant du client (Steve Morisseau) et documentées dans le backlog.
-
 ---
 
 ## 1. Conventions générales
 
-| Sujet                         | Règle                                                                                                                                                                                                                                                                                                               |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Une entrée par nuit           | Index unique `(UserId, Date)` sur `SleepEntry`, `HabitEntry` et `SleepScore` **[Client]**                                                                                                                                                                                                                           |
-| Sens de `Date` (`SleepEntry`) | `Date` = jour où la nuit commence. La nuit du 10 octobre va du 10 au 11 octobre, même si le coucher a lieu après minuit **[À valider]**                                                                                                                                                                             |
-| Sens de `Date` (`HabitEntry`) | `Date` = la journée qui précède la nuit du même `Date`. Les habitudes de la journée du 10 octobre (caféine, alcool, écran du soir, exercice, stress, siestes) se rattachent donc à la nuit du 10 au 11. La `HabitEntry` et la `SleepEntry` de même `Date` forment le couple utilisé pour la caféine **[À valider]** |
-| Fuseau horaire                | Les heures saisies sont des heures locales de l'utilisateur (`User.Timezone`, identifiant IANA, voir section 1.2). Les calculs se font en heure locale, les `CreatedAt` sont stockés en UTC. Le moteur de scoring reçoit le fuseau en entrée (section 2.2)                                                          |
-| Changement d'heure (DST)      | Le temps au lit se calcule sur les instants réels (coucher et lever convertis avec le fuseau), pas sur la simple différence d'horloge. Une nuit de changement d'heure dure donc 1 h de plus ou de moins **[À valider]**                                                                                             |
-| Coucher                       | Si `Bedtime` ≥ 12:00, le coucher est à `Date`. Si `Bedtime` < 12:00, il est à `Date + 1` (après minuit) **[À valider]**                                                                                                                                                                                             |
-| Lever                         | Le lever est la **première occurrence de `WakeTime` après le coucher**. Exemples : coucher 23:00, lever 07:00 → lever à `Date + 1` ; coucher 01:00 (à `Date + 1`), lever 09:00 → même jour `Date + 1` ; coucher 13:00, lever 21:00 (travail de nuit) → lever à `Date`, le même jour **[À valider]**                 |
-| Données sensibles             | Les données de sommeil sont sensibles : export et suppression de compte, consentement clair (voir section 11) **[Client]**                                                                                                                                                                                          |
-| Non médical                   | L'application informe et suit, elle ne diagnostique jamais **[Client]**. Un avertissement apparaît dans les rapports et les résumés IA                                                                                                                                                                              |
-| Langue                        | Interface, validation, PDF, courriels et résumé IA suivent la langue de l'utilisateur : FR, EN ou ES (voir section 12) **[Client]**                                                                                                                                                                                 |
+| Sujet                         | Règle                                                                                                                                                                                                                                                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Une entrée par nuit           | Index unique `(UserId, Date)` sur `SleepEntry`, `HabitEntry` et `SleepScore`                                                                                                                                                                                                                        |
+| Sens de `Date` (`SleepEntry`) | `Date` = jour où la nuit commence. La nuit du 10 octobre va du 10 au 11 octobre, même si le coucher a lieu après minuit                                                                                                                                                                             |
+| Sens de `Date` (`HabitEntry`) | `Date` = la journée qui précède la nuit du même `Date`. Les habitudes de la journée du 10 octobre (caféine, alcool, écran du soir, exercice, stress, siestes) se rattachent donc à la nuit du 10 au 11. La `HabitEntry` et la `SleepEntry` de même `Date` forment le couple utilisé pour la caféine |
+| Fuseau horaire                | Les heures saisies sont des heures locales de l'utilisateur (`User.Timezone`, identifiant IANA, voir section 1.2). Les calculs se font en heure locale, les `CreatedAt` sont stockés en UTC. Le moteur de scoring reçoit le fuseau en entrée (section 2.2)                                          |
+| Changement d'heure (DST)      | Le temps au lit se calcule sur les instants réels (coucher et lever convertis avec le fuseau), pas sur la simple différence d'horloge. Une nuit de changement d'heure dure donc 1 h de plus ou de moins                                                                                             |
+| Coucher                       | Si `Bedtime` ≥ 12:00, le coucher est à `Date`. Si `Bedtime` < 12:00, il est à `Date + 1` (après minuit) \*\*                                                                                                                                                                                        |
+| Lever                         | Le lever est la **première occurrence de `WakeTime` après le coucher**. Exemples : coucher 23:00, lever 07:00 → lever à `Date + 1` ; coucher 01:00 (à `Date + 1`), lever 09:00 → même jour `Date + 1` ; coucher 13:00, lever 21:00 (travail de nuit) → lever à `Date`, le même jour                 |
+| Données sensibles             | Les données de sommeil sont sensibles : export et suppression de compte, consentement clair (voir section 11)                                                                                                                                                                                       |
+| Non médical                   | L'application informe et suit, elle ne diagnostique jamais . Un avertissement apparaît dans les rapports et les résumés IA                                                                                                                                                                          |
+| Langue                        | Interface, validation, PDF, courriels et résumé IA suivent la langue de l'utilisateur : FR, EN ou ES (voir section 12)                                                                                                                                                                              |
 
-### 1.1 Validation des champs **[À valider]**
+### 1.1 Validation des champs
 
-Le cahier demande une validation **serveur** des notes, réveils et plages de valeurs **[Client]**. Les bornes exactes ci-dessous sont une proposition de l'équipe. Elles sont appliquées dans la couche Services (donc identiques pour MVC et pour l'API), avec des attributs de validation pour les règles d'un seul champ et une validation du modèle complet pour les règles qui combinent plusieurs champs. Les messages d'erreur sont localisés (`.resx`, section 12) et liés aux champs (`aria-describedby`). La validation côté navigateur n'est qu'un confort.
+Le cahier demande une validation **serveur** des notes, réveils et plages de valeurs . Les bornes exactes ci-dessous sont une proposition de l'équipe. Elles sont appliquées dans la couche Services (donc identiques pour MVC et pour l'API), avec des attributs de validation pour les règles d'un seul champ et une validation du modèle complet pour les règles qui combinent plusieurs champs. Les messages d'erreur sont localisés (`.resx`, section 12) et liés aux champs (`aria-describedby`). La validation côté navigateur n'est qu'un confort.
 
 **`SleepEntry`**
 
@@ -55,17 +53,17 @@ Une combinaison où `SleepOnsetMinutes + Awakenings × 5` dépasse le temps au l
 
 **Inscription et profil `User`**
 
-| Champ              | Règle                                                                                                                                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Courriel           | Format valide, unique, confirmé par un lien avant la première connexion                                                                                                                               |
-| Mot de passe       | Politique d'Identity : 10 caractères minimum, avec majuscule, minuscule et chiffre                                                                                                                    |
-| `DateOfBirth`      | Obligatoire. Pas dans le futur. Âge minimal de 14 ans (au Québec, le consentement d'un mineur de moins de 14 ans relève du titulaire de l'autorité parentale), âge maximal de 120 ans **[À valider]** |
-| `TargetSleepHours` | Voir section 1.2                                                                                                                                                                                      |
-| `Timezone`         | Voir section 1.2                                                                                                                                                                                      |
-| `Goal`             | But personnel, texte libre optionnel de 200 caractères au maximum                                                                                                                                     |
-| Consentement       | Case obligatoire (section 11.1)                                                                                                                                                                       |
+| Champ              | Règle                                                                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Courriel           | Format valide, unique, confirmé par un lien avant la première connexion                                                                                                               |
+| Mot de passe       | Politique d'Identity : 10 caractères minimum, avec majuscule, minuscule et chiffre                                                                                                    |
+| `DateOfBirth`      | Obligatoire. Pas dans le futur. Âge minimal de 14 ans (au Québec, le consentement d'un mineur de moins de 14 ans relève du titulaire de l'autorité parentale), âge maximal de 120 ans |
+| `TargetSleepHours` | Voir section 1.2                                                                                                                                                                      |
+| `Timezone`         | Voir section 1.2                                                                                                                                                                      |
+| `Goal`             | But personnel, texte libre optionnel de 200 caractères au maximum                                                                                                                     |
+| Consentement       | Case obligatoire (section 11.1)                                                                                                                                                       |
 
-### 1.2 `TargetSleepHours` et `Timezone` **[À valider]**
+### 1.2 `TargetSleepHours` et `Timezone`
 
 Ces deux champs du profil entrent dans le calcul du score : ils méritent des règles précises.
 
@@ -90,7 +88,7 @@ Le score d'une ancienne nuit dépend de l'objectif (score de durée) et du fusea
 
 Classe `ScoringEngine` (C#), sans dépendance à la base de données, à l'horloge système ni à l'IA.
 
-### 2.1 Principes **[Client]**
+### 2.1 Principes
 
 - **Déterministe** : mêmes entrées, même score.
 - **Idempotent** : recalculer ne crée pas de doublon, l'enregistrement `SleepScore` est mis à jour (upsert sur `(UserId, Date)`).
@@ -112,7 +110,7 @@ Score de Sommeil = DurationScore (0-40) + QualityScore (0-30) + RoutineScore (0-
 
 Sortie : un `SleepScore` avec `DurationScore`, `QualityScore`, `RoutineScore`, `TotalScore` et `ComponentsJson` (détail des sous-scores).
 
-### 2.3 Durée réelle de sommeil **[Client]**
+### 2.3 Durée réelle de sommeil
 
 ```
 tempsAuLit    = lever − coucher        (instants réels, voir section 1)
@@ -121,7 +119,7 @@ dureeReelle   = tempsAuLit − SleepOnsetMinutes − (Awakenings × 5 min)
 
 La durée réelle ne peut pas être négative : on la borne à 0.
 
-### 2.4 Score de durée (0-40) **[À valider]**
+### 2.4 Score de durée (0-40)
 
 Comparaison de la durée réelle avec l'objectif de l'utilisateur :
 
@@ -136,7 +134,7 @@ Comparaison de la durée réelle avec l'objectif de l'utilisateur :
 
 L'écart est **absolu** : dormir beaucoup plus que l'objectif est pénalisé comme dormir moins. C'est un choix de l'équipe, à confirmer avec le client (point 1 de la section 14).
 
-### 2.5 Score de qualité (0-30) **[Client pour la répartition, À valider pour les formules]**
+### 2.5 Score de qualité (0-30)
 
 | Sous-composante       | Max | Formule                                                                                                              |
 | --------------------- | --- | -------------------------------------------------------------------------------------------------------------------- |
@@ -144,7 +142,7 @@ L'écart est **absolu** : dormir beaucoup plus que l'objectif est pénalisé com
 | Efficacité du sommeil | 10  | `efficacité = dureeReelle / tempsAuLit`. ≥ 90 % → 10 points, ≤ 65 % → 0 point, interpolation linéaire entre les deux |
 | Sensation de repos    | 5   | `RefreshmentRating / 10 × 5`                                                                                         |
 
-### 2.6 Score de régularité (0-30) **[Client pour la répartition, À valider pour la formule]**
+### 2.6 Score de régularité (0-30)
 
 Calculé sur les **14 derniers jours** se terminant à `Date` (inclus) :
 
@@ -201,7 +199,7 @@ On utilise l'écart-type de population, toujours le même, pour garder le calcul
 | Cas                                                              | Comportement                                                                                                                                                              |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Lever avant le coucher                                           | Impossible par construction (le lever est la première occurrence de `WakeTime` après le coucher). Un lever égal au coucher donne 24 h et est rejeté par la règle suivante |
-| Temps au lit < 1 h ou > 16 h                                     | Rejet à la validation serveur **[À valider]**                                                                                                                             |
+| Temps au lit < 1 h ou > 16 h                                     | Rejet à la validation serveur \*\*                                                                                                                                        |
 | `SleepOnsetMinutes + Awakenings × 5` ≥ temps au lit              | Durée réelle = 0, score de durée = 0                                                                                                                                      |
 | Notes hors 1-10                                                  | Rejet à la validation serveur                                                                                                                                             |
 | Aucun objectif sur le profil                                     | Valeur par défaut de 8 h                                                                                                                                                  |
@@ -213,7 +211,7 @@ On utilise l'écart-type de population, toujours le même, pour garder le calcul
 
 ## 3. Score d'habitudes (0-100)
 
-Score **informatif** : il n'entre pas dans le Score de Sommeil. Il part de 100 et reçoit des pénalités plafonnées **[À valider]**.
+Score **informatif** : il n'entre pas dans le Score de Sommeil. Il part de 100 et reçoit des pénalités plafonnées .
 
 | Habitude               | Règle                                                                                                                                     | Pénalité max |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
@@ -287,22 +285,23 @@ Déclencheurs : création, modification (y compris de la `Date`) ou suppression 
 
 ## 6. Système de crédits
 
-### 6.1 Règles **[Client]**
+### 6.1 Règles
 
-| Règle             | Détail                                                                                                                                                            |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Octroi initial    | 10 crédits à l'inscription (`FreeGrant`), une seule fois. Voir la proposition de la section 11.4 pour empêcher le contournement par réinscription **[À valider]** |
-| Coût d'un rapport | Exactement 1 crédit (`Spend`)                                                                                                                                     |
-| Blocage           | Génération refusée si le solde est inférieur à 1                                                                                                                  |
-| Achat             | 30 crédits pour 10 $ US (`Purchase`)                                                                                                                              |
-| Historique        | Toute opération crée une ligne `CreditTransaction` avec `Amount`, `Balance` (solde après opération) et `ReferenceId`                                              |
+| Règle             | Détail                                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Octroi initial    | 10 crédits à l'inscription (`FreeGrant`), une seule fois. Voir la proposition de la section 11.4 pour empêcher le contournement par réinscription |
+| Coût d'un rapport | Exactement 1 crédit (`Spend`)                                                                                                                     |
+| Blocage           | Génération refusée si le solde est inférieur à 1                                                                                                  |
+| Achat             | 30 crédits pour 10 $ US (`Purchase`)                                                                                                              |
+| Historique        | Toute opération crée une ligne `CreditTransaction` avec `Amount`, `Balance` (solde après opération) et `ReferenceId`                              |
 
 Le solde courant est le `Balance` de la dernière transaction de l'utilisateur, où « dernière » signifie **`Id` le plus élevé** (et non `CreatedAt`, car deux transactions peuvent partager le même horodatage).
 
 ### 6.2 Cohérence et concurrence
 
-- Lecture du solde, vérification et écriture de la `CreditTransaction` dans **une même transaction de base de données**.
-- Le solde est le `Balance` de la dernière transaction. Comme chaque dépense est un INSERT, un jeton `RowVersion` sur `CreditTransaction` ne détecterait pas deux dépenses simultanées. On protège donc une **ligne commune** : au début de la transaction, on charge l'utilisateur, puis on change son `ConcurrencyStamp` (jeton de concurrence déjà géré par Identity) avant d'enregistrer. Si deux transactions tentent de dépenser en même temps, la seconde reçoit une `DbUpdateConcurrencyException` : elle relit le solde puis refuse si celui-ci est devenu insuffisant. Cette approche fonctionne aussi sur PostgreSQL.
+- Pour **toute écriture de crédits** (`FreeGrant`, `Purchase`, `Spend`), la lecture du solde, les vérifications, le calcul du nouveau `Balance` et l'écriture de la `CreditTransaction` s'effectuent dans **une même transaction de base de données**.
+- **Contrôle de concurrence commun :** au début de chaque opération, on charge l'utilisateur et son `ConcurrencyStamp`, puis on modifie ce jeton et on enregistre sa modification dans la même transaction que l'écriture de crédits. Cette protection s'applique à l'octroi initial, à l'achat et à la dépense : un achat et une dépense simultanés ne peuvent donc pas valider deux soldes calculés à partir du même ancien solde.
+- **En cas de conflit de concurrence**, toute la transaction est annulée. L'opération est retentée dans une nouvelle transaction, avec un nombre limité de tentatives : l'utilisateur et son jeton sont rechargés, le solde est relu et les vérifications sont refaites. Une dépense est refusée si le solde est devenu insuffisant. Les contraintes d'idempotence empêchent les opérations en double. Cette approche fonctionne aussi sur PostgreSQL.
 - **Idempotence garantie par la base de données.** Une vérification applicative seule ne suffit pas si deux requêtes passent en même temps. On ajoute des index uniques filtrés sur `CreditTransaction` :
 
 | Index unique    | Filtre                                                                             | Garantie                                                                                          |
@@ -327,8 +326,9 @@ La génération (agrégation, IA, PDF) est lente. On ne garde donc **aucune** tr
    a. relire le solde, vérifier qu'il est toujours ≥ 1
    b. créer le Report et la CreditTransaction (Spend, Amount = −1, ReferenceId = Report.Id)
    c. valider
-5. Si le débit échoue (solde devenu insuffisant, conflit de concurrence) :
-   le PDF généré est supprimé et le rapport est refusé
+5. Si le débit échoue après les tentatives prévues en section 6.2
+   (solde devenu insuffisant ou conflit de concurrence persistant) :
+   le PDF généré est supprimé et le rapport est refusé.
 ```
 
 Conséquence : avec un seul crédit et deux demandes simultanées, les deux peuvent générer un PDF, mais une seule est validée à l'étape 4. La limite « une génération à la fois par utilisateur » (section 8.3) réduit aussi ce cas en pratique.
@@ -357,6 +357,7 @@ Règles : les crédits ne sont jamais accordés à partir de la page de retour d
 ## 8. Génération d'un rapport premium
 
 Entrée : plage de dates `[DateRangeStart, DateRangeEnd]` choisie par l'utilisateur.
+Le parcours ci-dessous décrit le fonctionnement complet à l’issue de la phase 9.
 
 1. **Validation** : plage valide (début ≤ fin, pas dans le futur, 366 jours au maximum), au moins une nuit scorée dans la plage, solde ≥ 1, limites de débit respectées (section 8.3).
 2. **Agrégation** : lecture des `SleepScore`, `SleepEntry` et `HabitEntry` de la plage. Moyennes, meilleure et pire nuit, tendances, régularité.
@@ -367,11 +368,13 @@ Entrée : plage de dates `[DateRangeStart, DateRangeEnd]` choisie par l'utilisat
 7. **Débit et enregistrement** : transaction courte selon la section 6.3 (création du `Report` et débit de 1 crédit). Si cette étape échoue, le PDF est supprimé.
 8. **Livraison** : téléchargement depuis l'application et envoi par courriel (MailKit). Cette étape vient après le débit : un échec d'envoi n'annule rien.
 
-**Version simplifiée avant la phase 9.** Tant que QuestPDF, MailKit et l'API d'IA ne sont pas intégrés, les étapes 1 à 4 et 7 fonctionnent déjà : le rapport est affiché en page HTML (sans résumé IA, sans PDF, sans courriel) et le crédit est débité de la même façon. Les étapes 5, 6 et 8 s'ajoutent en phase 9 sans changer le reste.
+**Mise en œuvre selon le planning du cahier des charges.** En **phase 4**, les rapports et leur contenu sont réalisés : validation, agrégation des données, décomposition des scores, recommandations par règles, enregistrement et affichage du rapport en page HTML, avec débit de 1 crédit.
 
-Règles : le PDF ne contient que les données de l'utilisateur connecté ; le téléchargement vérifie que le rapport lui appartient ; le courriel part vers l'adresse du compte seulement. En cas d'échec d'envoi, le rapport reste téléchargeable, aucun crédit supplémentaire n'est débité et l'utilisateur peut redemander l'envoi sans frais (dans la limite de la section 8.3).
+En **phase 9**, les fonctionnalités complémentaires sont intégrées : génération des PDF avec QuestPDF, envoi par courriel avec MailKit, achat de crédits avec Stripe et résumé narratif par IA.
 
-### 8.1 Catalogue de recommandations par règles **[À valider]**
+**Règles :** le PDF ne contient que les données de l'utilisateur connecté ; le téléchargement vérifie que le rapport lui appartient ; le courriel part vers l'adresse du compte seulement. En cas d'échec d'envoi, le rapport reste téléchargeable, aucun crédit supplémentaire n'est débité et l'utilisateur peut redemander l'envoi sans frais (dans la limite de la section 8.3).
+
+### 8.1 Catalogue de recommandations par règles
 
 Le moteur évalue les règles ci-dessous sur la plage du rapport. Les règles sur les habitudes ne s'appliquent que s'il existe au moins 3 jours de données d'habitudes dans la plage. Si la plage contient moins de 3 nuits scorées, une seule recommandation est produite (`DATA_FEW`) et les autres règles sont ignorées.
 
@@ -415,7 +418,7 @@ Règles de production :
 | Suppression de compte | Les fichiers de l'utilisateur sont supprimés après le _commit_ (section 11.3)                                                                                                                                                                            |
 | Sauvegarde            | Le volume est sauvegardé avec la base de données                                                                                                                                                                                                         |
 
-### 8.3 Limitation d'abus **[À valider]**
+### 8.3 Limitation d'abus
 
 La génération de rapport coûte cher (IA, PDF, courriel) : les limites s'appliquent **avant** toute opération coûteuse. Elles utilisent le middleware de limitation de débit d'ASP.NET Core. Toutes les valeurs sont dans la configuration (pas dans le code). Un dépassement renvoie une réponse 429 avec un message localisé et l'attente avant de réessayer.
 
@@ -441,8 +444,8 @@ Remarques :
 
 | Aspect                    | Règle                                                                                                                                  |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Rôle                      | Produire un **résumé ou une recommandation narrative** à partir de résultats **déjà calculés** **[Client]**                            |
-| Interdit                  | Calculer ou modifier un score **[Client]**                                                                                             |
+| Rôle                      | Produire un **résumé ou une recommandation narrative** à partir de résultats **déjà calculés**                                         |
+| Interdit                  | Calculer ou modifier un score                                                                                                          |
 | Données envoyées          | Scores, composantes, tendances, recommandations par règles. Jamais le courriel, la date de naissance ni les notes libres               |
 | Consigne (prompt système) | Ton bienveillant, ne jamais poser de diagnostic ni nommer de maladie, conseiller de consulter un professionnel en cas de préoccupation |
 | Langue                    | Celle de l'interface de l'utilisateur (FR, EN ou ES)                                                                                   |
@@ -465,7 +468,7 @@ Remarques :
 
 ## 11. Données personnelles : consentement, export et suppression de compte
 
-Les données de sommeil sont sensibles **[Client]**. Les règles de détail ci-dessous sont **[À valider]**.
+Les données de sommeil sont sensibles . Les règles de détail ci-dessous sont .
 
 ### 11.1 Consentement
 
@@ -495,7 +498,7 @@ L'utilisateur confirme par son mot de passe (et 2FA si activée). Dans une seule
 
 Après la suppression, la session est fermée et les groupes SignalR de l'utilisateur sont quittés. Un courriel de confirmation est envoyé à l'ancienne adresse.
 
-### 11.4 Abus : suppression puis réinscription **[À valider]**
+### 11.4 Abus : suppression puis réinscription
 
 Sans protection, une personne peut supprimer son compte puis se réinscrire pour recevoir de nouveau 10 crédits gratuits. L'index unique `(UserId)` ne l'empêche pas, car le nouveau compte est un nouvel utilisateur. Mesures proposées (à valider avec le client, point 13 de la section 14) :
 
@@ -509,7 +512,7 @@ Les mesures 1 et 2 sont la base proposée. La mesure 3 reste une décision du cl
 
 ## 12. Multilinguisme (FR / EN / ES)
 
-Utilise les mécanismes de localisation d'ASP.NET Core (`IStringLocalizer`, fichiers `.resx`) **[Client]**.
+Utilise les mécanismes de localisation d'ASP.NET Core (`IStringLocalizer`, fichiers `.resx`) .
 
 | Sujet                    | Règle                                                                                                                                                                                   |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -522,7 +525,7 @@ Utilise les mécanismes de localisation d'ASP.NET Core (`IStringLocalizer`, fich
 | Rapport PDF et courriels | Générés dans la langue de l'utilisateur au moment de la génération                                                                                                                      |
 | Recommandations          | Textes dans les `.resx` (clés `Reco.<CODE>`, section 8.1) en FR, EN et ES                                                                                                               |
 | Résumé IA                | Même langue, indiquée dans la consigne envoyée à l'IA                                                                                                                                   |
-| Contenu éditorial        | Un article a une langue (champ `Language` ajouté à `Article`). Les articles sont filtrés par langue de l'interface, avec repli sur la langue par défaut **[À valider]**                 |
+| Contenu éditorial        | Un article a une langue (champ `Language` ajouté à `Article`). Les articles sont filtrés par langue de l'interface, avec repli sur la langue par défaut                                 |
 | Texte manquant           | Si une clé est absente d'une langue, repli sur la langue par défaut (SiteConfig), sans erreur                                                                                           |
 
 ---
