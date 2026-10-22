@@ -1,6 +1,98 @@
+@model ReportDetailsViewModel
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+}
 @{
     ViewData["Title"] = "Détail du rapport";
+    var d = Model.Data;
 }
-@* Maquette : 3_rapport_detail.png *@
 
-<h2>Détail du rapport</h2>
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+    <div class="page-head">
+        <div>
+            <h1>Rapport de sommeil</h1>
+            <p class="muted">@Model.Report.DateRangeStart.ToString("yyyy-MM-dd") → @Model.Report.DateRangeEnd.ToString("yyyy-MM-dd") · @d.DaysCount nuit(s)</p>
+        </div>
+        <div class="actions">
+            <a class="btn" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@Model.Report.Id">Télécharger le PDF</a>
+            <form asp-area="Member" asp-controller="Reports" asp-action="Email" asp-route-id="@Model.Report.Id" method="post" class="inline">
+                <button type="submit" class="btn btn-ghost">Envoyer par courriel</button>
+            </form>
+            <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Index">← Retour</a>
+        </div>
+    </div>
+
+    <section class="grid grid-4" aria-label="Décomposition des scores">
+        @{
+            void Score(string label, double value, int max)
+            {
+                <div class="card score">
+                    <h2>@label</h2>
+                    <p class="big">@value.ToString("0.#")<small> / @max</small></p>
+                    <div class="bar" role="progressbar" aria-valuenow="@ReportDetailsViewModel.Pct(value, max)" aria-valuemin="0" aria-valuemax="100" aria-label="@label">
+                        <span style="width:@(ReportDetailsViewModel.Pct(value, max))%"></span>
+                    </div>
+                </div>
+            }
+            Score("Score de sommeil", d.AvgTotal, 100);
+            Score("Durée", d.AvgDuration, 40);
+            Score("Qualité", d.AvgQuality, 30);
+            Score("Régularité", d.AvgRoutine, 30);
+        }
+    </section>
+
+    <div class="grid grid-2">
+        <section class="card">
+            <h2>Tendances</h2>
+            <div class="chart-box"><canvas id="trendChart" aria-label="Évolution du score de sommeil et du score d'habitudes" role="img"></canvas></div>
+        </section>
+        <section class="card">
+            <h2>Faits saillants</h2>
+            <ul class="plain">
+                <li>Score d'habitudes moyen : <strong>@d.AvgHabit.ToString("0.#") / 100</strong></li>
+                <li>Meilleure nuit : <strong>@d.BestTotal</strong> (@d.BestDate.ToString("yyyy-MM-dd"))</li>
+                <li>Moins bonne nuit : <strong>@d.WorstTotal</strong> (@d.WorstDate.ToString("yyyy-MM-dd"))</li>
+                <li>Évolution : <strong class="@(d.TrendDelta >= 0 ? "pos" : "neg")">@(d.TrendDelta >= 0 ? "+" : "")@d.TrendDelta.ToString("0.#") points</strong></li>
+            </ul>
+        </section>
+    </div>
+
+    <section class="card">
+        <h2>Recommandations</h2>
+        <ul class="recs">
+            @foreach (var r in Model.Recommendations)
+            {
+                <li>@r</li>
+            }
+        </ul>
+        <p class="muted small">Information de suivi seulement, jamais un diagnostic médical.</p>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+                labels: @Json.Serialize(Model.Labels),
+                datasets: [
+                    { label: 'Score de sommeil', data: @Json.Serialize(Model.Totals), borderColor: '#c4b5fd', backgroundColor: 'rgba(196,181,253,.2)', tension: .35, fill: true },
+                    { label: 'Score d\'habitudes', data: @Json.Serialize(Model.Habits), borderColor: '#f9a8d4', tension: .35 }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { min: 0, max: 100, ticks: { color: '#d8ccff' }, grid: { color: 'rgba(255,255,255,.1)' } },
+                    x: { ticks: { color: '#d8ccff', maxTicksLimit: 8 }, grid: { display: false } }
+                },
+                plugins: { legend: { labels: { color: '#f3eeff' } } }
+            }
+        });
+    </script>
+}

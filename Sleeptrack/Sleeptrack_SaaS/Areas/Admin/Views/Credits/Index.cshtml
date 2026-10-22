@@ -1,6 +1,87 @@
+@model AdminCreditsViewModel
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+}
 @{
     ViewData["Title"] = "Admin · Crédits et commandes";
+    var inPreview = ViewData["Preview"] is true;
+    string TabUrl(string tab, int page = 1) => inPreview
+        ? $"/admin/preview/credits?tab={tab}"
+        : Url.Action("Index", "Credits", new { area = "Admin", tab, q = Model.Q, page })!;
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages, p => TabUrl(Model.Tab, p));
 }
-@* Maquette : 9_admin_credits.png *@
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+<h1>Admin · Crédits et commandes</h1>
 
-<h2>Admin · Crédits et commandes</h2>
+<section class="grid grid-4" aria-label="Statistiques">
+    <div class="card score"><h2>Crédits gratuits</h2><p class="big">@Model.CreditsGranted</p></div>
+    <div class="card score"><h2>Crédits achetés</h2><p class="big">@Model.CreditsPurchased</p></div>
+    <div class="card score"><h2>Crédits dépensés</h2><p class="big">@Model.CreditsSpent</p></div>
+    <div class="card score"><h2>Revenus</h2><p class="big">@Model.Revenue.ToString("0.00") $</p><p class="muted small">@Model.PaidOrders payée(s) · @Model.PendingOrders en attente</p></div>
+</section>
+
+<section class="card">
+    <div class="tabs" role="tablist">
+        <a role="tab" aria-selected="@(Model.Tab == "transactions")" class="@(Model.Tab == "transactions" ? "tab active" : "tab")" href="@TabUrl("transactions")">Transactions</a>
+        <a role="tab" aria-selected="@(Model.Tab == "orders")" class="@(Model.Tab == "orders" ? "tab active" : "tab")" href="@TabUrl("orders")">Commandes</a>
+    </div>
+
+    <form method="get" class="search">
+        <input type="hidden" name="tab" value="@Model.Tab" />
+        <label for="q" class="sr-only">Rechercher par courriel</label>
+        <input id="q" name="q" value="@Model.Q" placeholder="Rechercher par courriel…" />
+        <button class="btn" type="submit">Rechercher</button>
+    </form>
+
+    @if (Model.Tab == "transactions")
+    {
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Date</th><th>Utilisateur</th><th>Type</th><th>Montant</th><th>Solde</th><th>Référence</th></tr></thead>
+                <tbody>
+                @foreach (var t in Model.Transactions)
+                {
+                    <tr>
+                        <td>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@t.UserEmail</td>
+                        <td>@DisplayHelpers.Label(t.Type)</td>
+                        <td class="@(t.Amount < 0 ? "neg" : "pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
+                        <td>@t.Balance</td>
+                        <td>@t.ReferenceId</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.Transactions.Count == 0) { <p class="muted">Aucune transaction.</p> }
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>#</th><th>Date</th><th>Utilisateur</th><th>Montant</th><th>Statut</th><th>Crédits</th><th>Session Stripe</th></tr></thead>
+                <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td>@o.Id</td>
+                        <td>@o.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@o.UserEmail</td>
+                        <td>@o.AmountUsd.ToString("0.00") $</td>
+                        <td><span class="@DisplayHelpers.BadgeClass(o.Status)">@DisplayHelpers.Label(o.Status)</span></td>
+                        <td>@o.CreditsGranted</td>
+                        <td class="mono">@o.StripeSessionId</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.Orders.Count == 0) { <p class="muted">Aucune commande.</p> }
+    }
+    <partial name="_Pager" model="pager" />
+</section>
+</div>

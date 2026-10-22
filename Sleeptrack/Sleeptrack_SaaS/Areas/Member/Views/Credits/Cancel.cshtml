@@ -1,6 +1,20 @@
+@model Order
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Paiement annulé";
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
 }
-@* Maquette : 14_paiement_annule.png *@
-
-<h2>Paiement annulé</h2>
+@{ ViewData["Title"] = "Paiement annulé"; }
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+<section class="card center narrow">
+    <p class="icon" aria-hidden="true">↩️</p>
+    <h1>Paiement annulé</h1>
+    <p>Aucun montant n'a été prélevé et votre solde n'a pas changé.</p>
+    <div class="actions center-actions">
+        <a class="btn" asp-area="Member" asp-controller="Credits" asp-action="Index">Réessayer</a>
+        <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Index">Retour aux rapports</a>
+    </div>
+</section>
+</div>

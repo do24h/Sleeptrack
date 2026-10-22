@@ -1,6 +1,31 @@
+@model BuyCreditsViewModel
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Acheter des crédits";
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
 }
-@* Maquette : 12_achat_credits.png *@
-
-<h2>Acheter des crédits</h2>
+@{ ViewData["Title"] = "Acheter des crédits"; }
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+<h1>Acheter des crédits</h1>
+<div class="grid grid-2">
+    <section class="card card-accent">
+        <h2>Forfait @Model.PackSize crédits</h2>
+        <p class="big">@Model.PriceUsd.ToString("0") $ <small>US</small></p>
+        <ul class="plain">
+            <li>@Model.PackSize rapports premium (1 crédit chacun)</li>
+            <li>Les crédits n'expirent pas</li>
+            <li>Paiement sécurisé</li>
+        </ul>
+        <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
+            <button type="submit" class="btn">Payer @Model.PriceUsd.ToString("0") $ US</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Mon solde actuel</h2>
+        <p class="big">@Model.Balance <small>crédit@(Model.Balance > 1 ? "s" : "")</small></p>
+        <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Index">Voir mes rapports</a>
+    </section>
+</div>
+</div>

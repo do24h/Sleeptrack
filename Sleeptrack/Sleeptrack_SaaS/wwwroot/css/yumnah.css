@@ -1,0 +1,372 @@
+﻿/* Styles des pages de Yumnah (rapports, crédits, admin).
+   Tout est limité au conteneur .yt pour ne pas modifier le reste du site. */
+.yt {
+    --card: rgba(255,255,255,.08);
+    --card-border: rgba(255,255,255,.16);
+    --text: #f3eeff;
+    --muted: #cbbff0;
+    --accent: #a855f7;
+    --ok: #4ade80;
+    --bad: #fb7185;
+    --wait: #fbbf24;
+    color: var(--text);
+    line-height: 1.5;
+    border-radius: 20px;
+    padding: 1.4rem;
+    background: radial-gradient(900px 500px at 85% -10%, #3a1f8a, transparent 60%), #1b0f45;
+}
+
+    .yt, .yt * {
+        box-sizing: border-box;
+    }
+
+        .yt a {
+            color: #e9d5ff;
+        }
+
+        .yt h1 {
+            font-size: 1.9rem;
+            margin: .4rem 0 1rem;
+        }
+
+        .yt h2 {
+            font-size: 1.05rem;
+            margin: 0 0 .6rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .yt .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        .yt .card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 1.2rem 1.3rem;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .yt .card-accent {
+            background: linear-gradient(135deg, rgba(168,85,247,.55), rgba(124,58,237,.35));
+        }
+
+        .yt .card.center, .yt .center {
+            text-align: center;
+        }
+
+        .yt .narrow {
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .yt .grid {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .yt .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .yt .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .yt .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        }
+
+        .yt .grid .card {
+            margin-bottom: 0;
+        }
+
+        .yt .grid {
+            margin-bottom: 1.2rem;
+        }
+
+        .yt .big {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin: .1rem 0 .6rem;
+        }
+
+            .yt .big small {
+                font-size: 1rem;
+                font-weight: 400;
+                color: var(--muted);
+            }
+
+        .yt .icon {
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .yt .muted {
+            color: var(--muted);
+        }
+
+        .yt .small {
+            font-size: .85rem;
+        }
+
+        .yt .pos {
+            color: var(--ok);
+        }
+
+        .yt .neg {
+            color: var(--bad);
+        }
+
+        .yt .mono {
+            font-family: Consolas, monospace;
+            font-size: .8rem;
+        }
+
+        .yt ul.plain {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem;
+        }
+
+            .yt ul.plain li {
+                padding: .25rem 0;
+            }
+
+        .yt ul.recs {
+            padding-left: 1.2rem;
+        }
+
+            .yt ul.recs li {
+                margin-bottom: .5rem;
+            }
+
+        .yt .btn {
+            display: inline-block;
+            cursor: pointer;
+            border: 0;
+            border-radius: 999px;
+            padding: .6rem 1.2rem;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            background: #fff;
+            color: #2a1269;
+        }
+
+            .yt .btn:hover {
+                background: #f0e6ff;
+            }
+
+            .yt .btn:focus-visible, .yt input:focus-visible {
+                outline: 3px solid #fde68a;
+                outline-offset: 2px;
+            }
+
+        .yt .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--card-border);
+        }
+
+            .yt .btn-ghost:hover {
+                background: rgba(255,255,255,.12);
+            }
+
+        .yt .btn[disabled] {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .yt .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            align-items: center;
+        }
+
+        .yt .center-actions {
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .yt form.inline {
+            display: inline;
+            margin: 0;
+        }
+
+        .yt .page-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+            .yt .page-head h1 {
+                margin-bottom: .2rem;
+            }
+
+        .yt .field {
+            margin-bottom: .9rem;
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+        }
+
+        .yt label {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .yt input {
+            background: rgba(0,0,0,.3);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            border-radius: 10px;
+            padding: .55rem .7rem;
+            font: inherit;
+            color-scheme: dark;
+        }
+
+        .yt .field-error, .yt .validation-summary-errors {
+            color: #fecdd3;
+            font-size: .9rem;
+        }
+
+        .yt .search {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+            .yt .search input {
+                flex: 1;
+                min-width: 200px;
+            }
+
+        .yt .alert {
+            padding: .7rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid;
+        }
+
+        .yt .alert-ok {
+            background: rgba(74,222,128,.15);
+            border-color: var(--ok);
+        }
+
+        .yt .alert-bad {
+            background: rgba(251,113,133,.15);
+            border-color: var(--bad);
+        }
+
+        .yt .alert-wait {
+            background: rgba(251,191,36,.15);
+            border-color: var(--wait);
+        }
+
+        .yt .badge {
+            padding: .15rem .6rem;
+            border-radius: 999px;
+            font-size: .8rem;
+            border: 1px solid;
+        }
+
+        .yt .badge-ok {
+            color: var(--ok);
+            border-color: var(--ok);
+        }
+
+        .yt .badge-wait {
+            color: var(--wait);
+            border-color: var(--wait);
+        }
+
+        .yt .badge-bad {
+            color: var(--bad);
+            border-color: var(--bad);
+        }
+
+        .yt .table-wrap {
+            overflow-x: auto;
+        }
+
+        .yt table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .yt th, .yt td {
+            text-align: left;
+            padding: .6rem .7rem;
+            border-bottom: 1px solid var(--card-border);
+            white-space: nowrap;
+        }
+
+        .yt th {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: .85rem;
+        }
+
+        .yt td.actions {
+            display: table-cell;
+            text-align: right;
+        }
+
+        .yt .bar {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.15);
+            overflow: hidden;
+        }
+
+            .yt .bar span {
+                display: block;
+                height: 100%;
+                background: linear-gradient(90deg, #c4b5fd, #f0abfc);
+            }
+
+        .yt .chart-box {
+            position: relative;
+            height: 280px;
+        }
+
+        .yt .tabs {
+            display: flex;
+            gap: .4rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .yt .tab {
+            padding: .5rem 1rem;
+            text-decoration: none;
+            color: var(--muted);
+            border-bottom: 3px solid transparent;
+        }
+
+            .yt .tab.active {
+                color: #fff;
+                border-bottom-color: var(--accent);
+            }
+
+        .yt .pager {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;
+        }

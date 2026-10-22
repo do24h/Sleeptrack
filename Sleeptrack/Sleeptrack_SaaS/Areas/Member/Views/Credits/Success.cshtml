@@ -1,6 +1,20 @@
+@model Order
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Paiement réussi";
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
 }
-@* Maquette : 13_paiement_reussi.png *@
-
-<h2>Paiement réussi</h2>
+@{ ViewData["Title"] = "Paiement réussi"; }
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+<section class="card center narrow">
+    <p class="icon" aria-hidden="true">✅</p>
+    <h1>Paiement réussi</h1>
+    <p><strong>@Model.CreditsGranted crédits</strong> ont été ajoutés à votre compte.</p>
+    <p>Nouveau solde : <strong>@ViewBag.Balance</strong> · Commande n° @Model.Id · @Model.AmountUsd.ToString("0.00") $ US</p>
+    <div class="actions center-actions">
+        <a class="btn" asp-area="Member" asp-controller="Reports" asp-action="Index">Générer un rapport</a>
+    </div>
+</section>
+</div>

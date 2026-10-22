@@ -1,6 +1,57 @@
+@model AdminReportsViewModel
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+}
 @{
     ViewData["Title"] = "Admin · Rapports";
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages, p => Url.Action("Index", "Reports", new { area = "Admin", q = Model.Q, page = p })!);
 }
-@* Maquette : 8_admin_rapports.png *@
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+<h1>Admin · Rapports</h1>
 
-<h2>Admin · Rapports</h2>
+<section class="grid grid-3" aria-label="Statistiques">
+    <div class="card score"><h2>Rapports générés</h2><p class="big">@Model.TotalReports</p></div>
+    <div class="card score"><h2>30 derniers jours</h2><p class="big">@Model.ReportsLast30Days</p></div>
+    <div class="card score"><h2>Crédits dépensés</h2><p class="big">@Model.CreditsSpent</p></div>
+</section>
+
+<section class="card">
+    <form method="get" class="search">
+        <label for="q" class="sr-only">Rechercher par courriel</label>
+        <input id="q" name="q" value="@Model.Q" placeholder="Rechercher par courriel…" />
+        <button class="btn" type="submit">Rechercher</button>
+    </form>
+
+    @if (Model.Items.Count == 0)
+    {
+        <p class="muted">Aucun rapport trouvé.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>#</th><th>Utilisateur</th><th>Période</th><th>Nuits</th><th>Score moyen</th><th>Créé le</th></tr></thead>
+                <tbody>
+                @foreach (var r in Model.Items)
+                {
+                    <tr>
+                        <td>@r.Id</td>
+                        <td>@r.UserEmail</td>
+                        <td>@r.Start.ToString("yyyy-MM-dd") → @r.End.ToString("yyyy-MM-dd")</td>
+                        <td>@r.DaysCount</td>
+                        <td>@r.AvgTotal.ToString("0.#")</td>
+                        <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    <partial name="_Pager" model="pager" />
+    <p class="muted small">Les données de sommeil sont sensibles : l'administration voit seulement les métadonnées des rapports.</p>
+</section>
+</div>

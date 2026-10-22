@@ -1,0 +1,20 @@
+﻿@model Order
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
+    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+}
+@{ ViewData["Title"] = "Paiement (simulation)"; }
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<div class="yt">
+<section class="card narrow center">
+    <p class="alert alert-wait" role="note">Simulation de paiement — mode développement. Stripe sera branché en phase 9.</p>
+    <h1>Commande n° @Model.Id</h1>
+    <p>30 crédits Sleeptrack — <strong>@Model.AmountUsd.ToString("0.00") $ US</strong></p>
+    <div class="actions center-actions">
+        <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" asp-route-id="@Model.Id" method="post"><button class="btn" type="submit">Payer (simulation)</button></form>
+        <a class="btn btn-ghost" asp-area="Member" asp-controller="Credits" asp-action="Cancel" asp-route-orderId="@Model.Id">Annuler</a>
+    </div>
+</section>
+</div>
