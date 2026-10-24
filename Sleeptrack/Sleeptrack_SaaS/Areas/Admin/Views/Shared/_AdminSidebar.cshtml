@@ -1,48 +1,28 @@
 @functions {
-    string Active(string path, bool exact = false)
-    {
+    string Active(string path, bool exact = false) {
         var current = (Context.Request.Path.Value ?? "").TrimEnd('/');
 
-        bool isActive = exact
-            ? current.Equals(path, StringComparison.OrdinalIgnoreCase)
-            : current.Equals(path, StringComparison.OrdinalIgnoreCase)
-              || current.StartsWith(
-                  path + "/",
-                  StringComparison.OrdinalIgnoreCase);
+        bool isActive = exact ?
+            current.Equals(path, StringComparison.OrdinalIgnoreCase) :
+            current.Equals(path, StringComparison.OrdinalIgnoreCase) ||
+            current.StartsWith(
+                path + "/",
+                StringComparison.OrdinalIgnoreCase);
 
         return isActive ? "active" : "";
     }
 }
-
 <aside class="sidebar">
     <a class="logo" href="/admin">Sleeptrack</a>
     <small class="muted">Administration</small>
-
     <nav class="sidebar__nav" aria-label="Administration">
-        <a class="@Active("/admin", true)" href="/admin">
-            Vue d’ensemble
-        </a>
-
-        <a class="@Active("/admin/users")" href="/admin/users">
-            Utilisateurs
-        </a>
-
-        <a class="@Active("/admin/articles")" href="/admin/articles">
-            Articles
-        </a>
-
-        <a class="@Active("/admin/equipment")" href="/admin/equipment">
-            Équipement
-        </a>
-
-        <a class="@Active("/admin/reports")" href="/admin/reports">
-            Rapports
-        </a>
-
-        <a class="@Active("/admin/credits")" href="/admin/credits">
-            Crédits
-        </a>
-
+        <a class="@Active("/admin", true)" href="/admin"> Vue d’ensemble </a>
+        <a class="@Active("/admin/users")" href="/admin/users"> Utilisateurs </a>
+        <a class="@Active("/admin/articles")" href="/admin/articles"> Articles </a>
+        <a class="@Active("/admin/equipment")" href="/admin/equipment"> Équipement </a>
+        <a class="@Active("/admin/reports")" href="/admin/reports"> Rapports </a>
+        <a class="@Active("/admin/credits")" href="/admin/credits"> Crédits </a>
         <a href="/">Retour au site</a>
     </nav>
-<small class="sidebar-foot">Wireframe v1 – Sleeptrack</small></aside>
+    <small class="sidebar-foot">Wireframe v1 – Sleeptrack</small>
+</aside>
