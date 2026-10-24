@@ -4,14 +4,14 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 // TODO Phase 3 (Identity) : ajouter [Authorize] sur ce contrôleur.
 
 [Area("Member")]
-public class SleepController : Controller
+public class JoursController : Controller
 {
-    [HttpGet("sleep")]
+    [HttpGet("jours")]
     public IActionResult Index() => View();
 
-    [HttpGet("sleep/new")]
+    [HttpGet("jours/nouvelle")]
     public IActionResult Create() => View("Form");
 
-    [HttpGet("sleep/{id:int}/edit")]
+    [HttpGet("jours/{id:int}/modifier")]
     public IActionResult Edit(int id) => View("Form");
 }

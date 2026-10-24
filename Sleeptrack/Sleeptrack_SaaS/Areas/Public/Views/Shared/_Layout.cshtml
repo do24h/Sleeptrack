@@ -6,7 +6,7 @@
     <title>@ViewData["Title"] – Sleeptrack</title>
     <!-- <partial name="_ThemeInit" /> -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-</head>
+@await RenderSectionAsync("Styles", required: false)</head>
 <body class="public">
     <partial name="_PublicHeader" />
     <main class="container">

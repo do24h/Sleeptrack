@@ -6,6 +6,6 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 [Area("Member")]
 public class DashboardController : Controller
 {
-    [HttpGet("dashboard")]
+    [HttpGet("tableau-de-bord")]
     public IActionResult Index() => View();
 }
