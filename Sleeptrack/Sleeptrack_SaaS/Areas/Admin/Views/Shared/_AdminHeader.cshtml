@@ -1,8 +1,17 @@
 <header class="topline">
     <h1>@ViewData["Title"]</h1>
+
     <div class="topline__actions">
-        <span class="pill">FR</span>
+        @* FR temporaire : remplacer par le composant de langue une fois disponible. *@
+        <span class="pill" lang="fr">FR</span>
         <a class="pill gold" href="/admin/credits">10 crédits</a>
         <span class="pill person">Rose</span>
+
+        <button type="button"
+                class="pill"
+                data-theme-toggle
+                title="Mode clair / sombre">
+            Mode
+        </button>
     </div>
 </header>

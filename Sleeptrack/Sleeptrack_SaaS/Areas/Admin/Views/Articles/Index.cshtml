@@ -1,6 +1,101 @@
 @{
     ViewData["Title"] = "Admin · Articles";
-}
-@* Maquette : 6_admin_articles.png *@
 
-<h2>Admin · Articles</h2>
+    var articles = new[]
+    {
+        new { Id = 1, Title = "Mieux dormir en 5 étapes", Type = "Guide", Status = "Publié", PublishedAt = "2026-09-28", Views = "1 240", Readers = "980" },
+        new { Id = 2, Title = "Pourquoi la régularité compte", Type = "Article", Status = "Publié", PublishedAt = "2026-09-20", Views = "860", Readers = "702" },
+        new { Id = 3, Title = "Caféine : le bon horaire", Type = "Article", Status = "Brouillon", PublishedAt = "—", Views = "—", Readers = "—" },
+        new { Id = 4, Title = "Écrans et sommeil", Type = "Guide", Status = "Publié", PublishedAt = "2026-09-10", Views = "512", Readers = "430" },
+        new { Id = 5, Title = "Siestes : pour ou contre", Type = "Article", Status = "Brouillon", PublishedAt = "—", Views = "—", Readers = "—" },
+        new { Id = 6, Title = "Routine du soir", Type = "Guide", Status = "Publié", PublishedAt = "2026-08-30", Views = "388", Readers = "310" },
+        new { Id = 7, Title = "Chambre idéale", Type = "Guide", Status = "Publié", PublishedAt = "2026-08-15", Views = "301", Readers = "254" },
+        new { Id = 8, Title = "Alcool et sommeil", Type = "Article", Status = "Publié", PublishedAt = "2026-08-02", Views = "220", Readers = "190" }
+    };
+}
+
+<section class="admin-articles-page">
+    <div class="admin-articles-toolbar">
+        <div class="admin-articles-filters">
+            <input type="search"
+                   aria-label="Rechercher un article"
+                   placeholder="Rechercher…" />
+
+            <div class="admin-articles-filters__buttons"
+                 aria-label="Statut des articles">
+                <button type="button" class="active">Tous</button>
+                <button type="button">Publiés</button>
+                <button type="button">Brouillons</button>
+            </div>
+        </div>
+
+        <a class="admin-articles-create"
+           asp-area="Admin"
+           asp-controller="Articles"
+           asp-action="Create">
+            + Nouvel article
+        </a>
+    </div>
+
+    <div class="admin-articles-panel">
+        <div class="admin-articles-table-wrapper">
+            <table class="admin-articles-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Titre</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Publié le</th>
+                        <th scope="col">Lectures</th>
+                        <th scope="col">Lecteurs uniques</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var article in articles)
+                    {
+                        <tr>
+                            <td>@article.Title</td>
+                            <td>@article.Type</td>
+
+                            <td>
+                                <span class="admin-article-status @(article.Status == "Publié" ? "admin-article-status--published" : "admin-article-status--draft")">
+                                    @article.Status
+                                </span>
+                            </td>
+
+                            <td>@article.PublishedAt</td>
+                            <td>@article.Views</td>
+                            <td>@article.Readers</td>
+
+                            <td>
+                                <div class="admin-articles-actions">
+                                    <a asp-area="Admin"
+                                       asp-controller="Articles"
+                                       asp-action="Edit"
+                                       asp-route-id="@article.Id"
+                                       aria-label="Modifier : @article.Title">
+                                        Modifier
+                                    </a>
+
+                                    <button type="button"
+                                            disabled
+                                            aria-label="Supprimer : @article.Title"
+                                            title="Suppression à intégrer">
+                                        Suppr.
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <p class="admin-articles-note">
+            Lectures = nombre d’ouvertures de la page.
+            Lecteurs uniques = visiteurs différents.
+        </p>
+    </div>
+</section>
