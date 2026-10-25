@@ -1,6 +1,71 @@
 @{
-    ViewData["Title"] = "Équipement";
-}
-@* Maquette : 25_equipement.png *@
+    ViewData["Title"] = "Matériel de sommeil";
 
-<h2>Équipement</h2>
+    var equipments = new[]
+    {
+        new { Name = "Masque de sommeil", Category = "Confort" },
+        new { Name = "Lampe de réveil", Category = "Éclairage" },
+        new { Name = "Bouchons d’oreilles", Category = "Bruit" },
+        new { Name = "Oreiller ergonomique", Category = "Confort" },
+        new { Name = "Machine à bruit blanc", Category = "Bruit" },
+        new { Name = "Rideaux occultants", Category = "Éclairage" },
+        new { Name = "Couverture lestée", Category = "Confort" },
+        new { Name = "Diffuseur d’huiles", Category = "Ambiance" }
+    };
+}
+
+<section class="equipment-page">
+    <h1>Matériel de sommeil</h1>
+
+    <p class="equipment-page__intro">
+        Sélection de produits. Liens affiliés :
+        nous pouvons recevoir une commission.
+    </p>
+
+    <div class="equipment-page__filters"
+         aria-label="Catégories de matériel">
+        <button type="button" class="equipment-filter active">
+            Tous
+        </button>
+
+        <button type="button" class="equipment-filter">
+            Confort
+        </button>
+
+        <button type="button" class="equipment-filter">
+            Éclairage
+        </button>
+
+        <button type="button" class="equipment-filter">
+            Bruit
+        </button>
+
+        <button type="button" class="equipment-filter">
+            Ambiance
+        </button>
+    </div>
+
+    <div class="equipment-grid">
+        @foreach (var equipment in equipments)
+        {
+            <article class="equipment-card">
+                <div class="equipment-card__image">
+                    [ Image produit ]
+                </div>
+
+                <div class="equipment-card__body">
+                    <h2>@equipment.Name</h2>
+
+                    <p>Catégorie : @equipment.Category</p>
+
+                    <button type="button"
+                            class="equipment-card__partner"
+                            disabled
+                            title="Lien partenaire à ajouter">
+                        Voir chez le partenaire
+                    </button>
+                </div>
+            </article>
+        }
+    </div>
+</section>

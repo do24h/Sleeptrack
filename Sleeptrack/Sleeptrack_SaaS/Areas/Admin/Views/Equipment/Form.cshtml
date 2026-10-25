@@ -1,6 +1,119 @@
 @{
-    ViewData["Title"] = "Admin · Équipement (formulaire)";
-}
-@* Maquette : 7_admin_equipement_modifier.png *@
+    var isCreation = string.Equals(
+        Context.Request.RouteValues["action"]?.ToString(),
+        "Create",
+        StringComparison.OrdinalIgnoreCase);
 
-<h2>Admin · Équipement (formulaire)</h2>
+    ViewData["Title"] = isCreation
+        ? "Admin · Nouvel équipement"
+        : "Admin · Modifier un équipement";
+}
+
+<section class="admin-equipment-edit">
+    <form class="admin-equipment-edit__panel">
+        <a class="admin-equipment-edit__back"
+           asp-area="Admin"
+           asp-controller="Equipment"
+           asp-action="Index">
+            ← Retour à l’équipement
+        </a>
+
+        <h2>
+            @(isCreation ? "Créer un équipement" : "Modifier l’équipement")
+        </h2>
+
+        <div class="admin-equipment-edit__columns">
+            <div class="admin-equipment-edit__fields">
+                <div class="admin-equipment-edit__field--full">
+                    <label for="equipment-name">Nom</label>
+
+                    <input id="equipment-name"
+                           name="Name"
+                           value="@(isCreation ? "" : "Masque de sommeil")" />
+                </div>
+
+                <div class="admin-equipment-edit__field--full">
+                    <label for="equipment-description">Description</label>
+
+                    <textarea id="equipment-description"
+                              name="Description"
+                              rows="6"
+                              placeholder="Masque en soie, 100 % occultant…"></textarea>
+                </div>
+
+                <div>
+                    <label for="equipment-category">Catégorie</label>
+
+                    <select id="equipment-category" name="Category">
+                        <option>Confort</option>
+                        <option>Éclairage</option>
+                        <option>Bruit</option>
+                        <option>Ambiance</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="equipment-order">Ordre d’affichage</label>
+
+                    <input id="equipment-order"
+                           name="DisplayOrder"
+                           type="number"
+                           min="1"
+                           value="1" />
+                </div>
+            </div>
+
+            <div class="admin-equipment-edit__details">
+                <div>
+                    <label for="equipment-image">Image (URL)</label>
+
+                    <input id="equipment-image"
+                           name="ImageUrl"
+                           type="url"
+                           placeholder="https://exemple.com/masque.jpg" />
+                </div>
+
+                <div class="admin-equipment-edit__preview">
+                    [ Aperçu de l’image ]
+                </div>
+
+                <div>
+                    <label for="equipment-affiliate">
+                        Lien d’affiliation
+                    </label>
+
+                    <input id="equipment-affiliate"
+                           name="AffiliateUrl"
+                           type="url"
+                           placeholder="https://partenaire.com/?ref=…" />
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-equipment-edit__actions">
+            <button type="button"
+                    class="admin-equipment-edit__save"
+                    disabled
+                    title="Enregistrement à intégrer">
+                Enregistrer
+            </button>
+
+            <a class="admin-equipment-edit__cancel"
+               asp-area="Admin"
+               asp-controller="Equipment"
+               asp-action="Index">
+                Annuler
+            </a>
+
+            @if (!isCreation)
+            {
+                <button type="button"
+                        class="admin-equipment-edit__delete"
+                        disabled
+                        title="Suppression à intégrer">
+                    Supprimer
+                </button>
+            }
+        </div>
+    </form>
+</section>
