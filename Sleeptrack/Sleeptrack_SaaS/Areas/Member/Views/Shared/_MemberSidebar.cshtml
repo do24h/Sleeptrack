@@ -1,0 +1,17 @@
+@{
+    var path = Context.Request.Path.Value ?? "";
+    var items = new [] {
+        ("/tableau-de-bord", "Tableau de bord"), ("/nuits", "Saisie"), ("/reports", "Rapports et crédits"), ("/articles", "Articles"), ("/equipment", "Équipement"), ("/settings/profile", "Profil"), ("/settings/preferences", "Paramètres")
+    };
+}
+<aside class="sidebar">
+    <a class="logo" href="/tableau-de-bord">Sleeptrack</a>
+    <small>Suivi du sommeil</small>
+    <nav class="sidebar__nav" aria-label="Espace membre">
+        @foreach (var item in items)
+        {
+            <a class="@((path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"))) ? "active" : "")" href="@item.Item1">@item.Item2</a>
+        }
+    </nav>
+    <small class="sidebar-foot">Wireframe v1 – Sleeptrack</small>
+</aside>
