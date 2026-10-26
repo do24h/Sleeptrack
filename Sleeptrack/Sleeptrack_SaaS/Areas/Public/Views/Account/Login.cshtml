@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+@* Maquette : 20_connexion.png *@
+<section class="auth-split">
+    <div class="auth-form">
+        <h1>Connexion</h1>
+        <p class="muted">Content de vous revoir.</p>
+        <form method="post" asp-area="Account" asp-controller="Account" asp-action="Login">
+            <label>Courriel
+                <input type="email" name="Email" autocomplete="email" placeholder="vous&#64;exemple.com" required />
+            </label>
+            <label>Mot de passe
+                <input type="password" name="Password" autocomplete="current-password" required />
+            </label>
+            <div class="auth-row">
+                <label class="check">
+                    <input type="checkbox" name="RememberMe" value="true" /> Se souvenir de moi
+                </label>
+                <a href="/forgot-password">Mot de passe oublié ?</a>
+            </div>
+            <button class="button auth-submit" type="submit">Se connecter</button>
+        </form>
+        <p class="muted">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
+        <small>Un code vous sera demandé si la 2FA est activée.</small>
+    </div>
+    <aside class="card blue auth-promo">
+        <h2>Dormez mieux,<br />jour après jour.</h2>
+        <div class="score-ring">
+            <strong>82</strong>
+            <small>/100</small>
+        </div>
+        <p class="center">Votre score de sommeil</p>
+        <small>10 crédits offerts à l'inscription</small>
+    </aside>
+</section>
