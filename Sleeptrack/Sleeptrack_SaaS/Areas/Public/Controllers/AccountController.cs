@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Sleeptrack_SaaS.Areas.Account.Controllers;
+namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
-[Area("Account")]
+[Area("Public")]
 public class AccountController : Controller
 {
     [HttpGet("login")]

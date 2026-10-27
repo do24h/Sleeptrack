@@ -1,16 +1,13 @@
 <header class="public-header">
-    <a class="public-header__logo" asp-area="Public" asp-controller="Home" asp-action="Index"> Sleeptrack </a>
+    <a class="public-header__logo" asp-area="Public" asp-controller="Home" asp-action="Index">Sleeptrack</a>
     <nav class="public-header__nav" aria-label="Navigation principale">
-        <a asp-area="Public" asp-controller="Home" asp-action="Index" asp-fragment="fonctionnement">
-            Fonctionnement </a>
-        <a asp-area="Public" asp-controller="Articles" asp-action="Index"> Articles </a>
-        <a asp-area="Public" asp-controller="Equipment" asp-action="Index"> Équipement </a>
+        <a asp-area="Public" asp-controller="Home" asp-action="Index" asp-fragment="fonctionnement">Fonctionnement</a>
+        <a asp-area="Public" asp-controller="Articles" asp-action="Index">Articles</a>
+        <a asp-area="Public" asp-controller="Equipment" asp-action="Index">Équipement</a>
     </nav>
     <div class="public-header__actions">
-        <span class="public-header__language" lang="fr"> FR </span>
-        <a class="public-header__login" asp-area="Account" asp-controller="Account" asp-action="Login">
-            Connexion </a>
-        <a class="public-header__register" asp-area="Account" asp-controller="Account" asp-action="Register">
-            S’inscrire </a>
+        <span class="public-header__language" lang="fr">FR</span>
+        <a class="public-header__login" asp-area="Public" asp-controller="Account" asp-action="Login">Connexion</a>
+        <a class="public-header__register" asp-area="Public" asp-controller="Account" asp-action="Register">S'inscrire</a>
     </div>
 </header>

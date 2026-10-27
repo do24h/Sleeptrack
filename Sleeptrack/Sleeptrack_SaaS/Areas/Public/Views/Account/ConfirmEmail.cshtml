@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Confirmation de courriel";
+}
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+}
+
+@* Maquette : 28_confirmation_courriel.png *@
+<section class="auth-page">
+    <div class="auth-card auth-center">
+        <div class="mail-icon" aria-hidden="true">✉</div>
+        <h1>Vérifiez votre courriel</h1>
+        <p class="muted">Nous avons envoyé un lien de confirmation à</p>
+        <p><strong>vous&#64;exemple.com</strong></p>
+        <p class="muted">Le lien expire dans 24 h.</p>
+        <form method="post" asp-area="Account" asp-controller="Account" asp-action="ConfirmEmail">
+            <button class="button neutral" type="submit">Renvoyer le courriel</button>
+        </form>
+        <p class="auth-links"><a href="/register">Changer d'adresse courriel</a></p>
+        <small>Vos 10 crédits vous attendent après la confirmation.</small>
+    </div>
+</section>
