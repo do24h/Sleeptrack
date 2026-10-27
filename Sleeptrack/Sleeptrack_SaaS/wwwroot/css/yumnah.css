@@ -1,0 +1,580 @@
+﻿/* Pages de Yumnah (rapports, crédits, admin) — complète site.css de l'équipe.
+   Réutilise ses couleurs : bleu #3e5ce1, mauve #b66bc4, cyan #19afcc, rose #c84d8e, vert #38a510.
+   Tous les noms de classes commencent par « yu- » pour ne rien écraser. */
+
+/* ---------- Mise en page ---------- */
+.yu-two {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: start;
+}
+
+.yu-two--even {
+    grid-template-columns: 1fr 1fr;
+}
+
+.yu-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+.yu-sub {
+    color: #718080;
+    font-size: 12px;
+    margin: -8px 0 18px;
+}
+
+.yu-h {
+    font-size: 17px;
+    margin: 24px 0 6px;
+}
+
+.yu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+    .yu-head h2 {
+        margin: 0;
+    }
+
+.yu-metrics-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.yu-metrics-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.yu-pos {
+    color: #38a510;
+    font-weight: bold;
+}
+
+.yu-neg {
+    color: #c84d8e;
+    font-weight: bold;
+}
+
+/* ---------- Carte « Générer un rapport » (violette) et solde (bleue) ---------- */
+.yu-generate .yu-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+}
+
+.yu-generate label {
+    display: block;
+    color: #ffffffd9;
+    font-size: 13px;
+}
+
+.yu-generate input {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    min-height: 46px;
+    padding: 12px 13px;
+    border: 1.5px solid #ffffff66;
+    border-radius: 14px;
+    background: #fff;
+    color: #182422;
+}
+
+.yu-generate .yu-cost {
+    font-weight: bold;
+    margin: 6px 0 18px;
+}
+
+.yu-generate .button {
+    background: #5c2468;
+}
+
+.yu-error {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: #00000033;
+    color: #fff;
+    font-size: 12px;
+}
+
+.yu-balance .yu-bignum {
+    display: block;
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin: 12px 0 8px;
+}
+
+.yu-balance .button {
+    margin-top: 18px;
+}
+
+/* ---------- Anneau de score et jauges ---------- */
+.yu-score {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.yu-meters {
+    flex: 1;
+    min-width: 0;
+}
+
+.yu-ring {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    border: 14px solid #3e5ce1;
+    border-left-color: #8ca6fc;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+    .yu-ring strong {
+        font-size: 40px;
+        line-height: 1;
+    }
+
+    .yu-ring small {
+        margin-top: 4px;
+    }
+
+.yu-meter {
+    margin-bottom: 16px;
+}
+
+.yu-meter__head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+    .yu-meter__head b {
+        color: #182422;
+    }
+
+.yu-meter__track {
+    height: 10px;
+    border-radius: 10px;
+    background: #d3dbd7;
+    overflow: hidden;
+}
+
+.yu-meter__fill {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.yu-green {
+    background: #38a510;
+}
+
+.yu-purple {
+    background: #b66bc4;
+}
+
+.yu-cyan {
+    background: #19afcc;
+}
+
+.yu-blue {
+    background: #3e5ce1;
+}
+
+/* ---------- Liste à cocher, lignes, badges ---------- */
+.yu-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    .yu-checks li {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 14px;
+    }
+
+        .yu-checks li::before {
+            content: "✓";
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #3e5ce1;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+.yu-dash {
+    margin: 0 0 8px;
+    padding-left: 16px;
+    font-size: 13px;
+    color: #637574;
+}
+
+.yu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: #ecf0ee;
+    font-size: 14px;
+}
+
+    .yu-row small {
+        display: block;
+    }
+
+.yu-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.yu-badge--ok {
+    background: #38a510;
+}
+
+.yu-badge--wait {
+    background: #8a6a1a;
+}
+
+.yu-badge--bad {
+    background: #c84d8e;
+}
+
+.entries tr.yu-selected td {
+    background: #dfe6fb;
+}
+
+.yu-muted-cell {
+    color: #718080;
+    font-size: 12px;
+}
+
+/* ---------- Achat de crédits ---------- */
+.yu-pack {
+    margin-bottom: 8px;
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: #3e5ce1;
+    color: #fff;
+}
+
+.yu-pack__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+    .yu-pack__top strong {
+        font-size: 44px;
+        line-height: 1.1;
+    }
+
+    .yu-pack__top span {
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+.yu-pack p {
+    margin: 14px 0 2px;
+    color: #ffffffd9;
+    font-size: 14px;
+}
+
+.yu-pack small {
+    color: #ffffffb3;
+}
+
+.yu-recap__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e1e7e4;
+    font-size: 14px;
+    color: #637574;
+}
+
+    .yu-recap__row b {
+        color: #182422;
+    }
+
+.yu-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+    .yu-total strong {
+        font-size: 24px;
+    }
+
+.yu-pay {
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+/* ---------- Résultat de paiement et fenêtre « Crédits insuffisants » ---------- */
+.yu-status {
+    max-width: 640px;
+    margin: 24px auto 0;
+    padding: 48px 56px;
+    text-align: center;
+}
+
+    .yu-status h2 {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+.yu-status__icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 44px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.yu-status__icon--ok {
+    background: #38a510;
+}
+
+.yu-status__icon--bad {
+    background: #c84d8e;
+}
+
+.yu-status__icon--blue {
+    background: #3e5ce1;
+}
+
+.yu-status__box {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 26px 0;
+    padding: 20px 26px;
+    border-radius: 18px;
+    background: #ecf0ee;
+    text-align: left;
+}
+
+    .yu-status__box strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 30px;
+    }
+
+.yu-status__ref {
+    text-align: right;
+}
+
+    .yu-status__ref small {
+        display: block;
+    }
+
+.yu-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+    .yu-actions .button {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .yu-actions form {
+        flex: 1;
+        display: flex;
+        margin: 0;
+    }
+
+        .yu-actions form .button {
+            width: 100%;
+        }
+
+.yu-foot {
+    display: block;
+    margin-top: 22px;
+}
+
+.yu-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #00000080;
+}
+
+.yu-modal__box {
+    width: 100%;
+    max-width: 460px;
+    padding: 36px 44px;
+    border-radius: 26px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 20px 60px #0000004d;
+}
+
+    .yu-modal__box h2 {
+        font-size: 28px;
+    }
+
+    .yu-modal__box .button {
+        width: 100%;
+        margin-top: 12px;
+    }
+
+.yu-modal__link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #3e5ce1;
+}
+
+/* ---------- Aperçu du PDF ---------- */
+.yu-pdf {
+    width: 230px;
+    margin: 4px auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border: 1.5px solid #d2dcd7;
+    border-radius: 8px;
+    background: #fff;
+}
+
+    .yu-pdf i {
+        display: block;
+        height: 7px;
+        border-radius: 6px;
+        background: #dfe6e2;
+    }
+
+    .yu-pdf .yu-pdf__title {
+        width: 55%;
+        height: 9px;
+        background: #3e5ce1;
+    }
+
+.yu-pdf__head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.yu-pdf__ring {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 7px solid #3e5ce1;
+    border-radius: 50%;
+}
+
+.yu-pdf__lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ---------- Filtre admin ---------- */
+.yu-filter {
+    display: flex;
+    gap: 10px;
+}
+
+    .yu-filter input {
+        min-width: 180px;
+        padding: 11px 18px;
+        border: 1.5px solid #d2dcd7;
+        border-radius: 30px;
+        background: #ecf0ee;
+        color: #182422;
+    }
+
+    .yu-filter .button {
+        min-width: 0;
+        padding: 11px 22px;
+    }
+
+.yu-inline {
+    display: inline;
+    margin: 0;
+}
+
+.yu-note {
+    display: block;
+    margin-top: 14px;
+}
+
+@media (max-width: 1000px) {
+    .yu-two, .yu-two--even {
+        grid-template-columns: 1fr;
+    }
+
+    .yu-metrics-3, .yu-metrics-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .yu-score {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .yu-ring {
+        margin: 0 auto;
+    }
+
+    .yu-status {
+        padding: 32px 24px;
+    }
+}
