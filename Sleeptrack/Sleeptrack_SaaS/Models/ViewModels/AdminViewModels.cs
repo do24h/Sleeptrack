@@ -2,7 +2,7 @@
 
 public record AdminReportRow(int Id, string UserEmail, DateOnly Start, DateOnly End, DateTime CreatedAt, double AvgTotal, int DaysCount);
 
-/// <summary>Panneau « Détail du rapport » de l'écran Admin · Rapports (maquette 8).</summary>
+
 public class AdminReportDetail
 {
     public int Id { get; set; }
@@ -37,6 +37,6 @@ public class AdminCreditsViewModel
     public List<CreditRow> Transactions { get; set; } = new();
     public List<OrderRow> Orders { get; set; } = new();
 
-    /// <summary>Crédits octroyés = gratuits + achetés.</summary>
+   
     public int CreditsAwarded => CreditsGranted + CreditsPurchased;
 }
