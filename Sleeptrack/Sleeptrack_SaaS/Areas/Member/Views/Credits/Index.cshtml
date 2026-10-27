@@ -1,31 +1,63 @@
 @model BuyCreditsViewModel
-@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
-    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+    ViewData["Title"] = "Acheter des crédits";   // Maquette 12_achat_credits
 }
-@{ ViewData["Title"] = "Acheter des crédits"; }
 <link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
-<div class="yt">
-<h1>Acheter des crédits</h1>
-<div class="grid grid-2">
-    <section class="card card-accent">
-        <h2>Forfait @Model.PackSize crédits</h2>
-        <p class="big">@Model.PriceUsd.ToString("0") $ <small>US</small></p>
-        <ul class="plain">
-            <li>@Model.PackSize rapports premium (1 crédit chacun)</li>
-            <li>Les crédits n'expirent pas</li>
-            <li>Paiement sécurisé</li>
-        </ul>
-        <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
-            <button type="submit" class="btn">Payer @Model.PriceUsd.ToString("0") $ US</button>
-        </form>
-    </section>
+
+<div class="yu-two">
     <section class="card">
-        <h2>Mon solde actuel</h2>
-        <p class="big">@Model.Balance <small>crédit@(Model.Balance > 1 ? "s" : "")</small></p>
-        <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Index">Voir mes rapports</a>
+        <h2>Acheter des crédits</h2>
+        <div class="yu-pack">
+            <div class="yu-pack__top">
+                <strong>@Model.PackSize crédits</strong>
+                <span>@DisplayHelpers.Price(Model.PriceUsd)</span>
+            </div>
+            <p>1 crédit = 1 rapport premium · sans abonnement</p>
+            <small>Les crédits n'expirent pas.</small>
+        </div>
+
+        <h3 class="yu-h">Récapitulatif</h3>
+        <div class="yu-recap">
+            <div class="yu-recap__row"><span>Solde actuel</span><b>@Model.Balance crédits</b></div>
+            <div class="yu-recap__row"><span>Crédits achetés</span><b>+ @Model.PackSize crédits</b></div>
+            <div class="yu-recap__row"><span><b>Nouveau solde</b></span><b>@Model.NewBalance crédits</b></div>
+        </div>
+        <div class="yu-total"><span>Total</span><strong>@DisplayHelpers.Money(Model.PriceUsd)</strong></div>
+
+        <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
+            <button type="submit" class="button yu-pay">Payer avec Stripe</button>
+        </form>
+        <small>Paiement sécurisé par Stripe. Sleeptrack ne conserve aucune carte.</small>
     </section>
-</div>
+
+    <div class="yu-stack">
+        <section class="card">
+            <h2>Pourquoi des crédits ?</h2>
+            <ul class="yu-checks">
+                <li>Vous payez seulement les rapports voulus</li>
+                <li>@SleeptrackRules.FreeCreditsOnSignup crédits offerts à l'inscription</li>
+                <li>Historique de chaque transaction</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Mes achats</h2>
+            @if (Model.Purchases.Count == 0)
+            {
+                <p class="muted">Aucun achat pour l'instant.</p>
+            }
+            @foreach (var p in Model.Purchases)
+            {
+                <div class="yu-row">
+                    <div>
+                        @p.Date.ToString("yyyy-MM-dd") · @p.Credits crédits
+                        <small>@DisplayHelpers.Money(p.AmountUsd)</small>
+                    </div>
+                    <span class="@DisplayHelpers.BadgeClass(p.Status)">@DisplayHelpers.Label(p.Status)</span>
+                </div>
+            }
+        </section>
+    </div>
 </div>

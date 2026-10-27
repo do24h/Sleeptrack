@@ -2,19 +2,17 @@
 @using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
-    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+    ViewData["Title"] = "Paiement annulé";   // Maquette 14_paiement_annule
 }
-@{ ViewData["Title"] = "Paiement annulé"; }
 <link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
-<div class="yt">
-<section class="card center narrow">
-    <p class="icon" aria-hidden="true">↩️</p>
-    <h1>Paiement annulé</h1>
-    <p>Aucun montant n'a été prélevé et votre solde n'a pas changé.</p>
-    <div class="actions center-actions">
-        <a class="btn" asp-area="Member" asp-controller="Credits" asp-action="Index">Réessayer</a>
-        <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Index">Retour aux rapports</a>
+
+<section class="card yu-status">
+    <div class="yu-status__icon yu-status__icon--bad" aria-hidden="true">✕</div>
+    <h2>Paiement annulé</h2>
+    <p class="muted">Aucun montant n'a été débité.<br />Votre solde reste à @ViewBag.Balance crédits.</p>
+    <div class="yu-actions" style="margin-top:28px">
+        <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">Réessayer le paiement</a>
+        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Retour aux crédits</a>
     </div>
+    <small class="yu-foot">Un problème ? Écrivez-nous depuis la page Profil.</small>
 </section>
-</div>

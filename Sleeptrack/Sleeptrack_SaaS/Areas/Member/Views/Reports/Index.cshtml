@@ -1,100 +1,99 @@
 @model ReportsIndexViewModel
-@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
-    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
+    ViewData["Title"] = "Rapports et crédits";   // Maquettes 3_rapports_credits et 15_credits_insuffisants
 }
-@{
-    ViewData["Title"] = "Rapports et crédits";
-}
-
 <link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
-<div class="yt">
-    <h1>Rapports et crédits</h1>
 
-    <div class="grid grid-2">
-        <section class="card card-accent" aria-labelledby="bal">
-            <h2 id="bal">Mon solde</h2>
-            <p class="big">@Model.Balance <small>crédit@(Model.Balance > 1 ? "s" : "")</small></p>
-            <a class="btn" asp-area="Member" asp-controller="Credits" asp-action="Index">Acheter 30 crédits — 10 $ US</a>
-        </section>
-
-        <section class="card" aria-labelledby="gen">
-            <h2 id="gen">Générer un rapport premium</h2>
-            <p class="muted">Chaque rapport consomme exactement 1 crédit.</p>
-            <form asp-area="Member" asp-controller="Reports" asp-action="Generate" method="post">
-                <div asp-validation-summary="ModelOnly" class="alert alert-bad" role="alert"></div>
-                <div class="field">
+<div class="yu-two yu-two--even">
+    <section class="card purple yu-generate" aria-labelledby="gen-title">
+        <h2 id="gen-title">Générer un rapport premium</h2>
+        <form asp-area="Member" asp-controller="Reports" asp-action="Generate" method="post">
+            <div asp-validation-summary="ModelOnly" class="yu-error" role="alert"></div>
+            <div class="yu-fields">
+                <div>
                     <label asp-for="Form.Start"></label>
                     <input asp-for="Form.Start" type="date" />
-                    <span asp-validation-for="Form.Start" class="field-error"></span>
+                    <span asp-validation-for="Form.Start" class="yu-error"></span>
                 </div>
-                <div class="field">
+                <div>
                     <label asp-for="Form.End"></label>
                     <input asp-for="Form.End" type="date" />
-                    <span asp-validation-for="Form.End" class="field-error"></span>
+                    <span asp-validation-for="Form.End" class="yu-error"></span>
                 </div>
-                @if (Model.Balance < 1)
-                {
-                    <p class="alert alert-bad" role="alert">Solde insuffisant : achetez des crédits pour générer un rapport.</p>
-                }
-                <button type="submit" class="btn" disabled="@(Model.Balance < 1)">Générer (1 crédit)</button>
-            </form>
-        </section>
-    </div>
+            </div>
+            <p class="yu-cost">Coût : @SleeptrackRules.ReportCost crédit · Solde : @Model.Balance</p>
+            <button type="submit" class="button">Générer le rapport</button>
+        </form>
+    </section>
 
-    <section class="card" aria-labelledby="hist">
-        <h2 id="hist">Historique de mes rapports</h2>
+    <section class="card blue yu-balance" aria-labelledby="bal-title">
+        <p id="bal-title">Solde de crédits</p>
+        <strong class="yu-bignum">@Model.Balance</strong>
+        <small>1 crédit = 1 rapport premium · sans abonnement</small>
+        <div>
+            <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Acheter des crédits</a>
+        </div>
+    </section>
+</div>
+
+<div class="yu-two yu-two--even">
+    <section class="card list-card" style="min-height:0">
+        <h2>Historique des rapports</h2>
         @if (Model.Reports.Count == 0)
         {
             <p class="muted">Aucun rapport pour l'instant.</p>
         }
         else
         {
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>Période</th><th>Score moyen</th><th>Créé le</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead>
+                        <tr><th>Période</th><th>Créé le</th><th>Score</th><th>Actions</th></tr>
+                    </thead>
                     <tbody>
-                        @foreach (var r in Model.Reports)
-                        {
-                            <tr>
-                                <td>@r.Start.ToString("yyyy-MM-dd") → @r.End.ToString("yyyy-MM-dd")</td>
-                                <td>@r.AvgTotal.ToString("0.#") / 100</td>
-                                <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
-                                <td class="actions">
-                                    <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Details" asp-route-id="@r.Id">Voir</a>
-                                    <a class="btn btn-ghost" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@r.Id">PDF</a>
-                                </td>
-                            </tr>
-                        }
+                    @foreach (var r in Model.Reports)
+                    {
+                        <tr>
+                            <td><strong>@DisplayHelpers.Range(r.Start, r.End)</strong></td>
+                            <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                            <td><span class="badge">@r.AvgTotal.ToString("0")</span></td>
+                            <td class="row-actions">
+                                <a asp-area="Member" asp-controller="Reports" asp-action="Details" asp-route-id="@r.Id">Voir</a>
+                                <a asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@r.Id">PDF</a>
+                            </td>
+                        </tr>
+                    }
                     </tbody>
                 </table>
             </div>
         }
     </section>
 
-    <section class="card" aria-labelledby="cred">
-        <h2 id="cred">Historique de mes crédits</h2>
+    <section class="card list-card" style="min-height:0">
+        <h2>Historique des transactions</h2>
         @if (Model.Transactions.Count == 0)
         {
             <p class="muted">Aucune transaction.</p>
         }
         else
         {
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>Date</th><th>Type</th><th>Montant</th><th>Solde</th></tr></thead>
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead>
+                        <tr><th>Date</th><th>Type</th><th>Montant</th><th>Solde</th></tr>
+                    </thead>
                     <tbody>
-                        @foreach (var t in Model.Transactions)
-                        {
-                            <tr>
-                                <td>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
-                                <td>@DisplayHelpers.Label(t.Type)</td>
-                                <td class="@(t.Amount < 0 ? "neg" : "pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
-                                <td>@t.Balance</td>
-                            </tr>
-                        }
+                    @foreach (var t in Model.Transactions)
+                    {
+                        <tr>
+                            <td><strong>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</strong></td>
+                            <td>@DisplayHelpers.FrLabel(t.Type)</td>
+                            <td class="@(t.Amount < 0 ? "yu-neg" : "yu-pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
+                            <td>@t.Balance</td>
+                        </tr>
+                    }
                     </tbody>
                 </table>
             </div>
@@ -102,6 +101,20 @@
     </section>
 </div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+@if (Model.ShowInsufficientCredits)
+{
+    <div class="yu-modal" role="dialog" aria-modal="true" aria-labelledby="insuff-title">
+        <div class="yu-modal__box">
+            <div class="yu-status__icon yu-status__icon--bad" aria-hidden="true">✕</div>
+            <h2 id="insuff-title">Crédits insuffisants</h2>
+            <p class="muted">
+                Il faut @SleeptrackRules.ReportCost crédit pour générer un rapport.<br />
+                Votre solde est de @Model.Balance crédit@(Model.Balance > 1 ? "s" : "").
+            </p>
+            <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">
+                Acheter @SleeptrackRules.CreditPackSize crédits · @DisplayHelpers.Price(SleeptrackRules.CreditPackPriceUsd)
+            </a>
+            <a class="yu-modal__link" asp-area="Member" asp-controller="Reports" asp-action="Index">Plus tard</a>
+        </div>
+    </div>
 }

@@ -1,57 +1,107 @@
 @model AdminReportsViewModel
-@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    // APERÇU : bloc à retirer à l'intégration finale (le layout du Member/Admin sera alors utilisé).
-    if (ViewData["Preview"] is true) { Layout = "~/Views/Shared/_PreviewLayout.cshtml"; }
-}
-@{
-    ViewData["Title"] = "Admin · Rapports";
-    var pager = new PagerViewModel(Model.Page, Model.TotalPages, p => Url.Action("Index", "Reports", new { area = "Admin", q = Model.Q, page = p })!);
+    ViewData["Title"] = "Admin · Rapports";   // Maquette 8_admin_rapports
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages,
+        p => Url.Action("Index", "Reports", new { area = "Admin", q = Model.Q, page = p })!);
+    var meters = new (string Label, double Value, int Max, string Css)[0];
+    if (Model.Selected is not null)
+    {
+        meters = new (string Label, double Value, int Max, string Css)[]
+        {
+            ("Durée", Model.Selected.Data.AvgDuration, 40, "yu-green"),
+            ("Qualité", Model.Selected.Data.AvgQuality, 30, "yu-purple"),
+            ("Régularité", Model.Selected.Data.AvgRoutine, 30, "yu-cyan")
+        };
+    }
 }
 <link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
-<div class="yt">
-<h1>Admin · Rapports</h1>
 
-<section class="grid grid-3" aria-label="Statistiques">
-    <div class="card score"><h2>Rapports générés</h2><p class="big">@Model.TotalReports</p></div>
-    <div class="card score"><h2>30 derniers jours</h2><p class="big">@Model.ReportsLast30Days</p></div>
-    <div class="card score"><h2>Crédits dépensés</h2><p class="big">@Model.CreditsSpent</p></div>
-</section>
+<div class="admin-metrics yu-metrics-3">
+    <section class="card purple">Rapports générés<strong>@Model.TotalReports</strong></section>
+    <section class="card blue">30 derniers jours<strong>@Model.ReportsLast30Days</strong></section>
+    <section class="card cyan">Crédits dépensés<strong>@Model.CreditsSpent</strong></section>
+</div>
 
-<section class="card">
-    <form method="get" class="search">
-        <label for="q" class="sr-only">Rechercher par courriel</label>
-        <input id="q" name="q" value="@Model.Q" placeholder="Rechercher par courriel…" />
-        <button class="btn" type="submit">Rechercher</button>
-    </form>
-
-    @if (Model.Items.Count == 0)
-    {
-        <p class="muted">Aucun rapport trouvé.</p>
-    }
-    else
-    {
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>#</th><th>Utilisateur</th><th>Période</th><th>Nuits</th><th>Score moyen</th><th>Créé le</th></tr></thead>
-                <tbody>
-                @foreach (var r in Model.Items)
-                {
-                    <tr>
-                        <td>@r.Id</td>
-                        <td>@r.UserEmail</td>
-                        <td>@r.Start.ToString("yyyy-MM-dd") → @r.End.ToString("yyyy-MM-dd")</td>
-                        <td>@r.DaysCount</td>
-                        <td>@r.AvgTotal.ToString("0.#")</td>
-                        <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
-                    </tr>
-                }
-                </tbody>
-            </table>
+<div class="yu-two">
+    <section class="card">
+        <div class="yu-head">
+            <h2>Rapports générés</h2>
+            <form method="get" class="yu-filter" role="search">
+                <label for="q" class="sr-only">Rechercher par courriel</label>
+                <input id="q" name="q" value="@Model.Q" placeholder="Utilisateur" />
+                <button type="submit" class="button">Rechercher</button>
+            </form>
         </div>
-    }
-    <partial name="_Pager" model="pager" />
-    <p class="muted small">Les données de sommeil sont sensibles : l'administration voit seulement les métadonnées des rapports.</p>
-</section>
+
+        @if (Model.Items.Count == 0)
+        {
+            <p class="muted">Aucun rapport trouvé.</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead>
+                        <tr><th>Utilisateur</th><th>Plage</th><th>Créé le</th><th>Score</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Items)
+                        {
+                            <tr class="@(Model.Selected?.Id == r.Id ? "yu-selected" : "")">
+                                <td><strong>@r.UserEmail</strong></td>
+                                <td>@DisplayHelpers.Range(r.Start, r.End)</td>
+                                <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                                <td><span class="badge">@r.AvgTotal.ToString("0")</span></td>
+                                <td class="row-actions">
+                                    <a asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@r.Id">Télécharger</a>
+                                    <a asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-id="@r.Id" asp-route-q="@Model.Q">Voir</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <partial name="_Pager" model="pager" />
+    </section>
+
+    <section class="card">
+        <h2>Détail du rapport</h2>
+        @if (Model.Selected is null)
+        {
+            <p class="muted">Choisissez un rapport dans la liste pour voir son détail.</p>
+        }
+        else
+        {
+            var s = Model.Selected;
+            <p class="yu-sub">@s.UserEmail · @s.RangeLabel</p>
+            <div class="yu-ring" style="margin:6px auto 22px" role="img" aria-label="Score moyen @Math.Round(s.Data.AvgTotal) sur 100">
+                <strong>@Math.Round(s.Data.AvgTotal)</strong>
+                <small>moyenne</small>
+            </div>
+            foreach (var m in meters)
+            {
+                <div class="yu-meter">
+                    <div class="yu-meter__head"><span>@m.Label</span><b>@m.Value.ToString("0")/@m.Max</b></div>
+                    <div class="yu-meter__track" role="progressbar" aria-label="@m.Label"
+                         aria-valuenow="@ReportDetailsViewModel.Pct(m.Value, m.Max)" aria-valuemin="0" aria-valuemax="100">
+                        <span class="yu-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
+                    </div>
+                </div>
+            }
+            <h3 class="yu-h">Recommandations</h3>
+            <ul class="yu-dash">
+                @foreach (var rec in s.Recommendations)
+                {
+                    <li>@rec</li>
+                }
+            </ul>
+            <div class="yu-actions" style="margin-top:22px">
+                <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@s.Id">Télécharger PDF</a>
+                <a class="button neutral" asp-area="Member" asp-controller="Reports" asp-action="Details" asp-route-id="@s.Id">Voir le rapport</a>
+            </div>
+        }
+    </section>
 </div>
