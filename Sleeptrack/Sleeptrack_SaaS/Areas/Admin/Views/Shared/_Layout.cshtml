@@ -1,46 +1,21 @@
-@functions {
-    string Active(string p, bool exact = false)
-    {
-        var path = (Context.Request.Path.Value ?? "").TrimEnd('/');
-        return (exact ? path.Equals(p, StringComparison.OrdinalIgnoreCase) : path.StartsWith(p, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
-    }
-}
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] – Sleeptrack</title>
-    <partial name="_ThemeInit" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-</head>
-<body class="app">
-    <aside class="sidebar">
-        <a class="logo" href="/admin">Sleeptrack</a>
-        <small class="muted">Administration</small>
-        <nav class="sidebar__nav">
-            <a class="@Active("/admin", true)" href="/admin">Vue d'ensemble</a>
-            <a class="@Active("/admin/users")" href="/admin/users">Utilisateurs</a>
-            <a class="@Active("/admin/articles")" href="/admin/articles">Articles</a>
-            <a class="@Active("/admin/equipment")" href="/admin/equipment">Équipement</a>
-            <a class="@Active("/admin/reports")" href="/admin/reports">Rapports</a>
-            <a class="@Active("/admin/credits")" href="/admin/credits">Crédits</a>
-            <a href="/">Retour au site</a>
-        </nav>
-    </aside>
-    <div class="main">
-        <div class="topline">
-            <h1>@ViewData["Title"]</h1>
-            <div class="topline__actions">
-                <partial name="_LanguageSelector" />
-                <button type="button" class="pill" data-theme-toggle title="Mode clair / sombre">Mode</button>
-            </div>
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@ViewData["Title"] – Sleeptrack</title>
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    </head>
+
+    <body class="app admin-app">
+        <partial name="_AdminSidebar" />
+        <div class="main">
+            <partial name="_AdminHeader" />
+            <main class="content">@RenderBody()</main>
         </div>
-        <main class="content">
-            @RenderBody()
-        </main>
-    </div>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+        <script src="~/js/screens.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
 </html>

@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+@* Maquette : 21_inscription.png *@
+<section class="register-layout">
+    <div class="auth-card auth-card--wide">
+        <h1>Créer mon compte</h1>
+        <p class="muted">Quelques informations pour personnaliser votre suivi.</p>
+        <form method="post" asp-area="Account" asp-controller="Account" asp-action="Register">
+            <div class="register-grid">
+                <label class="span-2">Courriel
+                    <input type="email" name="Email" autocomplete="email" placeholder="vous&#64;exemple.com" required />
+                </label>
+                <label>Mot de passe
+                    <input type="password" name="Password" autocomplete="new-password" minlength="8" required />
+                </label>
+                <label>Confirmer le mot de passe
+                    <input type="password" name="ConfirmPassword" autocomplete="new-password" minlength="8" required />
+                </label>
+                <label>Date de naissance
+                    <input type="date" name="DateOfBirth" required />
+                </label>
+                <label>Fuseau horaire
+                    <select name="Timezone">
+                    <option value="America/Toronto" selected>Montréal / Toronto (America/Toronto)</option>
+                    <option value="America/Halifax">Halifax (America/Halifax)</option>
+                    <option value="America/Vancouver">Vancouver (America/Vancouver)</option>
+                    <option value="Europe/Paris">Paris (Europe/Paris)</option>
+                    <option value="UTC">UTC</option>
+                    </select>
+                </label>
+                <label>Objectif de sommeil (h)
+                    <input type="number" name="TargetSleepHours" min="4" max="12" step="0.5" value="8" required />
+                </label>
+                <label>But personnel
+                    <input type="text" name="Goal" maxlength="200" placeholder="Ex. : dormir plus régulièrement" />
+                </label>
+            </div>
+            <label class="check">
+                <input type="checkbox" name="ConsentData" value="true" required />
+                J'accepte le traitement de mes données de sommeil (sensibles).
+            </label>
+            <label class="check">
+                <input type="checkbox" name="AcknowledgeNotMedical" value="true" required />
+                Je comprends que Sleeptrack ne donne pas d'avis médical.
+            </label>
+            <button class="button auth-submit" type="submit">Créer mon compte · 10 crédits offerts</button>
+        </form>
+        <p class="muted">Déjà un compte ? <a href="/login">Se connecter</a></p>
+    </div>
+    <div class="register-side">
+        <section class="card blue">
+            <h2>Ce que vous obtenez</h2>
+            <ul class="benefits">
+                <li>10 crédits offerts</li>
+                <li>Un score de sommeil de 0 à 100</li>
+                <li>Tendances sur 7, 30 et 90 jours</li>
+                <li>Rapports PDF et résumé IA</li>
+            </ul>
+            <small>Aucune carte requise.</small>
+        </section>
+        <section class="card">
+            <h2>Vos données restent privées</h2>
+            <p class="muted">Export et suppression du compte disponibles à tout moment.</p>
+        </section>
+    </div>
+</section>

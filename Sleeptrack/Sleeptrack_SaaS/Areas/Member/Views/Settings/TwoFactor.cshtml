@@ -1,6 +1,58 @@
 @{
     ViewData["Title"] = "Activer la 2FA";
 }
-@* Maquette : 16_2fa_activation.png *@
 
-<h2>Activer la 2FA</h2>
+@* Maquette : 16_2fa_activation.png *@
+<div class="form-layout">
+    <section class="card entry-form">
+        <h2>Activer la double authentification</h2>
+        <p class="muted">Un code supplémentaire sera demandé à chaque connexion.</p>
+
+        <p class="step-title">1. Scannez le code QR avec votre application d'authentification</p>
+        <div class="qr-row">
+            @* TODO Phase 3 : remplacer par l'image du vrai code QR générée par le serveur *@
+            <div class="qr" role="img" aria-label="Code QR à scanner">Code QR</div>
+            <div>
+                <p class="muted">Impossible de scanner ?<br />Entrez cette clé manuellement :</p>
+                <code class="manual-key">JBSW Y3DP EHPK 3PXP</code>
+            </div>
+        </div>
+
+        <form method="post" asp-area="Member" asp-controller="Settings" asp-action="TwoFactor">
+            <p class="step-title">2. Entrez le code à 6 chiffres affiché dans l'application</p>
+            <div class="code-digits code-digits--left" role="group" aria-label="Code à 6 chiffres">
+                @for (var i = 1; i <= 6; i++)
+                {
+                    <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre @i" data-code-digit />
+                }
+            </div>
+            <input type="hidden" id="Code" name="Code" />
+            <div class="form-actions">
+                <button class="button" type="submit">Activer la 2FA</button>
+                <a class="button neutral" href="/settings/preferences">Annuler</a>
+            </div>
+        </form>
+    </section>
+    <div class="stack">
+        <section class="card">
+            <h2>Codes de récupération</h2>
+            <p class="muted">Chaque code ne sert qu'une fois.</p>
+            <div class="recovery-codes">
+                <code>A4F9-2K7X</code><code>M8QD-61TB</code>
+                <code>Z3WC-9HNE</code><code>R7JL-4PUS</code>
+                <code>K2VY-8DMA</code><code>T6GB-3XQF</code>
+                <code>H9NS-7CLW</code><code>P5EA-1RZJ</code>
+            </div>
+            <button class="button neutral block" type="button">Télécharger les codes</button>
+            <small>Gardez-les dans un endroit sûr.</small>
+        </section>
+        <section class="card cyan">
+            <h2>Applications compatibles</h2>
+            <p>Google Authenticator, Microsoft Authenticator, Authy ou toute application TOTP.</p>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/code-digits.js" asp-append-version="true"></script>
+}

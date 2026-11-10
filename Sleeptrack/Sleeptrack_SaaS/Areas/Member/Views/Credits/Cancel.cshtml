@@ -1,6 +1,18 @@
+@model Order
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Paiement annulé";
+    ViewData["Title"] = "Paiement annulé";   // Maquette 14_paiement_annule
 }
-@* Maquette : 14_paiement_annule.png *@
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
 
-<h2>Paiement annulé</h2>
+<section class="card yu-status">
+    <div class="yu-status__icon yu-status__icon--bad" aria-hidden="true">✕</div>
+    <h2>Paiement annulé</h2>
+    <p class="muted">Aucun montant n'a été débité.<br />Votre solde reste à @ViewBag.Balance crédits.</p>
+    <div class="yu-actions" style="margin-top:28px">
+        <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">Réessayer le paiement</a>
+        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Retour aux crédits</a>
+    </div>
+    <small class="yu-foot">Un problème ? Écrivez-nous depuis la page Profil.</small>
+</section>

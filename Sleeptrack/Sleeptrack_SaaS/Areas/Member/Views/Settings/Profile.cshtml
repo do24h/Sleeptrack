@@ -1,6 +1,65 @@
 @{
     ViewData["Title"] = "Profil";
 }
-@* Maquette : 10_profil.png *@
 
-<h2>Profil</h2>
+@* Maquette : 10_profil.png *@
+<div class="form-layout">
+    <section class="card entry-form">
+        <h2>Mes informations</h2>
+        <form method="post" asp-area="Member" asp-controller="Settings" asp-action="Profile">
+            <div class="form-grid">
+                <label class="wide">Courriel
+                    <input type="email" name="Email" value="vous&#64;exemple.com" readonly />
+                </label>
+                <label>Date de naissance
+                    <input type="date" name="DateOfBirth" value="2004-05-12" required />
+                </label>
+                <label>Fuseau horaire
+                    <select name="Timezone">
+                        <option value="America/Toronto" selected>Montréal / Toronto (America/Toronto)</option>
+                    <option value="America/Halifax">Halifax (America/Halifax)</option>
+                    <option value="America/Vancouver">Vancouver (America/Vancouver)</option>
+                    <option value="Europe/Paris">Paris (Europe/Paris)</option>
+                    <option value="UTC">UTC</option>
+                    </select>
+                </label>
+                <label>Objectif de sommeil (h)
+                    <input type="number" name="TargetSleepHours" min="4" max="12" step="0.5" value="8" required />
+                </label>
+                <label>But personnel
+                    <input type="text" name="Goal" maxlength="200" value="Dormir plus régulièrement" />
+                </label>
+            </div>
+            <p class="muted">Ces informations servent à personnaliser vos scores et vos rapports.</p>
+            <div class="form-actions">
+                <button class="button" type="submit">Enregistrer</button>
+                <a class="button neutral" href="/settings/profile">Annuler</a>
+                <a class="discard" href="/forgot-password">Changer le mot de passe</a>
+            </div>
+        </form>
+    </section>
+    <div class="stack">
+        <section class="card blue">
+            <h2>Crédits</h2>
+            <strong class="huge">10</strong> crédits
+            <p><small>1 crédit = 1 rapport premium</small></p>
+        </section>
+        <section class="card">
+            <h2>Mon compte</h2>
+            <dl class="info-list">
+                <div><dt>Rôle</dt><dd>Utilisateur</dd></div>
+                <div><dt>Inscrite le</dt><dd>2026-09-01</dd></div>
+                <div><dt>Nuits enregistrées</dt><dd>28</dd></div>
+                <div><dt>Rapports générés</dt><dd>3</dd></div>
+            </dl>
+        </section>
+        <section class="card">
+            <h2>Raccourcis</h2>
+            <div class="shortcuts">
+                <a class="button neutral" href="/settings/preferences">Ouvrir les paramètres</a>
+                <a class="button" href="/credits">Acheter des crédits</a>
+            </div>
+            <small>Sleeptrack ne remplace pas un avis médical.</small>
+        </section>
+    </div>
+</div>

@@ -1,6 +1,128 @@
 @{
-    ViewData["Title"] = "Détail d'un article";
+    ViewData["Title"] = "Mieux dormir en 5 étapes";
 }
-@* Maquette : 24_article_detail.png *@
 
-<h2>Détail d'un article</h2>
+<article class="article-detail">
+    <nav class="article-detail__breadcrumb" aria-label="Fil d’Ariane">
+        <a asp-area="Public"
+           asp-controller="Articles"
+           asp-action="Index">
+            Articles
+        </a>
+
+        <span aria-hidden="true"> › </span>
+        <span>Mieux dormir en 5 étapes</span>
+    </nav>
+
+    <div class="article-detail__cover">
+        [ Image de couverture ]
+    </div>
+
+    <h1>Mieux dormir en 5 étapes</h1>
+
+    <p class="article-detail__info">
+        Guide · 22 oct. 2026 · Par NOM · 6 min de lecture
+    </p>
+
+    <div class="article-detail__tags">
+        <span>sommeil</span>
+        <span>routine</span>
+    </div>
+
+    <div class="article-detail__columns">
+        <div class="article-detail__body">
+            <section class="article-detail__section">
+                <h2>1. Gardez des horaires réguliers</h2>
+
+                <p>
+                    Essayez de vous coucher et de vous lever à des heures
+                    régulières pour garder une routine de sommeil stable.
+                </p>
+            </section>
+
+            <section class="article-detail__section">
+                <h2>2. Limitez les écrans le soir</h2>
+
+                <p>
+                    Prévoyez un moment sans écran avant de vous coucher.
+                    Profitez-en pour lire ou faire une activité calme.
+                </p>
+            </section>
+
+            <section class="article-detail__section">
+                <h2>3. Soignez votre chambre</h2>
+
+                <p>
+                    Préparez un espace confortable, calme et sombre
+                    pour favoriser le repos.
+                </p>
+            </section>
+        </div>
+
+        <aside class="article-detail__sidebar">
+            <section class="article-related">
+                <h2>À lire aussi</h2>
+
+                <a class="article-related__item"
+                   asp-area="Public"
+                   asp-controller="Articles"
+                   asp-action="Details"
+                   asp-route-slug="pourquoi-la-regularite-compte">
+
+                    <span class="article-related__image article-related__image--purple"
+                          aria-hidden="true"></span>
+
+                    <span>
+                        <strong>Pourquoi la régularité compte</strong>
+                        <small>Article · 4 min</small>
+                    </span>
+                </a>
+
+                <a class="article-related__item"
+                   asp-area="Public"
+                   asp-controller="Articles"
+                   asp-action="Details"
+                   asp-route-slug="cafeine-le-bon-horaire">
+
+                    <span class="article-related__image article-related__image--brown"
+                          aria-hidden="true"></span>
+
+                    <span>
+                        <strong>Caféine : le bon horaire</strong>
+                        <small>Article · 4 min</small>
+                    </span>
+                </a>
+
+                <a class="article-related__item"
+                   asp-area="Public"
+                   asp-controller="Articles"
+                   asp-action="Details"
+                   asp-route-slug="ecrans-et-sommeil">
+
+                    <span class="article-related__image article-related__image--blue"
+                          aria-hidden="true"></span>
+
+                    <span>
+                        <strong>Écrans et sommeil</strong>
+                        <small>Article · 4 min</small>
+                    </span>
+                </a>
+            </section>
+
+            <section class="article-detail__signup">
+                <h2>Suivez votre sommeil</h2>
+                <p>10 crédits offerts à l’inscription.</p>
+
+                <a asp-area="Account"
+                   asp-controller="Account"
+                   asp-action="Register">
+                    Créer mon compte
+                </a>
+            </section>
+        </aside>
+    </div>
+
+    <p class="article-detail__notice">
+        Information générale : ne remplace pas un avis médical.
+    </p>
+</article>

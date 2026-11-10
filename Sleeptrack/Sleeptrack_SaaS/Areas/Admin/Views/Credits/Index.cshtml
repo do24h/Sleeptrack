@@ -1,6 +1,73 @@
+@model AdminCreditsViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Admin · Crédits et commandes";
+    ViewData["Title"] = "Admin · Crédits et commandes";   // Maquette 9_admin_credits
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages,
+        p => Url.Action("Index", "Credits", new { area = "Admin", page = p })!);
 }
-@* Maquette : 9_admin_credits.png *@
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
 
-<h2>Admin · Crédits et commandes</h2>
+<div class="admin-metrics yu-metrics-4">
+    <section class="card blue">Crédits octroyés<strong>@Model.CreditsAwarded.ToString("N0", DisplayHelpers.Fr)</strong></section>
+    <section class="card purple">Crédits dépensés<strong>@Model.CreditsSpent.ToString("N0", DisplayHelpers.Fr)</strong></section>
+    <section class="card cyan">Achats Stripe<strong>@Model.PaidOrders</strong></section>
+    <section class="card pink">Revenus<strong>@DisplayHelpers.Price(Model.Revenue)</strong></section>
+</div>
+
+<section class="card" style="margin-bottom:15px">
+    <h2>Transactions de crédits (CreditTransaction)</h2>
+    <div class="table-scroll">
+        <table class="entries">
+            <thead>
+                <tr><th>Utilisateur</th><th>Type</th><th>Montant</th><th>Solde</th><th>Référence</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Transactions)
+                {
+                    <tr>
+                        <td><strong>@t.UserEmail</strong></td>
+                        <td>@DisplayHelpers.Label(t.Type)</td>
+                        <td class="@(t.Amount < 0 ? "yu-neg" : "yu-pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
+                        <td>@t.Balance</td>
+                        <td class="yu-muted-cell">@(string.IsNullOrEmpty(t.ReferenceId) ? "—" : t.ReferenceId)</td>
+                        <td class="yu-muted-cell">@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Transactions.Count == 0)
+    {
+        <p class="muted">Aucune transaction.</p>
+    }
+    <partial name="_Pager" model="pager" />
+</section>
+
+<section class="card">
+    <h2>Commandes Stripe (Order)</h2>
+    <div class="table-scroll">
+        <table class="entries">
+            <thead>
+                <tr><th>Utilisateur</th><th>StripeSessionId</th><th>Montant</th><th>Crédits</th><th>Statut</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td><strong>@o.UserEmail</strong></td>
+                        <td class="yu-muted-cell">@DisplayHelpers.Short(o.StripeSessionId)</td>
+                        <td>@DisplayHelpers.Money(o.AmountUsd)</td>
+                        <td>@o.CreditsGranted</td>
+                        <td><span class="@DisplayHelpers.BadgeClass(o.Status)">@DisplayHelpers.Label(o.Status)</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Orders.Count == 0)
+    {
+        <p class="muted">Aucune commande.</p>
+    }
+    <small class="yu-note">Lecture seule : historique conservé pour audit.</small>
+</section>

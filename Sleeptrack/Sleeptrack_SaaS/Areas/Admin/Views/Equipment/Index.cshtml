@@ -1,6 +1,116 @@
 @{
     ViewData["Title"] = "Admin · Équipement";
-}
-@* Maquette : 7_admin_equipement.png *@
 
-<h2>Admin · Équipement</h2>
+    var equipments = new[]
+    {
+        new { Id = 1, Name = "Masque de sommeil", Category = "Confort", Order = 1, Affiliate = "partenaire.com/?ref=sleep", Clicks = 214 },
+        new { Id = 2, Name = "Lampe de réveil", Category = "Éclairage", Order = 2, Affiliate = "partenaire.com/?ref=lampe", Clicks = 156 },
+        new { Id = 3, Name = "Bouchons d’oreilles", Category = "Bruit", Order = 3, Affiliate = "partenaire.com/?ref=bouchons", Clicks = 87 },
+        new { Id = 4, Name = "Oreiller ergonomique", Category = "Confort", Order = 4, Affiliate = "partenaire.com/?ref=oreiller", Clicks = 98 },
+        new { Id = 5, Name = "Machine à bruit blanc", Category = "Bruit", Order = 5, Affiliate = "partenaire.com/?ref=bruit", Clicks = 64 },
+        new { Id = 6, Name = "Rideaux occultants", Category = "Éclairage", Order = 6, Affiliate = "partenaire.com/?ref=rideaux", Clicks = 52 },
+        new { Id = 7, Name = "Couverture lestée", Category = "Confort", Order = 7, Affiliate = "partenaire.com/?ref=couv", Clicks = 40 }
+    };
+}
+
+<section class="admin-equipment-page">
+    <div class="admin-equipment-toolbar">
+        <div class="admin-equipment-filters">
+            <input type="search"
+                   aria-label="Rechercher un équipement"
+                   placeholder="Rechercher…" />
+
+            <div class="admin-equipment-filters__buttons"
+                 aria-label="Catégories d’équipement">
+                <button type="button" class="active">Toutes</button>
+                <button type="button">Confort</button>
+                <button type="button">Éclairage</button>
+                <button type="button">Bruit</button>
+            </div>
+        </div>
+
+        <a class="admin-equipment-create"
+           asp-area="Admin"
+           asp-controller="Equipment"
+           asp-action="Create">
+            + Nouvel équipement
+        </a>
+    </div>
+
+    <div class="admin-equipment-panel">
+        <div class="admin-equipment-table-wrapper">
+            <table class="admin-equipment-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Catégorie</th>
+                        <th scope="col">Ordre</th>
+                        <th scope="col">Lien d’affiliation</th>
+                        <th scope="col">Clics (30 j)</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var equipment in equipments)
+                    {
+                        <tr>
+                            <td>
+                                <div class="admin-equipment-name">
+                                    <span class="admin-equipment-thumbnail"
+                                          aria-hidden="true"></span>
+
+                                    <span>@equipment.Name</span>
+                                </div>
+                            </td>
+
+                            <td>@equipment.Category</td>
+                            <td>@equipment.Order</td>
+                            <td>@equipment.Affiliate</td>
+
+                            <td>
+                                <strong>@equipment.Clicks</strong>
+                            </td>
+
+                            <td>
+                                <div class="admin-equipment-actions">
+                                    <div class="admin-equipment-order">
+                                        <button type="button"
+                                                disabled
+                                                aria-label="Monter : @equipment.Name"
+                                                title="Réorganisation à intégrer">
+                                            ▲
+                                        </button>
+
+                                        <button type="button"
+                                                disabled
+                                                aria-label="Descendre : @equipment.Name"
+                                                title="Réorganisation à intégrer">
+                                            ▼
+                                        </button>
+                                    </div>
+
+                                    <a asp-area="Admin"
+                                       asp-controller="Equipment"
+                                       asp-action="Edit"
+                                       asp-route-id="@equipment.Id"
+                                       aria-label="Modifier : @equipment.Name">
+                                        Modifier
+                                    </a>
+
+                                    <button type="button"
+                                            class="admin-equipment-delete"
+                                            disabled
+                                            aria-label="Supprimer : @equipment.Name"
+                                            title="Suppression à intégrer">
+                                        Suppr.
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

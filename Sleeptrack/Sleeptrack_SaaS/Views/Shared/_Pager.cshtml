@@ -1,0 +1,10 @@
+﻿@using Sleeptrack_SaaS.Models.ViewModels
+@model PagerViewModel
+@if (Model.TotalPages > 1)
+{
+    <nav class="yu-actions" aria-label="Pagination" style="margin-top:14px">
+        @if (Model.Page > 1) { <a class="button neutral" href="@Model.UrlForPage(Model.Page - 1)">← Précédent</a> }
+        <span class="muted" style="align-self:center">Page @Model.Page / @Model.TotalPages</span>
+        @if (Model.Page < Model.TotalPages) { <a class="button neutral" href="@Model.UrlForPage(Model.Page + 1)">Suivant →</a> }
+    </nav>
+}

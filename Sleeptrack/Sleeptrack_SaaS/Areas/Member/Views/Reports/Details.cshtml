@@ -1,6 +1,96 @@
+@model ReportDetailsViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Détail du rapport";
+    ViewData["Title"] = $"Rapport du {Model.RangeLabel}";   // Maquette 3_rapport_detail
+    var d = Model.Data;
+    var meters = new (string Label, double Value, int Max, string Css)[]
+    {
+        ("Durée", d.AvgDuration, 40, "yu-green"),
+        ("Qualité", d.AvgQuality, 30, "yu-purple"),
+        ("Régularité", d.AvgRoutine, 30, "yu-cyan")
+    };
 }
-@* Maquette : 3_rapport_detail.png *@
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
 
-<h2>Détail du rapport</h2>
+<div class="yu-two">
+    <div class="yu-stack">
+        <section class="card">
+            <h2>Rapport · @Model.RangeLabel @Model.Report.DateRangeEnd.Year</h2>
+            <p class="yu-sub">Généré le @Model.Report.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd") · @SleeptrackRules.ReportCost crédit utilisé</p>
+            <div class="yu-score">
+                <div class="yu-ring" role="img" aria-label="Score moyen @Math.Round(d.AvgTotal) sur 100">
+                    <strong>@Math.Round(d.AvgTotal)</strong>
+                    <small>moyenne</small>
+                </div>
+                <div class="yu-meters">
+                    @foreach (var m in meters)
+                    {
+                        <div class="yu-meter">
+                            <div class="yu-meter__head"><span>@m.Label</span><b>@m.Value.ToString("0")/@m.Max</b></div>
+                            <div class="yu-meter__track" role="progressbar" aria-label="@m.Label"
+                                 aria-valuenow="@ReportDetailsViewModel.Pct(m.Value, m.Max)" aria-valuemin="0" aria-valuemax="100">
+                                <span class="yu-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Tendances du score</h2>
+            <svg class="trend" viewBox="0 0 700 250" role="img" aria-label="Évolution du score de sommeil sur la période" style="height:220px;margin:8px 0">
+                <path class="grid" d="M10 30H690 M10 85H690 M10 140H690 M10 195H690 M10 245H690" />
+                <path class="area" d="@Model.AreaPath" />
+                <path class="line" d="@Model.LinePath" />
+                <g class="dots">
+                    @foreach (var p in Model.TrendDots)
+                    {
+                        <circle cx="@p.X" cy="@p.Y" r="5" />
+                    }
+                </g>
+            </svg>
+            <small>Score de sommeil par nuit · évolution : @(d.TrendDelta >= 0 ? "+" : "")@d.TrendDelta.ToString("0.#") points</small>
+        </section>
+
+        <section class="card">
+            <h2>Recommandations</h2>
+            <ul class="yu-checks">
+                @foreach (var r in Model.Recommendations)
+                {
+                    <li>@r</li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <div class="yu-stack">
+        <section class="card cyan">
+            <h2>Résumé IA</h2>
+            <p>Le résumé IA sera ajouté en phase 9 : un texte généré à partir des scores déjà calculés.</p>
+            <small>L'IA ne calcule jamais le score : le moteur de scoring reste déterministe.</small>
+        </section>
+
+        <section class="card">
+            <h2>Aperçu du PDF</h2>
+            <div class="yu-pdf" aria-hidden="true">
+                <i class="yu-pdf__title"></i>
+                <div class="yu-pdf__head">
+                    <span class="yu-pdf__ring"></span>
+                    <span class="yu-pdf__lines"><i></i><i></i><i></i></span>
+                </div>
+                <i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:55%"></i>
+            </div>
+        </section>
+
+        <div class="yu-actions">
+            <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@Model.Report.Id">Télécharger le PDF</a>
+            <form asp-area="Member" asp-controller="Reports" asp-action="Email" asp-route-id="@Model.Report.Id" method="post">
+                <button type="submit" class="button neutral">Envoyer par courriel</button>
+            </form>
+        </div>
+        <small>Envoi à : @Model.Email</small>
+        <small>Ce rapport est informatif et ne constitue pas un avis médical.</small>
+    </div>
+</div>

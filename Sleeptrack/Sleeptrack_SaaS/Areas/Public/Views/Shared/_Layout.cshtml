@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] – Sleeptrack</title>
-    <partial name="_ThemeInit" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-</head>
-<body class="public">
-    <partial name="_PublicHeader" />
-    <main class="container">
-        @RenderBody()
-    </main>
-    <partial name="_PublicFooter" />
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@ViewData["Title"] – Sleeptrack</title>
+        <!-- <partial name="_ThemeInit" /> -->
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/site_ajout_account_settings.css" asp-append-version="true" />
+        @await RenderSectionAsync("Styles", required: false)
+    </head>
+
+    <body class="public">
+        <partial name="_PublicHeader" />
+        <main class="container"> @RenderBody() </main>
+        <partial name="_PublicFooter" />
+        <script src="~/js/site.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
 </html>

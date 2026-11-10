@@ -1,6 +1,109 @@
 @{
     ViewData["Title"] = "Paramètres";
 }
-@* Maquette : 11_parametres.png *@
 
-<h2>Paramètres</h2>
+@* Maquette : 11_parametres.png *@
+<div class="form-layout">
+    <section class="card entry-form">
+        <h2>Apparence</h2>
+        <form method="post" asp-area="Member" asp-controller="Settings" asp-action="Preferences">
+            <fieldset class="field-group">
+                <legend>Mode</legend>
+                <div class="segmented">
+                    <label><input type="radio" name="Theme" value="light" /><span>Clair</span></label>
+                    <label><input type="radio" name="Theme" value="dark" checked /><span>Sombre</span></label>
+                    <label><input type="radio" name="Theme" value="auto" /><span>Auto</span></label>
+                </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+                <legend>Bannière</legend>
+                <p class="muted">La bannière change automatiquement avec le mode (un choix par mode).</p>
+                <div class="banner-options">
+                    <label class="banner-option">
+                        <input type="radio" name="Banner" value="rose" checked />
+                        <span class="swatch swatch--rose"></span>Rose texturée
+                    </label>
+                    <label class="banner-option">
+                        <input type="radio" name="Banner" value="night" />
+                        <span class="swatch swatch--night"></span>Nuit étoilée
+                    </label>
+                    <label class="banner-option">
+                        <input type="radio" name="Banner" value="dawn" />
+                        <span class="swatch swatch--dawn"></span>Aube
+                    </label>
+                    <label class="banner-option">
+                        <input type="radio" name="Banner" value="custom" />
+                        <span class="swatch swatch--custom">+</span>Ma photo
+                    </label>
+                </div>
+            </fieldset>
+
+            <h2 class="section-title">Horloge</h2>
+            <div class="setting-row">
+                <label class="switch">
+                    <input type="checkbox" role="switch" name="ShowClock" value="true" checked />
+                    <span></span>
+                </label>
+                <span>Afficher l'heure dans la bannière</span>
+            </div>
+            <div class="form-grid">
+                <fieldset class="field-group">
+                    <legend>Format</legend>
+                    <div class="segmented">
+                        <label><input type="radio" name="ClockFormat" value="24" checked /><span>24 h</span></label>
+                        <label><input type="radio" name="ClockFormat" value="12" /><span>12 h</span></label>
+                    </div>
+                </fieldset>
+                <label>Fuseau horaire
+                    <select name="Timezone">
+                        <option value="America/Toronto" selected>Montréal / Toronto (America/Toronto)</option>
+                    <option value="America/Halifax">Halifax (America/Halifax)</option>
+                    <option value="America/Vancouver">Vancouver (America/Vancouver)</option>
+                    <option value="Europe/Paris">Paris (Europe/Paris)</option>
+                    <option value="UTC">UTC</option>
+                    </select>
+                </label>
+            </div>
+
+            <h2 class="section-title">Langue</h2>
+            <div class="segmented">
+                <label><input type="radio" name="Language" value="fr" checked /><span>Français</span></label>
+                <label><input type="radio" name="Language" value="en" /><span>English</span></label>
+                <label><input type="radio" name="Language" value="es" /><span>Español</span></label>
+            </div>
+
+            <div class="form-actions">
+                <button class="button" type="submit">Enregistrer</button>
+                <a class="button neutral" href="/settings/preferences">Annuler</a>
+            </div>
+        </form>
+    </section>
+    <div class="stack">
+        <section class="card">
+            <h2>Sécurité</h2>
+            <div class="setting-row setting-row--between">
+                <div>
+                    <strong>Double authentification (2FA)</strong>
+                    <p class="muted">Ajoute un code à la connexion. État : désactivée.</p>
+                </div>
+                <a class="button neutral" href="/settings/2fa">Activer</a>
+            </div>
+            <a class="button neutral block" href="/forgot-password">Changer le mot de passe</a>
+            <small>Sessions : appareil actuel seulement</small>
+        </section>
+        <section class="card">
+            <h2>Mes données</h2>
+            <p class="muted">Vos données de sommeil sont sensibles.</p>
+            <label class="check">
+                <input type="checkbox" name="Consent" value="true" checked /> Consentement au traitement
+            </label>
+            <div class="data-actions">
+                @* TODO Phase 3 : brancher l'export et la suppression du compte *@
+                <button class="button neutral block" type="button">Exporter mes données</button>
+                <button class="button pink block" type="button">Supprimer mon compte</button>
+            </div>
+            <small>La suppression efface le compte et toutes les entrées.</small>
+        </section>
+    </div>
+</div>
