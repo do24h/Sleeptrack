@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Sleeptrack_SaaS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe615e07ee3cbefa41a1d5c8e94dc36aba5855e6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61d5a5893b4a5289370bd7227123432dd31212eb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Sleeptrack_SaaS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Sleeptrack_SaaS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
