@@ -1,5 +1,7 @@
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
+using Sleeptrack_SaaS.Models.Entities;
+
 public class TransactionItemViewModel
 {
     public DateTime CreatedAt { get; set; }
@@ -34,3 +36,38 @@ public class PaymentResultViewModel
     public int? OrderId { get; set; }
     public string? StripeReference { get; set; }
 }
+
+public class BuyCreditsViewModel
+{
+    public int Balance { get; set; }
+    public int PackSize { get; set; } = 30;
+    public decimal PriceUsd { get; set; } = 10m;
+    public int NewBalance => Balance + PackSize;
+    public List<PurchaseRow> Purchases { get; set; } = new();
+}
+
+public record PurchaseRow(DateOnly Date, int Credits, decimal AmountUsd, OrderStatus Status);
+
+public class AdminCreditsViewModel
+{
+    public int Page { get; set; } = 1;
+    public int TotalPages { get; set; } = 1;
+    public int CreditsAwarded { get; set; }
+    public int CreditsPurchased { get; set; }
+    public int CreditsSpent { get; set; }
+    public decimal Revenue { get; set; }
+    public int PaidOrders { get; set; }
+    public int PendingOrders { get; set; }
+    public List<CreditRow> Transactions { get; set; } = new();
+    public List<OrderRow> Orders { get; set; } = new();
+}
+
+public record OrderRow(
+    int Id,
+    string UserEmail,
+    decimal Amount,
+    string Currency,
+    OrderStatus Status,
+    int CreditsGranted,
+    string StripeSessionId,
+    DateTime CreatedAt);

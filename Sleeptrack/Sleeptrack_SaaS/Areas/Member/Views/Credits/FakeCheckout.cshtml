@@ -16,7 +16,7 @@
             <small>Commande #@Model.Id</small>
             <strong>@SleeptrackRules.CreditPackSize crédits</strong>
         </div>
-        <strong>@DisplayHelpers.Money(Model.AmountUsd)</strong>
+        <strong>@DisplayHelpers.Money(Model.Amount, Model.Currency)</strong>
     </div>
     <div class="yu-actions">
         <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" method="post">
