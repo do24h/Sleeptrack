@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "y7BXIGlbtOE=",
+  "dgSpecHash": "h+mS7gE+J7E=",
   "success": true,
   "projectFilePath": "C:\\Users\\rosea\\sleeptrack-saas-cirius-hajji-reyes-ahmed\\Sleeptrack\\Sleeptrack_SaaS\\Sleeptrack_SaaS.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\rosea\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\11.0.0\\microsoft.entityframeworkcore.tools.11.0.0.nupkg.sha512"
+  ],
   "logs": []
 }
