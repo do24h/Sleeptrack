@@ -2,8 +2,7 @@
 
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
-/
-/// Données FICTIVES À supprimer à l'intégration finale.
+/// <summary>Données fictives utilisées pour prévisualiser les écrans.</summary>
 
 public static class PreviewData
 {
@@ -15,7 +14,11 @@ public static class PreviewData
         {
             Balance = insufficient ? 0 : 7,
             ShowInsufficientCredits = insufficient,
-            Form = new GenerateReportViewModel { Start = Today.AddDays(-29), End = Today }
+            Form = new GenerateReportViewModel
+            {
+                Start = Today.AddDays(-29).ToDateTime(TimeOnly.MinValue),
+                End = Today.ToDateTime(TimeOnly.MinValue)
+            }
         };
 
         if (!insufficient)
@@ -85,11 +88,12 @@ public static class PreviewData
             {
                 Id = 3,
                 UserId = "preview",
-                DateRangeStart = data.Points[0].Date,
-                DateRangeEnd = data.Points[^1].Date,
+                DateRangeStart = data.Points[0].Date.ToDateTime(TimeOnly.MinValue),
+                DateRangeEnd = data.Points[^1].Date.ToDateTime(TimeOnly.MinValue),
                 CreatedAt = DateTime.UtcNow
             },
             Data = data,
+            RangeLabel = DisplayHelpers.Range(data.Points[0].Date, data.Points[^1].Date),
             Recommendations = Recommendations(),
             Email = "rose@exemple.com"
         };
@@ -109,7 +113,8 @@ public static class PreviewData
     {
         Id = 7,
         UserId = "preview",
-        AmountUsd = 10m,
+        Amount = 10m,
+        Currency = "USD",
         Status = OrderStatus.Paid,
         CreditsGranted = 30,
         StripeSessionId = "cs_test_a1B2c3D4e5",
@@ -120,7 +125,8 @@ public static class PreviewData
     {
         Id = 7,
         UserId = "preview",
-        AmountUsd = 10m,
+        Amount = 10m,
+        Currency = "USD",
         Status = OrderStatus.Pending,
         CreditsGranted = 0,
         StripeSessionId = "cs_test_a1B2c3D4e5",
@@ -131,7 +137,8 @@ public static class PreviewData
     {
         Id = 7,
         UserId = "preview",
-        AmountUsd = 10m,
+        Amount = 10m,
+        Currency = "USD",
         Status = OrderStatus.Canceled,
         CreditsGranted = 0,
         StripeSessionId = "cs_test_a1B2c3D4e5",
@@ -174,7 +181,7 @@ public static class PreviewData
     {
         Page = 1,
         TotalPages = 1,
-        CreditsGranted = 2480 - 420,
+        CreditsAwarded = 2480 - 420,
         CreditsPurchased = 420,
         CreditsSpent = 120,
         Revenue = 140m,
@@ -189,9 +196,9 @@ public static class PreviewData
         },
         Orders = new List<OrderRow>
         {
-            new(3, "alex@exemple.com", 10m, OrderStatus.Paid, 30, "cs_test_a1B2c3D4e5", DateTime.UtcNow.AddDays(-53)),
-            new(2, "sam@exemple.com", 10m, OrderStatus.Paid, 30, "cs_test_c3D4e5F6g7", DateTime.UtcNow.AddDays(-30)),
-            new(1, "lea@exemple.com", 10m, OrderStatus.Pending, 0, "cs_test_e5F6g7H8i9", DateTime.UtcNow.AddDays(-1))
+            new(3, "alex@exemple.com", 10m, "USD", OrderStatus.Paid, 30, "cs_test_a1B2c3D4e5", DateTime.UtcNow.AddDays(-53)),
+            new(2, "sam@exemple.com", 10m, "USD", OrderStatus.Paid, 30, "cs_test_c3D4e5F6g7", DateTime.UtcNow.AddDays(-30)),
+            new(1, "lea@exemple.com", 10m, "USD", OrderStatus.Pending, 0, "cs_test_e5F6g7H8i9", DateTime.UtcNow.AddDays(-1))
         }
     };
 }

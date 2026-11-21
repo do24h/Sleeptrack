@@ -57,7 +57,7 @@
                     <tr>
                         <td><strong>@o.UserEmail</strong></td>
                         <td class="yu-muted-cell">@DisplayHelpers.Short(o.StripeSessionId)</td>
-                        <td>@DisplayHelpers.Money(o.AmountUsd)</td>
+                        <td>@DisplayHelpers.Money(o.Amount, o.Currency)</td>
                         <td>@o.CreditsGranted</td>
                         <td><span class="@DisplayHelpers.BadgeClass(o.Status)">@DisplayHelpers.Label(o.Status)</span></td>
                     </tr>
