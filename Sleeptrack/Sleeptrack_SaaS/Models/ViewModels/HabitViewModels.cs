@@ -2,32 +2,37 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
+// Les ErrorMessage sont des CLÉS du fichier de ressources (Resources/SharedResource*.resx) :
+// elles s'affichent en français, en anglais ou en espagnol selon la langue de l'utilisateur (US-54).
 public class HabitEntryFormViewModel
 {
     public int? Id { get; set; }
 
-    [Required, DataType(DataType.Date)]
+    [Required(ErrorMessage = "Validation.DateRequired")]
+    [DataType(DataType.Date)]
+    [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
     public DateTime Date { get; set; } = DateTime.Today;
 
     [DataType(DataType.Time)]
+    [DisplayFormat(DataFormatString = "{0:hh\\:mm}", ApplyFormatInEditMode = true)]
     public TimeSpan? CaffeineLastTime { get; set; }
 
-    [Range(0, 50)]
+    [Range(0, 20, ErrorMessage = "Validation.NumberRange")]
     public int AlcoholDrinks { get; set; }
 
-    [Range(0, 600)]
+    [Range(0, 600, ErrorMessage = "Validation.NumberRange")]
     public int ScreenMinutesBeforeBed { get; set; }
 
-    [Range(0, 600)]
+    [Range(0, 480, ErrorMessage = "Validation.NumberRange")]
     public int ExerciseMinutes { get; set; }
 
-    [Range(1, 10)]
+    [Range(1, 10, ErrorMessage = "Validation.Rating")]
     public int StressLevel { get; set; } = 5;
 
-    [Range(0, 600)]
+    [Range(0, 480, ErrorMessage = "Validation.NumberRange")]
     public int NapMinutes { get; set; }
 
-    [StringLength(1000)]
+    [StringLength(1000, ErrorMessage = "Validation.NotesTooLong")]
     public string? Notes { get; set; }
 }
 

@@ -1,179 +1,108 @@
+@model HabitListViewModel
+@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Saisie · Jours";
+    ViewData["Title"] = L["Habits.PageTitle"].Value;
+    var min = L["Unit.Min"].Value;
+    var periods = new[] { 7, 30, 90, 0 };
+
+    string PeriodUrl(int days) => Url.Action("Index", "Jours",
+        new { area = "Member", search = Model.Search, days })!;
+
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages,
+        p => Url.Action("Index", "Jours", new { area = "Member", search = Model.Search, days = Model.Days, page = p })!);
 }
+<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+
+@if (TempData["HabitSaved"] is string saved)
+{
+    <p class="yu-flash yu-flash--ok" role="status">@saved</p>
+}
+@if (TempData["HabitNotice"] is string notice)
+{
+    <p class="yu-flash" role="status">@notice</p>
+}
+
 <div class="list-toolbar">
     <div class="tabs">
-        <a class="" href="/nuits">Nuit (sommeil)</a>
-        <a class="selected" href="/jours">Jour (habitudes)</a>
-        <input type="search" data-table-search aria-label="Rechercher une saisie"
-            placeholder="Rechercher une date ou une note…" />
+        <a href="/nuits">@L["Entry.TabNights"]</a>
+        <a class="selected" href="/jours">@L["Entry.TabDays"]</a>
+        <form method="get" asp-area="Member" asp-controller="Jours" asp-action="Index" class="yu-inline-search" role="search">
+            <input type="hidden" name="days" value="@Model.Days" />
+            <label for="search" class="sr-only">@L["Habits.SearchLabel"]</label>
+            <input id="search" type="search" name="search" value="@Model.Search"
+                   placeholder="@L["Habits.SearchPlaceholder"]" />
+            <button type="submit" class="button neutral">@L["Common.Search"]</button>
+        </form>
     </div>
-    <a class="button pink" href="/jours/nouvelle">+ Nouvelle journée</a>
+    <a class="button pink" href="/jours/nouvelle">@L["Habits.New"]</a>
 </div>
+
+<nav class="yu-periods" aria-label="@L["Habits.PeriodLabel"]">
+    <span class="muted">@L["Habits.PeriodLabel"] :</span>
+    @foreach (var d in periods)
+    {
+        <a class="@(Model.Days == d ? "pill selected" : "pill")" href="@PeriodUrl(d)">
+            @(d == 0 ? L["Common.All"].Value : L["Common.Days", d].Value)
+        </a>
+    }
+</nav>
+
 <section class="card list-card">
-    <div class="table-scroll">
-        <table class="entries">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Dernière caféine</th>
-                    <th>Alcool</th>
-                    <th>Écran avant lit</th>
-                    <th>Exercice</th>
-                    <th>Stress</th>
-                    <th>Siestes</th>
-                    <th>Score hab.</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <strong>Lun 28 sept</strong>
-                    </td>
-                    <td>14:00</td>
-                    <td>0</td>
-                    <td>45 min</td>
-                    <td>30 min</td>
-                    <td>5/10</td>
-                    <td>0 min</td>
-                    <td>
-                        <span class="badge">68</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/1/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Dim 27 sept</strong>
-                    </td>
-                    <td>16:30</td>
-                    <td>1</td>
-                    <td>90 min</td>
-                    <td>0 min</td>
-                    <td>7/10</td>
-                    <td>20 min</td>
-                    <td>
-                        <span class="badge">55</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/2/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Sam 26 sept</strong>
-                    </td>
-                    <td>15:00</td>
-                    <td>2</td>
-                    <td>120 min</td>
-                    <td>60 min</td>
-                    <td>4/10</td>
-                    <td>0 min</td>
-                    <td>
-                        <span class="badge">61</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/3/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Ven 25 sept</strong>
-                    </td>
-                    <td>13:00</td>
-                    <td>0</td>
-                    <td>30 min</td>
-                    <td>45 min</td>
-                    <td>5/10</td>
-                    <td>0 min</td>
-                    <td>
-                        <span class="badge">72</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/4/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Jeu 24 sept</strong>
-                    </td>
-                    <td>12:30</td>
-                    <td>0</td>
-                    <td>20 min</td>
-                    <td>30 min</td>
-                    <td>3/10</td>
-                    <td>0 min</td>
-                    <td>
-                        <span class="badge">80</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/5/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Mer 23 sept</strong>
-                    </td>
-                    <td>14:30</td>
-                    <td>1</td>
-                    <td>60 min</td>
-                    <td>0 min</td>
-                    <td>6/10</td>
-                    <td>30 min</td>
-                    <td>
-                        <span class="badge">63</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/6/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Mar 22 sept</strong>
-                    </td>
-                    <td>15:00</td>
-                    <td>0</td>
-                    <td>45 min</td>
-                    <td>40 min</td>
-                    <td>5/10</td>
-                    <td>0 min</td>
-                    <td>
-                        <span class="badge">70</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/7/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Lun 21 sept</strong>
-                    </td>
-                    <td>11:00</td>
-                    <td>0</td>
-                    <td>25 min</td>
-                    <td>30 min</td>
-                    <td>4/10</td>
-                    <td>0 min</td>
-                    <td>
-                        <span class="badge">78</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/jours/8/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <p class="list-foot">Une entrée par jour · cliquez sur Modifier pour ouvrir le formulaire.</p>
-    <p class="muted">Données de démonstration.</p>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="muted">@(Model.Search is null ? L["Habits.Empty"] : L["Habits.EmptyFiltered"])</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="entries">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["Habits.Col.Date"]</th>
+                        <th scope="col">@L["Habits.Col.Caffeine"]</th>
+                        <th scope="col">@L["Habits.Col.Alcohol"]</th>
+                        <th scope="col">@L["Habits.Col.Screen"]</th>
+                        <th scope="col">@L["Habits.Col.Exercise"]</th>
+                        <th scope="col">@L["Habits.Col.Stress"]</th>
+                        <th scope="col">@L["Habits.Col.Naps"]</th>
+                        <th scope="col">@L["Habits.Col.Score"]</th>
+                        <th scope="col">@L["Common.Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var h in Model.Items)
+                {
+                    <tr>
+                        <td><strong>@h.Date.ToString("ddd d MMM yyyy", CultureInfo.CurrentCulture)</strong></td>
+                        <td>@(h.CaffeineLastTime is null ? "—" : h.CaffeineLastTime.Value.ToString("hh\\:mm"))</td>
+                        <td>@h.AlcoholDrinks</td>
+                        <td>@h.ScreenMinutesBeforeBed @min</td>
+                        <td>@h.ExerciseMinutes @min</td>
+                        <td>@h.StressLevel/10</td>
+                        <td>@h.NapMinutes @min</td>
+                        <td>
+                            @if (h.HabitScore is null)
+                            {
+                                <span class="muted" title="@L["Habits.ScorePending"]">—</span>
+                            }
+                            else
+                            {
+                                <span class="badge">@h.HabitScore.Value.ToString("0")</span>
+                            }
+                        </td>
+                        <td class="row-actions">
+                            @* US-24 (Amphy) : modification et suppression. *@
+                            <a href="/jours/@h.Id/modifier">@L["Common.Edit"]</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <small class="muted">@L["Habits.Count", Model.Items.Count]</small>
+    }
+    <partial name="_Pager" model="pager" />
 </section>

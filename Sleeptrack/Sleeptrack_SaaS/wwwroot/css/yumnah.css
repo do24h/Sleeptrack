@@ -1,6 +1,3 @@
-﻿/* Pages de Yumnah (rapports, crédits, admin) — complète site.css de l'équipe.
-   Réutilise ses couleurs : bleu #3e5ce1, mauve #b66bc4, cyan #19afcc, rose #c84d8e, vert #38a510.
-   Tous les noms de classes commencent par « yu- » pour ne rien écraser. */
 
 /* ---------- Mise en page ---------- */
 .yu-two {
@@ -577,4 +574,126 @@
     .yu-status {
         padding: 32px 24px;
     }
+}
+
+/* ---------- Phase 2 : saisie des habitudes et multilinguisme ---------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.yu-error-text {
+    display: block;
+    margin-top: 4px;
+    color: #c84d8e;
+    font-size: 12px;
+}
+
+    .yu-error-text:empty {
+        display: none;
+    }
+
+.yu-flash {
+    margin: 0 0 16px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: #ecf0ee;
+    color: #182422;
+    font-size: 14px;
+}
+
+.yu-flash--ok {
+    background: #e0f0d6;
+    color: #277c0a;
+}
+
+.yu-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+    .yu-periods .pill {
+        min-width: 0;
+        padding: 8px 18px;
+        text-decoration: none;
+    }
+
+.yu-inline-search {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    min-width: 200px;
+}
+
+    .yu-inline-search input {
+        flex: 1;
+        min-width: 120px;
+        padding: 12px;
+        border: 0;
+        background: none;
+        color: inherit;
+    }
+
+    .yu-inline-search .button {
+        min-width: 0;
+        padding: 10px 20px;
+    }
+
+.yu-language {
+    display: inline-flex;
+    margin: 0;
+}
+
+    .yu-language select {
+        min-width: 0;
+        padding: 10px 16px;
+        border: 1px solid #d6dfdc;
+        border-radius: 30px;
+        background: #fff;
+        color: #182422;
+        font: inherit;
+    }
+
+.yu-popup {
+    width: min(26rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    color: #1f2333;
+    background: #fff;
+    box-shadow: 0 1.5rem 3.5rem rgba(20, 20, 40, .28);
+}
+
+    .yu-popup::backdrop {
+        background: rgba(20, 20, 40, .45);
+    }
+
+.yu-popup-title {
+    margin: 0 0 .75rem;
+    font-size: 1.15rem;
+}
+
+.yu-popup-list {
+    margin: 0 0 1.25rem;
+    padding-left: 1.2rem;
+    line-height: 1.5;
+}
+
+    .yu-popup-list li + li {
+        margin-top: .4rem;
+    }
+
+.yu-popup-actions {
+    margin: 0;
+    text-align: right;
 }
