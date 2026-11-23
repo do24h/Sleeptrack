@@ -14,22 +14,22 @@
     var pager = new PagerViewModel(Model.Page, Model.TotalPages,
         p => Url.Action("Index", "Jours", new { area = "Member", search = Model.Search, days = Model.Days, page = p })!);
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 @if (TempData["HabitSaved"] is string saved)
 {
-    <p class="yu-flash yu-flash--ok" role="status">@saved</p>
+    <p class="st-flash st-flash--ok" role="status">@saved</p>
 }
 @if (TempData["HabitNotice"] is string notice)
 {
-    <p class="yu-flash" role="status">@notice</p>
+    <p class="st-flash" role="status">@notice</p>
 }
 
 <div class="list-toolbar">
     <div class="tabs">
         <a href="/nuits">@L["Entry.TabNights"]</a>
         <a class="selected" href="/jours">@L["Entry.TabDays"]</a>
-        <form method="get" asp-area="Member" asp-controller="Jours" asp-action="Index" class="yu-inline-search" role="search">
+        <form method="get" asp-area="Member" asp-controller="Jours" asp-action="Index" class="st-inline-search" role="search">
             <input type="hidden" name="days" value="@Model.Days" />
             <label for="search" class="sr-only">@L["Habits.SearchLabel"]</label>
             <input id="search" type="search" name="search" value="@Model.Search"
@@ -40,7 +40,7 @@
     <a class="button pink" href="/jours/nouvelle">@L["Habits.New"]</a>
 </div>
 
-<nav class="yu-periods" aria-label="@L["Habits.PeriodLabel"]">
+<nav class="st-periods" aria-label="@L["Habits.PeriodLabel"]">
     <span class="muted">@L["Habits.PeriodLabel"] :</span>
     @foreach (var d in periods)
     {

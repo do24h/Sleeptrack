@@ -10,25 +10,25 @@
     {
         meters = new (string Label, double Value, int Max, string Css)[]
         {
-            ("Durée", Model.Selected.Data.AvgDuration, 40, "yu-green"),
-            ("Qualité", Model.Selected.Data.AvgQuality, 30, "yu-purple"),
-            ("Régularité", Model.Selected.Data.AvgRoutine, 30, "yu-cyan")
+            ("Durée", Model.Selected.Data.AvgDuration, 40, "st-green"),
+            ("Qualité", Model.Selected.Data.AvgQuality, 30, "st-purple"),
+            ("Régularité", Model.Selected.Data.AvgRoutine, 30, "st-cyan")
         };
     }
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
-<div class="admin-metrics yu-metrics-3">
+<div class="admin-metrics st-metrics-3">
     <section class="card purple">Rapports générés<strong>@Model.TotalReports</strong></section>
     <section class="card blue">30 derniers jours<strong>@Model.ReportsLast30Days</strong></section>
     <section class="card cyan">Crédits dépensés<strong>@Model.CreditsSpent</strong></section>
 </div>
 
-<div class="yu-two">
+<div class="st-two">
     <section class="card">
-        <div class="yu-head">
+        <div class="st-head">
             <h2>Rapports générés</h2>
-            <form method="get" class="yu-filter" role="search">
+            <form method="get" class="st-filter" role="search">
                 <label for="q" class="sr-only">Rechercher par courriel</label>
                 <input id="q" name="q" value="@Model.Q" placeholder="Utilisateur" />
                 <button type="submit" class="button">Rechercher</button>
@@ -49,7 +49,7 @@
                     <tbody>
                         @foreach (var r in Model.Items)
                         {
-                            <tr class="@(Model.Selected?.Id == r.Id ? "yu-selected" : "")">
+                            <tr class="@(Model.Selected?.Id == r.Id ? "st-selected" : "")">
                                 <td><strong>@r.UserEmail</strong></td>
                                 <td>@DisplayHelpers.Range(r.Start, r.End)</td>
                                 <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
@@ -76,29 +76,29 @@
         else
         {
             var s = Model.Selected;
-            <p class="yu-sub">@s.UserEmail · @s.RangeLabel</p>
-            <div class="yu-ring" style="margin:6px auto 22px" role="img" aria-label="Score moyen @Math.Round(s.Data.AvgTotal) sur 100">
+            <p class="st-sub">@s.UserEmail · @s.RangeLabel</p>
+            <div class="st-ring" style="margin:6px auto 22px" role="img" aria-label="Score moyen @Math.Round(s.Data.AvgTotal) sur 100">
                 <strong>@Math.Round(s.Data.AvgTotal)</strong>
                 <small>moyenne</small>
             </div>
             foreach (var m in meters)
             {
-                <div class="yu-meter">
-                    <div class="yu-meter__head"><span>@m.Label</span><b>@m.Value.ToString("0")/@m.Max</b></div>
-                    <div class="yu-meter__track" role="progressbar" aria-label="@m.Label"
+                <div class="st-meter">
+                    <div class="st-meter__head"><span>@m.Label</span><b>@m.Value.ToString("0")/@m.Max</b></div>
+                    <div class="st-meter__track" role="progressbar" aria-label="@m.Label"
                          aria-valuenow="@ReportDetailsViewModel.Pct(m.Value, m.Max)" aria-valuemin="0" aria-valuemax="100">
-                        <span class="yu-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
+                        <span class="st-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
                     </div>
                 </div>
             }
-            <h3 class="yu-h">Recommandations</h3>
-            <ul class="yu-dash">
+            <h3 class="st-h">Recommandations</h3>
+            <ul class="st-dash">
                 @foreach (var rec in s.Recommendations)
                 {
                     <li>@rec</li>
                 }
             </ul>
-            <div class="yu-actions" style="margin-top:22px">
+            <div class="st-actions" style="margin-top:22px">
                 <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@s.Id">Télécharger PDF</a>
                 <a class="button neutral" asp-area="Member" asp-controller="Reports" asp-action="Details" asp-route-id="@s.Id">Voir le rapport</a>
             </div>

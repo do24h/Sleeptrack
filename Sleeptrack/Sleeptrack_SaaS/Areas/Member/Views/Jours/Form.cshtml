@@ -6,7 +6,7 @@
     ViewData["Title"] = L["Entry.Title"].Value + " · " + L["Habits.AddTitle"].Value;
     var today = ViewData["Today"] as DateTime? ?? DateTime.Today;
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 <div class="form-layout">
     <form class="card entry-form" method="post"
@@ -14,56 +14,56 @@
         <a href="/jours">← @L["Habits.Back"]</a>
         <h2>@L["Habits.AddTitle"]</h2>
 
-        <div asp-validation-summary="ModelOnly" class="yu-error-text" role="alert"></div>
+        <div asp-validation-summary="ModelOnly" class="st-error-text" role="alert"></div>
 
         <div class="form-grid">
             <label>
                 @L["Habits.Field.Date"]
                 <input asp-for="Date" type="date" />
-                <span asp-validation-for="Date" class="yu-error-text"></span>
+                <span asp-validation-for="Date" class="st-error-text"></span>
             </label>
 
             <label>
                 @L["Habits.Field.Caffeine"]
                 <input asp-for="CaffeineLastTime" type="time" />
                 <small class="muted">@L["Habits.Field.CaffeineHint"]</small>
-                <span asp-validation-for="CaffeineLastTime" class="yu-error-text"></span>
+                <span asp-validation-for="CaffeineLastTime" class="st-error-text"></span>
             </label>
 
             <label>
                 @L["Habits.Field.Alcohol"]
                 <input asp-for="AlcoholDrinks" type="number" />
-                <span asp-validation-for="AlcoholDrinks" class="yu-error-text"></span>
+                <span asp-validation-for="AlcoholDrinks" class="st-error-text"></span>
             </label>
 
             <label>
                 @L["Habits.Field.Screen"]
                 <input asp-for="ScreenMinutesBeforeBed" type="number" />
-                <span asp-validation-for="ScreenMinutesBeforeBed" class="yu-error-text"></span>
+                <span asp-validation-for="ScreenMinutesBeforeBed" class="st-error-text"></span>
             </label>
 
             <label>
                 @L["Habits.Field.Exercise"]
                 <input asp-for="ExerciseMinutes" type="number" />
-                <span asp-validation-for="ExerciseMinutes" class="yu-error-text"></span>
+                <span asp-validation-for="ExerciseMinutes" class="st-error-text"></span>
             </label>
 
             <label>
                 @L["Habits.Field.Naps"]
                 <input asp-for="NapMinutes" type="number" />
-                <span asp-validation-for="NapMinutes" class="yu-error-text"></span>
+                <span asp-validation-for="NapMinutes" class="st-error-text"></span>
             </label>
 
             <label class="wide range-label">
                 @L["Habits.Field.Stress"]<output>@Model.StressLevel/10</output>
                 <input asp-for="StressLevel" type="range" min="1" max="10" />
-                <span asp-validation-for="StressLevel" class="yu-error-text"></span>
+                <span asp-validation-for="StressLevel" class="st-error-text"></span>
             </label>
 
             <label class="wide">
                 @L["Habits.Field.Notes"]
                 <textarea asp-for="Notes" placeholder="@L["Habits.NotesPlaceholder"]"></textarea>
-                <span asp-validation-for="Notes" class="yu-error-text"></span>
+                <span asp-validation-for="Notes" class="st-error-text"></span>
             </label>
         </div>
 

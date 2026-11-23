@@ -6,31 +6,31 @@
     var d = Model.Data;
     var meters = new (string Label, double Value, int Max, string Css)[]
     {
-        ("Durée", d.AvgDuration, 40, "yu-green"),
-        ("Qualité", d.AvgQuality, 30, "yu-purple"),
-        ("Régularité", d.AvgRoutine, 30, "yu-cyan")
+        ("Durée", d.AvgDuration, 40, "st-green"),
+        ("Qualité", d.AvgQuality, 30, "st-purple"),
+        ("Régularité", d.AvgRoutine, 30, "st-cyan")
     };
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
-<div class="yu-two">
-    <div class="yu-stack">
+<div class="st-two">
+    <div class="st-stack">
         <section class="card">
             <h2>Rapport · @Model.RangeLabel @Model.Report.DateRangeEnd.Year</h2>
-            <p class="yu-sub">Généré le @Model.Report.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd") · @SleeptrackRules.ReportCost crédit utilisé</p>
-            <div class="yu-score">
-                <div class="yu-ring" role="img" aria-label="Score moyen @Math.Round(d.AvgTotal) sur 100">
+            <p class="st-sub">Généré le @Model.Report.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd") · @SleeptrackRules.ReportCost crédit utilisé</p>
+            <div class="st-score">
+                <div class="st-ring" role="img" aria-label="Score moyen @Math.Round(d.AvgTotal) sur 100">
                     <strong>@Math.Round(d.AvgTotal)</strong>
                     <small>moyenne</small>
                 </div>
-                <div class="yu-meters">
+                <div class="st-meters">
                     @foreach (var m in meters)
                     {
-                        <div class="yu-meter">
-                            <div class="yu-meter__head"><span>@m.Label</span><b>@m.Value.ToString("0")/@m.Max</b></div>
-                            <div class="yu-meter__track" role="progressbar" aria-label="@m.Label"
+                        <div class="st-meter">
+                            <div class="st-meter__head"><span>@m.Label</span><b>@m.Value.ToString("0")/@m.Max</b></div>
+                            <div class="st-meter__track" role="progressbar" aria-label="@m.Label"
                                  aria-valuenow="@ReportDetailsViewModel.Pct(m.Value, m.Max)" aria-valuemin="0" aria-valuemax="100">
-                                <span class="yu-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
+                                <span class="st-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
                             </div>
                         </div>
                     }
@@ -56,7 +56,7 @@
 
         <section class="card">
             <h2>Recommandations</h2>
-            <ul class="yu-checks">
+            <ul class="st-checks">
                 @foreach (var r in Model.Recommendations)
                 {
                     <li>@r</li>
@@ -65,7 +65,7 @@
         </section>
     </div>
 
-    <div class="yu-stack">
+    <div class="st-stack">
         <section class="card cyan">
             <h2>Résumé IA</h2>
             <p>Le résumé IA sera ajouté en phase 9 : un texte généré à partir des scores déjà calculés.</p>
@@ -74,17 +74,17 @@
 
         <section class="card">
             <h2>Aperçu du PDF</h2>
-            <div class="yu-pdf" aria-hidden="true">
-                <i class="yu-pdf__title"></i>
-                <div class="yu-pdf__head">
-                    <span class="yu-pdf__ring"></span>
-                    <span class="yu-pdf__lines"><i></i><i></i><i></i></span>
+            <div class="st-pdf" aria-hidden="true">
+                <i class="st-pdf__title"></i>
+                <div class="st-pdf__head">
+                    <span class="st-pdf__ring"></span>
+                    <span class="st-pdf__lines"><i></i><i></i><i></i></span>
                 </div>
                 <i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:55%"></i>
             </div>
         </section>
 
-        <div class="yu-actions">
+        <div class="st-actions">
             <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@Model.Report.Id">Télécharger le PDF</a>
             <form asp-area="Member" asp-controller="Reports" asp-action="Email" asp-route-id="@Model.Report.Id" method="post">
                 <button type="submit" class="button neutral">Envoyer par courriel</button>

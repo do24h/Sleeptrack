@@ -12,7 +12,7 @@
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
     var groups = LocalizationSetup.LanguageOptions.GroupBy(o => o.Language);
 }
-<form class="yu-language" method="get" action="/langue" aria-label="@L["Common.Language"]">
+<form class="st-language" method="get" action="/langue" aria-label="@L["Common.Language"]">
     <input type="hidden" name="returnUrl" value="@returnUrl" />
     <label for="culture-select" class="sr-only">@L["Common.Language"]</label>
     <select id="culture-select" name="culture" class="pill"

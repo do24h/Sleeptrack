@@ -2,22 +2,22 @@
 @using Sleeptrack_SaaS
 @inject IStringLocalizer<SharedResource> L
 
-<dialog id="yuPopup" class="yu-popup" aria-labelledby="yuPopupTitle">
-    <h2 class="yu-popup-title" id="yuPopupTitle">@L["Popup.Title"]</h2>
-    <ul class="yu-popup-list" id="yuPopupList"></ul>
-    <form method="dialog" class="yu-popup-actions">
+<dialog id="stPopup" class="st-popup" aria-labelledby="stPopupTitle">
+    <h2 class="st-popup-title" id="stPopupTitle">@L["Popup.Title"]</h2>
+    <ul class="st-popup-list" id="stPopupList"></ul>
+    <form method="dialog" class="st-popup-actions">
         <button class="button" autofocus>@L["Popup.Close"]</button>
     </form>
 </dialog>
 
 <script>
     (function () {
-        var dialog = document.getElementById("yuPopup");
-        var list = document.getElementById("yuPopupList");
+        var dialog = document.getElementById("stPopup");
+        var list = document.getElementById("stPopupList");
         if (!dialog || !list || typeof dialog.showModal !== "function") return;
 
         function collect() {
-            var nodes = document.querySelectorAll(".field-validation-error, .validation-summary-errors li, .yu-error-text");
+            var nodes = document.querySelectorAll(".field-validation-error, .validation-summary-errors li, .st-error-text");
             var seen = [];
             for (var i = 0; i < nodes.length; i++) {
                 var text = (nodes[i].textContent || "").trim();
