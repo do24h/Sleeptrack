@@ -1,0 +1,83 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepNightViewModel
+@{
+    ViewData["Title"] = L["Nights.Details"];
+    var entry = Model.Entry;
+    var duration = L["Nights.DurationDisplay", Model.MinutesAsleep / 60, Model.MinutesAsleep % 60];
+}
+<div class="night-detail">
+    <div class="night-detail-header">
+        <div>
+            <a class="night-detail-back" asp-action="Index">← @L["Nights.Back"]</a>
+            <h2><time datetime="@entry.Date.ToString("yyyy-MM-dd")">@entry.Date.ToString("D")</time></h2>
+        </div>
+        <div class="night-detail-actions">
+            <a class="button neutral" asp-action="Delete" asp-route-id="@entry.Id">@L["Nights.Delete"]</a>
+            <a class="button" asp-action="Edit" asp-route-id="@entry.Id">@L["Nights.ShortEdit"]</a>
+        </div>
+    </div>
+
+    <div class="night-detail-grid">
+        <section class="card night-detail-score">
+            <div class="night-detail-dial" style="--night-score: @((int)(Model.Score ?? 0))">
+                <div class="night-detail-dial-inner">
+            <h3>@L["Nights.Score"]</h3>
+            <p class="night-detail-value">
+                @if (Model.Score is decimal score)
+                {
+                    @score.ToString("0")<span class="night-detail-scale"> / 100</span>
+                }
+                else
+                {
+                    <span>—</span>
+                }
+            </p>
+                </div>
+            </div>
+            @if (Model.InsufficientData)
+            {
+                <p class="night-detail-score-note">@L["Nights.InsufficientData"]</p>
+            }
+        </section>
+
+        <section class="card night-detail-duration">
+            <h3>@L["Nights.Duration"]</h3>
+            <p class="night-detail-value">@duration</p>
+            <dl class="night-detail-metrics night-detail-timeline">
+                <div>
+                    <dt>@L["Nights.Bedtime"]</dt>
+                    <dd><time datetime="@entry.Bedtime.ToString("s")">@entry.Bedtime.ToString("t")</time>
+                        <small>@entry.Bedtime.ToString("ddd d MMM")</small></dd>
+                </div>
+                <div>
+                    <dt>@L["Nights.WakeTime"]</dt>
+                    <dd><time datetime="@entry.WakeTime.ToString("s")">@entry.WakeTime.ToString("t")</time>
+                        <small>@entry.WakeTime.ToString("ddd d MMM")</small></dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="card night-detail-indicators" aria-labelledby="night-indicators-title">
+            <h3 id="night-indicators-title">@L["Nights.Indicators"]</h3>
+            <dl class="night-detail-metrics">
+                <div><dt>@L["Nights.SleepOnsetMinutes"]</dt><dd>@L["Nights.Minutes", entry.SleepOnsetMinutes]</dd></div>
+                <div><dt>@L["Nights.Awakenings"]</dt><dd>@entry.Awakenings</dd></div>
+                <div><dt>@L["Nights.QualityRating"]</dt><dd>@entry.QualityRating<span class="night-detail-scale"> / 10</span></dd></div>
+                <div><dt>@L["Nights.RefreshmentRating"]</dt><dd>@entry.RefreshmentRating<span class="night-detail-scale"> / 10</span></dd></div>
+            </dl>
+        </section>
+
+        <section class="card night-detail-notes">
+            <h3>@L["Nights.Notes"]</h3>
+            @if (string.IsNullOrWhiteSpace(entry.Notes))
+            {
+                <p class="muted">@L["Nights.NoNotes"]</p>
+            }
+            else
+            {
+                <p class="night-detail-note-text">@entry.Notes</p>
+            }
+        </section>
+    </div>
+</div>

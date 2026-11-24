@@ -1,64 +1,58 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepEntryFormViewModel
 @{
-    var editing = Context.Request.Path.Value?.Contains("/modifier") == true;
-    ViewData["Title"] = "Saisie · " + (editing ? "Modifier " : "Ajouter ") + "une nuit";
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var id = ViewContext.RouteData.Values["id"];
+    var editing = string.Equals(action, "Edit", StringComparison.OrdinalIgnoreCase);
+    var savedScore = ViewData["NightEditScore"] as Sleeptrack_SaaS.Models.Entities.SleepScore;
 }
 <div class="form-layout">
-    <form class="card entry-form" data-entry-form>
-        <a href="/nuits">← Retour aux nuits</a>
+    <form class="card entry-form" asp-action="@action" asp-route-id="@id" method="post" data-night-form>
+        <a asp-action="Index">← @L["Nights.Back"]</a>
         <h2>@ViewData["Title"]</h2>
+        <div asp-validation-summary="ModelOnly" class="st-error-text" role="alert"></div>
         <div class="form-grid">
-            <label>Date
-                <input name="field1" type="date" value="2026-09-28" required />
-            </label>
-            <label>Coucher
-                <input name="field2" type="time" value="23:20" required />
-            </label>
-            <label>Réveil
-                <input name="field3" type="time" value="06:32" required />
-            </label>
-            <label>Endormissement (min)
-                <input name="field4" type="number" value="15" required min="0" />
-            </label>
-            <label>Réveils nocturnes
-                <input name="field5" type="number" value="1" required min="0" />
-            </label>
-            <label class="wide range-label">Qualité du sommeil<output>7/10</output>
-                <input name="field6" type="range" min="1" max="10" value="7" />
-            </label>
-            <label class="wide range-label">Sensation de repos<output>6/10</output>
-                <input name="field7" type="range" min="1" max="10" value="6" />
-            </label>
-            <label class="wide">Notes
-                <textarea name="notes" placeholder="Réveil léger vers 3 h…"></textarea>
-            </label>
+            <partial name="_Fields" model="Model" />
         </div>
-        <p class="form-notice" role="status"></p>
         <div class="form-actions">
-            <button class="button" type="submit">Enregistrer</button>
-            <a class="button neutral" href="/nuits">Annuler</a>
-            <button class="button pink discard" type="button">Effacer</button>
+            <button class="button" type="submit">@L["Nights.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Nights.Cancel"]</a>
+            <button class="button pink discard" type="reset">@L["Nights.RestoreFields"]</button>
         </div>
-        <small class="muted">Maquette interactive : les données ne sont pas enregistrées sur un serveur.
-        </small>
     </form>
     <aside class="stack">
         <section class="card blue">
-            <p>Score estimé</p>
-            <strong class="huge">82</strong> /100<p>Durée 34/40
-                <br />Qualité 26/30
-                <br />Régularité 22/30
-            </p>
-            <small>Exemple de score · données de démonstration</small>
+            <h2>@L[editing ? "Nights.SavedScore" : "Nights.Score"]</h2>
+            @if (editing)
+            {
+                <p><strong class="huge">@(savedScore?.TotalScore.ToString("0") ?? "—")</strong> /100</p>
+                @if (savedScore is not null)
+                {
+                    <ul class="night-edit-score-parts">
+                        <li>@L["Nights.ShortDuration"] · @savedScore.DurationScore.ToString("0")/40</li>
+                        <li>@L["Nights.ShortQuality"] · @savedScore.QualityScore.ToString("0")/30</li>
+                        <li>@L["Dashboard.Regularity"] · @savedScore.RoutineScore.ToString("0")/30</li>
+                    </ul>
+                }
+            }
+            <p>@L[editing ? "Nights.RecalculateOnSave" : "Nights.ScoreAfterSave"]</p>
         </section>
         <section class="card rules">
-            <h2>Règles de validation</h2>
-            <p>· Une entrée par nuit</p>
-            <p>· Évaluation : de 1 à 10</p>
-            <p>· Les champs numériques doivent être positifs</p>
+            <h2>@L["Nights.Rules"]</h2>
+            <ul>
+                <li>@L["Nights.OnePerDate"]</li>
+                <li>@L["Validation.Rating", "", 1, 10]</li>
+                <li>@L["Nights.InvalidDuration"]</li>
+                @if (editing)
+                {
+                    <li>@L["Nights.ServerValidation"]</li>
+                }
+            </ul>
         </section>
         <section class="card cyan">
-            <h2>Astuce</h2>
-            <p>Notez vos horaires chaque matin pour mieux suivre votre régularité.</p>
+            <h2>@L["Nights.Tip"]</h2>
+            <p>@L["Nights.TipText"]</p>
         </section>
     </aside>
 </div>
