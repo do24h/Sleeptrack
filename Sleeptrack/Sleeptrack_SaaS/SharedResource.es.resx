@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Modificar</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Common.All" xml:space="preserve">
+    <value>Todo</value>
+  </data>
+  <data name="Common.Days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="Common.Actions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Unit.Min" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Unit.Drinks" xml:space="preserve">
+    <value>copas</value>
+  </data>
+  <data name="Entry.Title" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="Entry.TabNights" xml:space="preserve">
+    <value>Noche (sueño)</value>
+  </data>
+  <data name="Entry.TabDays" xml:space="preserve">
+    <value>Día (hábitos)</value>
+  </data>
+  <data name="Habits.PageTitle" xml:space="preserve">
+    <value>Registro · Días</value>
+  </data>
+  <data name="Habits.New" xml:space="preserve">
+    <value>+ Nuevo día</value>
+  </data>
+  <data name="Habits.SearchLabel" xml:space="preserve">
+    <value>Buscar un día</value>
+  </data>
+  <data name="Habits.SearchPlaceholder" xml:space="preserve">
+    <value>Una fecha (2026-11-21) o una palabra de las notas…</value>
+  </data>
+  <data name="Habits.PeriodLabel" xml:space="preserve">
+    <value>Periodo</value>
+  </data>
+  <data name="Habits.Col.Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Habits.Col.Caffeine" xml:space="preserve">
+    <value>Última cafeína</value>
+  </data>
+  <data name="Habits.Col.Alcohol" xml:space="preserve">
+    <value>Alcohol</value>
+  </data>
+  <data name="Habits.Col.Screen" xml:space="preserve">
+    <value>Pantalla antes de dormir</value>
+  </data>
+  <data name="Habits.Col.Exercise" xml:space="preserve">
+    <value>Ejercicio</value>
+  </data>
+  <data name="Habits.Col.Stress" xml:space="preserve">
+    <value>Estrés</value>
+  </data>
+  <data name="Habits.Col.Naps" xml:space="preserve">
+    <value>Siestas</value>
+  </data>
+  <data name="Habits.Col.Score" xml:space="preserve">
+    <value>Punt. hábitos</value>
+  </data>
+  <data name="Habits.Empty" xml:space="preserve">
+    <value>Aún no hay días registrados.</value>
+  </data>
+  <data name="Habits.EmptyFiltered" xml:space="preserve">
+    <value>Ningún día coincide con esta búsqueda.</value>
+  </data>
+  <data name="Habits.ScorePending" xml:space="preserve">
+    <value>La puntuación de hábitos aparecerá cuando se conecte el motor de puntuación.</value>
+  </data>
+  <data name="Habits.Count" xml:space="preserve">
+    <value>{0} día(s) mostrados</value>
+  </data>
+  <data name="Habits.AddTitle" xml:space="preserve">
+    <value>Añadir un día</value>
+  </data>
+  <data name="Habits.Back" xml:space="preserve">
+    <value>Volver a los días</value>
+  </data>
+  <data name="Habits.Field.Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Habits.Field.Caffeine" xml:space="preserve">
+    <value>Última cafeína</value>
+  </data>
+  <data name="Habits.Field.CaffeineHint" xml:space="preserve">
+    <value>Dejar vacío si no hubo cafeína.</value>
+  </data>
+  <data name="Habits.Field.Alcohol" xml:space="preserve">
+    <value>Alcohol (copas)</value>
+  </data>
+  <data name="Habits.Field.Screen" xml:space="preserve">
+    <value>Pantalla antes de dormir (min)</value>
+  </data>
+  <data name="Habits.Field.Exercise" xml:space="preserve">
+    <value>Ejercicio (min)</value>
+  </data>
+  <data name="Habits.Field.Naps" xml:space="preserve">
+    <value>Siestas (min)</value>
+  </data>
+  <data name="Habits.Field.Stress" xml:space="preserve">
+    <value>Nivel de estrés</value>
+  </data>
+  <data name="Habits.Field.Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="Habits.NotesPlaceholder" xml:space="preserve">
+    <value>Día ajetreado…</value>
+  </data>
+  <data name="Habits.Saved" xml:space="preserve">
+    <value>El día se ha guardado.</value>
+  </data>
+  <data name="Habits.Rules.Title" xml:space="preserve">
+    <value>Reglas de registro</value>
+  </data>
+  <data name="Habits.Rules.OnePerDay" xml:space="preserve">
+    <value>Una sola entrada por día.</value>
+  </data>
+  <data name="Habits.Rules.Rating" xml:space="preserve">
+    <value>El estrés va de 1 a 10.</value>
+  </data>
+  <data name="Habits.Rules.Positive" xml:space="preserve">
+    <value>Las duraciones están en minutos y no pueden ser negativas.</value>
+  </data>
+  <data name="Habits.Rules.NoDiagnosis" xml:space="preserve">
+    <value>Sleeptrack informa y hace seguimiento: nunca da un diagnóstico médico.</value>
+  </data>
+  <data name="Habits.EditComingSoon" xml:space="preserve">
+    <value>La modificación de un día llegará con la historia US-24.</value>
+  </data>
+  <data name="Validation.Summary" xml:space="preserve">
+    <value>Corrija los campos indicados.</value>
+  </data>
+  <data name="Validation.DateRequired" xml:space="preserve">
+    <value>La fecha es obligatoria.</value>
+  </data>
+  <data name="Validation.DateFuture" xml:space="preserve">
+    <value>La fecha no puede ser futura.</value>
+  </data>
+  <data name="Validation.DateTooOld" xml:space="preserve">
+    <value>La fecha no puede tener más de 5 años.</value>
+  </data>
+  <data name="Validation.NumberRange" xml:space="preserve">
+    <value>Introduzca un número entre {1} y {2}.</value>
+  </data>
+  <data name="Validation.Rating" xml:space="preserve">
+    <value>La valoración debe estar entre {1} y {2}.</value>
+  </data>
+  <data name="Validation.NotesTooLong" xml:space="preserve">
+    <value>Las notas no pueden superar los {1} caracteres.</value>
+  </data>
+  <data name="Validation.DuplicateDate" xml:space="preserve">
+    <value>Ya existe un día para esta fecha. Modifíquelo en lugar de crear uno nuevo.</value>
+  </data>
+  <data name="Common.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Common.Timezone" xml:space="preserve">
+    <value>Zona horaria</value>
+  </data>
+  <data name="Common.Apply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+	<data name="Popup.Title" xml:space="preserve">
+    <value>Revisa estos puntos</value>
+  </data>
+	<data name="Popup.Close" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+</root>

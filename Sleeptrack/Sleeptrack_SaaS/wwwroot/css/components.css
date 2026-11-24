@@ -1,9 +1,6 @@
-﻿/* Pages de Yumnah (rapports, crédits, admin) — complète site.css de l'équipe.
-   Réutilise ses couleurs : bleu #3e5ce1, mauve #b66bc4, cyan #19afcc, rose #c84d8e, vert #38a510.
-   Tous les noms de classes commencent par « yu- » pour ne rien écraser. */
 
 /* ---------- Mise en page ---------- */
-.yu-two {
+.st-two {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
     gap: 15px;
@@ -11,29 +8,29 @@
     align-items: start;
 }
 
-.yu-two--even {
+.st-two--even {
     grid-template-columns: 1fr 1fr;
 }
 
-.yu-stack {
+.st-stack {
     display: flex;
     flex-direction: column;
     gap: 15px;
     min-width: 0;
 }
 
-.yu-sub {
+.st-sub {
     color: #718080;
     font-size: 12px;
     margin: -8px 0 18px;
 }
 
-.yu-h {
+.st-h {
     font-size: 17px;
     margin: 24px 0 6px;
 }
 
-.yu-head {
+.st-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -41,43 +38,43 @@
     margin-bottom: 8px;
 }
 
-    .yu-head h2 {
+    .st-head h2 {
         margin: 0;
     }
 
-.yu-metrics-3 {
+.st-metrics-3 {
     grid-template-columns: repeat(3, 1fr);
 }
 
-.yu-metrics-4 {
+.st-metrics-4 {
     grid-template-columns: repeat(4, 1fr);
 }
 
-.yu-pos {
+.st-pos {
     color: #38a510;
     font-weight: bold;
 }
 
-.yu-neg {
+.st-neg {
     color: #c84d8e;
     font-weight: bold;
 }
 
 /* ---------- Carte « Générer un rapport » (violette) et solde (bleue) ---------- */
-.yu-generate .yu-fields {
+.st-generate .st-fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
     margin: 14px 0;
 }
 
-.yu-generate label {
+.st-generate label {
     display: block;
     color: #ffffffd9;
     font-size: 13px;
 }
 
-.yu-generate input {
+.st-generate input {
     display: block;
     width: 100%;
     margin-top: 5px;
@@ -89,16 +86,16 @@
     color: #182422;
 }
 
-.yu-generate .yu-cost {
+.st-generate .st-cost {
     font-weight: bold;
     margin: 6px 0 18px;
 }
 
-.yu-generate .button {
+.st-generate .button {
     background: #5c2468;
 }
 
-.yu-error {
+.st-error {
     display: inline-block;
     margin-top: 4px;
     padding: 3px 9px;
@@ -108,7 +105,7 @@
     font-size: 12px;
 }
 
-.yu-balance .yu-bignum {
+.st-balance .st-bignum {
     display: block;
     font-size: 64px;
     font-weight: bold;
@@ -116,23 +113,23 @@
     margin: 12px 0 8px;
 }
 
-.yu-balance .button {
+.st-balance .button {
     margin-top: 18px;
 }
 
 /* ---------- Anneau de score et jauges ---------- */
-.yu-score {
+.st-score {
     display: flex;
     gap: 28px;
     align-items: center;
 }
 
-.yu-meters {
+.st-meters {
     flex: 1;
     min-width: 0;
 }
 
-.yu-ring {
+.st-ring {
     width: 150px;
     height: 150px;
     flex-shrink: 0;
@@ -145,61 +142,61 @@
     justify-content: center;
 }
 
-    .yu-ring strong {
+    .st-ring strong {
         font-size: 40px;
         line-height: 1;
     }
 
-    .yu-ring small {
+    .st-ring small {
         margin-top: 4px;
     }
 
-.yu-meter {
+.st-meter {
     margin-bottom: 16px;
 }
 
-.yu-meter__head {
+.st-meter__head {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
     margin-bottom: 6px;
 }
 
-    .yu-meter__head b {
+    .st-meter__head b {
         color: #182422;
     }
 
-.yu-meter__track {
+.st-meter__track {
     height: 10px;
     border-radius: 10px;
     background: #d3dbd7;
     overflow: hidden;
 }
 
-.yu-meter__fill {
+.st-meter__fill {
     display: block;
     height: 100%;
     border-radius: 10px;
 }
 
-.yu-green {
+.st-green {
     background: #38a510;
 }
 
-.yu-purple {
+.st-purple {
     background: #b66bc4;
 }
 
-.yu-cyan {
+.st-cyan {
     background: #19afcc;
 }
 
-.yu-blue {
+.st-blue {
     background: #3e5ce1;
 }
 
 /* ---------- Liste à cocher, lignes, badges ---------- */
-.yu-checks {
+.st-checks {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -208,14 +205,14 @@
     gap: 15px;
 }
 
-    .yu-checks li {
+    .st-checks li {
         display: flex;
         gap: 12px;
         align-items: center;
         font-size: 14px;
     }
 
-        .yu-checks li::before {
+        .st-checks li::before {
             content: "✓";
             flex-shrink: 0;
             width: 26px;
@@ -230,14 +227,14 @@
             font-weight: bold;
         }
 
-.yu-dash {
+.st-dash {
     margin: 0 0 8px;
     padding-left: 16px;
     font-size: 13px;
     color: #637574;
 }
 
-.yu-row {
+.st-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -249,11 +246,11 @@
     font-size: 14px;
 }
 
-    .yu-row small {
+    .st-row small {
         display: block;
     }
 
-.yu-badge {
+.st-badge {
     display: inline-block;
     padding: 6px 14px;
     border-radius: 20px;
@@ -262,29 +259,29 @@
     font-weight: bold;
 }
 
-.yu-badge--ok {
+.st-badge--ok {
     background: #38a510;
 }
 
-.yu-badge--wait {
+.st-badge--wait {
     background: #8a6a1a;
 }
 
-.yu-badge--bad {
+.st-badge--bad {
     background: #c84d8e;
 }
 
-.entries tr.yu-selected td {
+.entries tr.st-selected td {
     background: #dfe6fb;
 }
 
-.yu-muted-cell {
+.st-muted-cell {
     color: #718080;
     font-size: 12px;
 }
 
 /* ---------- Achat de crédits ---------- */
-.yu-pack {
+.st-pack {
     margin-bottom: 8px;
     padding: 24px 28px;
     border-radius: 22px;
@@ -292,34 +289,34 @@
     color: #fff;
 }
 
-.yu-pack__top {
+.st-pack__top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
 }
 
-    .yu-pack__top strong {
+    .st-pack__top strong {
         font-size: 44px;
         line-height: 1.1;
     }
 
-    .yu-pack__top span {
+    .st-pack__top span {
         font-size: 30px;
         font-weight: bold;
     }
 
-.yu-pack p {
+.st-pack p {
     margin: 14px 0 2px;
     color: #ffffffd9;
     font-size: 14px;
 }
 
-.yu-pack small {
+.st-pack small {
     color: #ffffffb3;
 }
 
-.yu-recap__row {
+.st-recap__row {
     display: flex;
     justify-content: space-between;
     padding: 12px 0;
@@ -328,11 +325,11 @@
     color: #637574;
 }
 
-    .yu-recap__row b {
+    .st-recap__row b {
         color: #182422;
     }
 
-.yu-total {
+.st-total {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -341,30 +338,30 @@
     font-weight: bold;
 }
 
-    .yu-total strong {
+    .st-total strong {
         font-size: 24px;
     }
 
-.yu-pay {
+.st-pay {
     width: 100%;
     padding: 17px;
     margin-bottom: 12px;
 }
 
 /* ---------- Résultat de paiement et fenêtre « Crédits insuffisants » ---------- */
-.yu-status {
+.st-status {
     max-width: 640px;
     margin: 24px auto 0;
     padding: 48px 56px;
     text-align: center;
 }
 
-    .yu-status h2 {
+    .st-status h2 {
         font-size: 32px;
         margin-bottom: 8px;
     }
 
-.yu-status__icon {
+.st-status__icon {
     width: 84px;
     height: 84px;
     margin: 0 auto 22px;
@@ -377,19 +374,19 @@
     justify-content: center;
 }
 
-.yu-status__icon--ok {
+.st-status__icon--ok {
     background: #38a510;
 }
 
-.yu-status__icon--bad {
+.st-status__icon--bad {
     background: #c84d8e;
 }
 
-.yu-status__icon--blue {
+.st-status__icon--blue {
     background: #3e5ce1;
 }
 
-.yu-status__box {
+.st-status__box {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -401,48 +398,48 @@
     text-align: left;
 }
 
-    .yu-status__box strong {
+    .st-status__box strong {
         display: block;
         margin-top: 6px;
         font-size: 30px;
     }
 
-.yu-status__ref {
+.st-status__ref {
     text-align: right;
 }
 
-    .yu-status__ref small {
+    .st-status__ref small {
         display: block;
     }
 
-.yu-actions {
+.st-actions {
     display: flex;
     gap: 16px;
     justify-content: center;
     flex-wrap: wrap;
 }
 
-    .yu-actions .button {
+    .st-actions .button {
         flex: 1;
         min-width: 180px;
     }
 
-    .yu-actions form {
+    .st-actions form {
         flex: 1;
         display: flex;
         margin: 0;
     }
 
-        .yu-actions form .button {
+        .st-actions form .button {
             width: 100%;
         }
 
-.yu-foot {
+.st-foot {
     display: block;
     margin-top: 22px;
 }
 
-.yu-modal {
+.st-modal {
     position: fixed;
     inset: 0;
     z-index: 50;
@@ -453,7 +450,7 @@
     background: #00000080;
 }
 
-.yu-modal__box {
+.st-modal__box {
     width: 100%;
     max-width: 460px;
     padding: 36px 44px;
@@ -463,23 +460,23 @@
     box-shadow: 0 20px 60px #0000004d;
 }
 
-    .yu-modal__box h2 {
+    .st-modal__box h2 {
         font-size: 28px;
     }
 
-    .yu-modal__box .button {
+    .st-modal__box .button {
         width: 100%;
         margin-top: 12px;
     }
 
-.yu-modal__link {
+.st-modal__link {
     display: inline-block;
     margin-top: 18px;
     color: #3e5ce1;
 }
 
 /* ---------- Aperçu du PDF ---------- */
-.yu-pdf {
+.st-pdf {
     width: 230px;
     margin: 4px auto;
     padding: 18px;
@@ -491,27 +488,27 @@
     background: #fff;
 }
 
-    .yu-pdf i {
+    .st-pdf i {
         display: block;
         height: 7px;
         border-radius: 6px;
         background: #dfe6e2;
     }
 
-    .yu-pdf .yu-pdf__title {
+    .st-pdf .st-pdf__title {
         width: 55%;
         height: 9px;
         background: #3e5ce1;
     }
 
-.yu-pdf__head {
+.st-pdf__head {
     display: flex;
     gap: 14px;
     align-items: center;
     margin: 8px 0;
 }
 
-.yu-pdf__ring {
+.st-pdf__ring {
     flex-shrink: 0;
     width: 44px;
     height: 44px;
@@ -519,7 +516,7 @@
     border-radius: 50%;
 }
 
-.yu-pdf__lines {
+.st-pdf__lines {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -527,12 +524,12 @@
 }
 
 /* ---------- Filtre admin ---------- */
-.yu-filter {
+.st-filter {
     display: flex;
     gap: 10px;
 }
 
-    .yu-filter input {
+    .st-filter input {
         min-width: 180px;
         padding: 11px 18px;
         border: 1.5px solid #d2dcd7;
@@ -541,40 +538,162 @@
         color: #182422;
     }
 
-    .yu-filter .button {
+    .st-filter .button {
         min-width: 0;
         padding: 11px 22px;
     }
 
-.yu-inline {
+.st-inline {
     display: inline;
     margin: 0;
 }
 
-.yu-note {
+.st-note {
     display: block;
     margin-top: 14px;
 }
 
 @media (max-width: 1000px) {
-    .yu-two, .yu-two--even {
+    .st-two, .st-two--even {
         grid-template-columns: 1fr;
     }
 
-    .yu-metrics-3, .yu-metrics-4 {
+    .st-metrics-3, .st-metrics-4 {
         grid-template-columns: 1fr 1fr;
     }
 
-    .yu-score {
+    .st-score {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .yu-ring {
+    .st-ring {
         margin: 0 auto;
     }
 
-    .yu-status {
+    .st-status {
         padding: 32px 24px;
     }
+}
+
+/* ---------- Phase 2 : saisie des habitudes et multilinguisme ---------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.st-error-text {
+    display: block;
+    margin-top: 4px;
+    color: #c84d8e;
+    font-size: 12px;
+}
+
+    .st-error-text:empty {
+        display: none;
+    }
+
+.st-flash {
+    margin: 0 0 16px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: #ecf0ee;
+    color: #182422;
+    font-size: 14px;
+}
+
+.st-flash--ok {
+    background: #e0f0d6;
+    color: #277c0a;
+}
+
+.st-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+    .st-periods .pill {
+        min-width: 0;
+        padding: 8px 18px;
+        text-decoration: none;
+    }
+
+.st-inline-search {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    min-width: 200px;
+}
+
+    .st-inline-search input {
+        flex: 1;
+        min-width: 120px;
+        padding: 12px;
+        border: 0;
+        background: none;
+        color: inherit;
+    }
+
+    .st-inline-search .button {
+        min-width: 0;
+        padding: 10px 20px;
+    }
+
+.st-language {
+    display: inline-flex;
+    margin: 0;
+}
+
+    .st-language select {
+        min-width: 0;
+        padding: 10px 16px;
+        border: 1px solid #d6dfdc;
+        border-radius: 30px;
+        background: #fff;
+        color: #182422;
+        font: inherit;
+    }
+
+.st-popup {
+    width: min(26rem, calc(100% - 2rem));
+    padding: 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    color: #1f2333;
+    background: #fff;
+    box-shadow: 0 1.5rem 3.5rem rgba(20, 20, 40, .28);
+}
+
+    .st-popup::backdrop {
+        background: rgba(20, 20, 40, .45);
+    }
+
+.st-popup-title {
+    margin: 0 0 .75rem;
+    font-size: 1.15rem;
+}
+
+.st-popup-list {
+    margin: 0 0 1.25rem;
+    padding-left: 1.2rem;
+    line-height: 1.5;
+}
+
+    .st-popup-list li + li {
+        margin-top: .4rem;
+    }
+
+.st-popup-actions {
+    margin: 0;
+    text-align: right;
 }

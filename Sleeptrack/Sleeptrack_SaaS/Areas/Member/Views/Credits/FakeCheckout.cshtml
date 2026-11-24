@@ -1,24 +1,24 @@
-﻿@model Order
+@model Order
 @using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
     ViewData["Title"] = "Paiement (simulation)";
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
-<section class="card yu-status">
-    <div class="yu-status__icon yu-status__icon--blue" aria-hidden="true">$</div>
+<section class="card st-status">
+    <div class="st-status__icon st-status__icon--blue" aria-hidden="true">$</div>
     <h2>Paiement (simulation)</h2>
     <p class="muted">Simulation en mode développement : Stripe sera branché en phase 9.</p>
-    <div class="yu-status__box">
+    <div class="st-status__box">
         <div>
             <small>Commande #@Model.Id</small>
             <strong>@SleeptrackRules.CreditPackSize crédits</strong>
         </div>
         <strong>@DisplayHelpers.Money(Model.Amount, Model.Currency)</strong>
     </div>
-    <div class="yu-actions">
+    <div class="st-actions">
         <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" method="post">
             <button type="submit" class="button">Payer (simulation)</button>
         </form>

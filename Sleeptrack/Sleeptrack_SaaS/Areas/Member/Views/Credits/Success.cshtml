@@ -4,23 +4,23 @@
 @{
     ViewData["Title"] = "Paiement réussi";   // Maquette 13_paiement_reussi
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
-<section class="card yu-status">
-    <div class="yu-status__icon yu-status__icon--ok" aria-hidden="true">✓</div>
+<section class="card st-status">
+    <div class="st-status__icon st-status__icon--ok" aria-hidden="true">✓</div>
     <h2>Paiement réussi</h2>
     <p class="muted">@Model.CreditsGranted crédits ont été ajoutés à votre compte.</p>
-    <div class="yu-status__box">
+    <div class="st-status__box">
         <div>
             <small>Nouveau solde</small>
             <strong>@ViewBag.Balance crédits</strong>
         </div>
-        <div class="yu-status__ref">
+        <div class="st-status__ref">
             <small>Commande #@Model.Id</small>
             <small>@DisplayHelpers.Short(Model.StripeSessionId)</small>
         </div>
     </div>
-    <div class="yu-actions">
+    <div class="st-actions">
         <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Index">Générer un rapport</a>
         <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Retour aux crédits</a>
     </div>

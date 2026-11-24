@@ -4,33 +4,33 @@
 @{
     ViewData["Title"] = "Rapports et crédits";   // Maquettes 3_rapports_credits et 15_credits_insuffisants
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
-<div class="yu-two yu-two--even">
-    <section class="card purple yu-generate" aria-labelledby="gen-title">
+<div class="st-two st-two--even">
+    <section class="card purple st-generate" aria-labelledby="gen-title">
         <h2 id="gen-title">Générer un rapport premium</h2>
         <form asp-area="Member" asp-controller="Reports" asp-action="Generate" method="post">
-            <div asp-validation-summary="ModelOnly" class="yu-error" role="alert"></div>
-            <div class="yu-fields">
+            <div asp-validation-summary="ModelOnly" class="st-error" role="alert"></div>
+            <div class="st-fields">
                 <div>
                     <label asp-for="Form.Start"></label>
                     <input asp-for="Form.Start" type="date" />
-                    <span asp-validation-for="Form.Start" class="yu-error"></span>
+                    <span asp-validation-for="Form.Start" class="st-error"></span>
                 </div>
                 <div>
                     <label asp-for="Form.End"></label>
                     <input asp-for="Form.End" type="date" />
-                    <span asp-validation-for="Form.End" class="yu-error"></span>
+                    <span asp-validation-for="Form.End" class="st-error"></span>
                 </div>
             </div>
-            <p class="yu-cost">Coût : @SleeptrackRules.ReportCost crédit · Solde : @Model.Balance</p>
+            <p class="st-cost">Coût : @SleeptrackRules.ReportCost crédit · Solde : @Model.Balance</p>
             <button type="submit" class="button">Générer le rapport</button>
         </form>
     </section>
 
-    <section class="card blue yu-balance" aria-labelledby="bal-title">
+    <section class="card blue st-balance" aria-labelledby="bal-title">
         <p id="bal-title">Solde de crédits</p>
-        <strong class="yu-bignum">@Model.Balance</strong>
+        <strong class="st-bignum">@Model.Balance</strong>
         <small>1 crédit = 1 rapport premium · sans abonnement</small>
         <div>
             <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Acheter des crédits</a>
@@ -38,7 +38,7 @@
     </section>
 </div>
 
-<div class="yu-two yu-two--even">
+<div class="st-two st-two--even">
     <section class="card list-card" style="min-height:0">
         <h2>Historique des rapports</h2>
         @if (Model.Reports.Count == 0)
@@ -90,7 +90,7 @@
                         <tr>
                             <td><strong>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</strong></td>
                             <td>@DisplayHelpers.FrLabel(t.Type)</td>
-                            <td class="@(t.Amount < 0 ? "yu-neg" : "yu-pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
+                            <td class="@(t.Amount < 0 ? "st-neg" : "st-pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
                             <td>@t.Balance</td>
                         </tr>
                     }
@@ -103,9 +103,9 @@
 
 @if (Model.ShowInsufficientCredits)
 {
-    <div class="yu-modal" role="dialog" aria-modal="true" aria-labelledby="insuff-title">
-        <div class="yu-modal__box">
-            <div class="yu-status__icon yu-status__icon--bad" aria-hidden="true">✕</div>
+    <div class="st-modal" role="dialog" aria-modal="true" aria-labelledby="insuff-title">
+        <div class="st-modal__box">
+            <div class="st-status__icon st-status__icon--bad" aria-hidden="true">✕</div>
             <h2 id="insuff-title">Crédits insuffisants</h2>
             <p class="muted">
                 Il faut @SleeptrackRules.ReportCost crédit pour générer un rapport.<br />
@@ -114,7 +114,7 @@
             <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">
                 Acheter @SleeptrackRules.CreditPackSize crédits · @DisplayHelpers.Price(SleeptrackRules.CreditPackPriceUsd)
             </a>
-            <a class="yu-modal__link" asp-area="Member" asp-controller="Reports" asp-action="Index">Plus tard</a>
+            <a class="st-modal__link" asp-area="Member" asp-controller="Reports" asp-action="Index">Plus tard</a>
         </div>
     </div>
 }

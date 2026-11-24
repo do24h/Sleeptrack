@@ -4,13 +4,13 @@
 @{
     ViewData["Title"] = "Acheter des crédits";   // Maquette 12_achat_credits
 }
-<link rel="stylesheet" href="~/css/yumnah.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
-<div class="yu-two">
+<div class="st-two">
     <section class="card">
         <h2>Acheter des crédits</h2>
-        <div class="yu-pack">
-            <div class="yu-pack__top">
+        <div class="st-pack">
+            <div class="st-pack__top">
                 <strong>@Model.PackSize crédits</strong>
                 <span>@DisplayHelpers.Price(Model.PriceUsd)</span>
             </div>
@@ -18,24 +18,24 @@
             <small>Les crédits n'expirent pas.</small>
         </div>
 
-        <h3 class="yu-h">Récapitulatif</h3>
-        <div class="yu-recap">
-            <div class="yu-recap__row"><span>Solde actuel</span><b>@Model.Balance crédits</b></div>
-            <div class="yu-recap__row"><span>Crédits achetés</span><b>+ @Model.PackSize crédits</b></div>
-            <div class="yu-recap__row"><span><b>Nouveau solde</b></span><b>@Model.NewBalance crédits</b></div>
+        <h3 class="st-h">Récapitulatif</h3>
+        <div class="st-recap">
+            <div class="st-recap__row"><span>Solde actuel</span><b>@Model.Balance crédits</b></div>
+            <div class="st-recap__row"><span>Crédits achetés</span><b>+ @Model.PackSize crédits</b></div>
+            <div class="st-recap__row"><span><b>Nouveau solde</b></span><b>@Model.NewBalance crédits</b></div>
         </div>
-        <div class="yu-total"><span>Total</span><strong>@DisplayHelpers.Money(Model.PriceUsd)</strong></div>
+        <div class="st-total"><span>Total</span><strong>@DisplayHelpers.Money(Model.PriceUsd)</strong></div>
 
         <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
-            <button type="submit" class="button yu-pay">Payer avec Stripe</button>
+            <button type="submit" class="button st-pay">Payer avec Stripe</button>
         </form>
         <small>Paiement sécurisé par Stripe. Sleeptrack ne conserve aucune carte.</small>
     </section>
 
-    <div class="yu-stack">
+    <div class="st-stack">
         <section class="card">
             <h2>Pourquoi des crédits ?</h2>
-            <ul class="yu-checks">
+            <ul class="st-checks">
                 <li>Vous payez seulement les rapports voulus</li>
                 <li>@SleeptrackRules.FreeCreditsOnSignup crédits offerts à l'inscription</li>
                 <li>Historique de chaque transaction</li>
@@ -50,7 +50,7 @@
             }
             @foreach (var p in Model.Purchases)
             {
-                <div class="yu-row">
+                <div class="st-row">
                     <div>
                         @p.Date.ToString("yyyy-MM-dd") · @p.Credits crédits
                         <small>@DisplayHelpers.Money(p.AmountUsd)</small>

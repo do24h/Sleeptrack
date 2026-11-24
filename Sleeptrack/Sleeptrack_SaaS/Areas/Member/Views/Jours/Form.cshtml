@@ -1,62 +1,96 @@
+@model HabitEntryFormViewModel
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject IStringLocalizer<SharedResource> L
 @{
-    var editing = Context.Request.Path.Value?.Contains("/modifier") == true;
-    ViewData["Title"] = "Saisie · " + (editing ? "Modifier " : "Ajouter ") + "une journée";
+    ViewData["Title"] = L["Entry.Title"].Value + " · " + L["Habits.AddTitle"].Value;
+    var today = ViewData["Today"] as DateTime? ?? DateTime.Today;
 }
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
 <div class="form-layout">
-    <form class="card entry-form" data-entry-form>
-        <a href="/jours">← Retour aux jours</a>
-        <h2>@ViewData["Title"]</h2>
+    <form class="card entry-form" method="post"
+          asp-area="Member" asp-controller="Jours" asp-action="Create">
+        <a href="/jours">← @L["Habits.Back"]</a>
+        <h2>@L["Habits.AddTitle"]</h2>
+
+        <div asp-validation-summary="ModelOnly" class="st-error-text" role="alert"></div>
+
         <div class="form-grid">
-            <label>Date
-                <input name="field1" type="date" value="2026-09-28" required />
+            <label>
+                @L["Habits.Field.Date"]
+                <input asp-for="Date" type="date" />
+                <span asp-validation-for="Date" class="st-error-text"></span>
             </label>
-            <label>Dernière caféine
-                <input name="field2" type="time" value="14:00" required />
+
+            <label>
+                @L["Habits.Field.Caffeine"]
+                <input asp-for="CaffeineLastTime" type="time" />
+                <small class="muted">@L["Habits.Field.CaffeineHint"]</small>
+                <span asp-validation-for="CaffeineLastTime" class="st-error-text"></span>
             </label>
-            <label>Alcool (verres)
-                <input name="field3" type="number" value="0" required min="0" />
+
+            <label>
+                @L["Habits.Field.Alcohol"]
+                <input asp-for="AlcoholDrinks" type="number" />
+                <span asp-validation-for="AlcoholDrinks" class="st-error-text"></span>
             </label>
-            <label>Écran avant le coucher (min)
-                <input name="field4" type="number" value="45" required min="0" />
+
+            <label>
+                @L["Habits.Field.Screen"]
+                <input asp-for="ScreenMinutesBeforeBed" type="number" />
+                <span asp-validation-for="ScreenMinutesBeforeBed" class="st-error-text"></span>
             </label>
-            <label>Exercice (min)
-                <input name="field5" type="number" value="30" required min="0" />
+
+            <label>
+                @L["Habits.Field.Exercise"]
+                <input asp-for="ExerciseMinutes" type="number" />
+                <span asp-validation-for="ExerciseMinutes" class="st-error-text"></span>
             </label>
-            <label>Siestes (min)
-                <input name="field6" type="number" value="0" required min="0" />
+
+            <label>
+                @L["Habits.Field.Naps"]
+                <input asp-for="NapMinutes" type="number" />
+                <span asp-validation-for="NapMinutes" class="st-error-text"></span>
             </label>
-            <label class="wide range-label">N<output>i/10</output>
-                <input name="field7" type="range" min="1" max="10" value="i" />
+
+            <label class="wide range-label">
+                @L["Habits.Field.Stress"]<output>@Model.StressLevel/10</output>
+                <input asp-for="StressLevel" type="range" min="1" max="10" />
+                <span asp-validation-for="StressLevel" class="st-error-text"></span>
             </label>
-            <label class="wide range-label">5<output>/10</output>
-                <input name="field8" type="range" min="1" max="10" value="" />
-            </label>
-            <label class="wide">Notes
-                <textarea name="notes" placeholder="Journée chargée…"></textarea>
+
+            <label class="wide">
+                @L["Habits.Field.Notes"]
+                <textarea asp-for="Notes" placeholder="@L["Habits.NotesPlaceholder"]"></textarea>
+                <span asp-validation-for="Notes" class="st-error-text"></span>
             </label>
         </div>
-        <p class="form-notice" role="status"></p>
+
         <div class="form-actions">
-            <button class="button" type="submit">Enregistrer</button>
-            <a class="button neutral" href="/jours">Annuler</a>
-            <button class="button pink discard" type="button">Effacer</button>
+            <button class="button" type="submit">@L["Common.Save"]</button>
+            <a class="button neutral" href="/jours">@L["Common.Cancel"]</a>
         </div>
-        <small class="muted">Maquette interactive : les données ne sont pas enregistrées sur un serveur.
-        </small>
     </form>
+
     <aside class="stack">
-        <section class="card pink">
-            <p>Score dʼhabitudes</p>
-            <strong class="huge">68</strong> /100<p>Caféine · Alcool · Écran
-                <br />Exercice · Stress · Siestes
-            </p>
-            <small>Exemple de score · données de démonstration</small>
-        </section>
         <section class="card rules">
-            <h2>Règles de validation</h2>
-            <p>· Une entrée par jour</p>
-            <p>· Évaluation : de 1 à 10</p>
-            <p>· Les champs numériques doivent être positifs</p>
+            <h2>@L["Habits.Rules.Title"]</h2>
+            <p>· @L["Habits.Rules.OnePerDay"]</p>
+            <p>· @L["Habits.Rules.Rating"]</p>
+            <p>· @L["Habits.Rules.Positive"]</p>
         </section>
+        <section class="card pink">
+            <p>@L["Habits.Col.Score"]</p>
+            <strong class="huge">—</strong> /100
+            <small>@L["Habits.ScorePending"]</small>
+        </section>
+        <p class="muted">@L["Habits.Rules.NoDiagnosis"]</p>
     </aside>
 </div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationPopup" />
+}

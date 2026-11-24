@@ -1,0 +1,54 @@
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS
+@inject IStringLocalizer<SharedResource> L
+
+<dialog id="stPopup" class="st-popup" aria-labelledby="stPopupTitle">
+    <h2 class="st-popup-title" id="stPopupTitle">@L["Popup.Title"]</h2>
+    <ul class="st-popup-list" id="stPopupList"></ul>
+    <form method="dialog" class="st-popup-actions">
+        <button class="button" autofocus>@L["Popup.Close"]</button>
+    </form>
+</dialog>
+
+<script>
+    (function () {
+        var dialog = document.getElementById("stPopup");
+        var list = document.getElementById("stPopupList");
+        if (!dialog || !list || typeof dialog.showModal !== "function") return;
+
+        function collect() {
+            var nodes = document.querySelectorAll(".field-validation-error, .validation-summary-errors li, .st-error-text");
+            var seen = [];
+            for (var i = 0; i < nodes.length; i++) {
+                var text = (nodes[i].textContent || "").trim();
+                if (text && seen.indexOf(text) === -1) seen.push(text);
+            }
+            return seen;
+        }
+
+        function show() {
+            var messages = collect();
+            if (messages.length === 0) return;
+            list.innerHTML = "";
+            for (var i = 0; i < messages.length; i++) {
+                var li = document.createElement("li");
+                li.textContent = messages[i];
+                list.appendChild(li);
+            }
+            if (!dialog.open) dialog.showModal();
+        }
+
+        show();
+
+        if (window.jQuery && window.jQuery.validator) {
+            window.jQuery("form").on("invalid-form.validate", function () {
+                window.setTimeout(show, 0);
+            });
+        }
+
+        dialog.addEventListener("close", function () {
+            var first = document.querySelector(".input-validation-error");
+            if (first) first.focus();
+        });
+    })();
+</script>

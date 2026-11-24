@@ -1,0 +1,33 @@
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Services
+@inject IStringLocalizer<SharedResource> L
+@*
+    US-54 — sélecteur de langue et de région.
+    Le sélecteur visible dans l'en-tête est la story US-55 (Rose) 
+*@
+@{
+    var current = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name
+                  ?? LocalizationSetup.DefaultCulture;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var groups = LocalizationSetup.LanguageOptions.GroupBy(o => o.Language);
+}
+<form class="st-language" method="get" action="/langue" aria-label="@L["Common.Language"]">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <label for="culture-select" class="sr-only">@L["Common.Language"]</label>
+    <select id="culture-select" name="culture" class="pill"
+            onchange="window.location = '/langue/' + this.value + '?returnUrl=' + encodeURIComponent('@returnUrl');">
+        @foreach (var group in groups)
+        {
+            <optgroup label="@group.First().NativeName">
+                @foreach (var option in group)
+                {
+                    <option value="@option.Culture" selected="@(string.Equals(option.Culture, current, StringComparison.OrdinalIgnoreCase))">
+                        @option.NativeName
+                    </option>
+                }
+            </optgroup>
+        }
+    </select>
+    <noscript><button type="submit" class="button neutral">@L["Common.Apply"]</button></noscript>
+</form>
