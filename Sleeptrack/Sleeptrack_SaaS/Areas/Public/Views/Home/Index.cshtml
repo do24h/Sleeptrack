@@ -1,37 +1,39 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Accueil";
+    ViewData["Title"] = L["Home.Title"];
 }
 <section class="home-hero">
     <div>
-        <span class="intro-pill">🟢 Suivi du sommeil, sans capteur</span>
-        <h1>Dormez mieux,
-            <br />comprenez pourquoi.
+        <span class="intro-pill">🟢 @L["Home.Intro"]</span>
+        <h1>@L["Home.HeadlineLine1"]
+            <br />@L["Home.HeadlineLine2"]
         </h1>
-        <p>Un score de sommeil de 0 à 100, calculé à partir
-            <br />de vos nuits et de vos habitudes.
+        <p>@L["Home.DescriptionLine1"]
+            <br />@L["Home.DescriptionLine2"]
         </p>
         <div class="hero-actions">
-            <a class="button" href="/register">Commencer gratuitement</a>
-            <a class="button neutral" href="/login">Se connecter</a>
+            <a class="button" href="/register">@L["Common.StartFree"]</a>
+            <a class="button neutral" href="/login">@L["Common.SignIn"]</a>
         </div>
-        <small>10 crédits offerts · FR · EN · ES · Sans capteur</small>
+        <small>@L["Home.CreditOffer", 10] · FR · EN · ES · @L["Home.NoSensor"]</small>
     </div>
     <div class="hero-preview">
         <section class="card blue">
-            <p>Votre score de sommeil</p>
+            <p>@L["Home.YourSleepScore"]</p>
             <div class="score-ring">
                 <strong>82</strong>
                 <small>/100</small>
             </div>
-            <p class="center">Durée · Qualité · Régularité</p>
+            <p class="center">@L["Home.ScoreDimensions"]</p>
         </section>
-        <div class="card float-duration">Durée<strong>7 h 12</strong>
+        <div class="card float-duration">@L["Dashboard.Duration"]<strong>7 h 12</strong>
         </div>
-        <div class="card purple float-regularity">Régularité<strong>± 24 min</strong>
+        <div class="card purple float-regularity">@L["Dashboard.Regularity"]<strong>± 24 min</strong>
         </div>
         <div class="card float-update">
-            <b>🟢 Score mis à jour en direct</b>
-            <p>Nouveau score : 82 (+6 depuis hier)</p>
+            <b>🟢 @L["Home.LiveScore"]</b>
+            <p>@L["Home.NewScore"]: 82 (+6)</p>
         </div>
     </div>
 </section>
@@ -41,40 +43,40 @@
             style="position:absolute;left:70px;right:30px;top:26px;height:4px;background-image:radial-gradient(circle,#bdcbc3 1.8px,transparent 2px);background-size:13px 4px;background-repeat:repeat-x">
         </span>
         <b>1</b>
-        <h2>Saisissez</h2>
-        <p>Votre nuit et vos habitudes</p>
+        <h2>@L["Home.Step1Title"]</h2>
+        <p>@L["Home.Step1Text"]</p>
     </div>
     <div style="position:relative">
         <span class="step-connector" aria-hidden="true"
             style="position:absolute;left:70px;right:30px;top:26px;height:4px;background-image:radial-gradient(circle,#bdcbc3 1.8px,transparent 2px);background-size:13px 4px;background-repeat:repeat-x">
         </span>
         <b>2</b>
-        <h2>Obtenez un score</h2>
-        <p>Un résultat clair, de 0 à 100</p>
+        <h2>@L["Home.Step2Title"]</h2>
+        <p>@L["Home.Step2Text"]</p>
     </div>
     <div>
         <b>3</b>
-        <h2>Progressez</h2>
-        <p>Tendances, rapports et conseils</p>
+        <h2>@L["Home.Step3Title"]</h2>
+        <p>@L["Home.Step3Text"]</p>
     </div>
 </section>
 <section class="home-trends">
     <div>
-        <h2>Suivez vos tendances</h2>
-        <p>Graphiques sur 7, 30 et 90 jours,
-            <br />mis à jour en direct, sans recharger la page.
+        <h2>@L["Home.TrendsTitle"]</h2>
+        <p>@L["Home.TrendsDescriptionLine1"]
+            <br />@L["Home.TrendsDescriptionLine2"]
         </p>
-        <a href="#fonctionnement">Voir comment ça marche →</a>
+        <a href="#fonctionnement">@L["Home.HowItWorksLink"] →</a>
     </div>
     <section class="card">
-        <h2>Tendances</h2>
-        <div class="period-preview" aria-label="Périodes illustrées">
+        <h2>@L["Dashboard.Trends"]</h2>
+        <div class="period-preview" aria-label="@L["Home.PeriodsIllustrated"]">
             <span>7 j</span>
             <span>30 j</span>
             <span>90 j</span>
         </div>
-        <span class="chart-caption">Mer 23 sept · 77</span>
-        <svg class="trend" viewBox="0 0 700 250" role="img" aria-label="Évolution du score de sommeil">
+        <span class="chart-caption">@L["Home.ChartCaption"] · 77</span>
+        <svg class="trend" viewBox="0 0 700 250" role="img" aria-label="@L["Dashboard.TrendImageAlt"]">
             <path class="grid" d="M10 30H690 M10 85H690 M10 140H690 M10 195H690 M10 245H690" />
             <path class="area" d="M20 210L125 170L230 180L335 120L440 140L545 90L650 80V245H20Z" />
             <path class="line" d="M20 210L125 170L230 180L335 120L440 140L545 90L650 80" />
@@ -91,6 +93,6 @@
     </section>
 </section>
 <section class="home-cta">
-    <h2>Prêt à mieux dormir ?</h2>
-    <a class="button" href="/register">Créer mon compte</a>
+    <h2>@L["Home.ReadyTitle"]</h2>
+    <a class="button" href="/register">@L["Home.CreateAccount"]</a>
 </section>

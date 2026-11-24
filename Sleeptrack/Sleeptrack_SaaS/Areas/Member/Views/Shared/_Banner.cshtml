@@ -1,10 +1,12 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 <header class="banner">
-    <div class="clock" aria-label="Heure locale">
+    <div class="clock" aria-label="@L["Common.LocalTime"]">
         <span data-hour>23</span>
         <span data-minute>41</span>
     </div>
-    <span class="pill">FR</span>
-    <a class="pill gold" href="/credits">10 crédits</a>
+    <partial name="_LanguageSelector" />
+    <a class="pill gold" href="/credits">@L["Common.CreditsCount", 10]</a>
     <a class="pill person" href="/settings/profile">Rose</a>
-    <a class="gear" href="/settings/preferences" aria-label="Paramètres">⚙</a>
+    <a class="gear" href="/settings/preferences" aria-label="@L["Navigation.Preferences"]">⚙</a>
 </header>

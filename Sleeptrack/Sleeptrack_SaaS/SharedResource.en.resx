@@ -216,4 +216,77 @@
 	<data name="Popup.Close" xml:space="preserve">
     <value>I checked it and I understand</value>
   </data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0} credits</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>demo data</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>Local time</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>For information only; not a medical diagnosis.</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>Wireframe v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>Articles</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>Member area</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>Settings</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>Reports and credits</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>Sleep entries</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>Sleep tracking</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>Bedtime 11:20 PM · Wake 6:32 AM</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>Goal</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>Caffeine · Screen · Stress</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>Habits score</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>informational</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>Last 14 days</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>Recent nights</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>Log my night</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>Mon Sep 28</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>Sun Sep 27</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>Sat Sep 26</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7 d</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30 d</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90 d</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>Regularity</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>Bedtime 15/15 · Wake 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>Duration 34 · Quality 26 · Regularity 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>Sleep score</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>Your regularity is improving. Reducing screen time before bed may help.</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>Sleep score, duration, and regularity</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>Sleep score trend</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>Trends</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>Good night, Rose. Your latest score is ready.</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>See a summary of your last night.</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>Sign up</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>Get started for free</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>Terms</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>Wed Sep 23</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>Create my account</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>{0} free credits</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>A sleep score from 0 to 100, based on</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>your nights and habits.</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>Sleep better,</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>understand why.</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>How it works</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>See how it works</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>Sleep tracking, no sensors</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>Score updated live</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>New score</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>No sensors</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>Illustrated periods</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>Ready to sleep better?</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>Your night and habits</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>Log</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>A clear result, from 0 to 100</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>Get a score</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>Trends, reports, and tips</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>Make progress</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>Home</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>Charts for 7, 30, and 90 days,</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>updated live without reloading the page.</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>Track your trends</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>Duration · Quality · Regularity</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>Your sleep score</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>Main navigation</value></data>
 </root>

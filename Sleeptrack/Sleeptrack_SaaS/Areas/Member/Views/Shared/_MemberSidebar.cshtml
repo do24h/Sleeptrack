@@ -1,17 +1,19 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
     var path = Context.Request.Path.Value ?? "";
     var items = new [] {
-        ("/tableau-de-bord", "Tableau de bord"), ("/nuits", "Saisie"), ("/reports", "Rapports et crédits"), ("/articles", "Articles"), ("/equipment", "Équipement"), ("/settings/profile", "Profil"), ("/settings/preferences", "Paramètres")
+        ("/tableau-de-bord", "Navigation.Dashboard"), ("/nuits", "Navigation.SleepEntries"), ("/reports", "Navigation.Reports"), ("/articles", "Navigation.Articles"), ("/equipment", "Navigation.Equipment"), ("/settings/profile", "Navigation.Profile"), ("/settings/preferences", "Navigation.Preferences")
     };
 }
 <aside class="sidebar">
     <a class="logo" href="/tableau-de-bord">Sleeptrack</a>
-    <small>Suivi du sommeil</small>
-    <nav class="sidebar__nav" aria-label="Espace membre">
+    <small>@L["Navigation.SleepTracking"]</small>
+    <nav class="sidebar__nav" aria-label="@L["Navigation.MemberArea"]">
         @foreach (var item in items)
         {
-            <a class="@((path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"))) ? "active" : "")" href="@item.Item1">@item.Item2</a>
+            <a class="@((path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"))) ? "active" : "")" href="@item.Item1">@L[item.Item2]</a>
         }
     </nav>
-    <small class="sidebar-foot">Wireframe v1 – Sleeptrack</small>
+    <small class="sidebar-foot">@L["Common.WireframeVersion"]</small>
 </aside>
