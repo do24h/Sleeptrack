@@ -55,7 +55,13 @@ public static class LocalizationSetup
         var options = new RequestLocalizationOptions
         {
             DefaultRequestCulture = new RequestCulture(DefaultCulture, DefaultUiCulture),
-            ApplyCurrentCultureToResponseHeaders = true
+            ApplyCurrentCultureToResponseHeaders = true,
+            // Le choix enregistré de l'utilisateur passe avant la préférence du navigateur.
+            RequestCultureProviders =
+            [
+                new CookieRequestCultureProvider(),
+                new AcceptLanguageHeaderRequestCultureProvider()
+            ]
         };
         options.AddSupportedCultures(cultures)  
                .AddSupportedUICultures(cultures);   

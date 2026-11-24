@@ -3,31 +3,26 @@
 @using Sleeptrack_SaaS.Services
 @inject IStringLocalizer<SharedResource> L
 @*
-    US-54 — sélecteur de langue et de région.
-    Le sélecteur visible dans l'en-tête est la story US-55 (Rose) 
+    US-55 — sélecteur de langue visible dans les en-têtes.
 *@
 @{
     var current = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name
                   ?? LocalizationSetup.DefaultCulture;
+    var currentLanguage = current.Split('-')[0];
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
-    var groups = LocalizationSetup.LanguageOptions.GroupBy(o => o.Language);
+    var languages = LocalizationSetup.LanguageOptions
+        .Where(o => o.Culture is "fr-CA" or "en-CA" or "es-ES");
 }
 <form class="st-language" method="get" action="/langue" aria-label="@L["Common.Language"]">
     <input type="hidden" name="returnUrl" value="@returnUrl" />
-    <label for="culture-select" class="sr-only">@L["Common.Language"]</label>
-    <select id="culture-select" name="culture" class="pill"
-            onchange="window.location = '/langue/' + this.value + '?returnUrl=' + encodeURIComponent('@returnUrl');">
-        @foreach (var group in groups)
+    <select id="culture-select" name="culture" class="pill public-header__language"
+            aria-label="@L["Common.Language"]" onchange="this.form.submit()">
+        @foreach (var option in languages)
         {
-            <optgroup label="@group.First().NativeName">
-                @foreach (var option in group)
-                {
-                    <option value="@option.Culture" selected="@(string.Equals(option.Culture, current, StringComparison.OrdinalIgnoreCase))">
-                        @option.NativeName
-                    </option>
-                }
-            </optgroup>
+            <option value="@option.Culture" selected="@(string.Equals(option.Language, currentLanguage, StringComparison.OrdinalIgnoreCase))">
+                @option.Language.ToUpperInvariant()
+            </option>
         }
     </select>
-    <noscript><button type="submit" class="button neutral">@L["Common.Apply"]</button></noscript>
+    <noscript><button type="submit" class="pill">@L["Common.Apply"]</button></noscript>
 </form>

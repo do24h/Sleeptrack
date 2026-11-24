@@ -216,4 +216,77 @@
 	<data name="Popup.Close" xml:space="preserve">
     <value>Entendido</value>
   </data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0} créditos</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>datos de demostración</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>Hora local</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>Solo con fines informativos; no es un diagnóstico médico.</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>Maqueta v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>Artículos</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>Panel</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>Equipamiento</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>Área de miembros</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>Configuración</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>Perfil</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>Informes y créditos</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>Registros de sueño</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>Seguimiento del sueño</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>Hora de dormir 23:20 · Despertar 06:32</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>Duración</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>Objetivo</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>Cafeína · Pantalla · Estrés</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>Puntuación de hábitos</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>informativo</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>Últimos 14 días</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>Noches recientes</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>Registrar mi noche</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>Lun 28 sep</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>Dom 27 sep</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>Sáb 26 sep</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7 d</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30 d</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90 d</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>Regularidad</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>Hora de dormir 15/15 · Despertar 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>Duración 34 · Calidad 26 · Regularidad 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>Puntuación del sueño</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>Tu regularidad está mejorando. Reducir el tiempo de pantalla antes de dormir podría ayudar.</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>Puntuación, duración y regularidad del sueño</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>Tendencia de la puntuación del sueño</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>Tendencias</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>Buenas noches, Rose. Tu última puntuación está lista.</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>Consulta el resumen de tu última noche.</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>Privacidad</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>Registrarse</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>Comenzar gratis</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>Términos</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>Mié 23 sep</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>Crear mi cuenta</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>{0} créditos gratis</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>Una puntuación del sueño de 0 a 100, basada</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>en tus noches y tus hábitos.</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>Duerme mejor,</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>entiende por qué.</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>Cómo funciona</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>Descubre cómo funciona</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>Seguimiento del sueño, sin sensores</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>Puntuación actualizada en directo</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>Nueva puntuación</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>Sin sensores</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>Periodos ilustrados</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>¿Listo para dormir mejor?</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>Tu noche y tus hábitos</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>Registra</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>Un resultado claro, de 0 a 100</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>Obtén una puntuación</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>Tendencias, informes y consejos</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>Progresa</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>Gráficos de 7, 30 y 90 días,</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>actualizados en directo sin recargar la página.</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>Sigue tus tendencias</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>Duración · Calidad · Regularidad</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>Tu puntuación del sueño</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>Navegación principal</value></data>
 </root>

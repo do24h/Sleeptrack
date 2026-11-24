@@ -1,11 +1,13 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 <footer class="public-footer">
     <p>
         Sleeptrack
         <span aria-hidden="true"> · </span>
-        Confidentialité
+        @L["Common.Privacy"]
         <span aria-hidden="true"> · </span>
-        Conditions
+        @L["Common.Terms"]
         <span aria-hidden="true"> · </span>
-        Information seulement, pas de diagnostic médical
+        @L["Common.NoMedicalAdvice"]
     </p>
 </footer>
