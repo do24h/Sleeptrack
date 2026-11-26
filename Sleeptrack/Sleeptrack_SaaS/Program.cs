@@ -1,5 +1,10 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
+using Sleeptrack_SaaS;
 using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +15,18 @@ builder.Services.AddSleeptrackLocalization();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
+builder.Services.ConfigureApplicationCookie(options => options.LoginPath = "/login");
+builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResource>>((options, localizer) =>
+{
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetAttemptedValueIsInvalidAccessor((_, _) => localizer["Nights.InvalidValue"]);
+    messages.SetUnknownValueIsInvalidAccessor(_ => localizer["Nights.InvalidValue"]);
+    messages.SetValueMustBeANumberAccessor(_ => localizer["Nights.InvalidValue"]);
+});
 
 builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddScoped<IUserClock, UserClock>();
@@ -29,6 +46,7 @@ app.UseSleeptrackLocalization();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -38,5 +56,10 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await IdentitySeed.RunAsync(scope.ServiceProvider);
+}
 
 app.Run();

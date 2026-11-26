@@ -15,10 +15,15 @@ document.querySelector('[data-entry-form]')?.addEventListener('submit', event =>
     event.currentTarget.querySelector('[role="status"]').textContent =
         'Formulaire validé. Ceci est une démonstration : aucune donnée nʼa été enregistrée.';
 });
-document.querySelector('.discard')?.addEventListener('click', () => {
+document.querySelector('[data-entry-form] .discard')?.addEventListener('click', () => {
     document.querySelector('[data-entry-form]').reset();
-    document.querySelectorAll('input[type="range"]').forEach(input => input.dispatchEvent(new Event(
-        'input')));
+    document.querySelectorAll('[data-entry-form] input[type="range"]').forEach(input =>
+        input.dispatchEvent(new Event('input')));
+});
+document.querySelector('[data-night-form]')?.addEventListener('reset', event => {
+    const form = event.currentTarget;
+    requestAnimationFrame(() => form.querySelectorAll('input[type="range"]').forEach(input =>
+        input.dispatchEvent(new Event('input'))));
 });
 
 function updateClock() {
@@ -30,3 +35,12 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 30000);
+
+document.querySelectorAll('[data-night-details]').forEach(link => {
+    const row = link.closest('tr');
+    row.classList.add('night-detail-row');
+    row.addEventListener('click', event => {
+        if (event.defaultPrevented || event.target.closest('a, button') || window.getSelection()?.toString()) return;
+        window.location.assign(link.href);
+    });
+});

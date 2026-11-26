@@ -290,4 +290,68 @@
   <data name="Home.ScoreDimensions" xml:space="preserve"><value>Durée · Qualité · Régularité</value></data>
   <data name="Home.YourSleepScore" xml:space="preserve"><value>Votre score de sommeil</value></data>
   <data name="Navigation.Main" xml:space="preserve"><value>Navigation principale</value></data>
+  <data name="Nights.Title" xml:space="preserve"><value>Nuits</value></data>
+  <data name="Nights.Habits" xml:space="preserve"><value>Jour (habitudes)</value></data>
+  <data name="Nights.Create" xml:space="preserve"><value>Nouvelle nuit</value></data>
+  <data name="Nights.Edit" xml:space="preserve"><value>Modifier la nuit</value></data>
+  <data name="Nights.Delete" xml:space="preserve"><value>Supprimer la nuit</value></data>
+  <data name="Nights.Details" xml:space="preserve"><value>Détail de la nuit</value></data>
+  <data name="Nights.Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Nights.Back" xml:space="preserve"><value>Retour aux nuits</value></data>
+  <data name="Nights.Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Nights.Date" xml:space="preserve"><value>Date de la nuit</value></data>
+  <data name="Nights.Bedtime" xml:space="preserve"><value>Heure du coucher</value></data>
+  <data name="Nights.WakeTime" xml:space="preserve"><value>Heure du lever</value></data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>Temps d’endormissement (minutes)</value></data>
+  <data name="Nights.Awakenings" xml:space="preserve"><value>Réveils</value></data>
+  <data name="Nights.QualityRating" xml:space="preserve"><value>Qualité du sommeil</value></data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>Sensation de repos</value></data>
+  <data name="Nights.Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Nights.FilterDate" xml:space="preserve"><value>Filtrer par date</value></data>
+  <data name="Nights.Filter" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="Nights.Reset" xml:space="preserve"><value>Effacer le filtre</value></data>
+  <data name="Nights.Empty" xml:space="preserve"><value>Aucune nuit pour cette sélection.</value></data>
+  <data name="Nights.Duration" xml:space="preserve"><value>Temps de sommeil</value></data>
+  <data name="Nights.Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Nights.Score" xml:space="preserve"><value>Score</value></data>
+  <data name="Nights.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>Voulez-vous supprimer la nuit du {0} ?</value></data>
+  <data name="Nights.InsufficientData" xml:space="preserve"><value>Données insuffisantes pour évaluer la régularité.</value></data>
+  <data name="Nights.TimeRequired" xml:space="preserve"><value>L’heure est obligatoire.</value></data>
+  <data name="Nights.RatingRequired" xml:space="preserve"><value>L’évaluation est obligatoire.</value></data>
+  <data name="Nights.InvalidTime" xml:space="preserve"><value>Entrez une heure valide à la minute près dans votre fuseau horaire.</value></data>
+  <data name="Nights.InvalidDuration" xml:space="preserve"><value>Le temps au lit doit être compris entre 1 et 16 heures.</value></data>
+  <data name="Nights.DuplicateDate" xml:space="preserve"><value>Une nuit existe déjà pour cette date.</value></data>
+  <data name="Nights.InvalidValue" xml:space="preserve"><value>Entrez une valeur valide.</value></data>
+  <data name="Nights.RestoreFields" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>Le détail de la nuit affiche ton score après l’enregistrement.</value></data>
+  <data name="Nights.Rules" xml:space="preserve"><value>Règles de validation</value></data>
+  <data name="Nights.OnePerDate" xml:space="preserve"><value>Une entrée par nuit.</value></data>
+  <data name="Nights.Tip" xml:space="preserve"><value>Astuce</value></data>
+  <data name="Nights.TipText" xml:space="preserve"><value>Note tes horaires chaque matin pour suivre ta régularité.</value></data>
+  <data name="Nights.HistoryTitle" xml:space="preserve"><value>Saisie · Nuits</value></data>
+  <data name="Nights.SleepTab" xml:space="preserve"><value>Nuit (sommeil)</value></data>
+  <data name="Nights.Search" xml:space="preserve"><value>Rechercher une date ou une note…</value></data>
+  <data name="Nights.Period" xml:space="preserve"><value>{0} j</value></data>
+  <data name="Nights.Pagination" xml:space="preserve"><value>Pages de nuits</value></data>
+  <data name="Nights.ShortBed" xml:space="preserve"><value>Coucher</value></data>
+  <data name="Nights.ShortWake" xml:space="preserve"><value>Lever</value></data>
+  <data name="Nights.ShortDuration" xml:space="preserve"><value>Durée</value></data>
+  <data name="Nights.ShortQuality" xml:space="preserve"><value>Qualité</value></data>
+  <data name="Nights.ShortRest" xml:space="preserve"><value>Repos</value></data>
+  <data name="Nights.ShortEdit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Nights.ShortDelete" xml:space="preserve"><value>Suppr.</value></data>
+  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0} h {1:00}</value></data>
+  <data name="Nights.HistoryHint" xml:space="preserve"><value>Une entrée par nuit · cliquez sur Modifier pour ouvrir la page d’édition.</value></data>
+  <data name="Nights.Indicators" xml:space="preserve"><value>Indicateurs de la nuit</value></data>
+  <data name="Nights.NoNotes" xml:space="preserve"><value>Aucune note pour cette nuit.</value></data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>Veuillez saisir l’heure du coucher.</value></data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>Veuillez saisir l’heure du lever.</value></data>
+  <data name="Nights.Saved" xml:space="preserve"><value>La nuit a été enregistrée.</value></data>
+  <data name="Nights.CountSingle" xml:space="preserve"><value>{0} nuit affichée.</value></data>
+  <data name="Nights.Count" xml:space="preserve"><value>{0} nuits affichées.</value></data>
+  <data name="Nights.SavedScore" xml:space="preserve"><value>Score enregistré</value></data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>Le score est recalculé quand tu enregistres les modifications.</value></data>
+  <data name="Nights.ServerValidation" xml:space="preserve"><value>Les valeurs sont vérifiées côté serveur.</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>Une date (2026-11-21)</value></data>
 </root>

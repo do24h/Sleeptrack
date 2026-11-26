@@ -1,170 +1,84 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@using Sleeptrack_SaaS.Services
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepListViewModel
 @{
-    ViewData["Title"] = "Saisie · Nuits";
+    ViewData["Title"] = L["Nights.HistoryTitle"];
+    var periods = HabitService.AllowedDays;
+    var search = Model.Search ?? Model.Date?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    string IndexUrl(int days, int page = 1) => Url.Action("Index", "Nuits", new { search, days, page })!;
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages, page => IndexUrl(Model.Days, page));
 }
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+@if (TempData["NightSaved"] is string saved)
+{
+    <p class="st-flash st-flash--ok" role="status">@saved</p>
+}
+
 <div class="list-toolbar">
     <div class="tabs">
-        <a class="selected" href="/nuits">Nuit (sommeil)</a>
-        <a class="" href="/jours">Jour (habitudes)</a>
-        <input type="search" data-table-search aria-label="Rechercher une saisie"
-            placeholder="Rechercher une date ou une note…" />
+        <a asp-action="Index" aria-current="page" class="selected">@L["Entry.TabNights"]</a>
+        <a asp-controller="Jours" asp-action="Index">@L["Entry.TabDays"]</a>
+        <form class="st-inline-search" asp-action="Index" method="get" role="search">
+            <input type="hidden" name="days" value="@Model.Days" />
+            <label for="search" class="sr-only">@L["Nights.Search"]</label>
+            <input id="search" type="search" name="search" value="@search" placeholder="@L["Nights.SearchHint"]" />
+            <button type="submit" class="button neutral">@L["Common.Search"]</button>
+        </form>
     </div>
-    <a class="button " href="/nuits/nouvelle">+ Nouvelle nuit</a>
+    <a class="button" asp-action="Create">+ @L["Nights.Create"]</a>
 </div>
+
+<nav class="st-periods" aria-label="@L["Habits.PeriodLabel"]">
+    <span class="muted">@L["Habits.PeriodLabel"] :</span>
+    @foreach (var days in periods)
+    {
+        <a class="@(Model.Days == days ? "pill selected" : "pill")"
+           aria-current="@(Model.Days == days ? "true" : null)" href="@IndexUrl(days)">
+            @(days == 0 ? L["Common.All"].Value : L["Common.Days", days].Value)
+        </a>
+    }
+</nav>
 <section class="card list-card">
-    <div class="table-scroll">
-        <table class="entries">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Coucher</th>
-                    <th>Lever</th>
-                    <th>Durée</th>
-                    <th>Qualité</th>
-                    <th>Repos</th>
-                    <th>Score</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <strong>Lun 28 sept</strong>
-                    </td>
-                    <td>23:20</td>
-                    <td>06:32</td>
-                    <td>7 h 12</td>
-                    <td>7/10</td>
-                    <td>6/10</td>
-                    <td>
-                        <span class="badge">82</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/1/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Dim 27 sept</strong>
-                    </td>
-                    <td>00:20</td>
-                    <td>07:30</td>
-                    <td>7 h 10</td>
-                    <td>7/10</td>
-                    <td>6/10</td>
-                    <td>
-                        <span class="badge">76</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/2/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Sam 26 sept</strong>
-                    </td>
-                    <td>00:40</td>
-                    <td>08:00</td>
-                    <td>7 h 20</td>
-                    <td>6/10</td>
-                    <td>7/10</td>
-                    <td>
-                        <span class="badge">71</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/3/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Ven 25 sept</strong>
-                    </td>
-                    <td>23:30</td>
-                    <td>06:30</td>
-                    <td>7 h 00</td>
-                    <td>6/10</td>
-                    <td>6/10</td>
-                    <td>
-                        <span class="badge">79</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/4/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Jeu 24 sept</strong>
-                    </td>
-                    <td>23:15</td>
-                    <td>06:30</td>
-                    <td>7 h 15</td>
-                    <td>8/10</td>
-                    <td>7/10</td>
-                    <td>
-                        <span class="badge">84</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/5/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Mer 23 sept</strong>
-                    </td>
-                    <td>23:25</td>
-                    <td>06:35</td>
-                    <td>7 h 10</td>
-                    <td>7/10</td>
-                    <td>6/10</td>
-                    <td>
-                        <span class="badge">77</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/6/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Mar 22 sept</strong>
-                    </td>
-                    <td>23:40</td>
-                    <td>06:30</td>
-                    <td>6 h 50</td>
-                    <td>6/10</td>
-                    <td>5/10</td>
-                    <td>
-                        <span class="badge">74</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/7/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <strong>Lun 21 sept</strong>
-                    </td>
-                    <td>23:10</td>
-                    <td>06:40</td>
-                    <td>7 h 30</td>
-                    <td>8/10</td>
-                    <td>7/10</td>
-                    <td>
-                        <span class="badge">80</span>
-                    </td>
-                    <td class="row-actions">
-                        <a href="/nuits/8/modifier">Modifier</a>
-                        <button type="button" class="delete-row">Suppr.</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <p class="list-foot">Une entrée par nuit · cliquez sur Modifier pour ouvrir le formulaire.</p>
-    <p class="muted">Données de démonstration.</p>
+    <span asp-validation-for="Date" role="alert" class="text-danger"></span>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="muted">@L["Nights.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="entries">
+                <thead>
+                    <tr>
+                        @foreach (var column in new[] { "Date", "ShortBed", "ShortWake", "ShortDuration", "ShortQuality", "ShortRest", "Score", "Actions" })
+                        {
+                            <th scope="col">@L["Nights." + column]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var night in Model.Items)
+                    {
+                        <tr>
+                            <td><strong><a data-night-details asp-action="Details" asp-route-id="@night.Entry.Id">@night.Entry.Date.ToString("ddd d MMM")</a></strong></td>
+                            <td>@night.Entry.Bedtime.ToString("t")</td>
+                            <td>@night.Entry.WakeTime.ToString("t")</td>
+                            <td>@L["Nights.DurationDisplay", night.MinutesAsleep / 60, night.MinutesAsleep % 60]</td>
+                            <td>@night.Entry.QualityRating/10</td>
+                            <td>@night.Entry.RefreshmentRating/10</td>
+                            <td><span class="badge">@(night.Score?.ToString("0") ?? "—")</span></td>
+                            <td class="row-actions">
+                                <a asp-action="Edit" asp-route-id="@night.Entry.Id">@L["Nights.ShortEdit"]</a>
+                                <a class="nights-delete" asp-action="Delete" asp-route-id="@night.Entry.Id" aria-label="@L["Nights.Delete"]">@L["Nights.ShortDelete"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <small class="muted">@L[Model.Items.Count == 1 ? "Nights.CountSingle" : "Nights.Count", Model.Items.Count]</small>
+    <partial name="_Pager" model="pager" />
 </section>

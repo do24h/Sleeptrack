@@ -3920,3 +3920,322 @@ body.app .content {
         margin-left: 0;
     }
 }
+
+.nights-toolbar .tabs {
+    min-width: 0;
+}
+
+.nights-toolbar .tabs > a {
+    flex: 1;
+    text-align: center;
+}
+
+.nights-toolbar input[type="date"] {
+    color: inherit;
+    min-width: 145px;
+}
+
+.nights-periods,
+.nights-footer,
+.nights-footer nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nights-periods button {
+    border: 0;
+    border-radius: 24px;
+    padding: 10px 14px;
+    background: #e1e7e4;
+    color: #182422;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nights-periods button[aria-pressed="true"] {
+    background: #3e5ce1;
+    color: white;
+}
+
+.nights-create {
+    min-width: min(224px, 100%);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.entries .nights-delete {
+    color: #b82970;
+}
+
+.entries td:first-child a {
+    color: inherit;
+}
+
+.nights-footer a[aria-current="page"] {
+    font-weight: bold;
+}
+
+@media (max-width: 1150px) {
+    .nights-toolbar,
+    .nights-toolbar .tabs {
+        flex-wrap: wrap;
+    }
+}
+
+.night-detail {
+    display: grid;
+    gap: 22px;
+    max-width: 1250px;
+    margin-inline: auto;
+}
+
+.night-detail-header,
+.night-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.night-detail-header h2 {
+    margin: 8px 0 0;
+    font-size: clamp(22px, 2.5vw, 35px);
+    line-height: 1.12;
+    text-transform: capitalize;
+}
+
+.night-detail-back {
+    display: inline-block;
+    color: #3850bd;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.night-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.night-detail-duration,
+.night-detail-indicators {
+    grid-column: span 2;
+}
+
+.night-detail-grid .card {
+    min-width: 0;
+    padding: clamp(18px, 2.4vw, 30px);
+    border-radius: 24px;
+}
+
+.night-detail-grid .card h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.night-detail-grid .night-detail-score {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+    gap: 14px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 18% 0%, #5976e9, transparent 65%),
+        linear-gradient(150deg, #3e5ce1, #243eae);
+    border-color: transparent;
+}
+
+.night-detail-dial {
+    display: grid;
+    place-items: center;
+    width: min(165px, 100%);
+    aspect-ratio: 1;
+    padding: 7px;
+    border-radius: 50%;
+    background: conic-gradient(#d6e4ff calc(var(--night-score) * 1%), #b7ccff55 0);
+}
+
+.night-detail-dial-inner {
+    display: grid;
+    place-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #2c48bd;
+}
+
+.night-detail-score .night-detail-dial h3 {
+    margin: 0 0 4px;
+    color: #edf3ff;
+    font-size: 13px;
+}
+
+.night-detail-value {
+    margin: 0;
+    font-size: clamp(38px, 5vw, 66px);
+    font-weight: 760;
+    line-height: 1;
+    letter-spacing: -.055em;
+    font-variant-numeric: tabular-nums;
+}
+
+.night-detail-dial .night-detail-value {
+    font-size: 44px;
+}
+
+.night-detail-scale {
+    font-size: .45em;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0;
+}
+
+.night-detail-score-note {
+    max-width: 25ch;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #edf3ff;
+}
+
+.night-detail-grid .night-detail-duration {
+    background: linear-gradient(145deg, #f0f5ff, #fff 75%);
+    color: #182746;
+}
+
+.night-detail-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.night-detail-timeline {
+    position: relative;
+    justify-content: space-between;
+    margin-top: 28px;
+}
+
+.night-detail-timeline::before {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    left: 6px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #3150cb, #5274e1, #7898f5);
+    content: "";
+}
+
+.night-detail-timeline > div {
+    position: relative;
+    padding-top: 23px;
+}
+
+.night-detail-timeline > div:last-child {
+    text-align: right;
+}
+
+.night-detail-timeline > div::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #3150cb;
+    box-shadow: 0 0 0 1px #3150cb;
+    content: "";
+}
+
+.night-detail-timeline > div:last-child::before {
+    left: auto;
+    right: 0;
+    background: #5879e5;
+    box-shadow: 0 0 0 1px #5879e5;
+}
+
+.night-detail-indicators .night-detail-metrics > div {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-alt, #edf1ee);
+}
+
+.night-detail-metrics dt {
+    font-size: 13px;
+}
+
+.night-detail-metrics dd {
+    margin: 5px 0 0;
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.night-detail-metrics dd small {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.night-detail-grid .night-detail-notes {
+    border-top: 3px solid #bdd0fb;
+}
+
+.night-detail-note-text {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+}
+
+@media (max-width: 810px) {
+    .night-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .night-detail-duration,
+    .night-detail-indicators {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 390px) {
+    .night-detail-indicators .night-detail-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.entries .night-detail-row td:not(.row-actions) {
+    cursor: pointer;
+}
+
+.entries .night-detail-row:hover td,
+.entries .night-detail-row:focus-within td {
+    background: var(--surface-alt, #e1e7e4);
+}
+
+.entry-form .field-validation-error {
+    display: block;
+    margin-top: 5px;
+    color: #a21d4d;
+    font-size: 13px;
+}
+
+.entry-form .form-grid input.input-validation-error,
+.entry-form .form-grid textarea.input-validation-error {
+    border-color: #a21d4d;
+}
+
+.night-edit-score-parts {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 16px;
+}
