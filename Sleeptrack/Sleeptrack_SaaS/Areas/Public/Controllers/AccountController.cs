@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
@@ -12,42 +13,56 @@ public class AccountController : Controller
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly AppDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public AccountController(UserManager<ApplicationUser> userManager,
                              SignInManager<ApplicationUser> signInManager,
-                             AppDbContext db)
+                             AppDbContext db,
+                             IStringLocalizer<SharedResource> localizer)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _db = db;
+        _localizer = localizer;
     }
 
     [HttpGet("login")]
-    public IActionResult Login() => View();
+    public IActionResult Login(string? returnUrl)
+    {
+        ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+        return View();
+    }
 
     [HttpPost("login")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
+        ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
         if (!ModelState.IsValid) return View(model);
 
         var result = await _signInManager.PasswordSignInAsync(
             model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
         if (result.Succeeded)
-            return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : "/dashboard");
+            return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : "/tableau-de-bord");
 
         if (result.RequiresTwoFactor)
             return RedirectToAction("Login", "TwoFactor", new { rememberMe = model.RememberMe });
 
-        ModelState.AddModelError(string.Empty, result.IsLockedOut
-            ? "Compte verrouillé temporairement. Réessayez plus tard."
-            : "Courriel ou mot de passe invalide.");
+        ModelState.AddModelError(string.Empty,
+            _localizer[result.IsLockedOut ? "Account.LoginLocked" : "Account.LoginInvalid"]);
         return View(model);
     }
 
+    [HttpGet("access-denied")]
+    public IActionResult AccessDenied()
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return View();
+    }
+
     [HttpGet("register")]
-    public IActionResult Register() => View();
+    public IActionResult Register() => View(new RegisterViewModel());
 
     [HttpPost("register")]
     [ValidateAntiForgeryToken]
@@ -76,7 +91,12 @@ public class AccountController : Controller
             return View(model);
         }
 
-        await _userManager.AddToRoleAsync(user, "User");
+        var roleResult = await _userManager.AddToRoleAsync(user, AppRoles.User);
+        if (!roleResult.Succeeded)
+        {
+            ModelState.AddModelError(string.Empty, _localizer["Account.RoleAssignmentFailed"]);
+            return View(model);
+        }
 
         _db.CreditTransactions.Add(new CreditTransaction
         {
@@ -89,7 +109,7 @@ public class AccountController : Controller
         await tx.CommitAsync();
 
         await _signInManager.SignInAsync(user, isPersistent: false);
-        return Redirect("/dashboard");   // plus tard : /confirm-email
+        return Redirect("/tableau-de-bord");
     }
 
     [HttpPost("logout")]

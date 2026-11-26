@@ -14,6 +14,10 @@
         {
             <a class="@((path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"))) ? "active" : "")" href="@item.Item1">@L[item.Item2]</a>
         }
+        @if (User.IsInRole(AppRoles.Administrator))
+        {
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["Navigation.AdminArea"]</a>
+        }
     </nav>
     <small class="sidebar-foot">@L["Common.WireframeVersion"]</small>
 </aside>

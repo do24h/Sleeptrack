@@ -8,10 +8,10 @@ public static class IdentitySeed
     public static async Task RunAsync(IServiceProvider services)
     {
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        foreach (var role in new[] { "Administrator", "User" })
+        foreach (var role in new[] { AppRoles.Administrator, AppRoles.User })
         {
             if (!await roleManager.RoleExistsAsync(role))
-                await roleManager.CreateAsync(new IdentityRole(role));
+                EnsureSucceeded(await roleManager.CreateAsync(new IdentityRole(role)), $"create role {role}");
         }
 
         // Le compte admin vient des secrets, jamais du dépôt.
@@ -23,6 +23,8 @@ public static class IdentitySeed
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         if (await userManager.FindByEmailAsync(email) is null)
         {
+            var db = services.GetRequiredService<AppDbContext>();
+            await using var transaction = await db.Database.BeginTransactionAsync();
             var admin = new ApplicationUser
             {
                 UserName = email,
@@ -31,8 +33,15 @@ public static class IdentitySeed
                 DateOfBirth = new DateTime(2000, 1, 1),
                 Timezone = "America/Toronto"
             };
-            var result = await userManager.CreateAsync(admin, password);
-            if (result.Succeeded) await userManager.AddToRoleAsync(admin, "Administrator");
+            EnsureSucceeded(await userManager.CreateAsync(admin, password), "create administrator");
+            EnsureSucceeded(await userManager.AddToRoleAsync(admin, AppRoles.Administrator), "assign administrator role");
+            await transaction.CommitAsync();
         }
+    }
+
+    private static void EnsureSucceeded(IdentityResult result, string operation)
+    {
+        if (!result.Succeeded)
+            throw new InvalidOperationException($"Could not {operation}: {string.Join(", ", result.Errors.Select(error => error.Code))}");
     }
 }

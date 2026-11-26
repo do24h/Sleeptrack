@@ -372,4 +372,31 @@
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>Le score est recalculé quand tu enregistres les modifications.</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>Les valeurs sont vérifiées côté serveur.</value></data>
   <data name="Nights.SearchHint" xml:space="preserve"><value>Une date (2026-11-21)</value></data>
+  <data name="Navigation.AdminArea" xml:space="preserve"><value>Espace admin</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>Retour à l’accueil</value></data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve"><value>Vue d’ensemble</value></data>
+  <data name="Admin.Navigation.Users" xml:space="preserve"><value>Utilisateurs</value></data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve"><value>Rapports</value></data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve"><value>Crédits</value></data>
+  <data name="Account.AccessDenied" xml:space="preserve"><value>Accès refusé</value></data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve"><value>Cette page est réservée aux administrateurs.</value></data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve"><value>Impossible de créer le compte. Réessayez plus tard.</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>Content de vous revoir.</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>Courriel</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>Se souvenir de moi</value></data>
+  <data name="Account.ForgotPassword" xml:space="preserve"><value>Mot de passe oublié ?</value></data>
+  <data name="Account.SignIn" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>Pas encore de compte ?</value></data>
+  <data name="Account.CreateAccount" xml:space="preserve"><value>Créer un compte</value></data>
+  <data name="Account.TwoFactorHint" xml:space="preserve"><value>Un code vous sera demandé si la 2FA est activée.</value></data>
+  <data name="Account.SleepBetter" xml:space="preserve"><value>Dormez mieux, jour après jour.</value></data>
+  <data name="Account.SleepScore" xml:space="preserve"><value>Votre score de sommeil</value></data>
+  <data name="Account.FreeCredits" xml:space="preserve"><value>10 crédits offerts à l’inscription</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>Compte verrouillé temporairement. Réessayez plus tard.</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>Courriel ou mot de passe invalide.</value></data>
+  <data name="Account.EmailRequired" xml:space="preserve"><value>Entrez votre courriel.</value></data>
+  <data name="Account.EmailInvalid" xml:space="preserve"><value>Entrez un courriel valide.</value></data>
+  <data name="Account.PasswordRequired" xml:space="preserve"><value>Entrez votre mot de passe.</value></data>
 </root>

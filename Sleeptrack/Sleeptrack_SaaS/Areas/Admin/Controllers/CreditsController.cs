@@ -1,11 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
-// TODO Phase 3 (Identity) : ajouter [Authorize(Roles = "Administrator")] sur ce contrôleur.
-
 
 [Area("Admin")]
+[Authorize(Roles = AppRoles.Administrator)]
 public class CreditsController : Controller
 {
     // Écran 24
