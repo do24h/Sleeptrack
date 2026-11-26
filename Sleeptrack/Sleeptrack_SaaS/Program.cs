@@ -30,7 +30,8 @@ builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResou
 
 builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddScoped<IUserClock, UserClock>();
-builder.Services.AddScoped<ICurrentUser, DemoCurrentUser>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, IdentityCurrentUser>();
 
 var app = builder.Build();
 

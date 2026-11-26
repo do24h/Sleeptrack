@@ -1,0 +1,21 @@
+@model HabitEntryFormViewModel
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = L["Entry.Title"].Value + " · " + L["Habits.DeleteTitle"].Value;
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+<div class="form-layout">
+    <form class="card" method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <a asp-action="Index">← @L["Habits.Back"]</a>
+        <h2>@L["Habits.DeleteTitle"]</h2>
+        <p>@L["Habits.DeletePrompt", Model.Date.ToString("D")]</p>
+
+        <div class="form-actions">
+            <button class="button pink" type="submit">@L["Habits.Delete"]</button>
+            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
+        </div>
+    </form>
+</div>

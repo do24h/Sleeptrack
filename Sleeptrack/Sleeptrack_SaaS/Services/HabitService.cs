@@ -58,7 +58,7 @@ public class HabitService(AppDbContext db) : IHabitService
                 ExerciseMinutes = h.ExerciseMinutes,
                 StressLevel = h.StressLevel,
                 NapMinutes = h.NapMinutes,
-                // Le score d'habitudes vient du moteur de scoring (US-29, Doha) 
+                // Le score d'habitudes vient du moteur de scoring (US-29, Doha)
                 HabitScore = db.SleepScores
                     .Where(s => s.UserId == h.UserId && s.Date == h.Date)
                     .Select(s => s.HabitScore)
@@ -112,7 +112,7 @@ public class HabitService(AppDbContext db) : IHabitService
 
     public async Task<HabitEntryFormViewModel?> FindAsync(string userId, int id, CancellationToken ct = default) =>
         await db.HabitEntries.AsNoTracking()
-            .Where(h => h.Id == id && h.UserId == userId)  
+            .Where(h => h.Id == id && h.UserId == userId)
             .Select(h => new HabitEntryFormViewModel
             {
                 Id = h.Id,
@@ -123,9 +123,79 @@ public class HabitService(AppDbContext db) : IHabitService
                 ExerciseMinutes = h.ExerciseMinutes,
                 StressLevel = h.StressLevel,
                 NapMinutes = h.NapMinutes,
-                Notes = h.Notes
+                Notes = h.Notes,
+                HabitScore = db.SleepScores
+                    .Where(s => s.UserId == h.UserId && s.Date == h.Date)
+                    .Select(s => s.HabitScore)
+                    .FirstOrDefault()
             })
             .FirstOrDefaultAsync(ct);
+
+    // US-24 - Modification
+    public async Task<HabitSaveStatus> UpdateAsync(string userId, int id,
+        HabitEntryFormViewModel form, CancellationToken ct = default)
+    {
+        var entry = await db.HabitEntries
+            .FirstOrDefaultAsync(h => h.Id == id && h.UserId == userId, ct);
+
+        if (entry is null)
+            return HabitSaveStatus.NotFound;
+
+        var date = form.Date.Date;
+
+        if (await db.HabitEntries.AnyAsync(h =>
+            h.UserId == userId && h.Date == date && h.Id != id, ct))
+            return HabitSaveStatus.DuplicateDate;
+
+        entry.Date = date;
+        entry.CaffeineLastTime = form.CaffeineLastTime;
+        entry.AlcoholDrinks = form.AlcoholDrinks;
+        entry.ScreenMinutesBeforeBed = form.ScreenMinutesBeforeBed;
+        entry.ExerciseMinutes = form.ExerciseMinutes;
+        entry.StressLevel = form.StressLevel;
+        entry.NapMinutes = form.NapMinutes;
+        entry.Notes = string.IsNullOrWhiteSpace(form.Notes)
+            ? null : form.Notes.Trim();
+
+        try
+        {
+            await db.SaveChangesAsync(ct);
+            return HabitSaveStatus.Updated;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return HabitSaveStatus.NotFound;
+        }
+        catch (DbUpdateException)
+        {
+            if (await db.HabitEntries.AnyAsync(h =>
+                h.UserId == userId && h.Date == date && h.Id != id, ct))
+                return HabitSaveStatus.DuplicateDate;
+            throw;
+        }
+    }
+
+    // US-24 - Suppression
+    public async Task<bool> DeleteAsync(string userId, int id,
+        CancellationToken ct = default)
+    {
+        var entry = await db.HabitEntries
+            .FirstOrDefaultAsync(h => h.Id == id && h.UserId == userId, ct);
+
+        if (entry is null)
+            return false;
+
+        db.HabitEntries.Remove(entry);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
+    }
 
     private Task<bool> ExistsAsync(string userId, DateTime date, CancellationToken ct) =>
         db.HabitEntries.AnyAsync(h => h.UserId == userId && h.Date == date, ct);
