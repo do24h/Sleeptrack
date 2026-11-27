@@ -1,7 +1,6 @@
 @model HabitEntryFormViewModel
 @using Microsoft.Extensions.Localization
 @using Sleeptrack_SaaS.Models.ViewModels
-@inject IStringLocalizer<SharedResource> L
 @{
     ViewData["Title"] = L["Entry.Title"].Value + " · " + L["Habits.AddTitle"].Value;
     var today = ViewData["Today"] as DateTime? ?? DateTime.Today;
