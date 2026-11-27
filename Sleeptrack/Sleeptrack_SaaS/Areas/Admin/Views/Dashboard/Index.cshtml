@@ -1,124 +1,141 @@
+@using System.Text.Json
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Sleeptrack_SaaS.SharedResource> L
+@model AdminStatsViewModel
 @{
-    ViewData["Title"] = "Admin · Tableau de bord";
+    ViewData["Title"] = L["Phase4.AdminTitle"];
 }
+<h1>@L["Phase4.AdminTitle"]</h1>
 <div class="admin-metrics">
-    <section class="card blue">Utilisateurs<strong>248</strong>
-        <small>+12 cette semaine</small>
+    <section class="card blue">@L["Phase4.Users"]<strong>@Model.Users.ToString("N0")</strong></section>
+    <section class="card purple">@L["Phase4.MonthNights"]<strong>@Model.Nights.ToString("N0")</strong></section>
+    <section class="card cyan">@L["Phase4.Reports"]<strong>@Model.Reports.ToString("N0")</strong>
+        <small>@L["Phase4.MonthCount", Model.MonthReports]</small>
     </section>
-    <section class="card purple">Nuits saisies (30 j)<strong>3 120</strong>
-        <small>≈ 104 par jour</small>
+    <section class="card pink">@L["Phase4.Credits"]<strong>@Model.CreditsUsed.ToString("N0")</strong>
+        <small>@L["Phase4.CreditBalance", Model.CreditBalance]</small>
     </section>
-    <section class="card cyan">Rapports générés<strong>91</strong>
-        <small>23 ce mois-ci</small>
-    </section>
-    <section class="card pink">Crédits dépensés<strong>120</strong>
-        <small>Solde total : 2 360</small>
-    </section>
-    <section class="card brown">Revenus (30 j)<strong>140 $ CA</strong>
-        <small>14 achats</small>
+    <section class="card brown">
+        @L["Phase4.Revenue"]
+        @if (Model.Revenue.Count == 0)
+        {
+            <strong>0</strong>
+        }
+        @foreach (var item in Model.Revenue)
+        {
+            <strong>@item.Amount.ToString("N2") @item.Currency</strong>
+        }
+        <small>@L["Phase4.Purchases", Model.Purchases]</small>
     </section>
 </div>
+
 <div class="admin-charts">
-    <section class="card">
+    <section class="card" aria-labelledby="admin-signups">
         <div class="section-head">
-            <div>
-                <h2>Inscriptions</h2>
-                <small>30 derniers jours</small>
+            <div><h2 id="admin-signups">@L["Phase4.SignupChart"]</h2>
+                <small>@L["Phase4.PeriodCount", Model.Days, Model.Registrations.Sum(point => point.Count)]</small>
             </div>
-            <span class="pill">30 j</span>
+            <form class="periods" asp-action="Index" method="get" aria-label="@L["Phase4.Period"]">
+                @foreach (var days in new[] { 7, 30, 90 })
+                {
+                    var selected = days == Model.Days;
+                    <button type="submit" name="days" value="@days" class="@(selected ? "selected" : null)"
+                            aria-pressed="@(selected ? "true" : "false")">@L["Dashboard.Period" + days]</button>
+                }
+            </form>
         </div>
-        <svg class="trend" viewBox="0 0 700 250" role="img" aria-label="Évolution du score de sommeil">
-            <path class="grid" d="M10 30H690 M10 85H690 M10 140H690 M10 195H690 M10 245H690" />
-            <path class="area" d="M20 210L125 170L230 180L335 120L440 140L545 90L650 80V245H20Z" />
-            <path class="line" d="M20 210L125 170L230 180L335 120L440 140L545 90L650 80" />
-            <g class="dots">
-                <circle cx="20" cy="210" r="6" />
-                <circle cx="125" cy="170" r="6" />
-                <circle cx="230" cy="180" r="6" />
-                <circle cx="335" cy="120" r="6" />
-                <circle cx="440" cy="140" r="6" />
-                <circle cx="545" cy="90" r="6" />
-                <circle cx="650" cy="80" r="6" />
-            </g>
-        </svg>
+        <div class="admin-registration-chart">
+            <canvas id="admin-registrations" role="img" aria-labelledby="admin-signups"
+                    data-labels="@JsonSerializer.Serialize(Model.Registrations.Select(point => point.Date.ToString("dd MMM")))"
+                    data-counts="@JsonSerializer.Serialize(Model.Registrations.Select(point => point.Count))"></canvas>
+        </div>
     </section>
     <section class="card">
-        <h2>Rapports par semaine</h2>
-        <small>6 dernières semaines</small>
+        <h2>@L["Phase4.WeeklyReports"]</h2>
+        <small>@L["Phase4.SixWeeks"]</small>
         <div class="bars">
-            @foreach (var value in new[] {8,12,15,18,21,17})
+            @{ var max = Math.Max(1, Model.WeeklyReports.Max(point => point.Count)); }
+            @foreach (var point in Model.WeeklyReports)
             {
-                <div>
-                    <b>@value</b>
-                    <span style="height:@(value * 8)px"></span>
-                    <small>S@(Array.IndexOf(new[] {8,12,15,18,21,17}, value)+1)</small>
+                <div><b>@point.Count</b>
+                    <span aria-hidden="true" style="height:@(Math.Round(point.Count * 145d / max))px"></span>
+                    <small>@point.Date.ToString("dd MMM")</small>
                 </div>
             }
         </div>
     </section>
 </div>
+
 <div class="admin-bottom">
     <section class="card">
-        <h2>Articles les plus lus (30 j)</h2>
-        <table class="entries compact">
-            <thead>
-                <tr>
-                    <th>Titre</th>
-                    <th>Lectures</th>
-                    <th>Uniques</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Mieux dormir en 5 étapes</td>
-                    <td>1 240</td>
-                    <td>980</td>
-                </tr>
-                <tr>
-                    <td>Pourquoi la régularité compte</td>
-                    <td>860</td>
-                    <td>702</td>
-                </tr>
-                <tr>
-                    <td>Écrans et sommeil</td>
-                    <td>512</td>
-                    <td>430</td>
-                </tr>
-                <tr>
-                    <td>Routine du soir</td>
-                    <td>388</td>
-                    <td>310</td>
-                </tr>
-                <tr>
-                    <td>Chambre idéale</td>
-                    <td>301</td>
-                    <td>254</td>
-                </tr>
-            </tbody>
-        </table>
-        <a href="/admin/articles">Voir tous les articles →</a>
+        <h2>@L["Phase4.TopArticles", Model.Days]</h2>
+        @if (Model.Articles.Count == 0)
+        {
+            <p class="muted">@L["Phase4.NoReads"]</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="entries compact">
+                    <thead><tr><th scope="col">@L["Phase4.ArticleTitle"]</th><th scope="col">@L["Phase4.Reads"]</th><th scope="col">@L["Phase4.UniqueReads"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in Model.Articles)
+                        {
+                            <tr><td>@item.Title</td><td>@item.Reads</td><td>@item.UniqueReaders</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <a href="/admin/articles">@L["Phase4.SeeArticles"] →</a>
     </section>
     <section class="card">
-        <h2>Clics affiliés (30 j)</h2>
-        @foreach (var item in new[] {("Masque de sommeil",214), ("Lampe de réveil",156), ("Oreiller ergonomique",98), ("Bouchons dʼoreilles",87)})
+        <h2>@L["Phase4.AffiliateClicks", Model.Days]</h2>
+        @if (Model.AffiliateClicks.Count == 0)
         {
-            <p>@item.Item1 <b class="right">@item.Item2</b>
-            </p>
-            <progress class="affiliate" value="@item.Item2" max="214"></progress>
+            <p class="muted">@L["Phase4.NoClicks"]</p>
+        }
+        else
+        {
+            var maxClicks = Model.AffiliateClicks.Max(item => item.Count);
+            @foreach (var item in Model.AffiliateClicks)
+            {
+                <p>@item.Name <b class="right">@item.Count</b></p>
+                <progress class="affiliate" value="@item.Count" max="@maxClicks" aria-label="@item.Name"></progress>
+            }
         }
     </section>
     <section class="card activity">
-        <h2>Activité récente</h2>
-        <p>rose@@exemple.com a généré un rapport<small>il y a 12 min</small>
-        </p>
-        <p>alex@@exemple.com a acheté 30 crédits<small>il y a 1 h</small>
-        </p>
-        <p>Nouvel utilisateur : lea@@exemple.com<small>il y a 3 h</small>
-        </p>
-        <p>Article publié : Routine du soir<small>hier</small>
-        </p>
-        <p>sam@@exemple.com a généré un rapport<small>hier</small>
-        </p>
+        <h2>@L["Phase4.Activity"]</h2>
+        @if (Model.Activity.Count == 0)
+        {
+            <p>@L["Phase4.Empty"]</p>
+        }
+        @foreach (var item in Model.Activity.Take(3))
+        {
+            <p>@L["Phase4.Event" + item.Kind]
+                <small><time datetime="@item.At.ToString("O")">@item.At.ToString("u")</time></small>
+            </p>
+        }
+        @if (Model.Activity.Count > 3)
+        {
+            <details class="admin-more-activity">
+                <summary>
+                    <span class="admin-more-open">+ @L["Phase4.MoreActivity"]</span>
+                    <span class="admin-more-close">− @L["Phase4.LessActivity"]</span>
+                </summary>
+                @foreach (var item in Model.Activity.Skip(3))
+                {
+                    <p>@L["Phase4.Event" + item.Kind]
+                        <small><time datetime="@item.At.ToString("O")">@item.At.ToString("u")</time></small>
+                    </p>
+                }
+            </details>
+        }
     </section>
 </div>
-<small class="muted">Statistiques de démonstration.</small>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
+    <script src="~/js/admin-registrations.js" asp-append-version="true"></script>
+}

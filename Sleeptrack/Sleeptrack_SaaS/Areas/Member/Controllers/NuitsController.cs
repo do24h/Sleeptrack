@@ -121,7 +121,7 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
     public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await LockUserAsync(ct);
+        await db.LockSleepJournalAsync(UserId, ct);
         var entry = await Nights.SingleOrDefaultAsync(night => night.Id == id, ct);
         if (entry is null) return NotFound();
 
@@ -136,7 +136,7 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
     {
         var view = id.HasValue ? nameof(Edit) : nameof(Create);
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await LockUserAsync(ct);
+        await db.LockSleepJournalAsync(UserId, ct);
         var entry = id.HasValue
             ? await Nights.SingleOrDefaultAsync(night => night.Id == id, ct)
             : new SleepEntry { UserId = UserId };
@@ -212,6 +212,9 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
             .ToDictionaryAsync(score => score.Date, ct);
         var target = await db.Users.Where(user => user.Id == UserId).Select(user => user.TargetSleepHours).SingleAsync(ct);
 
+        var habits = await db.HabitEntries.AsNoTracking()
+            .Where(habit => habit.UserId == UserId && habit.Date >= first && habit.Date <= last)
+            .ToDictionaryAsync(habit => habit.Date, ct);
         foreach (var night in entries.Where(night => dates.Any(day => night.Date >= day && night.Date <= day.AddDays(13))))
         {
             if (!scores.TryGetValue(night.Date, out var score))
@@ -221,6 +224,7 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
             }
             var window = entries.Where(item => item.Date >= night.Date.AddDays(-13) && item.Date <= night.Date).ToList();
             SleepScoring.Update(score, night, window, target, zone);
+            score.HabitScore = HabitScoring.Calculate(habits.GetValueOrDefault(night.Date), night.Bedtime, zone);
         }
         var existingDates = entries.Select(night => night.Date).ToHashSet();
         foreach (var day in dates.Distinct())
@@ -230,11 +234,6 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
         }
         await db.SaveChangesAsync(ct);
     }
-
-    // Serialize writes for the same user so scores and entries change atomically.
-    private Task LockUserAsync(CancellationToken ct) =>
-        db.Database.ExecuteSqlInterpolatedAsync(
-            $"SELECT [Id] FROM [AspNetUsers] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {UserId}", ct);
 
     private async Task<TimeZoneInfo> GetZoneAsync(CancellationToken ct)
     {
@@ -269,6 +268,6 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
                 && routine.TryGetProperty("insufficientData", out var flag) && flag.ValueKind == JsonValueKind.True;
         }
         return new SleepNightViewModel(entry, score?.TotalScore, (int)SleepScoring.MinutesAsleep(entry, zone),
-            insufficientData);
+            insufficientData, score?.DurationScore, score?.QualityScore, score?.RoutineScore);
     }
 }

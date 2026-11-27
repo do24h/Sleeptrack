@@ -44,6 +44,10 @@
         <section class="card night-detail-duration">
             <h3>@L["Nights.Duration"]</h3>
             <p class="night-detail-value">@duration</p>
+            @if (Model.DurationScore is decimal durationScore)
+            {
+                <p>@L["Nights.Score"] · @durationScore.ToString("0") / 40</p>
+            }
             <dl class="night-detail-metrics night-detail-timeline">
                 <div>
                     <dt>@L["Nights.Bedtime"]</dt>
@@ -60,6 +64,13 @@
 
         <section class="card night-detail-indicators" aria-labelledby="night-indicators-title">
             <h3 id="night-indicators-title">@L["Nights.Indicators"]</h3>
+            @if (Model.QualityScore is decimal quality && Model.RoutineScore is decimal routine)
+            {
+                <dl class="night-detail-metrics">
+                    <div><dt>@L["Nights.ShortQuality"]</dt><dd>@quality.ToString("0") / 30</dd></div>
+                    <div><dt>@L["Dashboard.Regularity"]</dt><dd>@routine.ToString("0") / 30</dd></div>
+                </dl>
+            }
             <dl class="night-detail-metrics">
                 <div><dt>@L["Nights.SleepOnsetMinutes"]</dt><dd>@L["Nights.Minutes", entry.SleepOnsetMinutes]</dd></div>
                 <div><dt>@L["Nights.Awakenings"]</dt><dd>@entry.Awakenings</dd></div>

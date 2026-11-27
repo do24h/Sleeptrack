@@ -399,4 +399,45 @@
   <data name="Account.EmailRequired" xml:space="preserve"><value>Entrez votre courriel.</value></data>
   <data name="Account.EmailInvalid" xml:space="preserve"><value>Entrez un courriel valide.</value></data>
   <data name="Account.PasswordRequired" xml:space="preserve"><value>Entrez votre mot de passe.</value></data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>Administration · Tableau de bord</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>Utilisateurs</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>Inscriptions · 30 derniers jours</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>Rapports générés</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>Crédits dépensés</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>Revenus · 30 derniers jours</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>Activité récente</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>Aucune activité récente.</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>Inscription</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>Rapport généré</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>Achat de crédits</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>Période</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>Enregistre une nuit pour voir tes tendances.</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{0} jours sur {1}</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>Score moyen : {0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>Écart avec la période précédente : {0:+0.0;-0.0;0.0} points</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>Voir les données du graphique</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>Durée de sommeil (h)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Écart-type du coucher (h)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Écart-type du lever (h)</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>Articles sur le sommeil</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>Voir les articles</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>Les articles publiés apparaîtront ici.</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>Nuits saisies (30 j)</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>{0} sur les 30 derniers jours</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>Solde total : {0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>Achats payés : {0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>Inscriptions</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>Inscriptions sur {0} jours : {1}</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>Rapports par semaine</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>6 dernières semaines</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>Articles les plus lus ({0} j)</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>Aucune lecture enregistrée sur cette période.</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>Titre</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>Lectures</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>Lecteurs uniques</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>Clics affiliés ({0} j)</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>Aucun clic enregistré sur cette période.</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>Article publié</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>Voir plus</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>Voir moins</value></data>
 </root>

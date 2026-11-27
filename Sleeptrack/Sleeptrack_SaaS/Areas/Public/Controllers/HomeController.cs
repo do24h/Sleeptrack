@@ -1,13 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
 [Area("Public")]
-public class HomeController : Controller
+public class HomeController(AppDbContext db) : Controller
 {
     [HttpGet("")]
-    public IActionResult Index() => View();
+    public async Task<IActionResult> Index(CancellationToken ct)
+    {
+        var now = DateTime.UtcNow;
+        var articles = await db.Articles.AsNoTracking()
+            .Where(article => article.PublishedAt != null && article.PublishedAt <= now)
+            .OrderByDescending(article => article.PublishedAt).ThenByDescending(article => article.Id)
+            .Take(3).ToListAsync(ct);
+        return View(articles);
+    }
 
     [HttpGet("error")]
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

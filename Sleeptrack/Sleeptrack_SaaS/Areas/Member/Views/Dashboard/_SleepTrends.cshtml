@@ -1,0 +1,78 @@
+@using System.Text.Json
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepTrendsViewModel
+@{
+    string FormatDuration(double? minutes)
+    {
+        if (minutes is null) return "—";
+        var rounded = (int)Math.Round(minutes.Value, MidpointRounding.AwayFromZero);
+        if (rounded < 60) return L["Nights.Minutes", rounded].Value;
+        if (rounded % 60 == 0) return $"{rounded / 60} h";
+        return L["Nights.DurationDisplay", rounded / 60, rounded % 60].Value;
+    }
+
+    var chart = new
+    {
+        labels = Model.Points.Select(p => p.Date.ToString("dd MMM")),
+        datasets = new[]
+        {
+            new { label = L["Dashboard.SleepScore"].Value, data = Model.Points.Select(p => (double?)p.Score), borderColor = "#3959d4", yAxisID = "score" },
+            new { label = L["Phase4.DurationHours"].Value, data = Model.Points.Select(p => p.MinutesAsleep / 60d), borderColor = "#007e80", yAxisID = "hours" },
+            new { label = L["Phase4.BedDeviation"].Value, data = Model.Points.Select(p => p.BedtimeDeviation / 60d), borderColor = "#a52d74", yAxisID = "hours" },
+            new { label = L["Phase4.WakeDeviation"].Value, data = Model.Points.Select(p => p.WakeDeviation / 60d), borderColor = "#a05517", yAxisID = "hours" }
+        }
+    };
+}
+<section class="card" aria-labelledby="trend-title">
+    <div class="section-head">
+        <h2 id="trend-title">@L["Dashboard.Trends"]</h2>
+        <form class="periods" method="get" asp-action="Index" aria-label="@L["Phase4.Period"]">
+            @foreach (var days in new[] { 7, 30, 90 })
+            {
+                <button type="submit" name="days" value="@days"
+                        class="@(Model.Days == days ? "selected" : null)"
+                        aria-pressed="@(Model.Days == days ? "true" : "false")">@L["Dashboard.Period" + days]</button>
+            }
+        </form>
+    </div>
+    @if (Model.AvailableDays == 0)
+    {
+        <p>@L["Phase4.NoScores"]</p>
+    }
+    else
+    {
+        <canvas id="sleep-trends" role="img" aria-label="@L["Dashboard.Trends"]" data-series="@JsonSerializer.Serialize(chart)"></canvas>
+        <p>@L["Phase4.Coverage", Model.AvailableDays, Model.Days] · @L["Phase4.Average", Model.AverageScore.GetValueOrDefault()]</p>
+        @if (Model.PreviousAverage is decimal previous && Model.AverageScore is decimal average)
+        {
+            <p>@L["Phase4.Comparison", average - previous]</p>
+        }
+        <details>
+            <summary>@L["Phase4.ShowData"]</summary>
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead><tr>
+                        <th scope="col">@L["Nights.Date"]</th>
+                        <th scope="col">@L["Dashboard.SleepScore"]</th>
+                        <th scope="col">@L["Phase4.DurationHours"]</th>
+                        <th scope="col">@L["Phase4.BedDeviation"]</th>
+                        <th scope="col">@L["Phase4.WakeDeviation"]</th>
+                    </tr></thead>
+                    <tbody>
+                        @foreach (var point in Model.Points)
+                        {
+                            <tr>
+                                <th scope="row">@point.Date.ToString("d")</th>
+                                <td>@(point.Score?.ToString("0") ?? "—")</td>
+                                <td>@FormatDuration(point.MinutesAsleep)</td>
+                                <td>@FormatDuration(point.BedtimeDeviation)</td>
+                                <td>@FormatDuration(point.WakeDeviation)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    }
+</section>

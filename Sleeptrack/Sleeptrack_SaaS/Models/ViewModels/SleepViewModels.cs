@@ -32,6 +32,7 @@ public class SleepEntryFormViewModel
     public string? Notes { get; set; }
 }
 
-public record SleepNightViewModel(SleepEntry Entry, decimal? Score, int MinutesAsleep, bool InsufficientData);
+public record SleepNightViewModel(SleepEntry Entry, decimal? Score, int MinutesAsleep, bool InsufficientData,
+    decimal? DurationScore, decimal? QualityScore, decimal? RoutineScore);
 
 public record SleepListViewModel(IReadOnlyList<SleepNightViewModel> Items, DateTime? Date, string? Search, int Days, int Page, int TotalPages);

@@ -1560,6 +1560,13 @@ progress::-webkit-progress-value {
     margin-bottom: 15px
 }
 
+.admin-registration-chart {
+    position: relative;
+    height: 195px;
+    min-width: 0;
+    margin: 14px 0 8px;
+}
+
 .admin-charts .trend {
     height: 200px;
     margin-bottom: 0
@@ -4159,6 +4166,10 @@ body.app .content {
     box-shadow: 0 0 0 1px #5879e5;
 }
 
+.night-detail-indicators .night-detail-metrics + .night-detail-metrics {
+    margin-top: 10px;
+}
+
 .night-detail-indicators .night-detail-metrics > div {
     padding: 12px 14px;
     border-radius: 14px;
@@ -4238,4 +4249,25 @@ body.app .content {
     gap: 6px;
     padding: 0;
     margin: 0 0 16px;
+}
+
+.admin-more-activity > summary {
+    width: fit-content;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 20px;
+    padding: 7px 12px;
+    margin-top: 10px;
+    color: #304899;
+    background: #eef1fc;
+    font-weight: 650;
+}
+
+.admin-more-activity > summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-more-activity:not([open]) .admin-more-close,
+.admin-more-activity[open] .admin-more-open {
+    display: none;
 }
