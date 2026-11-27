@@ -1,37 +1,42 @@
+@model Sleeptrack_SaaS.Models.ViewModels.LoginViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Connexion";
+    ViewData["Title"] = L["Account.Login"].Value;
+    var returnUrl = ViewData["ReturnUrl"] as string;
 }
 
 @* Maquette : 20_connexion.png *@
 <section class="auth-split">
     <div class="auth-form">
-        <h1>Connexion</h1>
-        <p class="muted">Content de vous revoir.</p>
-        <form method="post" asp-area="Account" asp-controller="Account" asp-action="Login">
-            <label>Courriel
-                <input type="email" name="Email" autocomplete="email" placeholder="vous&#64;exemple.com" required />
+        <h1>@L["Account.Login"]</h1>
+        <p class="muted">@L["Account.WelcomeBack"]</p>
+        <form method="post" asp-area="Public" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">
+            <div asp-validation-summary="All" role="alert"></div>
+            <label>@L["Account.Email"]
+                <input asp-for="Email" type="email" autocomplete="email" required />
             </label>
-            <label>Mot de passe
-                <input type="password" name="Password" autocomplete="current-password" required />
+            <label>@L["Account.Password"]
+                <input asp-for="Password" autocomplete="current-password" required />
             </label>
             <div class="auth-row">
                 <label class="check">
-                    <input type="checkbox" name="RememberMe" value="true" /> Se souvenir de moi
+                    <input asp-for="RememberMe" /> @L["Account.RememberMe"]
                 </label>
-                <a href="/forgot-password">Mot de passe oublié ?</a>
+                <a href="/forgot-password">@L["Account.ForgotPassword"]</a>
             </div>
-            <button class="button auth-submit" type="submit">Se connecter</button>
+            <button class="button auth-submit" type="submit">@L["Account.SignIn"]</button>
         </form>
-        <p class="muted">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
-        <small>Un code vous sera demandé si la 2FA est activée.</small>
+        <p class="muted">@L["Account.NoAccount"] <a href="/register">@L["Account.CreateAccount"]</a></p>
+        <small>@L["Account.TwoFactorHint"]</small>
     </div>
     <aside class="card blue auth-promo">
-        <h2>Dormez mieux,<br />jour après jour.</h2>
+        <h2>@L["Account.SleepBetter"]</h2>
         <div class="score-ring">
             <strong>82</strong>
             <small>/100</small>
         </div>
-        <p class="center">Votre score de sommeil</p>
-        <small>10 crédits offerts à l'inscription</small>
+        <p class="center">@L["Account.SleepScore"]</p>
+        <small>@L["Account.FreeCredits"]</small>
     </aside>
 </section>

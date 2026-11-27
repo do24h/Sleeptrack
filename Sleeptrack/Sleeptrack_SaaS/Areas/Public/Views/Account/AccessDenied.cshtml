@@ -1,0 +1,11 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = L["Account.AccessDenied"].Value;
+}
+
+<section class="card">
+    <h1>@L["Account.AccessDenied"]</h1>
+    <p>@L["Account.AdminRoleRequired"]</p>
+    <a class="button" href="/">@L["Navigation.Home"]</a>
+</section>

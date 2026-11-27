@@ -1,3 +1,4 @@
+@model Sleeptrack_SaaS.Models.ViewModels.RegisterViewModel
 @{
     ViewData["Title"] = "Inscription";
 }
@@ -7,23 +8,24 @@
     <div class="auth-card auth-card--wide">
         <h1>Créer mon compte</h1>
         <p class="muted">Quelques informations pour personnaliser votre suivi.</p>
-        <form method="post" asp-area="Account" asp-controller="Account" asp-action="Register">
+        <form method="post" asp-area="Public" asp-controller="Account" asp-action="Register">
+            <div asp-validation-summary="All" role="alert"></div>
             <div class="register-grid">
                 <label class="span-2">Courriel
-                    <input type="email" name="Email" autocomplete="email" placeholder="vous&#64;exemple.com" required />
+                    <input asp-for="Email" type="email" autocomplete="email" placeholder="vous&#64;exemple.com" required />
                 </label>
                 <label>Mot de passe
-                    <input type="password" name="Password" autocomplete="new-password" minlength="8" required />
+                    <input asp-for="Password" autocomplete="new-password" minlength="8" required />
                 </label>
                 <label>Confirmer le mot de passe
-                    <input type="password" name="ConfirmPassword" autocomplete="new-password" minlength="8" required />
+                    <input asp-for="ConfirmPassword" autocomplete="new-password" minlength="8" required />
                 </label>
                 <label>Date de naissance
-                    <input type="date" name="DateOfBirth" required />
+                    <input asp-for="DateOfBirth" required />
                 </label>
                 <label>Fuseau horaire
-                    <select name="Timezone">
-                    <option value="America/Toronto" selected>Montréal / Toronto (America/Toronto)</option>
+                    <select asp-for="Timezone">
+                    <option value="America/Toronto">Montréal / Toronto (America/Toronto)</option>
                     <option value="America/Halifax">Halifax (America/Halifax)</option>
                     <option value="America/Vancouver">Vancouver (America/Vancouver)</option>
                     <option value="Europe/Paris">Paris (Europe/Paris)</option>
@@ -31,18 +33,18 @@
                     </select>
                 </label>
                 <label>Objectif de sommeil (h)
-                    <input type="number" name="TargetSleepHours" min="4" max="12" step="0.5" value="8" required />
+                    <input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required />
                 </label>
                 <label>But personnel
-                    <input type="text" name="Goal" maxlength="200" placeholder="Ex. : dormir plus régulièrement" />
+                    <input asp-for="Goal" maxlength="200" placeholder="Ex. : dormir plus régulièrement" />
                 </label>
             </div>
             <label class="check">
-                <input type="checkbox" name="ConsentData" value="true" required />
+                <input asp-for="ConsentData" required />
                 J'accepte le traitement de mes données de sommeil (sensibles).
             </label>
             <label class="check">
-                <input type="checkbox" name="AcknowledgeNotMedical" value="true" required />
+                <input asp-for="AcknowledgeNotMedical" required />
                 Je comprends que Sleeptrack ne donne pas d'avis médical.
             </label>
             <button class="button auth-submit" type="submit">Créer mon compte · 10 crédits offerts</button>

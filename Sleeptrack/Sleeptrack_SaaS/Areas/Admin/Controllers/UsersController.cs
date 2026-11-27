@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
-// TODO Phase 3 (Identity) : ajouter [Authorize(Roles = "Administrator")] sur ce contrôleur.
 
 [Area("Admin")]
+[Authorize(Roles = AppRoles.Administrator)]
 public class UsersController : Controller
 {
     [HttpGet("admin/users")]
