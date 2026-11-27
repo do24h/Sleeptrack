@@ -174,8 +174,26 @@
   <data name="Habits.Rules.NoDiagnosis" xml:space="preserve">
     <value>Sleeptrack informa y hace seguimiento: nunca da un diagnóstico médico.</value>
   </data>
-  <data name="Habits.EditComingSoon" xml:space="preserve">
-    <value>La modificación de un día llegará con la historia US-24.</value>
+  <data name="Habits.EditTitle" xml:space="preserve">
+    <value>Editar un día</value>
+  </data>
+  <data name="Habits.DeleteTitle" xml:space="preserve">
+    <value>Eliminar un día</value>
+  </data>
+  <data name="Habits.Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Habits.DeletePrompt" xml:space="preserve">
+    <value>¿Quieres eliminar el registro de hábitos del {0}?</value>
+  </data>
+  <data name="Habits.Updated" xml:space="preserve">
+    <value>Se actualizó el registro de hábitos.</value>
+  </data>
+  <data name="Habits.Deleted" xml:space="preserve">
+    <value>Se eliminó el registro de hábitos.</value>
+  </data>
+  <data name="Validation.HabitTime" xml:space="preserve">
+    <value>Introduce una hora entre las 00:00 y las 23:59.</value>
   </data>
   <data name="Validation.Summary" xml:space="preserve">
     <value>Corrija los campos indicados.</value>

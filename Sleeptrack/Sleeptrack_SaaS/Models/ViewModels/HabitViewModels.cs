@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
@@ -8,10 +9,13 @@ public class HabitEntryFormViewModel
 {
     public int? Id { get; set; }
 
+    [BindNever]
+    public decimal? HabitScore { get; set; }
+
     [Required(ErrorMessage = "Validation.DateRequired")]
     [DataType(DataType.Date)]
     [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
-    public DateTime Date { get; set; } = DateTime.Today;
+    public DateTime Date { get; set; }
 
     [DataType(DataType.Time)]
     [DisplayFormat(DataFormatString = "{0:hh\\:mm}", ApplyFormatInEditMode = true)]
