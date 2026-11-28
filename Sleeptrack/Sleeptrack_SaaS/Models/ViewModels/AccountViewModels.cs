@@ -13,8 +13,8 @@ public class ResetPasswordViewModel
     [Required, EmailAddress]
     public string Email { get; set; } = string.Empty;
 
-    /// <summary>Jeton Identity reçu dans le lien du courriel.</summary>
-    [Required]
+    /// <summary>Code de vérification à usage unique reçu par courriel.</summary>
+    [Required, StringLength(6, MinimumLength = 6), RegularExpression(@"^\d{6}$")]
     public string Code { get; set; } = string.Empty;
 
     [Required, DataType(DataType.Password), MinLength(8)]
@@ -25,18 +25,25 @@ public class ResetPasswordViewModel
 }
 
 /// <summary>Code à 6 chiffres demandé à la connexion (2FA).</summary>
-public class VerifyTwoFactorViewModel
+public class VerifyTwoFactorViewModel : IValidatableObject
 {
-    [Required, StringLength(6, MinimumLength = 6), RegularExpression(@"^\d{6}$", ErrorMessage = "Entrez les 6 chiffres.")]
     public string Code { get; set; } = string.Empty;
 
     public bool RememberMachine { get; set; }
     public bool RememberMe { get; set; }
+    public string? RecoveryCode { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (string.IsNullOrWhiteSpace(RecoveryCode) && !System.Text.RegularExpressions.Regex.IsMatch(Code ?? "", @"^\d{6}$"))
+            yield return new ValidationResult("Entrez un code à 6 chiffres ou un code de récupération.", [nameof(Code)]);
+    }
 }
 
 /// <summary>Activation de la 2FA (page Settings/TwoFactor).</summary>
 public class EnableTwoFactorViewModel
 {
+    public bool IsEnabled { get; set; }
     public string SharedKey { get; set; } = string.Empty;
     public string QrCodeUri { get; set; } = string.Empty;
 
@@ -44,6 +51,14 @@ public class EnableTwoFactorViewModel
     public string Code { get; set; } = string.Empty;
 
     public List<string> RecoveryCodes { get; set; } = new();
+}
+
+public class DeleteAccountViewModel
+{
+    [Required, DataType(DataType.Password)]
+    public string Password { get; set; } = string.Empty;
+    [Range(typeof(bool), "true", "true", ErrorMessage = "Confirmez la suppression de votre compte.")]
+    public bool Confirm { get; set; }
 }
 
 public class ProfileViewModel

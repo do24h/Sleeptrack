@@ -28,6 +28,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
         {
             e.Property(u => u.Timezone).HasMaxLength(64);
             e.Property(u => u.Goal).HasMaxLength(200);
+            e.Property(u => u.PasswordResetCodeHash).HasMaxLength(500);
             e.Property(u => u.TargetSleepHours).HasPrecision(4, 1);
             e.Property(u => u.DateOfBirth).HasColumnType("date");
         });

@@ -4,12 +4,12 @@ namespace Sleeptrack_SaaS.Models.ViewModels;
 
 public class LoginViewModel
 {
-    [Required(ErrorMessage = "Account.EmailRequired")]
-    [EmailAddress(ErrorMessage = "Account.EmailInvalid")]
+    [Display(Name = "Register.Email")]
+    [Required(ErrorMessage = "Validation.EmailRequired"), EmailAddress(ErrorMessage = "Validation.EmailInvalid")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Account.PasswordRequired")]
-    [DataType(DataType.Password)]
+    [Display(Name = "Register.Password")]
+    [Required(ErrorMessage = "Validation.PasswordRequired"), DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
     public bool RememberMe { get; set; }

@@ -9,6 +9,11 @@ public class ApplicationUser : IdentityUser
     public decimal TargetSleepHours { get; set; } = 8;
     public string? Goal { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? SensitiveDataConsentAt { get; set; }
+    public DateTime? MedicalDisclaimerAcknowledgedAt { get; set; }
+    public string? PasswordResetCodeHash { get; set; }
+    public DateTime? PasswordResetCodeExpiresAtUtc { get; set; }
+    public int PasswordResetCodeAttempts { get; set; }
 
     public ICollection<SleepEntry> SleepEntries { get; set; } = new List<SleepEntry>();
     public ICollection<HabitEntry> HabitEntries { get; set; } = new List<HabitEntry>();

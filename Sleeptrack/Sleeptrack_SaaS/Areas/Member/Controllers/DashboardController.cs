@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
-// TODO Phase 3 (Identity) : ajouter [Authorize] sur ce contrôleur.
-
-[Area("Member")]
+[Area("Member"), Authorize]
 public class DashboardController : Controller
 {
     [HttpGet("tableau-de-bord")]

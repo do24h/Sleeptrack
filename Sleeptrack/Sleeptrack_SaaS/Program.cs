@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews()
     .AddSleeptrackMvcLocalization();
 builder.Services.AddSleeptrackLocalization();
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -19,6 +20,19 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
+var smtpConfigured = !string.IsNullOrWhiteSpace(builder.Configuration["Email:SmtpHost"])
+    && !string.IsNullOrWhiteSpace(builder.Configuration["Email:From"]);
+builder.Services.AddScoped<IAccountEmailSender>(services =>
+    builder.Environment.IsDevelopment() && !smtpConfigured
+        ? new DevelopmentAccountEmailSender(services.GetRequiredService<ILogger<DevelopmentAccountEmailSender>>())
+        : new SmtpAccountEmailSender(services.GetRequiredService<IConfiguration>()));
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.SignIn.RequireConfirmedEmail = true;
+    options.Lockout.AllowedForNewUsers = true;
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+});
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/login";
@@ -34,7 +48,6 @@ builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResou
 
 builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddScoped<IUserClock, UserClock>();
-builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, IdentityCurrentUser>();
 
 var app = builder.Build();
