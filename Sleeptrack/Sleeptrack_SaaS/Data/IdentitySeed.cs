@@ -8,7 +8,7 @@ public static class IdentitySeed
     public static async Task RunAsync(IServiceProvider services)
     {
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        foreach (var role in new[] { "Administrator", "User" })
+        foreach (var role in new[] { AppRoles.Administrator, AppRoles.User })
         {
             if (!await roleManager.RoleExistsAsync(role))
             {
@@ -65,5 +65,11 @@ public static class IdentitySeed
             if (!roleResult.Succeeded)
                 throw new InvalidOperationException($"Impossible d'attribuer le rôle admin : {string.Join("; ", roleResult.Errors.Select(e => e.Description))}");
         }
+    }
+
+    private static void EnsureSucceeded(IdentityResult result, string operation)
+    {
+        if (!result.Succeeded)
+            throw new InvalidOperationException($"Could not {operation}: {string.Join(", ", result.Errors.Select(error => error.Code))}");
     }
 }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -29,10 +29,18 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
   <data name="Common.Save" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
@@ -216,230 +224,778 @@
   <data name="Popup.Close" xml:space="preserve">
     <value>J'ai compris</value>
   </data>
-
-  <data name="Common.CreditsCount" xml:space="preserve"><value>{0} crédits</value></data>
-  <data name="Common.DemoData" xml:space="preserve"><value>données de démonstration</value></data>
-  <data name="Common.LocalTime" xml:space="preserve"><value>Heure locale</value></data>
-  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>Information seulement, pas de diagnostic médical.</value></data>
-  <data name="Common.WireframeVersion" xml:space="preserve"><value>Maquette v1 – Sleeptrack</value></data>
-  <data name="Navigation.Articles" xml:space="preserve"><value>Articles</value></data>
-  <data name="Navigation.Dashboard" xml:space="preserve"><value>Tableau de bord</value></data>
-  <data name="Navigation.Equipment" xml:space="preserve"><value>Équipement</value></data>
-  <data name="Navigation.MemberArea" xml:space="preserve"><value>Espace membre</value></data>
-  <data name="Navigation.Preferences" xml:space="preserve"><value>Paramètres</value></data>
-  <data name="Navigation.Profile" xml:space="preserve"><value>Profil</value></data>
-  <data name="Navigation.Reports" xml:space="preserve"><value>Rapports et crédits</value></data>
-  <data name="Navigation.SleepEntries" xml:space="preserve"><value>Saisie</value></data>
-  <data name="Navigation.SleepTracking" xml:space="preserve"><value>Suivi du sommeil</value></data>
-  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>Coucher 23:20 · Lever 06:32</value></data>
-  <data name="Dashboard.Duration" xml:space="preserve"><value>Durée</value></data>
-  <data name="Dashboard.Goal" xml:space="preserve"><value>Objectif</value></data>
-  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>Caféine · Écran · Stress</value></data>
-  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>Score d’habitudes</value></data>
-  <data name="Dashboard.Informative" xml:space="preserve"><value>informatif</value></data>
-  <data name="Dashboard.Last14Days" xml:space="preserve"><value>14 derniers jours</value></data>
-  <data name="Dashboard.LatestNights" xml:space="preserve"><value>Dernières nuits</value></data>
-  <data name="Dashboard.LogNight" xml:space="preserve"><value>Saisir ma nuit</value></data>
-  <data name="Dashboard.Night1" xml:space="preserve"><value>Lun 28 sept</value></data>
-  <data name="Dashboard.Night2" xml:space="preserve"><value>Dim 27 sept</value></data>
-  <data name="Dashboard.Night3" xml:space="preserve"><value>Sam 26 sept</value></data>
-  <data name="Dashboard.Period7" xml:space="preserve"><value>7 j</value></data>
-  <data name="Dashboard.Period30" xml:space="preserve"><value>30 j</value></data>
-  <data name="Dashboard.Period90" xml:space="preserve"><value>90 j</value></data>
-  <data name="Dashboard.Regularity" xml:space="preserve"><value>Régularité</value></data>
-  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>Coucher 15/15 · Lever 7/15</value></data>
-  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>Durée 34 · Qualité 26 · Régularité 22</value></data>
-  <data name="Dashboard.SleepScore" xml:space="preserve"><value>Score de sommeil</value></data>
-  <data name="Dashboard.Summary" xml:space="preserve"><value>Résumé</value></data>
-  <data name="Dashboard.SummaryText" xml:space="preserve"><value>Votre régularité s’améliore. Réduire l’écran avant le coucher pourrait aider.</value></data>
-  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>Score, durée et régularité de vos nuits</value></data>
-  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>Évolution du score de sommeil</value></data>
-  <data name="Dashboard.Trends" xml:space="preserve"><value>Tendances</value></data>
-  <data name="Dashboard.Welcome" xml:space="preserve"><value>Bonne nuit, Rose. Votre dernier score est prêt.</value></data>
-  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>Retrouvez le résumé de votre dernière nuit.</value></data>
-  <data name="Common.Privacy" xml:space="preserve"><value>Confidentialité</value></data>
-  <data name="Common.Register" xml:space="preserve"><value>S’inscrire</value></data>
-  <data name="Common.SignIn" xml:space="preserve"><value>Se connecter</value></data>
-  <data name="Common.StartFree" xml:space="preserve"><value>Commencer gratuitement</value></data>
-  <data name="Common.Terms" xml:space="preserve"><value>Conditions</value></data>
-  <data name="Home.ChartCaption" xml:space="preserve"><value>Mer 23 sept</value></data>
-  <data name="Home.CreateAccount" xml:space="preserve"><value>Créer mon compte</value></data>
-  <data name="Home.CreditOffer" xml:space="preserve"><value>{0} crédits offerts</value></data>
-  <data name="Home.DescriptionLine1" xml:space="preserve"><value>Un score de sommeil de 0 à 100, calculé à partir</value></data>
-  <data name="Home.DescriptionLine2" xml:space="preserve"><value>de vos nuits et de vos habitudes.</value></data>
-  <data name="Home.HeadlineLine1" xml:space="preserve"><value>Dormez mieux,</value></data>
-  <data name="Home.HeadlineLine2" xml:space="preserve"><value>comprenez pourquoi.</value></data>
-  <data name="Home.HowItWorks" xml:space="preserve"><value>Fonctionnement</value></data>
-  <data name="Home.HowItWorksLink" xml:space="preserve"><value>Voir comment ça marche</value></data>
-  <data name="Home.Intro" xml:space="preserve"><value>Suivi du sommeil, sans capteur</value></data>
-  <data name="Home.LiveScore" xml:space="preserve"><value>Score mis à jour en direct</value></data>
-  <data name="Home.NewScore" xml:space="preserve"><value>Nouveau score</value></data>
-  <data name="Home.NoSensor" xml:space="preserve"><value>Sans capteur</value></data>
-  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>Périodes illustrées</value></data>
-  <data name="Home.ReadyTitle" xml:space="preserve"><value>Prêt à mieux dormir ?</value></data>
-  <data name="Home.Step1Text" xml:space="preserve"><value>Votre nuit et vos habitudes</value></data>
-  <data name="Home.Step1Title" xml:space="preserve"><value>Saisissez</value></data>
-  <data name="Home.Step2Text" xml:space="preserve"><value>Un résultat clair, de 0 à 100</value></data>
-  <data name="Home.Step2Title" xml:space="preserve"><value>Obtenez un score</value></data>
-  <data name="Home.Step3Text" xml:space="preserve"><value>Tendances, rapports et conseils</value></data>
-  <data name="Home.Step3Title" xml:space="preserve"><value>Progressez</value></data>
-  <data name="Home.Title" xml:space="preserve"><value>Accueil</value></data>
-  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>Graphiques sur 7, 30 et 90 jours,</value></data>
-  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>mis à jour en direct, sans recharger la page.</value></data>
-  <data name="Home.TrendsTitle" xml:space="preserve"><value>Suivez vos tendances</value></data>
-  <data name="Home.ScoreDimensions" xml:space="preserve"><value>Durée · Qualité · Régularité</value></data>
-  <data name="Home.YourSleepScore" xml:space="preserve"><value>Votre score de sommeil</value></data>
-  <data name="Navigation.Main" xml:space="preserve"><value>Navigation principale</value></data>
-  <data name="Nights.Title" xml:space="preserve"><value>Nuits</value></data>
-  <data name="Nights.Habits" xml:space="preserve"><value>Jour (habitudes)</value></data>
-  <data name="Nights.Create" xml:space="preserve"><value>Nouvelle nuit</value></data>
-  <data name="Nights.Edit" xml:space="preserve"><value>Modifier la nuit</value></data>
-  <data name="Nights.Delete" xml:space="preserve"><value>Supprimer la nuit</value></data>
-  <data name="Nights.Details" xml:space="preserve"><value>Détail de la nuit</value></data>
-  <data name="Nights.Save" xml:space="preserve"><value>Enregistrer</value></data>
-  <data name="Nights.Back" xml:space="preserve"><value>Retour aux nuits</value></data>
-  <data name="Nights.Cancel" xml:space="preserve"><value>Annuler</value></data>
-  <data name="Nights.Date" xml:space="preserve"><value>Date de la nuit</value></data>
-  <data name="Nights.Bedtime" xml:space="preserve"><value>Heure du coucher</value></data>
-  <data name="Nights.WakeTime" xml:space="preserve"><value>Heure du lever</value></data>
-  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>Temps d’endormissement (minutes)</value></data>
-  <data name="Nights.Awakenings" xml:space="preserve"><value>Réveils</value></data>
-  <data name="Nights.QualityRating" xml:space="preserve"><value>Qualité du sommeil</value></data>
-  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>Sensation de repos</value></data>
-  <data name="Nights.Notes" xml:space="preserve"><value>Notes</value></data>
-  <data name="Nights.FilterDate" xml:space="preserve"><value>Filtrer par date</value></data>
-  <data name="Nights.Filter" xml:space="preserve"><value>Filtrer</value></data>
-  <data name="Nights.Reset" xml:space="preserve"><value>Effacer le filtre</value></data>
-  <data name="Nights.Empty" xml:space="preserve"><value>Aucune nuit pour cette sélection.</value></data>
-  <data name="Nights.Duration" xml:space="preserve"><value>Temps de sommeil</value></data>
-  <data name="Nights.Minutes" xml:space="preserve"><value>{0} min</value></data>
-  <data name="Nights.Score" xml:space="preserve"><value>Score</value></data>
-  <data name="Nights.Actions" xml:space="preserve"><value>Actions</value></data>
-  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>Voulez-vous supprimer la nuit du {0} ?</value></data>
-  <data name="Nights.InsufficientData" xml:space="preserve"><value>Données insuffisantes pour évaluer la régularité.</value></data>
-  <data name="Nights.TimeRequired" xml:space="preserve"><value>L’heure est obligatoire.</value></data>
-  <data name="Nights.RatingRequired" xml:space="preserve"><value>L’évaluation est obligatoire.</value></data>
-  <data name="Nights.InvalidTime" xml:space="preserve"><value>Entrez une heure valide à la minute près dans votre fuseau horaire.</value></data>
-  <data name="Nights.InvalidDuration" xml:space="preserve"><value>Le temps au lit doit être compris entre 1 et 16 heures.</value></data>
-  <data name="Nights.DuplicateDate" xml:space="preserve"><value>Une nuit existe déjà pour cette date.</value></data>
-  <data name="Nights.InvalidValue" xml:space="preserve"><value>Entrez une valeur valide.</value></data>
-  <data name="Nights.RestoreFields" xml:space="preserve"><value>Réinitialiser</value></data>
-  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>Le détail de la nuit affiche ton score après l’enregistrement.</value></data>
-  <data name="Nights.Rules" xml:space="preserve"><value>Règles de validation</value></data>
-  <data name="Nights.OnePerDate" xml:space="preserve"><value>Une entrée par nuit.</value></data>
-  <data name="Nights.Tip" xml:space="preserve"><value>Astuce</value></data>
-  <data name="Nights.TipText" xml:space="preserve"><value>Note tes horaires chaque matin pour suivre ta régularité.</value></data>
-  <data name="Nights.HistoryTitle" xml:space="preserve"><value>Saisie · Nuits</value></data>
-  <data name="Nights.SleepTab" xml:space="preserve"><value>Nuit (sommeil)</value></data>
-  <data name="Nights.Search" xml:space="preserve"><value>Rechercher une date ou une note…</value></data>
-  <data name="Nights.Period" xml:space="preserve"><value>{0} j</value></data>
-  <data name="Nights.Pagination" xml:space="preserve"><value>Pages de nuits</value></data>
-  <data name="Nights.ShortBed" xml:space="preserve"><value>Coucher</value></data>
-  <data name="Nights.ShortWake" xml:space="preserve"><value>Lever</value></data>
-  <data name="Nights.ShortDuration" xml:space="preserve"><value>Durée</value></data>
-  <data name="Nights.ShortQuality" xml:space="preserve"><value>Qualité</value></data>
-  <data name="Nights.ShortRest" xml:space="preserve"><value>Repos</value></data>
-  <data name="Nights.ShortEdit" xml:space="preserve"><value>Modifier</value></data>
-  <data name="Nights.ShortDelete" xml:space="preserve"><value>Suppr.</value></data>
-  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0} h {1:00}</value></data>
-  <data name="Nights.HistoryHint" xml:space="preserve"><value>Une entrée par nuit · cliquez sur Modifier pour ouvrir la page d’édition.</value></data>
-  <data name="Nights.Indicators" xml:space="preserve"><value>Indicateurs de la nuit</value></data>
-  <data name="Nights.NoNotes" xml:space="preserve"><value>Aucune note pour cette nuit.</value></data>
-  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>Veuillez saisir l’heure du coucher.</value></data>
-  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>Veuillez saisir l’heure du lever.</value></data>
-  <data name="Nights.Saved" xml:space="preserve"><value>La nuit a été enregistrée.</value></data>
-  <data name="Nights.CountSingle" xml:space="preserve"><value>{0} nuit affichée.</value></data>
-  <data name="Nights.Count" xml:space="preserve"><value>{0} nuits affichées.</value></data>
-  <data name="Nights.SavedScore" xml:space="preserve"><value>Score enregistré</value></data>
-  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>Le score est recalculé quand tu enregistres les modifications.</value></data>
-  <data name="Nights.ServerValidation" xml:space="preserve"><value>Les valeurs sont vérifiées côté serveur.</value></data>
-  <data name="Nights.SearchHint" xml:space="preserve"><value>Une date (2026-11-21)</value></data>
-  <data name="Register.Title" xml:space="preserve"><value>Inscription</value></data>
-  <data name="Register.Intro" xml:space="preserve"><value>Quelques informations pour personnaliser votre suivi.</value></data>
-  <data name="Register.Email" xml:space="preserve"><value>Courriel</value></data>
-  <data name="Register.Password" xml:space="preserve"><value>Mot de passe</value></data>
-  <data name="Register.ConfirmPassword" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
-  <data name="Register.DateOfBirth" xml:space="preserve"><value>Date de naissance</value></data>
-  <data name="Register.Timezone" xml:space="preserve"><value>Fuseau horaire</value></data>
-  <data name="Register.TargetSleepHours" xml:space="preserve"><value>Objectif de sommeil (heures)</value></data>
-  <data name="Register.Goal" xml:space="preserve"><value>But personnel</value></data>
-  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>Ex. : dormir plus régulièrement</value></data>
-  <data name="Register.PasswordHint" xml:space="preserve"><value>8 caractères minimum, avec une majuscule, un chiffre et un symbole.</value></data>
-  <data name="Register.SleepGoalHint" xml:space="preserve"><value>Choisissez une valeur entre 4 et 12 heures.</value></data>
-  <data name="Register.ConsentText" xml:space="preserve"><value>J’accepte le traitement de mes données de sommeil sensibles.</value></data>
-  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>Je comprends que Sleeptrack ne donne pas d’avis médical.</value></data>
-  <data name="Register.Submit" xml:space="preserve"><value>Créer mon compte · 10 crédits offerts</value></data>
-  <data name="Register.AlreadyAccount" xml:space="preserve"><value>Vous avez déjà un compte ?</value></data>
-  <data name="Register.BenefitsTitle" xml:space="preserve"><value>Ce que vous obtenez</value></data>
-  <data name="Register.BenefitCredits" xml:space="preserve"><value>10 crédits offerts</value></data>
-  <data name="Register.BenefitScore" xml:space="preserve"><value>Un score de sommeil de 0 à 100</value></data>
-  <data name="Register.BenefitTrends" xml:space="preserve"><value>Tendances sur 7, 30 et 90 jours</value></data>
-  <data name="Register.BenefitReports" xml:space="preserve"><value>Rapports PDF et résumé IA</value></data>
-  <data name="Register.NoCard" xml:space="preserve"><value>Aucune carte requise.</value></data>
-  <data name="Register.PrivacyTitle" xml:space="preserve"><value>Vos données restent privées</value></data>
-  <data name="Register.PrivacyText" xml:space="preserve"><value>Vous pouvez exporter ou supprimer votre compte à tout moment.</value></data>
-  <data name="Register.PasswordMismatch" xml:space="preserve"><value>Les mots de passe ne correspondent pas.</value></data>
-  <data name="Register.ConsentRequired" xml:space="preserve"><value>Votre consentement est obligatoire.</value></data>
-  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>Veuillez confirmer que vous comprenez cette information.</value></data>
-  <data name="Validation.EmailRequired" xml:space="preserve"><value>Le courriel est obligatoire.</value></data>
-  <data name="Validation.EmailInvalid" xml:space="preserve"><value>Entrez une adresse courriel valide.</value></data>
-  <data name="Validation.PasswordRequired" xml:space="preserve"><value>Le mot de passe est obligatoire.</value></data>
-  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>Le mot de passe doit contenir au moins {1} caractères.</value></data>
-  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>Veuillez confirmer le mot de passe.</value></data>
-  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>La date de naissance est obligatoire.</value></data>
-  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>La date de naissance doit être antérieure à aujourd’hui.</value></data>
-  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>Le fuseau horaire est obligatoire.</value></data>
-  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>Sélectionnez un fuseau horaire proposé.</value></data>
-  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>L’objectif de sommeil est obligatoire.</value></data>
-  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>L’objectif doit être entre {1} et {2} heures.</value></data>
-  <data name="Validation.GoalRequired" xml:space="preserve"><value>Le but personnel est obligatoire.</value></data>
-  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>Le but personnel ne peut dépasser {1} caractères.</value></data>
-  <data name="Common.SignOut" xml:space="preserve"><value>Se déconnecter</value></data>
-  <data name="Account.LoginFailed" xml:space="preserve"><value>Courriel ou mot de passe invalide.</value></data>
-  <data name="Account.LoginLocked" xml:space="preserve"><value>Compte temporairement verrouillé. Réessayez plus tard.</value></data>
-  <data name="Password.ForgotTitle" xml:space="preserve"><value>Mot de passe oublié</value></data>
-  <data name="Password.ForgotIntro" xml:space="preserve"><value>Entrez votre courriel. Nous vous enverrons un code de vérification à saisir sur le site.</value></data>
-  <data name="Password.Email" xml:space="preserve"><value>Courriel</value></data>
-  <data name="Password.SendLink" xml:space="preserve"><value>Envoyer le code</value></data>
-  <data name="Password.LinkSent" xml:space="preserve"><value>Si cette adresse correspond à un compte confirmé, un lien de réinitialisation a été envoyé.</value></data>
-  <data name="Password.BackToLogin" xml:space="preserve"><value>Retour à la connexion</value></data>
-  <data name="Password.NoAccount" xml:space="preserve"><value>Vous n’avez pas de compte ?</value></data>
-  <data name="Password.CreateAccount" xml:space="preserve"><value>Créer un compte</value></data>
-  <data name="Password.ResetTitle" xml:space="preserve"><value>Nouveau mot de passe</value></data>
-  <data name="Password.ResetIntro" xml:space="preserve"><value>Choisissez un mot de passe que vous n’utilisez pas ailleurs.</value></data>
-  <data name="Password.NewPassword" xml:space="preserve"><value>Nouveau mot de passe</value></data>
-  <data name="Password.ConfirmPassword" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
-  <data name="Password.Rules" xml:space="preserve"><value>8 caractères minimum, avec une majuscule, un chiffre et un symbole.</value></data>
-  <data name="Password.Save" xml:space="preserve"><value>Enregistrer le mot de passe</value></data>
-  <data name="Password.ResetSuccess" xml:space="preserve"><value>Votre mot de passe a été modifié. Vous pouvez vous connecter.</value></data>
-  <data name="Password.InvalidLink" xml:space="preserve"><value>La demande est invalide ou expirée. Demandez un nouveau code.</value></data>
-  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>Réinitialiser votre mot de passe Sleeptrack</value></data>
-  <data name="Password.Code" xml:space="preserve"><value>Code de vérification</value></data>
-  <data name="Password.CodeSent" xml:space="preserve"><value>Si cette adresse correspond à un compte confirmé, un code a été envoyé. Il expire dans 10 minutes.</value></data>
-  <data name="Password.InvalidCode" xml:space="preserve"><value>Le code est invalide, expiré ou déjà utilisé. Demandez-en un nouveau.</value></data>
-  <data name="Password.EmailError" xml:space="preserve"><value>Le courriel n’a pas pu être envoyé. Vérifiez la configuration du service de messagerie et réessayez.</value></data>
-  <data name="Password.Resend" xml:space="preserve"><value>Demander un nouveau code</value></data>
-  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>Activer la double authentification</value></data>
-  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>Double authentification activée</value></data>
-  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>Un code de votre application d’authentification sera demandé à la connexion.</value></data>
-  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. Configurer votre application</value></data>
-  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>Dans votre application, ajoutez un compte, choisissez la saisie d’une clé de configuration et sélectionnez un code basé sur le temps.</value></data>
-  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>Clé de configuration</value></data>
-  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>Copier la clé</value></data>
-  <data name="TwoFactor.Copied" xml:space="preserve"><value>Clé copiée.</value></data>
-  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>Copie impossible. Sélectionnez la clé pour la copier.</value></data>
-  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. Vérifier le code à 6 chiffres</value></data>
-  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>Chiffre {0}</value></data>
-  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>Activer la 2FA</value></data>
-  <data name="TwoFactor.Cancel" xml:space="preserve"><value>Annuler</value></data>
-  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>Codes de récupération</value></data>
-  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>Chaque code de récupération ne peut être utilisé qu’une fois.</value></data>
-  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>Les codes apparaîtront après la vérification. Enregistre-les dans un endroit sûr.</value></data>
-  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>Applications compatibles</value></data>
-  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator, Microsoft Authenticator, Authy et les autres applications TOTP.</value></data>
-  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>Le code d’authentification est invalide. Vérifiez l’heure de votre appareil et réessayez.</value></data>
-  <data name="TwoFactor.Return" xml:space="preserve"><value>Retour au profil</value></data>
-  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>La double authentification est activée.</value></data>
-  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>Enregistre ces codes dans un endroit sûr. Ils ne seront plus affichés.</value></data>
-  <data name="TwoFactor.Finish" xml:space="preserve"><value>Terminer</value></data>
+  <data name="Common.CreditsCount" xml:space="preserve">
+    <value>{0} crédits</value>
+  </data>
+  <data name="Common.DemoData" xml:space="preserve">
+    <value>données de démonstration</value>
+  </data>
+  <data name="Common.LocalTime" xml:space="preserve">
+    <value>Heure locale</value>
+  </data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve">
+    <value>Information seulement, pas de diagnostic médical.</value>
+  </data>
+  <data name="Common.WireframeVersion" xml:space="preserve">
+    <value>Maquette v1 – Sleeptrack</value>
+  </data>
+  <data name="Navigation.Articles" xml:space="preserve">
+    <value>Articles</value>
+  </data>
+  <data name="Navigation.Dashboard" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="Navigation.Equipment" xml:space="preserve">
+    <value>Équipement</value>
+  </data>
+  <data name="Navigation.MemberArea" xml:space="preserve">
+    <value>Espace membre</value>
+  </data>
+  <data name="Navigation.Preferences" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Navigation.Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Navigation.Reports" xml:space="preserve">
+    <value>Rapports et crédits</value>
+  </data>
+  <data name="Navigation.SleepEntries" xml:space="preserve">
+    <value>Saisie</value>
+  </data>
+  <data name="Navigation.SleepTracking" xml:space="preserve">
+    <value>Suivi du sommeil</value>
+  </data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve">
+    <value>Coucher 23:20 · Lever 06:32</value>
+  </data>
+  <data name="Dashboard.Duration" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="Dashboard.Goal" xml:space="preserve">
+    <value>Objectif</value>
+  </data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve">
+    <value>Caféine · Écran · Stress</value>
+  </data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve">
+    <value>Score d’habitudes</value>
+  </data>
+  <data name="Dashboard.Informative" xml:space="preserve">
+    <value>informatif</value>
+  </data>
+  <data name="Dashboard.Last14Days" xml:space="preserve">
+    <value>14 derniers jours</value>
+  </data>
+  <data name="Dashboard.LatestNights" xml:space="preserve">
+    <value>Dernières nuits</value>
+  </data>
+  <data name="Dashboard.LogNight" xml:space="preserve">
+    <value>Saisir ma nuit</value>
+  </data>
+  <data name="Dashboard.Night1" xml:space="preserve">
+    <value>Lun 28 sept</value>
+  </data>
+  <data name="Dashboard.Night2" xml:space="preserve">
+    <value>Dim 27 sept</value>
+  </data>
+  <data name="Dashboard.Night3" xml:space="preserve">
+    <value>Sam 26 sept</value>
+  </data>
+  <data name="Dashboard.Period7" xml:space="preserve">
+    <value>7 j</value>
+  </data>
+  <data name="Dashboard.Period30" xml:space="preserve">
+    <value>30 j</value>
+  </data>
+  <data name="Dashboard.Period90" xml:space="preserve">
+    <value>90 j</value>
+  </data>
+  <data name="Dashboard.Regularity" xml:space="preserve">
+    <value>Régularité</value>
+  </data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve">
+    <value>Coucher 15/15 · Lever 7/15</value>
+  </data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve">
+    <value>Durée 34 · Qualité 26 · Régularité 22</value>
+  </data>
+  <data name="Dashboard.SleepScore" xml:space="preserve">
+    <value>Score de sommeil</value>
+  </data>
+  <data name="Dashboard.Summary" xml:space="preserve">
+    <value>Résumé</value>
+  </data>
+  <data name="Dashboard.SummaryText" xml:space="preserve">
+    <value>Votre régularité s’améliore. Réduire l’écran avant le coucher pourrait aider.</value>
+  </data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve">
+    <value>Score, durée et régularité de vos nuits</value>
+  </data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve">
+    <value>Évolution du score de sommeil</value>
+  </data>
+  <data name="Dashboard.Trends" xml:space="preserve">
+    <value>Tendances</value>
+  </data>
+  <data name="Dashboard.Welcome" xml:space="preserve">
+    <value>Bonne nuit, Rose. Votre dernier score est prêt.</value>
+  </data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve">
+    <value>Retrouvez le résumé de votre dernière nuit.</value>
+  </data>
+  <data name="Common.Privacy" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="Common.Register" xml:space="preserve">
+    <value>S’inscrire</value>
+  </data>
+  <data name="Common.SignIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="Common.StartFree" xml:space="preserve">
+    <value>Commencer gratuitement</value>
+  </data>
+  <data name="Common.Terms" xml:space="preserve">
+    <value>Conditions</value>
+  </data>
+  <data name="Home.ChartCaption" xml:space="preserve">
+    <value>Mer 23 sept</value>
+  </data>
+  <data name="Home.CreateAccount" xml:space="preserve">
+    <value>Créer mon compte</value>
+  </data>
+  <data name="Home.CreditOffer" xml:space="preserve">
+    <value>{0} crédits offerts</value>
+  </data>
+  <data name="Home.DescriptionLine1" xml:space="preserve">
+    <value>Un score de sommeil de 0 à 100, calculé à partir</value>
+  </data>
+  <data name="Home.DescriptionLine2" xml:space="preserve">
+    <value>de vos nuits et de vos habitudes.</value>
+  </data>
+  <data name="Home.HeadlineLine1" xml:space="preserve">
+    <value>Dormez mieux,</value>
+  </data>
+  <data name="Home.HeadlineLine2" xml:space="preserve">
+    <value>comprenez pourquoi.</value>
+  </data>
+  <data name="Home.HowItWorks" xml:space="preserve">
+    <value>Fonctionnement</value>
+  </data>
+  <data name="Home.HowItWorksLink" xml:space="preserve">
+    <value>Voir comment ça marche</value>
+  </data>
+  <data name="Home.Intro" xml:space="preserve">
+    <value>Suivi du sommeil, sans capteur</value>
+  </data>
+  <data name="Home.LiveScore" xml:space="preserve">
+    <value>Score mis à jour en direct</value>
+  </data>
+  <data name="Home.NewScore" xml:space="preserve">
+    <value>Nouveau score</value>
+  </data>
+  <data name="Home.NoSensor" xml:space="preserve">
+    <value>Sans capteur</value>
+  </data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve">
+    <value>Périodes illustrées</value>
+  </data>
+  <data name="Home.ReadyTitle" xml:space="preserve">
+    <value>Prêt à mieux dormir ?</value>
+  </data>
+  <data name="Home.Step1Text" xml:space="preserve">
+    <value>Votre nuit et vos habitudes</value>
+  </data>
+  <data name="Home.Step1Title" xml:space="preserve">
+    <value>Saisissez</value>
+  </data>
+  <data name="Home.Step2Text" xml:space="preserve">
+    <value>Un résultat clair, de 0 à 100</value>
+  </data>
+  <data name="Home.Step2Title" xml:space="preserve">
+    <value>Obtenez un score</value>
+  </data>
+  <data name="Home.Step3Text" xml:space="preserve">
+    <value>Tendances, rapports et conseils</value>
+  </data>
+  <data name="Home.Step3Title" xml:space="preserve">
+    <value>Progressez</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve">
+    <value>Graphiques sur 7, 30 et 90 jours,</value>
+  </data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve">
+    <value>mis à jour en direct, sans recharger la page.</value>
+  </data>
+  <data name="Home.TrendsTitle" xml:space="preserve">
+    <value>Suivez vos tendances</value>
+  </data>
+  <data name="Home.ScoreDimensions" xml:space="preserve">
+    <value>Durée · Qualité · Régularité</value>
+  </data>
+  <data name="Home.YourSleepScore" xml:space="preserve">
+    <value>Votre score de sommeil</value>
+  </data>
+  <data name="Navigation.Main" xml:space="preserve">
+    <value>Navigation principale</value>
+  </data>
+  <data name="Nights.Title" xml:space="preserve">
+    <value>Nuits</value>
+  </data>
+  <data name="Nights.Habits" xml:space="preserve">
+    <value>Jour (habitudes)</value>
+  </data>
+  <data name="Nights.Create" xml:space="preserve">
+    <value>Nouvelle nuit</value>
+  </data>
+  <data name="Nights.Edit" xml:space="preserve">
+    <value>Modifier la nuit</value>
+  </data>
+  <data name="Nights.Delete" xml:space="preserve">
+    <value>Supprimer la nuit</value>
+  </data>
+  <data name="Nights.Details" xml:space="preserve">
+    <value>Détail de la nuit</value>
+  </data>
+  <data name="Nights.Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Nights.Back" xml:space="preserve">
+    <value>Retour aux nuits</value>
+  </data>
+  <data name="Nights.Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Nights.Date" xml:space="preserve">
+    <value>Date de la nuit</value>
+  </data>
+  <data name="Nights.Bedtime" xml:space="preserve">
+    <value>Heure du coucher</value>
+  </data>
+  <data name="Nights.WakeTime" xml:space="preserve">
+    <value>Heure du lever</value>
+  </data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve">
+    <value>Temps d’endormissement (minutes)</value>
+  </data>
+  <data name="Nights.Awakenings" xml:space="preserve">
+    <value>Réveils</value>
+  </data>
+  <data name="Nights.QualityRating" xml:space="preserve">
+    <value>Qualité du sommeil</value>
+  </data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve">
+    <value>Sensation de repos</value>
+  </data>
+  <data name="Nights.Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Nights.FilterDate" xml:space="preserve">
+    <value>Filtrer par date</value>
+  </data>
+  <data name="Nights.Filter" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="Nights.Reset" xml:space="preserve">
+    <value>Effacer le filtre</value>
+  </data>
+  <data name="Nights.Empty" xml:space="preserve">
+    <value>Aucune nuit pour cette sélection.</value>
+  </data>
+  <data name="Nights.Duration" xml:space="preserve">
+    <value>Temps de sommeil</value>
+  </data>
+  <data name="Nights.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Nights.Score" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Nights.Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve">
+    <value>Voulez-vous supprimer la nuit du {0} ?</value>
+  </data>
+  <data name="Nights.InsufficientData" xml:space="preserve">
+    <value>Données insuffisantes pour évaluer la régularité.</value>
+  </data>
+  <data name="Nights.TimeRequired" xml:space="preserve">
+    <value>L’heure est obligatoire.</value>
+  </data>
+  <data name="Nights.RatingRequired" xml:space="preserve">
+    <value>L’évaluation est obligatoire.</value>
+  </data>
+  <data name="Nights.InvalidTime" xml:space="preserve">
+    <value>Entrez une heure valide à la minute près dans votre fuseau horaire.</value>
+  </data>
+  <data name="Nights.InvalidDuration" xml:space="preserve">
+    <value>Le temps au lit doit être compris entre 1 et 16 heures.</value>
+  </data>
+  <data name="Nights.DuplicateDate" xml:space="preserve">
+    <value>Une nuit existe déjà pour cette date.</value>
+  </data>
+  <data name="Nights.InvalidValue" xml:space="preserve">
+    <value>Entrez une valeur valide.</value>
+  </data>
+  <data name="Nights.RestoreFields" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve">
+    <value>Le détail de la nuit affiche ton score après l’enregistrement.</value>
+  </data>
+  <data name="Nights.Rules" xml:space="preserve">
+    <value>Règles de validation</value>
+  </data>
+  <data name="Nights.OnePerDate" xml:space="preserve">
+    <value>Une entrée par nuit.</value>
+  </data>
+  <data name="Nights.Tip" xml:space="preserve">
+    <value>Astuce</value>
+  </data>
+  <data name="Nights.TipText" xml:space="preserve">
+    <value>Note tes horaires chaque matin pour suivre ta régularité.</value>
+  </data>
+  <data name="Nights.HistoryTitle" xml:space="preserve">
+    <value>Saisie · Nuits</value>
+  </data>
+  <data name="Nights.SleepTab" xml:space="preserve">
+    <value>Nuit (sommeil)</value>
+  </data>
+  <data name="Nights.Search" xml:space="preserve">
+    <value>Rechercher une date ou une note…</value>
+  </data>
+  <data name="Nights.Period" xml:space="preserve">
+    <value>{0} j</value>
+  </data>
+  <data name="Nights.Pagination" xml:space="preserve">
+    <value>Pages de nuits</value>
+  </data>
+  <data name="Nights.ShortBed" xml:space="preserve">
+    <value>Coucher</value>
+  </data>
+  <data name="Nights.ShortWake" xml:space="preserve">
+    <value>Lever</value>
+  </data>
+  <data name="Nights.ShortDuration" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="Nights.ShortQuality" xml:space="preserve">
+    <value>Qualité</value>
+  </data>
+  <data name="Nights.ShortRest" xml:space="preserve">
+    <value>Repos</value>
+  </data>
+  <data name="Nights.ShortEdit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Nights.ShortDelete" xml:space="preserve">
+    <value>Suppr.</value>
+  </data>
+  <data name="Nights.DurationDisplay" xml:space="preserve">
+    <value>{0} h {1:00}</value>
+  </data>
+  <data name="Nights.HistoryHint" xml:space="preserve">
+    <value>Une entrée par nuit · cliquez sur Modifier pour ouvrir la page d’édition.</value>
+  </data>
+  <data name="Nights.Indicators" xml:space="preserve">
+    <value>Indicateurs de la nuit</value>
+  </data>
+  <data name="Nights.NoNotes" xml:space="preserve">
+    <value>Aucune note pour cette nuit.</value>
+  </data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve">
+    <value>Veuillez saisir l’heure du coucher.</value>
+  </data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve">
+    <value>Veuillez saisir l’heure du lever.</value>
+  </data>
+  <data name="Nights.Saved" xml:space="preserve">
+    <value>La nuit a été enregistrée.</value>
+  </data>
+  <data name="Nights.CountSingle" xml:space="preserve">
+    <value>{0} nuit affichée.</value>
+  </data>
+  <data name="Nights.Count" xml:space="preserve">
+    <value>{0} nuits affichées.</value>
+  </data>
+  <data name="Nights.SavedScore" xml:space="preserve">
+    <value>Score enregistré</value>
+  </data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve">
+    <value>Le score est recalculé quand tu enregistres les modifications.</value>
+  </data>
+  <data name="Nights.ServerValidation" xml:space="preserve">
+    <value>Les valeurs sont vérifiées côté serveur.</value>
+  </data>
+  <data name="Nights.SearchHint" xml:space="preserve">
+    <value>Une date (2026-11-21)</value>
+  </data>
+  <data name="Register.Title" xml:space="preserve">
+    <value>Inscription</value>
+  </data>
+  <data name="Register.Intro" xml:space="preserve">
+    <value>Quelques informations pour personnaliser votre suivi.</value>
+  </data>
+  <data name="Register.Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="Register.Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="Register.ConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="Register.DateOfBirth" xml:space="preserve">
+    <value>Date de naissance</value>
+  </data>
+  <data name="Register.Timezone" xml:space="preserve">
+    <value>Fuseau horaire</value>
+  </data>
+  <data name="Register.TargetSleepHours" xml:space="preserve">
+    <value>Objectif de sommeil (heures)</value>
+  </data>
+  <data name="Register.Goal" xml:space="preserve">
+    <value>But personnel</value>
+  </data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve">
+    <value>Ex. : dormir plus régulièrement</value>
+  </data>
+  <data name="Register.PasswordHint" xml:space="preserve">
+    <value>8 caractères minimum, avec une majuscule, un chiffre et un symbole.</value>
+  </data>
+  <data name="Register.SleepGoalHint" xml:space="preserve">
+    <value>Choisissez une valeur entre 4 et 12 heures.</value>
+  </data>
+  <data name="Register.ConsentText" xml:space="preserve">
+    <value>J’accepte le traitement de mes données de sommeil sensibles.</value>
+  </data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve">
+    <value>Je comprends que Sleeptrack ne donne pas d’avis médical.</value>
+  </data>
+  <data name="Register.Submit" xml:space="preserve">
+    <value>Créer mon compte · 10 crédits offerts</value>
+  </data>
+  <data name="Register.AlreadyAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte ?</value>
+  </data>
+  <data name="Register.BenefitsTitle" xml:space="preserve">
+    <value>Ce que vous obtenez</value>
+  </data>
+  <data name="Register.BenefitCredits" xml:space="preserve">
+    <value>10 crédits offerts</value>
+  </data>
+  <data name="Register.BenefitScore" xml:space="preserve">
+    <value>Un score de sommeil de 0 à 100</value>
+  </data>
+  <data name="Register.BenefitTrends" xml:space="preserve">
+    <value>Tendances sur 7, 30 et 90 jours</value>
+  </data>
+  <data name="Register.BenefitReports" xml:space="preserve">
+    <value>Rapports PDF et résumé IA</value>
+  </data>
+  <data name="Register.NoCard" xml:space="preserve">
+    <value>Aucune carte requise.</value>
+  </data>
+  <data name="Register.PrivacyTitle" xml:space="preserve">
+    <value>Vos données restent privées</value>
+  </data>
+  <data name="Register.PrivacyText" xml:space="preserve">
+    <value>Vous pouvez exporter ou supprimer votre compte à tout moment.</value>
+  </data>
+  <data name="Register.PasswordMismatch" xml:space="preserve">
+    <value>Les mots de passe ne correspondent pas.</value>
+  </data>
+  <data name="Register.ConsentRequired" xml:space="preserve">
+    <value>Votre consentement est obligatoire.</value>
+  </data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve">
+    <value>Veuillez confirmer que vous comprenez cette information.</value>
+  </data>
+  <data name="Validation.EmailRequired" xml:space="preserve">
+    <value>Le courriel est obligatoire.</value>
+  </data>
+  <data name="Validation.EmailInvalid" xml:space="preserve">
+    <value>Entrez une adresse courriel valide.</value>
+  </data>
+  <data name="Validation.PasswordRequired" xml:space="preserve">
+    <value>Le mot de passe est obligatoire.</value>
+  </data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve">
+    <value>Le mot de passe doit contenir au moins {1} caractères.</value>
+  </data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve">
+    <value>Veuillez confirmer le mot de passe.</value>
+  </data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve">
+    <value>La date de naissance est obligatoire.</value>
+  </data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve">
+    <value>La date de naissance doit être antérieure à aujourd’hui.</value>
+  </data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve">
+    <value>Le fuseau horaire est obligatoire.</value>
+  </data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve">
+    <value>Sélectionnez un fuseau horaire proposé.</value>
+  </data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve">
+    <value>L’objectif de sommeil est obligatoire.</value>
+  </data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve">
+    <value>L’objectif doit être entre {1} et {2} heures.</value>
+  </data>
+  <data name="Validation.GoalRequired" xml:space="preserve">
+    <value>Le but personnel est obligatoire.</value>
+  </data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve">
+    <value>Le but personnel ne peut dépasser {1} caractères.</value>
+  </data>
+  <data name="Common.SignOut" xml:space="preserve">
+    <value>Se déconnecter</value>
+  </data>
+  <data name="Account.LoginFailed" xml:space="preserve">
+    <value>Courriel ou mot de passe invalide.</value>
+  </data>
+  <data name="Account.LoginLocked" xml:space="preserve">
+    <value>Compte temporairement verrouillé. Réessayez plus tard.</value>
+  </data>
+  <data name="Password.ForgotTitle" xml:space="preserve">
+    <value>Mot de passe oublié</value>
+  </data>
+  <data name="Password.ForgotIntro" xml:space="preserve">
+    <value>Entrez votre courriel. Nous vous enverrons un code de vérification à saisir sur le site.</value>
+  </data>
+  <data name="Password.Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="Password.SendLink" xml:space="preserve">
+    <value>Envoyer le code</value>
+  </data>
+  <data name="Password.LinkSent" xml:space="preserve">
+    <value>Si cette adresse correspond à un compte confirmé, un lien de réinitialisation a été envoyé.</value>
+  </data>
+  <data name="Password.BackToLogin" xml:space="preserve">
+    <value>Retour à la connexion</value>
+  </data>
+  <data name="Password.NoAccount" xml:space="preserve">
+    <value>Vous n’avez pas de compte ?</value>
+  </data>
+  <data name="Password.CreateAccount" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="Password.ResetTitle" xml:space="preserve">
+    <value>Nouveau mot de passe</value>
+  </data>
+  <data name="Password.ResetIntro" xml:space="preserve">
+    <value>Choisissez un mot de passe que vous n’utilisez pas ailleurs.</value>
+  </data>
+  <data name="Password.NewPassword" xml:space="preserve">
+    <value>Nouveau mot de passe</value>
+  </data>
+  <data name="Password.ConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="Password.Rules" xml:space="preserve">
+    <value>8 caractères minimum, avec une majuscule, un chiffre et un symbole.</value>
+  </data>
+  <data name="Password.Save" xml:space="preserve">
+    <value>Enregistrer le mot de passe</value>
+  </data>
+  <data name="Password.ResetSuccess" xml:space="preserve">
+    <value>Votre mot de passe a été modifié. Vous pouvez vous connecter.</value>
+  </data>
+  <data name="Password.InvalidLink" xml:space="preserve">
+    <value>La demande est invalide ou expirée. Demandez un nouveau code.</value>
+  </data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve">
+    <value>Réinitialiser votre mot de passe Sleeptrack</value>
+  </data>
+  <data name="Password.Code" xml:space="preserve">
+    <value>Code de vérification</value>
+  </data>
+  <data name="Password.CodeSent" xml:space="preserve">
+    <value>Si cette adresse correspond à un compte confirmé, un code a été envoyé. Il expire dans 10 minutes.</value>
+  </data>
+  <data name="Password.InvalidCode" xml:space="preserve">
+    <value>Le code est invalide, expiré ou déjà utilisé. Demandez-en un nouveau.</value>
+  </data>
+  <data name="Password.EmailError" xml:space="preserve">
+    <value>Le courriel n’a pas pu être envoyé. Vérifiez la configuration du service de messagerie et réessayez.</value>
+  </data>
+  <data name="Password.Resend" xml:space="preserve">
+    <value>Demander un nouveau code</value>
+  </data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve">
+    <value>Activer la double authentification</value>
+  </data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve">
+    <value>Double authentification activée</value>
+  </data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve">
+    <value>Un code de votre application d’authentification sera demandé à la connexion.</value>
+  </data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve">
+    <value>1. Configurer votre application</value>
+  </data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve">
+    <value>Dans votre application, ajoutez un compte, choisissez la saisie d’une clé de configuration et sélectionnez un code basé sur le temps.</value>
+  </data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve">
+    <value>Clé de configuration</value>
+  </data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve">
+    <value>Copier la clé</value>
+  </data>
+  <data name="TwoFactor.Copied" xml:space="preserve">
+    <value>Clé copiée.</value>
+  </data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve">
+    <value>Copie impossible. Sélectionnez la clé pour la copier.</value>
+  </data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve">
+    <value>2. Vérifier le code à 6 chiffres</value>
+  </data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve">
+    <value>Chiffre {0}</value>
+  </data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve">
+    <value>Activer la 2FA</value>
+  </data>
+  <data name="TwoFactor.Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve">
+    <value>Codes de récupération</value>
+  </data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve">
+    <value>Chaque code de récupération ne peut être utilisé qu’une fois.</value>
+  </data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve">
+    <value>Les codes apparaîtront après la vérification. Enregistre-les dans un endroit sûr.</value>
+  </data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve">
+    <value>Applications compatibles</value>
+  </data>
+  <data name="TwoFactor.AppsList" xml:space="preserve">
+    <value>Google Authenticator, Microsoft Authenticator, Authy et les autres applications TOTP.</value>
+  </data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve">
+    <value>Le code d’authentification est invalide. Vérifiez l’heure de votre appareil et réessayez.</value>
+  </data>
+  <data name="TwoFactor.Return" xml:space="preserve">
+    <value>Retour au profil</value>
+  </data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve">
+    <value>La double authentification est activée.</value>
+  </data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve">
+    <value>Enregistre ces codes dans un endroit sûr. Ils ne seront plus affichés.</value>
+  </data>
+  <data name="TwoFactor.Finish" xml:space="preserve">
+    <value>Terminer</value>
+  </data>
+  <data name="Habits.EditTitle" xml:space="preserve">
+    <value>Modifier une journée</value>
+  </data>
+  <data name="Habits.DeleteTitle" xml:space="preserve">
+    <value>Supprimer une journée</value>
+  </data>
+  <data name="Habits.Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Habits.DeletePrompt" xml:space="preserve">
+    <value>Voulez-vous supprimer la journée d’habitudes du {0} ?</value>
+  </data>
+  <data name="Habits.Updated" xml:space="preserve">
+    <value>La journée d’habitudes a été modifiée.</value>
+  </data>
+  <data name="Habits.Deleted" xml:space="preserve">
+    <value>La journée d’habitudes a été supprimée.</value>
+  </data>
+  <data name="Validation.HabitTime" xml:space="preserve">
+    <value>Entrez une heure comprise entre 00 h 00 et 23 h 59.</value>
+  </data>
+  <data name="Navigation.AdminArea" xml:space="preserve">
+    <value>Espace admin</value>
+  </data>
+  <data name="Navigation.Home" xml:space="preserve">
+    <value>Retour à l’accueil</value>
+  </data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve">
+    <value>Vue d’ensemble</value>
+  </data>
+  <data name="Admin.Navigation.Users" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve">
+    <value>Rapports</value>
+  </data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve">
+    <value>Crédits</value>
+  </data>
+  <data name="Account.AccessDenied" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve">
+    <value>Cette page est réservée aux administrateurs.</value>
+  </data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve">
+    <value>Impossible de créer le compte. Réessayez plus tard.</value>
+  </data>
+  <data name="Account.Login" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="Account.WelcomeBack" xml:space="preserve">
+    <value>Content de vous revoir.</value>
+  </data>
+  <data name="Account.Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="Account.Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="Account.RememberMe" xml:space="preserve">
+    <value>Se souvenir de moi</value>
+  </data>
+  <data name="Account.ForgotPassword" xml:space="preserve">
+    <value>Mot de passe oublié ?</value>
+  </data>
+  <data name="Account.SignIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="Account.NoAccount" xml:space="preserve">
+    <value>Pas encore de compte ?</value>
+  </data>
+  <data name="Account.CreateAccount" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="Account.TwoFactorHint" xml:space="preserve">
+    <value>Un code vous sera demandé si la 2FA est activée.</value>
+  </data>
+  <data name="Account.SleepBetter" xml:space="preserve">
+    <value>Dormez mieux, jour après jour.</value>
+  </data>
+  <data name="Account.SleepScore" xml:space="preserve">
+    <value>Votre score de sommeil</value>
+  </data>
+  <data name="Account.FreeCredits" xml:space="preserve">
+    <value>10 crédits offerts à l’inscription</value>
+  </data>
+  <data name="Account.LoginInvalid" xml:space="preserve">
+    <value>Courriel ou mot de passe invalide.</value>
+  </data>
+  <data name="Account.EmailRequired" xml:space="preserve">
+    <value>Entrez votre courriel.</value>
+  </data>
+  <data name="Account.EmailInvalid" xml:space="preserve">
+    <value>Entrez un courriel valide.</value>
+  </data>
+  <data name="Account.PasswordRequired" xml:space="preserve">
+    <value>Entrez votre mot de passe.</value>
+  </data>
 </root>

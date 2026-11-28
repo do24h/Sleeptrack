@@ -38,12 +38,17 @@ public class AccountController : Controller
     }
 
     [HttpGet("login")]
-    public IActionResult Login() => View();
+    public IActionResult Login(string? returnUrl)
+    {
+        ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+        return View();
+    }
 
     [HttpPost("login")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
+        ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
         if (!ModelState.IsValid) return View(model);
 
         var result = await _signInManager.PasswordSignInAsync(
@@ -57,12 +62,19 @@ public class AccountController : Controller
 
         ModelState.AddModelError(string.Empty, result.IsLockedOut
             ? _localizer["Account.LoginLocked"]
-            : _localizer["Account.LoginFailed"]);
+            : _localizer["Account.LoginInvalid"]);
         return View(model);
     }
 
+    [HttpGet("access-denied")]
+    public IActionResult AccessDenied()
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return View();
+    }
+
     [HttpGet("register")]
-    public IActionResult Register() => View();
+    public IActionResult Register() => View(new RegisterViewModel());
 
     [HttpPost("register")]
     [ValidateAntiForgeryToken]
@@ -93,11 +105,10 @@ public class AccountController : Controller
             return View(model);
         }
 
-        var roleResult = await _userManager.AddToRoleAsync(user, "User");
+        var roleResult = await _userManager.AddToRoleAsync(user, AppRoles.User);
         if (!roleResult.Succeeded)
         {
-            foreach (var error in roleResult.Errors)
-                ModelState.AddModelError(string.Empty, error.Description);
+            ModelState.AddModelError(string.Empty, _localizer["Account.RoleAssignmentFailed"]);
             return View(model);
         }
 

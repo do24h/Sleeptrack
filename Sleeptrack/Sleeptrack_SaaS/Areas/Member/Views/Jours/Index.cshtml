@@ -2,7 +2,6 @@
 @using System.Globalization
 @using Microsoft.Extensions.Localization
 @using Sleeptrack_SaaS.Models.ViewModels
-@inject IStringLocalizer<SharedResource> L
 @{
     ViewData["Title"] = L["Habits.PageTitle"].Value;
     var min = L["Unit.Min"].Value;
@@ -19,10 +18,6 @@
 @if (TempData["HabitSaved"] is string saved)
 {
     <p class="st-flash st-flash--ok" role="status">@saved</p>
-}
-@if (TempData["HabitNotice"] is string notice)
-{
-    <p class="st-flash" role="status">@notice</p>
 }
 
 <div class="list-toolbar">
@@ -94,8 +89,8 @@
                             }
                         </td>
                         <td class="row-actions">
-                            @* US-24 (Amphy) : modification et suppression. *@
-                            <a href="/jours/@h.Id/modifier">@L["Common.Edit"]</a>
+                            <a asp-action="Edit" asp-route-id="@h.Id">@L["Common.Edit"]</a>
+                            <a class="delete-row" asp-action="Delete" asp-route-id="@h.Id">@L["Habits.Delete"]</a>
                         </td>
                     </tr>
                 }

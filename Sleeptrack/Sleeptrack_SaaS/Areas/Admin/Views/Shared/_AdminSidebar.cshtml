@@ -1,3 +1,5 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @functions {
     string Active(string path, bool exact = false) {
         var current = (Context.Request.Path.Value ?? "").TrimEnd('/');
@@ -14,15 +16,15 @@
 }
 <aside class="sidebar">
     <a class="logo" href="/admin">Sleeptrack</a>
-    <small class="muted">Administration</small>
-    <nav class="sidebar__nav" aria-label="Administration">
-        <a class="@Active("/admin", true)" href="/admin"> Vue d’ensemble </a>
-        <a class="@Active("/admin/users")" href="/admin/users"> Utilisateurs </a>
-        <a class="@Active("/admin/articles")" href="/admin/articles"> Articles </a>
-        <a class="@Active("/admin/equipment")" href="/admin/equipment"> Équipement </a>
-        <a class="@Active("/admin/reports")" href="/admin/reports"> Rapports </a>
-        <a class="@Active("/admin/credits")" href="/admin/credits"> Crédits </a>
-        <a href="/">Retour au site</a>
+    <small class="muted">@L["Navigation.AdminArea"]</small>
+    <nav class="sidebar__nav" aria-label="@L["Navigation.AdminArea"]">
+        <a class="@Active("/admin", true)" href="/admin">@L["Admin.Navigation.Overview"]</a>
+        <a class="@Active("/admin/users")" href="/admin/users">@L["Admin.Navigation.Users"]</a>
+        <a class="@Active("/admin/articles")" href="/admin/articles">@L["Navigation.Articles"]</a>
+        <a class="@Active("/admin/equipment")" href="/admin/equipment">@L["Navigation.Equipment"]</a>
+        <a class="@Active("/admin/reports")" href="/admin/reports">@L["Admin.Navigation.Reports"]</a>
+        <a class="@Active("/admin/credits")" href="/admin/credits">@L["Admin.Navigation.Credits"]</a>
+        <a href="/">@L["Navigation.Home"]</a>
     </nav>
-    <small class="sidebar-foot">Wireframe v1 – Sleeptrack</small>
+    <small class="sidebar-foot">@L["Common.WireframeVersion"]</small>
 </aside>

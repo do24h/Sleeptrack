@@ -5,7 +5,9 @@ namespace Sleeptrack_SaaS.Services;
 public enum HabitSaveStatus
 {
     Created,
-    DuplicateDate
+    DuplicateDate,
+    Updated,
+    NotFound
 }
 public interface IHabitService
 {
@@ -13,7 +15,14 @@ public interface IHabitService
     Task<HabitListViewModel> GetHistoryAsync(string userId, string? search, int days, int page,
         DateTime today, CancellationToken ct = default);
 
-    //US-22 — crée une journée d'habitudes 
+    //US-22 — crée une journée d'habitudes
     Task<HabitSaveStatus> CreateAsync(string userId, HabitEntryFormViewModel form, CancellationToken ct = default);
     Task<HabitEntryFormViewModel?> FindAsync(string userId, int id, CancellationToken ct = default);
+
+    // US-24 - Modification et suppression
+    Task<HabitSaveStatus> UpdateAsync(string userId, int id,
+        HabitEntryFormViewModel form, CancellationToken ct = default);
+
+    Task<bool> DeleteAsync(string userId, int id,
+        CancellationToken ct = default);
 }

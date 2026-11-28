@@ -3,7 +3,8 @@
 @inject IStringLocalizer<SharedResource> L
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Connexion";
+    ViewData["Title"] = L["Account.Login"].Value;
+    var returnUrl = ViewData["ReturnUrl"] as string;
 }
 
 @* Maquette : 20_connexion.png *@
@@ -27,21 +28,21 @@
                 <label class="check">
                     <input asp-for="RememberMe" /> Se souvenir de moi
                 </label>
-                <a href="/forgot-password">Mot de passe oublié ?</a>
+                <a href="/forgot-password">@L["Account.ForgotPassword"]</a>
             </div>
-            <button class="button auth-submit" type="submit">Se connecter</button>
+            <button class="button auth-submit" type="submit">@L["Account.SignIn"]</button>
         </form>
-        <p class="muted">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
-        <small>Un code vous sera demandé si la 2FA est activée.</small>
+        <p class="muted">@L["Account.NoAccount"] <a href="/register">@L["Account.CreateAccount"]</a></p>
+        <small>@L["Account.TwoFactorHint"]</small>
     </div>
     <aside class="card blue auth-promo">
-        <h2>Dormez mieux,<br />jour après jour.</h2>
+        <h2>@L["Account.SleepBetter"]</h2>
         <div class="score-ring">
             <strong>82</strong>
             <small>/100</small>
         </div>
-        <p class="center">Votre score de sommeil</p>
-        <small>10 crédits offerts à l'inscription</small>
+        <p class="center">@L["Account.SleepScore"]</p>
+        <small>@L["Account.FreeCredits"]</small>
     </aside>
 </section>
 
