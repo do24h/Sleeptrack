@@ -353,4 +353,92 @@
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>The score is recalculated when you save your changes.</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>Values are validated on the server.</value></data>
   <data name="Nights.SearchHint" xml:space="preserve"><value>A date (2026-11-21)</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>Create account</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>A few details will help personalize your tracking.</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>Sleep goal (hours)</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>Personal goal</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>Example: keep a more regular sleep schedule</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>At least 8 characters, with an uppercase letter, a number, and a symbol.</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>Choose a value between 4 and 12 hours.</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>I consent to the processing of my sensitive sleep data.</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>I understand that Sleeptrack does not provide medical advice.</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>Create account · 10 free credits</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>What you get</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>10 free credits</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>A sleep score from 0 to 100</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>Trends for 7, 30, and 90 days</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>PDF reports and AI summaries</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>No card required.</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>Your data stays private</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>You can export or delete your account at any time.</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>The passwords do not match.</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>Your consent is required.</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>Please confirm that you understand this information.</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>Email is required.</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>Password is required.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>The password must contain at least {1} characters.</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>Please confirm your password.</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>Date of birth is required.</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>Date of birth must be earlier than today.</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>Time zone is required.</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>Select one of the available time zones.</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>Sleep goal is required.</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>Sleep goal must be between {1} and {2} hours.</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>Personal goal is required.</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>Personal goal cannot exceed {1} characters.</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>Account temporarily locked. Try again later.</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>Forgot password</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>Enter your email. We’ll send you a verification code to enter on the site.</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>Send verification code</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>If this address belongs to a confirmed account, a reset link has been sent.</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>Back to sign in</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>Don’t have an account?</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>New password</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>Choose a password you don’t use anywhere else.</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>At least 8 characters, with an uppercase letter, a number, and a symbol.</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>Save new password</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>Your password was changed. You can now sign in.</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>The request is invalid or expired. Request a new code.</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>Reset your Sleeptrack password</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>Verification code</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>If this address belongs to a confirmed account, a code was sent. It expires in 10 minutes.</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>The code is invalid, expired, or already used. Request a new one.</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>The email could not be sent. Check the email service configuration and try again.</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>Request a new code</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>Enable two-factor authentication</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>Two-factor authentication is enabled</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>Your authenticator app will be asked for a code when you sign in.</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. Set up your authenticator app</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>In your app, add an account, choose to enter a setup key, and select a time-based code.</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>Setup key</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>Copy key</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>Key copied.</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>Could not copy. Select the key and copy it manually.</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. Verify the 6-digit code</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>Digit {0}</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>Enable 2FA</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>Recovery codes</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>Each recovery code can be used only once.</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>Your codes appear after verification. Store them somewhere safe.</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>Compatible apps</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator, Microsoft Authenticator, Authy, and other TOTP apps.</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>The authenticator code is invalid. Check your device time and try again.</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>Back to profile</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>Two-factor authentication is enabled.</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>Save these codes somewhere safe. They will not be shown again.</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>Done</value></data>
 </root>

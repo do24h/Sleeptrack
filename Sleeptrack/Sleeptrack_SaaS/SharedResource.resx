@@ -354,4 +354,92 @@
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>Le score est recalculé quand tu enregistres les modifications.</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>Les valeurs sont vérifiées côté serveur.</value></data>
   <data name="Nights.SearchHint" xml:space="preserve"><value>Une date (2026-11-21)</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>Inscription</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>Quelques informations pour personnaliser votre suivi.</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>Courriel</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>Date de naissance</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>Fuseau horaire</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>Objectif de sommeil (heures)</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>But personnel</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>Ex. : dormir plus régulièrement</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>8 caractères minimum, avec une majuscule, un chiffre et un symbole.</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>Choisissez une valeur entre 4 et 12 heures.</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>J’accepte le traitement de mes données de sommeil sensibles.</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>Je comprends que Sleeptrack ne donne pas d’avis médical.</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>Créer mon compte · 10 crédits offerts</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>Vous avez déjà un compte ?</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>Ce que vous obtenez</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>10 crédits offerts</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>Un score de sommeil de 0 à 100</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>Tendances sur 7, 30 et 90 jours</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>Rapports PDF et résumé IA</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>Aucune carte requise.</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>Vos données restent privées</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>Vous pouvez exporter ou supprimer votre compte à tout moment.</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>Les mots de passe ne correspondent pas.</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>Votre consentement est obligatoire.</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>Veuillez confirmer que vous comprenez cette information.</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>Le courriel est obligatoire.</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>Entrez une adresse courriel valide.</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>Le mot de passe est obligatoire.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>Le mot de passe doit contenir au moins {1} caractères.</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>Veuillez confirmer le mot de passe.</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>La date de naissance est obligatoire.</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>La date de naissance doit être antérieure à aujourd’hui.</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>Le fuseau horaire est obligatoire.</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>Sélectionnez un fuseau horaire proposé.</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>L’objectif de sommeil est obligatoire.</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>L’objectif doit être entre {1} et {2} heures.</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>Le but personnel est obligatoire.</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>Le but personnel ne peut dépasser {1} caractères.</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>Se déconnecter</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>Courriel ou mot de passe invalide.</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>Compte temporairement verrouillé. Réessayez plus tard.</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>Mot de passe oublié</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>Entrez votre courriel. Nous vous enverrons un code de vérification à saisir sur le site.</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>Courriel</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>Envoyer le code</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>Si cette adresse correspond à un compte confirmé, un lien de réinitialisation a été envoyé.</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>Retour à la connexion</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>Vous n’avez pas de compte ?</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>Créer un compte</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>Nouveau mot de passe</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>Choisissez un mot de passe que vous n’utilisez pas ailleurs.</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>Nouveau mot de passe</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>8 caractères minimum, avec une majuscule, un chiffre et un symbole.</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>Enregistrer le mot de passe</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>Votre mot de passe a été modifié. Vous pouvez vous connecter.</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>La demande est invalide ou expirée. Demandez un nouveau code.</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>Réinitialiser votre mot de passe Sleeptrack</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>Code de vérification</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>Si cette adresse correspond à un compte confirmé, un code a été envoyé. Il expire dans 10 minutes.</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>Le code est invalide, expiré ou déjà utilisé. Demandez-en un nouveau.</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>Le courriel n’a pas pu être envoyé. Vérifiez la configuration du service de messagerie et réessayez.</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>Demander un nouveau code</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>Activer la double authentification</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>Double authentification activée</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>Un code de votre application d’authentification sera demandé à la connexion.</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. Configurer votre application</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>Dans votre application, ajoutez un compte, choisissez la saisie d’une clé de configuration et sélectionnez un code basé sur le temps.</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>Clé de configuration</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>Copier la clé</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>Clé copiée.</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>Copie impossible. Sélectionnez la clé pour la copier.</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. Vérifier le code à 6 chiffres</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>Chiffre {0}</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>Activer la 2FA</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>Codes de récupération</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>Chaque code de récupération ne peut être utilisé qu’une fois.</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>Les codes apparaîtront après la vérification. Enregistre-les dans un endroit sûr.</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>Applications compatibles</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator, Microsoft Authenticator, Authy et les autres applications TOTP.</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>Le code d’authentification est invalide. Vérifiez l’heure de votre appareil et réessayez.</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>Retour au profil</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>La double authentification est activée.</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>Enregistre ces codes dans un endroit sûr. Ils ne seront plus affichés.</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>Terminer</value></data>
 </root>

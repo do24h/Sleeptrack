@@ -1,21 +1,25 @@
 @{
     ViewData["Title"] = "Confirmation de courriel";
 }
-    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
-}
 
 @* Maquette : 28_confirmation_courriel.png *@
 <section class="auth-page">
     <div class="auth-card auth-center">
         <div class="mail-icon" aria-hidden="true">✉</div>
+        @if (ViewData["Confirmed"] is true) { <h1>Adresse confirmée</h1><p>Votre courriel est confirmé. Vous pouvez maintenant vous connecter.</p><a class="button" href="/login">Connexion</a> }
+        else {
         <h1>Vérifiez votre courriel</h1>
-        <p class="muted">Nous avons envoyé un lien de confirmation à</p>
-        <p><strong>vous&#64;exemple.com</strong></p>
-        <p class="muted">Le lien expire dans 24 h.</p>
-        <form method="post" asp-area="Account" asp-controller="Account" asp-action="ConfirmEmail">
+        <p class="muted">Un lien de confirmation a été préparé pour</p>
+        <p><strong>@(ViewData["Email"] ?? "")</strong></p>
+        <p class="muted">En développement, le lien apparaît dans la sortie de l’application. En production, un fournisseur de courriel doit être configuré.</p>
+        @if (ViewData["Sent"] is true) { <p role="status">Si le compte existe, un nouveau lien a été envoyé.</p> }
+        <form method="post" asp-area="Public" asp-controller="Account" asp-action="ConfirmEmail">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="email" value="@ViewData["Email"]" />
             <button class="button neutral" type="submit">Renvoyer le courriel</button>
         </form>
         <p class="auth-links"><a href="/register">Changer d'adresse courriel</a></p>
         <small>Vos 10 crédits vous attendent après la confirmation.</small>
+        }
     </div>
 </section>

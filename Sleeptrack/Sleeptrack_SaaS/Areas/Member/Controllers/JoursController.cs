@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Models.ViewModels;
 using Sleeptrack_SaaS;
@@ -6,7 +7,7 @@ using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
-[Area("Member")]
+[Area("Member"), Authorize]
 public class JoursController(
     IHabitService habits,
     ICurrentUser currentUser,

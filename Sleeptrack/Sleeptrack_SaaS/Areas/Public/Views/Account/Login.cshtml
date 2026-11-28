@@ -1,3 +1,7 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@model LoginViewModel
 @{
     ViewData["Title"] = "Connexion";
 }
@@ -5,18 +9,23 @@
 @* Maquette : 20_connexion.png *@
 <section class="auth-split">
     <div class="auth-form">
+        @if (TempData["PasswordReset"] is true) { <p role="status">@L["Password.ResetSuccess"]</p> }
         <h1>Connexion</h1>
         <p class="muted">Content de vous revoir.</p>
-        <form method="post" asp-area="Account" asp-controller="Account" asp-action="Login">
-            <label>Courriel
-                <input type="email" name="Email" autocomplete="email" placeholder="vous&#64;exemple.com" required />
+        <form method="post" asp-area="Public" asp-controller="Account" asp-action="Login" asp-antiforgery="true">
+            <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <label asp-for="Email">
+                <input asp-for="Email" type="email" autocomplete="email" placeholder="rose@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </label>
-            <label>Mot de passe
-                <input type="password" name="Password" autocomplete="current-password" required />
+            <label asp-for="Password">
+                <input asp-for="Password" type="password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
             </label>
             <div class="auth-row">
                 <label class="check">
-                    <input type="checkbox" name="RememberMe" value="true" /> Se souvenir de moi
+                    <input asp-for="RememberMe" /> Se souvenir de moi
                 </label>
                 <a href="/forgot-password">Mot de passe oublié ?</a>
             </div>
@@ -35,3 +44,7 @@
         <small>10 crédits offerts à l'inscription</small>
     </aside>
 </section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
