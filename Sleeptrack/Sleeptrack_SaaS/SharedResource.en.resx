@@ -998,4 +998,45 @@
   <data name="Account.PasswordRequired" xml:space="preserve">
     <value>Enter your password.</value>
   </data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>Admin · Dashboard</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>Signups · last 30 days</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>Reports generated</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>Credits spent</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>Revenue · last 30 days</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>Recent activity</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>No recent activity.</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>Signup</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>Report generated</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>Credit purchase</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>Log a night to see your trends.</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{0} of {1} days</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>Average score: {0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>Change from previous period: {0:+0.0;-0.0;0.0} points</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>View chart data</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>Time asleep (h)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Bedtime deviation (h)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Wake time deviation (h)</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>Sleep articles</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>Browse articles</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>Published articles will appear here.</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>Nights logged (30 days)</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>{0} in the last 30 days</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>Total balance: {0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>Paid purchases: {0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>Signups</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>Signups over {0} days: {1}</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>Weekly reports</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>Last 6 weeks</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>Most-read articles ({0} days)</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>No article views recorded for this period.</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>Views</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>Unique readers</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>Affiliate clicks ({0} days)</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>No clicks recorded for this period.</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>Article published</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>Show more</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>Show less</value></data>
 </root>
