@@ -4,6 +4,8 @@ using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
+using Sleeptrack_SaaS.Services;
+using System.Security.Cryptography;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
@@ -14,16 +16,25 @@ public class AccountController : Controller
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly AppDbContext _db;
     private readonly IStringLocalizer<SharedResource> _localizer;
+    private readonly IAccountEmailSender _emailSender;
+    private readonly ILogger<AccountController> _logger;
+    private readonly IWebHostEnvironment _environment;
 
     public AccountController(UserManager<ApplicationUser> userManager,
                              SignInManager<ApplicationUser> signInManager,
                              AppDbContext db,
-                             IStringLocalizer<SharedResource> localizer)
+                             IStringLocalizer<SharedResource> localizer,
+                             IAccountEmailSender emailSender,
+                             ILogger<AccountController> logger,
+                             IWebHostEnvironment environment)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _db = db;
         _localizer = localizer;
+        _emailSender = emailSender;
+        _logger = logger;
+        _environment = environment;
     }
 
     [HttpGet("login")]
@@ -49,8 +60,9 @@ public class AccountController : Controller
         if (result.RequiresTwoFactor)
             return RedirectToAction("Login", "TwoFactor", new { rememberMe = model.RememberMe });
 
-        ModelState.AddModelError(string.Empty,
-            _localizer[result.IsLockedOut ? "Account.LoginLocked" : "Account.LoginInvalid"]);
+        ModelState.AddModelError(string.Empty, result.IsLockedOut
+            ? _localizer["Account.LoginLocked"]
+            : _localizer["Account.LoginInvalid"]);
         return View(model);
     }
 
@@ -77,7 +89,9 @@ public class AccountController : Controller
             DateOfBirth = model.DateOfBirth,
             Timezone = model.Timezone,
             TargetSleepHours = model.TargetSleepHours,
-            Goal = model.Goal
+            Goal = model.Goal,
+            SensitiveDataConsentAt = DateTime.UtcNow,
+            MedicalDisclaimerAcknowledgedAt = DateTime.UtcNow
         };
 
         // Tout ou rien : le compte et les 10 crédits gratuits sont créés ensemble.
@@ -108,8 +122,8 @@ public class AccountController : Controller
         await _db.SaveChangesAsync();
         await tx.CommitAsync();
 
-        await _signInManager.SignInAsync(user, isPersistent: false);
-        return Redirect("/tableau-de-bord");
+        await SendConfirmationEmailAsync(user);
+        return RedirectToAction(nameof(ConfirmEmail), new { email = user.Email });
     }
 
     [HttpPost("logout")]
@@ -121,11 +135,144 @@ public class AccountController : Controller
     }
 
     [HttpGet("forgot-password")]
-    public IActionResult ForgotPassword() => View();
+    public IActionResult ForgotPassword(string? email = null) => View(new ForgotPasswordViewModel { Email = email ?? string.Empty });
+
+    [HttpPost("forgot-password")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+        var user = await _userManager.FindByEmailAsync(model.Email);
+        if (user is not null && await _userManager.IsEmailConfirmedAsync(user))
+        {
+            var code = RandomNumberGenerator.GetInt32(0, 1_000_000).ToString("D6");
+            user.PasswordResetCodeHash = _userManager.PasswordHasher.HashPassword(user, code);
+            user.PasswordResetCodeExpiresAtUtc = DateTime.UtcNow.AddMinutes(10);
+            user.PasswordResetCodeAttempts = 0;
+            var update = await _userManager.UpdateAsync(user);
+            if (update.Succeeded)
+            {
+                try
+                {
+                    await _emailSender.SendCodeAsync(user.Email!, _localizer["Password.ResetEmailSubject"], code);
+                }
+                catch (Exception exception)
+                {
+                    _logger.LogError(exception, "Failed to send a password reset code.");
+                    user.PasswordResetCodeHash = null;
+                    user.PasswordResetCodeExpiresAtUtc = null;
+                    user.PasswordResetCodeAttempts = 0;
+                    await _userManager.UpdateAsync(user);
+                    if (_environment.IsDevelopment()) TempData["PasswordResetEmailError"] = true;
+                    return RedirectToAction(nameof(ForgotPassword), new { email = model.Email });
+                }
+            }
+            else
+            {
+                _logger.LogError("Could not save a password reset request for the account.");
+                if (_environment.IsDevelopment()) TempData["PasswordResetEmailError"] = true;
+                return RedirectToAction(nameof(ForgotPassword), new { email = model.Email });
+            }
+        }
+        TempData["ResetCodeRequested"] = true; // Réponse identique pour éviter de révéler l'existence d'un compte.
+        return RedirectToAction(nameof(ResetPassword), new { email = model.Email });
+    }
 
     [HttpGet("reset-password")]
-    public IActionResult ResetPassword() => View();
+    public IActionResult ResetPassword(string? email, string? code) =>
+        View(new ResetPasswordViewModel { Email = email ?? string.Empty, Code = code ?? string.Empty });
+
+    [HttpPost("reset-password")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+        var user = await _userManager.FindByEmailAsync(model.Email);
+        if (user is null || !user.EmailConfirmed || user.PasswordResetCodeHash is null
+            || user.PasswordResetCodeExpiresAtUtc <= DateTime.UtcNow || user.PasswordResetCodeAttempts >= 5)
+        {
+            ModelState.AddModelError(string.Empty, _localizer["Password.InvalidLink"]);
+            return View(model);
+        }
+
+        var verification = _userManager.PasswordHasher.VerifyHashedPassword(user, user.PasswordResetCodeHash, model.Code);
+        if (verification == PasswordVerificationResult.Failed)
+        {
+            user.PasswordResetCodeAttempts++;
+            await _userManager.UpdateAsync(user);
+            ModelState.AddModelError(nameof(model.Code), _localizer["Password.InvalidCode"]);
+            return View(model);
+        }
+
+        foreach (var validator in _userManager.PasswordValidators)
+        {
+            var validation = await validator.ValidateAsync(_userManager, user, model.Password);
+            if (!validation.Succeeded)
+            {
+                foreach (var error in validation.Errors) ModelState.AddModelError(nameof(model.Password), error.Description);
+                return View(model);
+            }
+        }
+
+        // Le code est consommé avant le changement de mot de passe pour empêcher sa réutilisation.
+        user.PasswordResetCodeHash = null;
+        user.PasswordResetCodeExpiresAtUtc = null;
+        user.PasswordResetCodeAttempts = 0;
+        var cleared = await _userManager.UpdateAsync(user);
+        if (!cleared.Succeeded)
+        {
+            ModelState.AddModelError(string.Empty, _localizer["Password.InvalidCode"]);
+            return View(model);
+        }
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await _userManager.ResetPasswordAsync(user, token, model.Password);
+        if (result.Succeeded)
+        {
+            TempData["PasswordReset"] = true;
+            return RedirectToAction(nameof(Login));
+        }
+        foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+        return View(model);
+    }
 
     [HttpGet("confirm-email")]
-    public IActionResult ConfirmEmail() => View();
+    public async Task<IActionResult> ConfirmEmail(string? userId, string? code, string? email)
+    {
+        if (userId is not null && code is not null)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is not null)
+            {
+                var result = await _userManager.ConfirmEmailAsync(user, code);
+                ViewData["Confirmed"] = result.Succeeded;
+                ViewData["Email"] = user.Email;
+                return View();
+            }
+        }
+        ViewData["Email"] = email;
+        return View();
+    }
+
+    [HttpPost("confirm-email")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ConfirmEmail(string email)
+    {
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user is not null && !await _userManager.IsEmailConfirmedAsync(user))
+            await SendConfirmationEmailAsync(user);
+        ViewData["Email"] = email;
+        ViewData["Sent"] = true;
+        return View();
+    }
+
+    private async Task SendConfirmationEmailAsync(ApplicationUser user)
+    {
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+        var link = Url.Action(nameof(ConfirmEmail), "Account", new
+        {
+            area = "Public", userId = user.Id, code = token, email = user.Email
+        }, Request.Scheme)!;
+        await _emailSender.SendAsync(user.Email!, "Confirmation du courriel Sleeptrack", link);
+    }
 }

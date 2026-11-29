@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
 
-[Area("Admin")]
-[Authorize(Roles = AppRoles.Administrator)]
+[Area("Admin"), Authorize(Roles = "Administrator")]
 public class ArticlesController : Controller
 {
     [HttpGet("admin/articles")]

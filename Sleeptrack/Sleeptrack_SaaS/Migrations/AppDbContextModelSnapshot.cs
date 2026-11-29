@@ -190,6 +190,9 @@ namespace Sleeptrack_SaaS.Migrations
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTime?>("MedicalDisclaimerAcknowledgedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -201,6 +204,16 @@ namespace Sleeptrack_SaaS.Migrations
                     b.Property<string>("PasswordHash")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("PasswordResetCodeAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PasswordResetCodeExpiresAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordResetCodeHash")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
@@ -209,6 +222,9 @@ namespace Sleeptrack_SaaS.Migrations
 
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("SensitiveDataConsentAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("TargetSleepHours")
                         .HasPrecision(4, 1)

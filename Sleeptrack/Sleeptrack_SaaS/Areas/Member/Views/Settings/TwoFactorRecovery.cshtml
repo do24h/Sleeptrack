@@ -1,0 +1,16 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@model EnableTwoFactorViewModel
+@{
+    ViewData["Title"] = L["TwoFactor.RecoveryTitle"];
+}
+<section class="card">
+    <h1>@L["TwoFactor.EnabledNow"]</h1>
+    <p class="muted">@L["TwoFactor.SaveRecovery"]</p>
+    <p class="muted">@L["TwoFactor.RecoverySingleUse"]</p>
+    <div class="recovery-codes">
+        @foreach (var code in Model.RecoveryCodes) { <code>@code</code> }
+    </div>
+    <a class="button" href="/settings/profile">@L["TwoFactor.Finish"]</a>
+</section>

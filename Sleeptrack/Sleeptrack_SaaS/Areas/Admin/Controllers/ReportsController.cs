@@ -4,8 +4,7 @@ using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
 
-[Area("Admin")]
-[Authorize(Roles = AppRoles.Administrator)]
+[Area("Admin"), Authorize(Roles = "Administrator")]
 public class ReportsController : Controller
 {
     // Écran 23 
