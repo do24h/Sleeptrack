@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+@{
+    var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"])
+        ? Context.Request.Cookies["Sleeptrack.Theme"]!
+        : "light";
+}
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 
     <head>
         <meta charset="utf-8" />
@@ -11,7 +16,7 @@
         @await RenderSectionAsync("Styles", required: false)
     </head>
 
-    <body class="public">
+    <body class="public" data-theme="@theme">
         <partial name="_PublicHeader" />
         <main class="container"> @RenderBody() </main>
         <partial name="_PublicFooter" />
