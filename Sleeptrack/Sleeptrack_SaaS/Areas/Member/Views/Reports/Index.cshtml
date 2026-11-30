@@ -5,6 +5,10 @@
     ViewData["Title"] = "Rapports et crédits";   // Maquettes 3_rapports_credits et 15_credits_insuffisants
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+@if (TempData["ReportNotice"] is string notice)
+{
+    <p class="st-flash">@notice</p>
+}
 
 <div class="st-two st-two--even">
     <section class="card purple st-generate" aria-labelledby="gen-title">

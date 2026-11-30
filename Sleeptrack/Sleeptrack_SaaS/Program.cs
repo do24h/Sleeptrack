@@ -52,6 +52,7 @@ builder.Services.AddScoped<IUserClock, UserClock>();
 builder.Services.AddScoped<ICurrentUser, IdentityCurrentUser>();
 builder.Services.AddScoped<IScoreService, ScoreService>();
 builder.Services.AddScoped<ICreditService, CreditService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 var app = builder.Build();
 
