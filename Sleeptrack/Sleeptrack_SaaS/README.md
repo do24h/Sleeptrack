@@ -11,7 +11,7 @@ React, l’authentification par jetons, puis les fonctions avancées et la livra
 
 ## Démarrer en local
 
-Depuis le dossier contenant `Sleeptrack.slnx` :
+Depuis la racine du dépôt, qui contient `Sleeptrack.slnx` :
 
 ```powershell
 dotnet run --project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj
@@ -19,6 +19,37 @@ dotnet run --project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj
 
 Les profils de développement sont définis dans
 `Sleeptrack/Sleeptrack_SaaS/Properties/launchSettings.json`.
+
+## Créer la base de données et appliquer les migrations
+
+L'application n'applique pas automatiquement les migrations au démarrage. Une
+base vide doit être créée à partir des migrations EF Core avant la première
+utilisation. Sous Windows avec SQL Server LocalDB, configurez une base locale
+avec les secrets .NET (depuis le dossier `Sleeptrack/Sleeptrack_SaaS`) :
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=(localdb)\MSSQLLocalDB;Database=SleeptrackDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+```
+
+Depuis la racine du dépôt, appliquez ensuite toutes les migrations :
+
+```powershell
+dotnet ef database update --project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj --startup-project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj --context AppDbContext
+```
+
+Pour vérifier le parcours sur une base neuve, remplacez temporairement
+`SleeptrackDb` par un nom de base qui n'existe pas encore, appliquez la même
+commande, puis démarrez l'application avec cette chaîne de connexion. EF Core
+doit créer le schéma et enregistrer les migrations appliquées dans
+`__EFMigrationsHistory`. La commande `dotnet ef database update` peut être
+relancée sans recréer les migrations déjà appliquées.
+
+Si `dotnet ef` n'est pas disponible, installez l'outil correspondant au SDK
+utilisé par le projet :
+
+```powershell
+dotnet tool install --global dotnet-ef --version 10.0.15
+```
 
 ## Organisation
 
