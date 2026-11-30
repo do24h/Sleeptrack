@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
 public class AdminStatViewModel
@@ -53,6 +51,13 @@ public class UserListItemViewModel
     public string Role { get; set; } = string.Empty;
     public int CreditBalance { get; set; }
     public DateTime CreatedAt { get; set; }
+    public bool IsLocked { get; set; }
+}
+
+public class UserListViewModel
+{
+    public string? Search { get; init; }
+    public IReadOnlyList<UserListItemViewModel> Users { get; init; } = [];
 }
 
 public class UserEditViewModel
@@ -60,29 +65,9 @@ public class UserEditViewModel
     public string Id { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
 
-    [Required, RegularExpression("Administrator|User")]
-    public string Role { get; set; } = "User";
-
-    [Required, StringLength(64)]
-    public string Timezone { get; set; } = "America/Toronto";
-
-    [Required, DataType(DataType.Date)]
-    public DateTime DateOfBirth { get; set; }
-
-    [Range(4, 12)]
-    public decimal TargetSleepHours { get; set; } = 8;
-
-    [StringLength(200)]
-    public string? Goal { get; set; }
-
+    public string Role { get; set; } = AppRoles.User;
     public int CreditBalance { get; set; }
-
-    /// <summary>Ajustement manuel (+ ou −) du solde.</summary>
-    [Range(-1000, 1000)]
-    public int CreditAdjustment { get; set; }
-
-    [StringLength(200)]
-    public string? CreditReason { get; set; }
-
-    public List<TransactionItemViewModel> RecentTransactions { get; set; } = new();
+    public bool IsLocked { get; set; }
+    public bool CanManage { get; set; }
+    public bool ConfirmDelete { get; set; }
 }

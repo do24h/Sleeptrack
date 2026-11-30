@@ -1,69 +1,48 @@
+@model Sleeptrack_SaaS.Models.ViewModels.EquipmentCatalogViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Matériel de sommeil";
-
-    var equipments = new[]
-    {
-        new { Name = "Masque de sommeil", Category = "Confort" },
-        new { Name = "Lampe de réveil", Category = "Éclairage" },
-        new { Name = "Bouchons d’oreilles", Category = "Bruit" },
-        new { Name = "Oreiller ergonomique", Category = "Confort" },
-        new { Name = "Machine à bruit blanc", Category = "Bruit" },
-        new { Name = "Rideaux occultants", Category = "Éclairage" },
-        new { Name = "Couverture lestée", Category = "Confort" },
-        new { Name = "Diffuseur d’huiles", Category = "Ambiance" }
-    };
+    ViewData["Title"] = L["Navigation.Equipment"].Value;
 }
 
 <section class="equipment-page">
-    <h1>Matériel de sommeil</h1>
-
-    <p class="equipment-page__intro">
-        Sélection de produits. Liens affiliés :
-        nous pouvons recevoir une commission.
-    </p>
-
-    <div class="equipment-page__filters"
-         aria-label="Catégories de matériel">
-        <button type="button" class="equipment-filter active">
-            Tous
-        </button>
-
-        <button type="button" class="equipment-filter">
-            Confort
-        </button>
-
-        <button type="button" class="equipment-filter">
-            Éclairage
-        </button>
-
-        <button type="button" class="equipment-filter">
-            Bruit
-        </button>
-
-        <button type="button" class="equipment-filter">
-            Ambiance
-        </button>
-    </div>
+    <h1>@ViewData["Title"]</h1>
+    <p class="equipment-page__intro">@L["Equipment.Disclosure"]</p>
+    <form method="get" asp-action="Index" class="equipment-page__filters">
+        <label>
+            @L["Equipment.Category"]
+            <select asp-for="Category">
+                <option value="">@L["Common.All"]</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category">@category</option>
+                }
+            </select>
+        </label>
+        <button type="submit" class="button">@L["Articles.Filter"]</button>
+    </form>
+    @if (Model.Items.Count == 0)
+    {
+        <p>@L["Equipment.Empty"]</p>
+    }
 
     <div class="equipment-grid">
-        @foreach (var equipment in equipments)
+        @foreach (var item in Model.Items)
         {
             <article class="equipment-card">
-                <div class="equipment-card__image">
-                    [ Image produit ]
-                </div>
-
+                @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                {
+                    <img class="equipment-card__image" src="@item.ImageUrl" alt="" loading="lazy" />
+                }
                 <div class="equipment-card__body">
-                    <h2>@equipment.Name</h2>
-
-                    <p>Catégorie : @equipment.Category</p>
-
-                    <button type="button"
-                            class="equipment-card__partner"
-                            disabled
-                            title="Lien partenaire à ajouter">
-                        Voir chez le partenaire
-                    </button>
+                    <h2>@item.Name</h2>
+                    <p>@item.Category</p>
+                    <p>@item.Description</p>
+                    @if (Uri.TryCreate(item.AffiliateUrl, UriKind.Absolute, out var partner) && partner.Scheme is "https" or "http")
+                    {
+                        <a class="equipment-card__partner" href="@partner.AbsoluteUri" rel="sponsored"
+                           aria-label="@L["Equipment.PartnerNamed", item.Name]">@L["Equipment.Partner"]</a>
+                    }
                 </div>
             </article>
         }

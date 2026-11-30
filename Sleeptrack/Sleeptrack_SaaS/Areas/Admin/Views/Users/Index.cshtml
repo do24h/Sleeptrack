@@ -1,125 +1,50 @@
+@model Sleeptrack_SaaS.Models.ViewModels.UserListViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Admin · Utilisateurs";
-
-    var users = new[]
-    {
-        new { Id = "1", Email = "nom1@exemple.com", Role = "Utilisateur", Credits = "10", CreatedAt = "2026-09-01" },
-        new { Id = "2", Email = "nom2@exemple.com", Role = "Utilisateur", Credits = "38", CreatedAt = "2026-08-14" },
-        new { Id = "3", Email = "admin@sleeptrack.app", Role = "Administrateur", Credits = "—", CreatedAt = "2026-07-02" },
-        new { Id = "4", Email = "nom3@exemple.com", Role = "Utilisateur", Credits = "0", CreatedAt = "2026-09-20" },
-        new { Id = "5", Email = "nom4@exemple.com", Role = "Utilisateur", Credits = "9", CreatedAt = "2026-09-25" },
-        new { Id = "6", Email = "nom5@exemple.com", Role = "Utilisateur", Credits = "10", CreatedAt = "2026-09-27" },
-        new { Id = "7", Email = "nom6@exemple.com", Role = "Utilisateur", Credits = "4", CreatedAt = "2026-09-28" }
-    };
+    ViewData["Title"] = L["Admin.Navigation.Users"].Value;
 }
 
 <section class="admin-users-page">
-    <div class="admin-users-stats">
-        <div class="admin-users-stat admin-users-stat--blue">
-            <span>Utilisateurs</span>
-            <strong>248</strong>
-        </div>
-
-        <div class="admin-users-stat admin-users-stat--purple">
-            <span>Rapports générés</span>
-            <strong>91</strong>
-        </div>
-
-        <div class="admin-users-stat admin-users-stat--cyan">
-            <span>Crédits dépensés</span>
-            <strong>120</strong>
-        </div>
-
-        <div class="admin-users-stat admin-users-stat--pink">
-            <span>Achats</span>
-            <strong>14</strong>
-        </div>
-    </div>
-
-    <div class="admin-users-panel">
-        <div class="admin-users-panel__header">
-            <h2>Gestion des utilisateurs</h2>
-
-            <input class="admin-users-search"
-                   type="search"
-                   aria-label="Rechercher un utilisateur par courriel"
-                   placeholder="Rechercher un courriel…" />
-        </div>
-
-        <div class="admin-users-table-wrapper">
-            <table class="admin-users-table">
-                <thead>
+    <h1>@ViewData["Title"]</h1>
+    <form method="get" asp-action="Index">
+        <label asp-for="Search">@L["Admin.Users.Email"]</label>
+        <input asp-for="Search" type="search" />
+        <button class="button" type="submit">@L["Common.Search"]</button>
+    </form>
+    <div class="admin-users-table-wrapper">
+        <table class="admin-users-table">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Admin.Users.Email"]</th>
+                    <th scope="col">@L["Admin.Users.Role"]</th>
+                    <th scope="col">@L["Admin.Navigation.Credits"]</th>
+                    <th scope="col">@L["Admin.Users.Created"]</th>
+                    <th scope="col">@L["Common.Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
                     <tr>
-                        <th scope="col">Courriel</th>
-                        <th scope="col">Rôle</th>
-                        <th scope="col">Crédits</th>
-                        <th scope="col">Inscrit le</th>
-                        <th scope="col">Actions</th>
+                        <td>@user.Email</td>
+                        <td>
+                            @L[$"Admin.Users.Role.{user.Role}"]
+                            @if (user.IsLocked)
+                            {
+                                <span> · @L["Admin.Users.Locked"]</span>
+                            }
+                        </td>
+                        <td>@user.CreditBalance</td>
+                        <td>@user.CreatedAt.ToString("d")</td>
+                        <td><a asp-action="Edit" asp-route-id="@user.Id">@L["Common.Edit"]</a></td>
                     </tr>
-                </thead>
-
-                <tbody>
-                    @foreach (var user in users)
-                    {
-                        <tr>
-                            <td>@user.Email</td>
-
-                            <td>
-                                <span class="admin-users-role @(user.Role == "Administrateur" ? "admin-users-role--admin" : "")">
-                                    @user.Role
-                                </span>
-                            </td>
-
-                            <td>@user.Credits</td>
-
-                            <td>
-                                <time datetime="@user.CreatedAt">
-                                    @user.CreatedAt
-                                </time>
-                            </td>
-
-                            <td>
-                                <div class="admin-users-actions">
-                                    <a asp-area="Admin"
-                                       asp-controller="Users"
-                                       asp-action="Edit"
-                                       asp-route-id="@user.Id"
-                                       aria-label="Modifier le compte @user.Email">
-                                        Modifier
-                                    </a>
-
-                                    <button type="button"
-                                            disabled
-                                            aria-label="Supprimer le compte @user.Email"
-                                            title="Suppression à intégrer">
-                                        Suppr.
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-
-        <nav class="admin-users-pagination"
-             aria-label="Pagination des utilisateurs">
-            <button type="button" disabled aria-label="Page précédente">
-                ‹
-            </button>
-
-            <button type="button" aria-current="page">1</button>
-            <button type="button" disabled>2</button>
-            <button type="button" disabled>3</button>
-
-            <button type="button" disabled aria-label="Page suivante">
-                ›
-            </button>
-        </nav>
-
-        <p class="admin-users-note">
-            Modifier ouvre la page de l’utilisateur :
-            rôle, crédits et suppression du compte.
-        </p>
+                }
+            </tbody>
+        </table>
     </div>
+    @if (Model.Users.Count == 0)
+    {
+        <p>@L["Admin.Users.Empty"]</p>
+    }
 </section>

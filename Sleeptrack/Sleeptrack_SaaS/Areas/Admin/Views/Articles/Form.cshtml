@@ -1,188 +1,63 @@
+@model Sleeptrack_SaaS.Models.ViewModels.ArticleEditViewModel
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.Entities
+@inject IStringLocalizer<SharedResource> L
 @{
-    var isCreation = string.Equals(
-        Context.Request.RouteValues["action"]?.ToString(),
-        "Create",
-        StringComparison.OrdinalIgnoreCase);
-
-    ViewData["Title"] = isCreation
-        ? "Admin · Nouvel article"
-        : "Admin · Modifier un article";
+    var editing = Model.Id.HasValue;
+    ViewData["Title"] = L[editing ? "Admin.Articles.Edit" : "Admin.Articles.Create"].Value;
 }
 
-<section class="admin-article-edit">
-    <form class="admin-article-edit__panel">
-        <a class="admin-article-edit__back"
-           asp-area="Admin"
-           asp-controller="Articles"
-           asp-action="Index">
-            ← Retour aux articles
-        </a>
-
-        <h2>@(isCreation ? "Créer un article" : "Modifier l’article")</h2>
-
-        <div class="admin-article-edit__columns">
-            <div class="admin-article-edit__fields">
-                <div class="admin-article-edit__field--full">
-                    <label for="article-title">Titre</label>
-                    <input id="article-title"
-                           name="Title"
-                           value="@(isCreation ? "" : "Mieux dormir en 5 étapes")" />
-                </div>
-
-                <div class="admin-article-edit__field--full">
-                    <label for="article-slug">Slug</label>
-                    <input id="article-slug"
-                           name="Slug"
-                           value="@(isCreation ? "" : "mieux-dormir-en-5-etapes")" />
-                </div>
-
-                <div>
-                    <label for="article-type">Type</label>
-                    <select id="article-type" name="Type">
-                        <option>Guide</option>
-                        <option>Article</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="article-tags">Tags</label>
-                    <input id="article-tags"
-                           name="Tags"
-                           value="@(isCreation ? "" : "sommeil, routine")" />
-                </div>
-
-                <div class="admin-article-edit__field--full">
-                    <label for="article-summary">Résumé</label>
-                    <textarea id="article-summary"
-                              name="Summary"
-                              rows="4"
-                              placeholder="Court résumé affiché dans la liste…"></textarea>
-                </div>
-
-                <div class="admin-article-edit__field--full">
-                    <label for="article-body">Corps</label>
-                    <textarea id="article-body"
-                              name="Body"
-                              rows="10"
-                              placeholder="Contenu de l’article…"></textarea>
-                </div>
-            </div>
-
-            <div class="admin-article-edit__details">
-                <div>
-                    <label for="article-cover">
-                        Image de couverture (URL)
-                    </label>
-
-                    <input id="article-cover"
-                           name="CoverImageUrl"
-                           type="url"
-                           placeholder="https://exemple.com/cover.jpg" />
-                </div>
-
-                <div class="admin-article-edit__preview">
-                    [ Aperçu de la couverture ]
-                </div>
-
-                <div class="admin-article-edit__fields">
-                    <div>
-                        <label for="article-published">
-                            Date de publication
-                        </label>
-
-                        <input id="article-published"
-                               name="PublishedAt"
-                               type="date"
-                               value="@(isCreation ? "" : "2026-10-01")" />
-                    </div>
-
-                    <div>
-                        <label for="article-status">Statut</label>
-
-                        <select id="article-status" name="Status">
-                            @if (isCreation)
-                            {
-                                <option selected>Brouillon</option>
-                                <option>Publié</option>
-                            }
-                            else
-                            {
-                                <option>Brouillon</option>
-                                <option selected>Publié</option>
-                            }
-                        </select>
-                    </div>
-                </div>
-
-                <p class="admin-article-edit__info">
-                    Auteur : NOM
-                </p>
-
-                @if (!isCreation)
-                {
-                    <p class="admin-article-edit__info">
-                        Visible sur /articles/mieux-dormir-en-5-etapes
-                    </p>
-
-                    <section class="admin-article-edit__stats">
-                        <h3>Statistiques de lecture (30 j)</h3>
-
-                        <div class="admin-article-edit__stats-grid">
-                            <div>
-                                <strong>1 240</strong>
-                                <span>lectures</span>
-                            </div>
-
-                            <div>
-                                <strong>980</strong>
-                                <span>lecteurs uniques</span>
-                            </div>
-
-                            <div>
-                                <strong>3 min</strong>
-                                <span>temps moyen</span>
-                            </div>
-                        </div>
-                    </section>
-                }
-            </div>
+<section class="card">
+    <a asp-action="Index">@L["Navigation.Articles"]</a>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id">
+        <div asp-validation-summary="All" role="alert"></div>
+        <div class="form-grid">
+            <label>
+                @L["Admin.Articles.Title"]
+                <input asp-for="Title" />
+            </label>
+            <label>
+                @L["Admin.Articles.Slug"]
+                <input asp-for="Slug" />
+            </label>
+            <label>
+                @L["Articles.Type"]
+                <select asp-for="Type">
+                    @foreach (var type in Enum.GetValues<ArticleType>())
+                    {
+                        <option value="@type">@L[$"Articles.Type.{type}"]</option>
+                    }
+                </select>
+            </label>
+            <label>
+                @L["Admin.Content.Image"]
+                <input asp-for="CoverImageUrl" type="url" />
+            </label>
+            <label class="wide">
+                @L["Admin.Articles.Tags"]
+                <input asp-for="Tags" />
+            </label>
+            <label class="wide">
+                @L["Admin.Articles.Summary"]
+                <textarea asp-for="Summary"></textarea>
+            </label>
+            <label class="wide">
+                @L["Admin.Articles.Body"]
+                <textarea asp-for="Body"></textarea>
+            </label>
         </div>
-
-        <div class="admin-article-edit__actions">
-            <button type="button"
-                    class="admin-article-edit__save"
-                    disabled
-                    title="Enregistrement à intégrer">
-                Enregistrer
-            </button>
-
-            @if (!isCreation)
-            {
-                <a class="admin-article-edit__secondary"
-                   asp-area="Public"
-                   asp-controller="Articles"
-                   asp-action="Details"
-                   asp-route-slug="mieux-dormir-en-5-etapes">
-                    Aperçu
-                </a>
-            }
-
-            <a class="admin-article-edit__secondary"
-               asp-area="Admin"
-               asp-controller="Articles"
-               asp-action="Index">
-                Annuler
-            </a>
-
-            @if (!isCreation)
-            {
-                <button type="button"
-                        class="admin-article-edit__delete"
-                        disabled
-                        title="Suppression à intégrer">
-                    Supprimer
-                </button>
-            }
+        <label class="check"><input asp-for="IsPublished" /> @L["Admin.Articles.Published"]</label>
+        <div class="form-actions">
+            <button class="button" type="submit">@L["Common.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
         </div>
     </form>
+    @if (editing)
+    {
+        <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+            <label class="check"><input asp-for="ConfirmDelete" required /> @L["Admin.Content.ConfirmDelete"]</label>
+            <button class="button pink" type="submit">@L["Admin.Content.Delete"]</button>
+        </form>
+    }
 </section>

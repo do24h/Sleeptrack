@@ -1,10 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
 [Area("Public")]
-public class EquipmentController : Controller
+public class EquipmentController(AppDbContext db) : Controller
 {
     [HttpGet("equipment")]
-    public IActionResult Index() => View();
+    public async Task<IActionResult> Index(string? category, CancellationToken ct)
+    {
+        if ((category?.Length ?? 0) > 60)
+            return BadRequest();
+
+        var equipment = db.Equipment.AsNoTracking();
+        var categories = await equipment.Select(item => item.Category).Distinct().OrderBy(value => value).ToListAsync(ct);
+        if (!string.IsNullOrWhiteSpace(category))
+            equipment = equipment.Where(item => item.Category == category.Trim());
+
+        return View(new EquipmentCatalogViewModel
+        {
+            Category = category,
+            Categories = categories,
+            Items = await equipment.OrderBy(item => item.DisplayOrder).ThenBy(item => item.Id).ToListAsync(ct)
+        });
+    }
 }

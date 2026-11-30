@@ -1042,6 +1042,65 @@
   <data name="Phase4.EventArticle" xml:space="preserve"><value>Article published</value></data>
   <data name="Phase4.MoreActivity" xml:space="preserve"><value>Show more</value></data>
   <data name="Phase4.LessActivity" xml:space="preserve"><value>Show less</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>Simple advice for better sleep.</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>Tag</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>No articles found.</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>Article</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>Guide</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>Read</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>Read “{0}”</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>General information that does not replace medical advice.</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>User</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>Joined</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>No users found.</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>Edit a user</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>Account locked</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>Active account</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>Lock account</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>Unlock account</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>I confirm permanent deletion of the account and its data.</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>Confirm account deletion.</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>Select a valid role.</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>Could not update the account.</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>This field must be {1} characters or fewer.</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>Enter a valid HTTP or HTTPS URL.</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>Image URL</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>I confirm permanent deletion.</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>Confirm the deletion.</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>Create an article</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>Edit article</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>Title</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>Slug (article address)</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>Use lowercase letters, numbers and hyphens between words.</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>This slug is already in use.</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>Select a valid article type.</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>Comma-separated tags</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>Content</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>Published</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>We may earn a commission from purchases made through affiliate links.</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>No equipment found.</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>View at partner site</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>View “{0}” at partner site</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>Add equipment</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>Edit equipment</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>Affiliate link</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>Display order</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>Enter an order of zero or greater.</value></data>
   <data name="Dashboard.LatestSummary" xml:space="preserve"><value>Latest night summary</value></data>
   <data name="Dashboard.NoScore" xml:space="preserve"><value>No score is available yet.</value></data>
   <data name="Dashboard.LogFirstNight" xml:space="preserve"><value>Log my first night</value></data>
