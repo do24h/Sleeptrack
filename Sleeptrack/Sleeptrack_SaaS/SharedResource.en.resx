@@ -1086,4 +1086,16 @@
   <data name="Admin.Articles.Status" xml:space="preserve"><value>Status</value></data>
   <data name="Admin.Articles.Draft" xml:space="preserve"><value>Draft</value></data>
   <data name="Admin.Articles.Published" xml:space="preserve"><value>Published</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>We may earn a commission from purchases made through affiliate links.</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>No equipment found.</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>View at partner site</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>View “{0}” at partner site</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>Add equipment</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>Edit equipment</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>Affiliate link</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>Display order</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>Enter an order of zero or greater.</value></data>
 </root>

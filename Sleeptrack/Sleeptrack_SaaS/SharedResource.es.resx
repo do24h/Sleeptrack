@@ -1086,4 +1086,16 @@
   <data name="Admin.Articles.Status" xml:space="preserve"><value>Estado</value></data>
   <data name="Admin.Articles.Draft" xml:space="preserve"><value>Borrador</value></data>
   <data name="Admin.Articles.Published" xml:space="preserve"><value>Publicado</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>Categoría</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>Podemos recibir una comisión por las compras a través de enlaces de afiliados.</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>No se encontraron equipos.</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>Ver en el sitio asociado</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>Ver «{0}» en el sitio asociado</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>Añadir equipo</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>Editar equipo</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>Descripción</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>Enlace de afiliado</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>Orden de visualización</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>Introduce un orden mayor o igual a cero.</value></data>
 </root>
