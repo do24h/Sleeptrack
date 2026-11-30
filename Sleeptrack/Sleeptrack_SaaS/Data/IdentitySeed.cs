@@ -28,7 +28,9 @@ public static class IdentitySeed
 
         // En développement, créer un compte de test dédié plutôt que promouvoir
         // un compte utilisateur existant ou livrer un mot de passe fixe dans Git.
-        var useDevelopmentAccount = environment.IsDevelopment();
+        var useDevelopmentAccount = environment.IsDevelopment()
+            && string.IsNullOrWhiteSpace(configuredEmail)
+            && string.IsNullOrWhiteSpace(configuredPassword);
         var email = useDevelopmentAccount ? DevelopmentAdminEmail : configuredEmail;
         var password = useDevelopmentAccount ? GeneratePassword() : configuredPassword;
 
