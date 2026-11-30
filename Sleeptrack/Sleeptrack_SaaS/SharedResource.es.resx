@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -1039,4 +1039,13 @@
   <data name="Phase4.EventArticle" xml:space="preserve"><value>Artículo publicado</value></data>
   <data name="Phase4.MoreActivity" xml:space="preserve"><value>Ver más</value></data>
   <data name="Phase4.LessActivity" xml:space="preserve"><value>Ver menos</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>Consejos sencillos para dormir mejor.</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>Etiqueta</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>Filtrar</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>No se encontraron artículos.</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>Artículo</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>Guía</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>Leer</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>Leer «{0}»</value></data>
 </root>
