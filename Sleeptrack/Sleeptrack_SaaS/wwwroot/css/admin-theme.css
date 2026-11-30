@@ -1,0 +1,86 @@
+/* Apply the shared Sleeptrack theme to custom panels in the admin area. */
+body.admin-app[data-theme="dark"] .topline {
+    color: var(--text);
+}
+
+body.admin-app[data-theme="dark"] .content [class*="-panel"],
+body.admin-app[data-theme="dark"] .content .admin-user-credits,
+body.admin-app[data-theme="dark"] .content .admin-user-transactions,
+body.admin-app[data-theme="dark"] .content .admin-user-danger {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.admin-app[data-theme="dark"] .content input:not([type="checkbox"]):not([type="radio"]),
+body.admin-app[data-theme="dark"] .content select,
+body.admin-app[data-theme="dark"] .content textarea {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--text);
+    color-scheme: dark;
+}
+
+body.admin-app[data-theme="dark"] .content input::placeholder,
+body.admin-app[data-theme="dark"] .content textarea::placeholder {
+    color: var(--muted);
+}
+
+body.admin-app[data-theme="dark"] .content .admin-users-table td,
+body.admin-app[data-theme="dark"] .content .admin-articles-table td,
+body.admin-app[data-theme="dark"] .content .admin-equipment-table td {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.admin-app[data-theme="dark"] .content .admin-users-table th,
+body.admin-app[data-theme="dark"] .content .admin-articles-table th,
+body.admin-app[data-theme="dark"] .content .admin-equipment-table th {
+    background-color: var(--surface);
+    color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+    body.admin-app[data-theme="auto"] .topline {
+        color: var(--text);
+    }
+
+    body.admin-app[data-theme="auto"] .content [class*="-panel"],
+    body.admin-app[data-theme="auto"] .content .admin-user-credits,
+    body.admin-app[data-theme="auto"] .content .admin-user-transactions,
+    body.admin-app[data-theme="auto"] .content .admin-user-danger {
+        background-color: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+    }
+
+    body.admin-app[data-theme="auto"] .content input:not([type="checkbox"]):not([type="radio"]),
+    body.admin-app[data-theme="auto"] .content select,
+    body.admin-app[data-theme="auto"] .content textarea {
+        background-color: var(--surface-alt);
+        border-color: var(--border);
+        color: var(--text);
+        color-scheme: dark;
+    }
+
+    body.admin-app[data-theme="auto"] .content input::placeholder,
+    body.admin-app[data-theme="auto"] .content textarea::placeholder {
+        color: var(--muted);
+    }
+
+    body.admin-app[data-theme="auto"] .content .admin-users-table td,
+    body.admin-app[data-theme="auto"] .content .admin-articles-table td,
+    body.admin-app[data-theme="auto"] .content .admin-equipment-table td {
+        background-color: var(--surface-alt);
+        border-color: var(--border);
+        color: var(--text);
+    }
+
+    body.admin-app[data-theme="auto"] .content .admin-users-table th,
+    body.admin-app[data-theme="auto"] .content .admin-articles-table th,
+    body.admin-app[data-theme="auto"] .content .admin-equipment-table th {
+        background-color: var(--surface);
+        color: var(--muted);
+    }
+}

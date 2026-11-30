@@ -10,6 +10,18 @@ document.querySelector('[data-table-search]')?.addEventListener('input', event =
 document.querySelectorAll('.delete-row').forEach(button => button.addEventListener('click', () => {
     if (confirm('Retirer cette ligne de démonstration ?')) button.closest('tr').remove();
 }));
+
+document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+    button.addEventListener('click', () => {
+        const currentTheme = document.body.dataset.theme ?? 'light';
+        const systemIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentIsDark = currentTheme === 'dark' || (currentTheme === 'auto' && systemIsDark);
+        const nextTheme = currentIsDark ? 'light' : 'dark';
+        document.body.dataset.theme = nextTheme;
+        document.cookie = `Sleeptrack.Theme=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
+    });
+});
+
 document.querySelector('[data-entry-form]')?.addEventListener('submit', event => {
     event.preventDefault();
     event.currentTarget.querySelector('[role="status"]').textContent =
