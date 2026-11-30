@@ -1,8 +1,14 @@
 @using Microsoft.Extensions.Localization
+@{
+    var showClock = !bool.TryParse(Context.Request.Cookies["Sleeptrack.ShowClock"], out var parsedShowClock) || parsedShowClock;
+    var clockFormat = Context.Request.Cookies["Sleeptrack.ClockFormat"] == "12" ? "12" : "24";
+    var timezone = new[] { "America/Toronto", "America/Halifax", "America/Vancouver", "Europe/Paris", "UTC" }
+        .Contains(Context.Request.Cookies["Sleeptrack.Timezone"]) ? Context.Request.Cookies["Sleeptrack.Timezone"] : "";
+}
 <header class="banner">
-    <div class="clock" aria-label="@L["Common.LocalTime"]">
-        <span data-hour>23</span>
-        <span data-minute>41</span>
+    <div class="clock" aria-label="@L["Common.LocalTime"]" data-clock-format="@clockFormat" data-timezone="@timezone" hidden="@(!showClock)">
+        <span data-hour>--</span>
+        <span data-minute>--</span>
     </div>
     <partial name="_LanguageSelector" />
     @await Component.InvokeAsync("CreditBalance")

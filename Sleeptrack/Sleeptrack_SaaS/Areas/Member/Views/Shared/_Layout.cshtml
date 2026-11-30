@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+@{
+    var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"]) ? Context.Request.Cookies["Sleeptrack.Theme"]! : "light";
+    var banner = new[] { "rose", "night", "dawn" }.Contains(Context.Request.Cookies["Sleeptrack.Banner"]) ? Context.Request.Cookies["Sleeptrack.Banner"]! : "rose";
+}
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 
     <head>
@@ -7,9 +11,10 @@
         <title>@ViewData["Title"] – Sleeptrack</title>
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site_ajout_account_settings.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/member-theme.css" asp-append-version="true" />
     </head>
 
-    <body class="app">
+    <body class="app" data-theme="@theme" data-banner="@banner">
         <partial name="_MemberSidebar" />
         <div class="main">
             <partial name="_Banner" />

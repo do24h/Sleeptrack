@@ -5,8 +5,7 @@ using Sleeptrack_SaaS.Models.ViewModels;
 using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
-
-[Area("Member"), Authorize]
+[Area("Member"), Authorize(Roles = AppRoles.User)]
 public class ReportsController(IReportService reports) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;

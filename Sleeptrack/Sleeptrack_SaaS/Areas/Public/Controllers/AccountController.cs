@@ -51,14 +51,20 @@ public class AccountController : Controller
         ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
         if (!ModelState.IsValid) return View(model);
 
+        var account = await _userManager.FindByEmailAsync(model.Email);
+        var defaultDestination = account is not null && await _userManager.IsInRoleAsync(account, AppRoles.Administrator)
+            ? "/admin"
+            : "/tableau-de-bord";
+        var destination = Url.IsLocalUrl(returnUrl) ? returnUrl! : defaultDestination;
+
         var result = await _signInManager.PasswordSignInAsync(
             model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
         if (result.Succeeded)
-            return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : "/tableau-de-bord");
+            return LocalRedirect(destination);
 
         if (result.RequiresTwoFactor)
-            return RedirectToAction("Login", "TwoFactor", new { rememberMe = model.RememberMe });
+            return RedirectToAction("Login", "TwoFactor", new { rememberMe = model.RememberMe, returnUrl = destination });
 
         ModelState.AddModelError(string.Empty, result.IsLockedOut
             ? _localizer["Account.LoginLocked"]
@@ -122,7 +128,15 @@ public class AccountController : Controller
         await _db.SaveChangesAsync();
         await tx.CommitAsync();
 
-        await SendConfirmationEmailAsync(user);
+        try
+        {
+            await SendConfirmationEmailAsync(user);
+        }
+        catch (Exception exception)
+        {
+            _logger.LogError(exception, "Failed to send an account confirmation email.");
+            TempData["ConfirmationEmailError"] = true;
+        }
         return RedirectToAction(nameof(ConfirmEmail), new { email = user.Email });
     }
 
@@ -260,9 +274,19 @@ public class AccountController : Controller
     {
         var user = await _userManager.FindByEmailAsync(email);
         if (user is not null && !await _userManager.IsEmailConfirmedAsync(user))
-            await SendConfirmationEmailAsync(user);
+        {
+            try
+            {
+                await SendConfirmationEmailAsync(user);
+                ViewData["Sent"] = true;
+            }
+            catch (Exception exception)
+            {
+                _logger.LogError(exception, "Failed to resend an account confirmation email.");
+                ViewData["SendFailed"] = true;
+            }
+        }
         ViewData["Email"] = email;
-        ViewData["Sent"] = true;
         return View();
     }
 

@@ -1,25 +1,39 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Confirmation de courriel";
+    ViewData["Title"] = L["Account.ConfirmTitle"];
 }
 
-@* Maquette : 28_confirmation_courriel.png *@
 <section class="auth-page">
     <div class="auth-card auth-center">
         <div class="mail-icon" aria-hidden="true">✉</div>
-        @if (ViewData["Confirmed"] is true) { <h1>Adresse confirmée</h1><p>Votre courriel est confirmé. Vous pouvez maintenant vous connecter.</p><a class="button" href="/login">Connexion</a> }
-        else {
-        <h1>Vérifiez votre courriel</h1>
-        <p class="muted">Un lien de confirmation a été préparé pour</p>
-        <p><strong>@(ViewData["Email"] ?? "")</strong></p>
-        <p class="muted">En développement, le lien apparaît dans la sortie de l’application. En production, un fournisseur de courriel doit être configuré.</p>
-        @if (ViewData["Sent"] is true) { <p role="status">Si le compte existe, un nouveau lien a été envoyé.</p> }
-        <form method="post" asp-area="Public" asp-controller="Account" asp-action="ConfirmEmail">
-            @Html.AntiForgeryToken()
-            <input type="hidden" name="email" value="@ViewData["Email"]" />
-            <button class="button neutral" type="submit">Renvoyer le courriel</button>
-        </form>
-        <p class="auth-links"><a href="/register">Changer d'adresse courriel</a></p>
-        <small>Vos 10 crédits vous attendent après la confirmation.</small>
+        @if (ViewData["Confirmed"] is true)
+        {
+            <h1>@L["Account.EmailConfirmed"]</h1>
+            <p>@L["Account.EmailConfirmedBody"]</p>
+            <a class="button" href="/login">@L["Common.SignIn"]</a>
+        }
+        else
+        {
+            <h1>@L["Account.CheckEmail"]</h1>
+            @if (TempData["ConfirmationEmailError"] is true || ViewData["SendFailed"] is true)
+            {
+                <p class="text-danger" role="alert">@L["Account.ConfirmationEmailFailed"]</p>
+            }
+            <p class="muted">@L["Account.ConfirmationPreparedFor"]</p>
+            <p><strong>@(ViewData["Email"] ?? "")</strong></p>
+            <p class="muted">@L["Account.EmailDevelopmentInfo"]</p>
+            @if (ViewData["Sent"] is true)
+            {
+                <p role="status">@L["Account.EmailResentGeneric"]</p>
+            }
+            <form method="post" asp-area="Public" asp-controller="Account" asp-action="ConfirmEmail">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="email" value="@ViewData["Email"]" />
+                <button class="button neutral" type="submit">@L["Account.ResendEmail"]</button>
+            </form>
+            <p class="auth-links"><a href="/register">@L["Account.ChangeEmail"]</a></p>
+            <small>@L["Account.CreditsAfterConfirmation"]</small>
         }
     </div>
 </section>

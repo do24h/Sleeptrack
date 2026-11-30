@@ -12,7 +12,12 @@ public class TwoFactorController : Controller
     public TwoFactorController(SignInManager<ApplicationUser> signInManager) => _signInManager = signInManager;
 
     [HttpGet("2fa/login")]
-    public IActionResult Login(bool rememberMe = false) => View(new VerifyTwoFactorViewModel { RememberMe = rememberMe });
+    public IActionResult Login(bool rememberMe = false, string? returnUrl = null) =>
+        View(new VerifyTwoFactorViewModel
+        {
+            RememberMe = rememberMe,
+            ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null
+        });
 
     [HttpPost("2fa/login")]
     [ValidateAntiForgeryToken]
@@ -22,7 +27,7 @@ public class TwoFactorController : Controller
         var result = string.IsNullOrWhiteSpace(model.RecoveryCode)
             ? await _signInManager.TwoFactorAuthenticatorSignInAsync(model.Code, model.RememberMe, model.RememberMachine)
             : await _signInManager.TwoFactorRecoveryCodeSignInAsync(model.RecoveryCode);
-        if (result.Succeeded) return LocalRedirect("/tableau-de-bord");
+        if (result.Succeeded) return LocalRedirect(Url.IsLocalUrl(model.ReturnUrl) ? model.ReturnUrl! : "/tableau-de-bord");
         ModelState.AddModelError(string.Empty, result.IsLockedOut
             ? "Compte temporairement verrouillé. Réessayez plus tard."
             : "Le code est invalide ou expiré.");

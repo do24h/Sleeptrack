@@ -1,7 +1,28 @@
-@model Sleeptrack_SaaS.Models.ViewModels.SleepTrendsViewModel
 @using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject IStringLocalizer<SharedResource> L
+@model MemberDashboardViewModel
 @{
     ViewData["Title"] = L["Navigation.Dashboard"];
+    var metrics = Model.Metrics;
+    var durationProgress = metrics.MinutesAsleep is int minutes && metrics.TargetSleepHours > 0
+        ? Math.Clamp((int)Math.Round(minutes / ((double)metrics.TargetSleepHours * 60) * 100), 0, 100)
+        : 0;
+    var regularity = metrics.AverageRegularityMinutes;
+    var regularityProgress = regularity is double deviation
+        ? Math.Clamp((int)Math.Round(100 - deviation / 90 * 100), 0, 100)
+        : 0;
+    var bedtimeDeviationText = metrics.BedtimeDeviationMinutes is double bedtimeDeviation
+        ? Math.Round(bedtimeDeviation).ToString("0") : "—";
+    var wakeDeviationText = metrics.WakeDeviationMinutes is double wakeDeviation
+        ? Math.Round(wakeDeviation).ToString("0") : "—";
+    string FormatDuration(int? totalMinutes)
+    {
+        if (totalMinutes is null) return "—";
+        var hours = totalMinutes.Value / 60;
+        var remaining = totalMinutes.Value % 60;
+        return L["Dashboard.DurationValue", hours, remaining].Value;
+    }
 }
 <section class="welcome">
     <div>
@@ -10,52 +31,92 @@
     </div>
     <a class="button" href="/nuits/nouvelle">+ @L["Dashboard.LogNight"]</a>
 </section>
-<div class="metrics">
-    <section class="card blue">
-        <p>@L["Dashboard.SleepScore"]</p>
-        <div class="score-ring">
-            <strong>82</strong>
-            <small>/100</small>
-        </div>
-        <small>@L["Dashboard.ScoreBreakdown"]</small>
+
+<div class="metrics" aria-label="@L["Dashboard.LatestSummary"]">
+    <section class="card blue" aria-labelledby="sleep-score-title">
+        <p id="sleep-score-title">@L["Dashboard.SleepScore"]</p>
+        @if (metrics.SleepScore is decimal sleepScore)
+        {
+            <div class="score-ring"><strong>@sleepScore.ToString("0")</strong><small>/100</small></div>
+            <progress max="100" value="@sleepScore" aria-label="@L["Dashboard.SleepScore"]"></progress>
+            <small>@L["Dashboard.ScoreDate", metrics.LatestDate!.Value.ToString("d")]</small>
+        }
+        else
+        {
+            <p role="status">@L["Dashboard.NoScore"]</p>
+            <a href="/nuits/nouvelle">@L["Dashboard.LogFirstNight"]</a>
+        }
     </section>
-    <section class="card">
-        <p>@L["Dashboard.Duration"]</p>
-        <strong class="metric">7 h 12</strong>
-        <p class="muted">@L["Dashboard.Goal"]: 8 h</p>
-        <progress value="90" max="100"></progress>
-        <small>@L["Dashboard.BedtimeWake"]</small>
+
+    <section class="card" aria-labelledby="duration-title">
+        <p id="duration-title">@L["Dashboard.Duration"]</p>
+        <strong class="metric">@FormatDuration(metrics.MinutesAsleep)</strong>
+        <p class="muted">@L["Dashboard.Goal"]: @L["Dashboard.GoalHours", metrics.TargetSleepHours]</p>
+        <progress max="100" value="@durationProgress" aria-label="@L["Dashboard.DurationProgress"]"></progress>
+        <small>@L["Dashboard.LatestNight"]</small>
     </section>
-    <section class="card purple">
-        <p>@L["Dashboard.Regularity"]</p>
-        <strong class="metric">± 24 min</strong>
-        <p>@L["Dashboard.Last14Days"]</p>
-        <progress value="70" max="100"></progress>
-        <small>@L["Dashboard.RegularityBreakdown"]</small>
+
+    <section class="card purple" aria-labelledby="regularity-title">
+        <p id="regularity-title">@L["Dashboard.Regularity"]</p>
+        @if (regularity is double averageDeviation)
+        {
+            <strong class="metric">@L["Dashboard.RegularityValue", Math.Round(averageDeviation)]</strong>
+            <p class="muted">@L["Dashboard.Last14Days"]</p>
+            <progress max="100" value="@regularityProgress" aria-label="@L["Dashboard.RegularityProgress"]"></progress>
+            <small>@L["Dashboard.RegularityBreakdownValue", bedtimeDeviationText, wakeDeviationText]</small>
+        }
+        else
+        {
+            <strong class="metric">—</strong>
+            <p role="status">@L["Dashboard.NoRegularity"]</p>
+        }
     </section>
-    <section class="card pink">
-        <p>@L["Dashboard.HabitsScore"]</p>
-        <strong class="metric">68</strong>
-        <p>/100 · @L["Dashboard.Informative"]</p>
-        <small>@L["Dashboard.HabitFactors"]</small>
+
+    <section class="card pink" aria-labelledby="habit-score-title">
+        <p id="habit-score-title">@L["Dashboard.HabitsScore"]</p>
+        @if (metrics.HabitScore is decimal habitScore)
+        {
+            <strong class="metric">@habitScore.ToString("0")<small>/100</small></strong>
+            <progress max="100" value="@habitScore" aria-label="@L["Dashboard.HabitsScore"]"></progress>
+            <small>@L["Dashboard.Informative"]</small>
+        }
+        else
+        {
+            <p role="status">@L["Dashboard.NoHabitScore"]</p>
+            <a href="/jours">@L["Dashboard.LogHabits"]</a>
+        }
     </section>
 </div>
+
 <div class="dashboard-bottom">
-    <partial name="_SleepTrends" model="Model" />
-    <div class="stack">
-        <section class="card cyan">
-            <h2>@L["Dashboard.Summary"]</h2>
-            <p>@L["Dashboard.SummaryText"]</p>
+    <partial name="_SleepTrends" model="Model.Trends" />
+    <div class="stack dashboard-side">
+        <section class="card cyan" aria-labelledby="sleep-insight-title">
+            <h2 id="sleep-insight-title">@L["Dashboard.SleepInsight"]</h2>
+            <p>@Model.SleepInsight</p>
+            <small>@L["Dashboard.InsightSource"]</small>
             <small>@L["Common.NoMedicalAdvice"]</small>
         </section>
-        <section class="card brown">
-            <h2>@L["Dashboard.LatestNights"]</h2>
-            <p>@L["Dashboard.Night1"] <b class="right">82</b>
-            </p>
-            <p>@L["Dashboard.Night2"] <b class="right">76</b>
-            </p>
-            <p>@L["Dashboard.Night3"] <b class="right">71</b>
-            </p>
+        <section class="card brown" aria-labelledby="recent-nights-title">
+            <h2 id="recent-nights-title">@L["Dashboard.LatestNights"]</h2>
+            @if (Model.RecentNights.Count == 0)
+            {
+                <p>@L["Dashboard.InsightNoNights"]</p>
+                <a class="button" href="/nuits/nouvelle">@L["Dashboard.LogFirstNight"]</a>
+            }
+            else
+            {
+                <ul class="recent-night-list">
+                    @foreach (var night in Model.RecentNights)
+                    {
+                        <li>
+                            <time datetime="@night.Date.ToString("yyyy-MM-dd")">@night.Date.ToString("d")</time>
+                            <strong>@(night.Score is decimal score ? score.ToString("0") + "/100" : "—")</strong>
+                        </li>
+                    }
+                </ul>
+                <a class="recent-nights-link" href="/nuits">@L["Dashboard.AllNights"]</a>
+            }
         </section>
     </div>
 </div>

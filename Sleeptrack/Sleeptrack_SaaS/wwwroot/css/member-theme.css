@@ -1,0 +1,369 @@
+/* Member area theme: keep the chosen banner palette independent from the page theme. */
+body.app[data-theme="dark"] {
+    --background: #0d1511;
+    --surface: #171f1b;
+    --surface-alt: #202a25;
+    --border: #2c3933;
+    --text: #f5f7f5;
+    --muted: #9daaa3;
+    background: var(--background);
+    color: var(--text);
+    color-scheme: dark;
+}
+
+body.app[data-theme="dark"] .sidebar {
+    background: #0a110e;
+    border-color: #202d26;
+    color: var(--text);
+}
+
+body.app[data-theme="dark"] .sidebar .logo,
+body.app[data-theme="dark"] .sidebar__nav a.active,
+body.app[data-theme="dark"] .pagehead h1,
+body.app[data-theme="dark"] .content h1,
+body.app[data-theme="dark"] .content h2,
+body.app[data-theme="dark"] .content h3,
+body.app[data-theme="dark"] .content h4,
+body.app[data-theme="dark"] .content label,
+body.app[data-theme="dark"] .content legend,
+body.app[data-theme="dark"] .content th {
+    color: var(--text);
+}
+
+body.app[data-theme="dark"] .sidebar__nav a { color: var(--muted); }
+body.app[data-theme="dark"] .sidebar__nav a:before { background: #53635b; }
+body.app[data-theme="dark"] .sidebar__nav a.active,
+body.app[data-theme="dark"] .sidebar__nav a:hover { background: #202a25; }
+body.app[data-theme="dark"] .sidebar__nav a.active:before { background: #f5f7f5; }
+body.app[data-theme="dark"] .sidebar .sidebar-foot,
+body.app[data-theme="dark"] .sidebar > small,
+body.app[data-theme="dark"] .muted,
+body.app[data-theme="dark"] .content small { color: var(--muted); }
+
+body.app[data-theme="dark"] .main,
+body.app[data-theme="dark"] .content,
+body.app[data-theme="dark"] .pagehead {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* The banner is an independent user choice: Rose stays pink, even in dark mode. */
+body.app[data-banner="rose"] .banner,
+body.app[data-banner="night"] .banner,
+body.app[data-banner="dawn"] .banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+body.app[data-banner="rose"] .banner {
+    background-color: #fad4dd;
+    background-image:
+        radial-gradient(ellipse at 12% 5%, #fff9 0, transparent 38%),
+        radial-gradient(ellipse at 90% 110%, #efb7c455 0, transparent 42%),
+        repeating-linear-gradient(92deg, transparent 0 15px, #efb7c455 16px 18px, transparent 19px 29px),
+        repeating-linear-gradient(88deg, transparent 0 36px, #e8a2b33b 37px 39px, transparent 40px 53px);
+    color: #182422;
+}
+body.app[data-banner="night"] .banner {
+    background-color: #171a40;
+    background-image:
+        radial-gradient(circle at 5% 23%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 15% 75%, #e9ebff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 26% 18%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 39% 58%, #e9ebff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 51% 25%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 65% 78%, #e9ebff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 78% 17%, #fff 0 1px, transparent 1.8px),
+        radial-gradient(circle at 91% 62%, #e9ebff 0 1px, transparent 1.8px),
+        linear-gradient(110deg, #171a40, #252552 55%, #171a40);
+    color: #fff;
+}
+body.app[data-banner="dawn"] .banner {
+    background-color: #f3d78b;
+    background-image:
+        radial-gradient(circle at 13% 50%, #fff4bd 0 22px, #ffe49a99 23px 50px, transparent 82px),
+        linear-gradient(110deg, #f3d78b, #f5e5ba 58%, #f7efdf);
+    color: #182422;
+}
+body.app[data-banner="rose"] .banner::before,
+body.app[data-banner="night"] .banner::before,
+body.app[data-banner="dawn"] .banner::before {
+    position: absolute;
+    z-index: -1;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+body.app[data-banner="rose"] .banner::before {
+    content: "";
+    width: 118px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #fff5 0, #fff1 48%, transparent 72%);
+}
+body.app[data-banner="night"] .banner::before {
+    content: "☾";
+    color: #e1defd;
+    font-size: 56px;
+    line-height: 1;
+    text-shadow: 0 0 24px #c4c1ff66;
+}
+body.app[data-banner="dawn"] .banner::before {
+    content: "☀";
+    color: #fff4c1;
+    font-size: 58px;
+    line-height: 1;
+    text-shadow: 0 0 26px #ffe49a;
+}
+body.app[data-banner="rose"] .banner > *,
+body.app[data-banner="night"] .banner > *,
+body.app[data-banner="dawn"] .banner > * { position: relative; z-index: 1; }
+
+body.app[data-theme="dark"][data-banner="rose"] .banner {
+    color: #182422;
+}
+body.app[data-theme="dark"][data-banner="night"] .banner {
+    color: #fff;
+}
+body.app[data-theme="dark"][data-banner="dawn"] .banner {
+    color: #182422;
+}
+body.app[data-theme="dark"] .banner .gear,
+body.app[data-theme="dark"] .banner .pill,
+body.app[data-theme="dark"] .banner a,
+body.app[data-theme="dark"] .banner button,
+body.app[data-theme="dark"] .banner select { color: #f5f7f5; }
+body.app[data-theme="dark"] .banner [class*="clock"] { color: #fff; }
+
+/* Preserve intentional Sleeptrack color cards, while making neutral content readable. */
+body.app[data-theme="dark"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown),
+body.app[data-theme="dark"] .content .pill,
+body.app[data-theme="dark"] .content .gear,
+body.app[data-theme="dark"] .content .list-toolbar,
+body.app[data-theme="dark"] .content .empty-state,
+body.app[data-theme="dark"] .content .welcome,
+body.app[data-theme="dark"] .content .tabs,
+body.app[data-theme="dark"] .content .rules {
+    background-color: var(--surface);
+    background-image: none;
+    border-color: var(--border);
+    color: var(--text);
+}
+body.app[data-theme="dark"] .content .welcome {
+    background-color: #37311d;
+    background-image: radial-gradient(ellipse at 8% 0%, #d6a93b24, transparent 48%), linear-gradient(110deg, #584411 0%, #36301b 48%, #1b2620 100%);
+    border-color: #4b4328;
+}
+body.app[data-theme="dark"] .content .welcome h2 { color: #fffaf0; }
+body.app[data-theme="dark"] .content .welcome p { color: #d8c99a; }
+body.app[data-theme="dark"] .content .tabs a { color: var(--muted); }
+body.app[data-theme="dark"] .content .tabs a.selected { background-color: #405cdd; color: #fff; }
+
+body.app[data-theme="dark"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) p,
+body.app[data-theme="dark"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dt,
+body.app[data-theme="dark"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dd {
+    color: inherit;
+}
+body.app[data-theme="dark"] .content .card.blue,
+body.app[data-theme="dark"] .content .card.pink,
+body.app[data-theme="dark"] .content .card.purple,
+body.app[data-theme="dark"] .content .card.cyan,
+body.app[data-theme="dark"] .content .card.brown { color: #fff; }
+body.app[data-theme="dark"] .content .card.blue .muted,
+body.app[data-theme="dark"] .content .card.pink .muted,
+body.app[data-theme="dark"] .content .card.purple .muted,
+body.app[data-theme="dark"] .content .card.cyan .muted,
+body.app[data-theme="dark"] .content .card.brown .muted,
+body.app[data-theme="dark"] .content .card.blue small,
+body.app[data-theme="dark"] .content .card.pink small,
+body.app[data-theme="dark"] .content .card.purple small,
+body.app[data-theme="dark"] .content .card.cyan small,
+body.app[data-theme="dark"] .content .card.brown small { color: rgba(255,255,255,.88); }
+
+body.app[data-theme="dark"] .content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.app[data-theme="dark"] .content select,
+body.app[data-theme="dark"] .content textarea {
+    background-color: var(--surface-alt);
+    border-color: #344139;
+    color: var(--text);
+    color-scheme: dark;
+}
+body.app[data-theme="dark"] .content input::placeholder,
+body.app[data-theme="dark"] .content textarea::placeholder { color: #9daaa3; opacity: 1; }
+body.app[data-theme="dark"] .content input[type="checkbox"],
+body.app[data-theme="dark"] .content input[type="radio"] { accent-color: #405cdd; }
+body.app[data-theme="dark"] .content .segmented,
+body.app[data-theme="dark"] .content .field-group { border-color: var(--border); }
+body.app[data-theme="dark"] .content .segmented { background-color: var(--surface-alt); }
+
+body.app[data-theme="dark"] .content .button.neutral,
+body.app[data-theme="dark"] .content .button.neutral.block,
+body.app[data-theme="dark"] .content .form-actions .neutral,
+body.app[data-theme="dark"] .content button:not(.button):not([class*="primary"]) {
+    background-color: var(--surface-alt);
+    border-color: #344139;
+    color: var(--text);
+}
+body.app[data-theme="dark"] .content a:not(.button) { color: #7caaff; }
+body.app[data-theme="dark"] .content table,
+body.app[data-theme="dark"] .content th,
+body.app[data-theme="dark"] .content td,
+body.app[data-theme="dark"] .content .table-scroll { border-color: var(--border); }
+body.app[data-theme="dark"] .content .entries th { background: transparent; color: #aebbb4; }
+body.app[data-theme="dark"] .content .entries td {
+    background: #202a25;
+    color: #aebbb4;
+}
+body.app[data-theme="dark"] .content .entries td:first-child { color: #f5f7f5; }
+body.app[data-theme="dark"] .content .entries .row-actions a,
+body.app[data-theme="dark"] .content .entries a { color: #7caaff; }
+body.app[data-theme="dark"] .content .swatch--rose { background-color: #f9d3da; }
+body.app[data-theme="dark"] .content .swatch--night { background-color: #111b16; }
+body.app[data-theme="dark"] .content .swatch--dawn { background-color: #f3d78b; }
+/* Keep Chart.js inside a fixed-height parent. Without this, its responsive
+   canvas can resize its own grid row repeatedly and make the page enormous. */
+body.app .content .sleep-trends-chart {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    min-height: 280px;
+    max-height: 280px;
+}
+body.app .content .sleep-trends-chart canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 280px;
+}
+body.app[data-theme="dark"] .dashboard-side .card { padding: 20px 22px; }
+body.app[data-theme="dark"] .dashboard-side .card h2 { margin: 0 0 12px; }
+body.app[data-theme="dark"] .recent-night-list { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+body.app[data-theme="dark"] .recent-night-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 12px; background: #202a25; color: #fff; }
+body.app[data-theme="dark"] .recent-night-list time { color: rgba(255,255,255,.9); }
+body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; }
+
+@media (prefers-color-scheme: dark) {
+    body.app[data-theme="auto"] {
+        --background: #0d1511;
+        --surface: #171f1b;
+        --surface-alt: #202a25;
+        --border: #2c3933;
+        --text: #f5f7f5;
+        --muted: #9daaa3;
+        background: var(--background);
+        color: var(--text);
+        color-scheme: dark;
+    }
+    body.app[data-theme="auto"] .sidebar { background: #0a110e; border-color: #202d26; color: var(--text); }
+    body.app[data-theme="auto"] .sidebar .logo,
+    body.app[data-theme="auto"] .sidebar__nav a.active,
+    body.app[data-theme="auto"] .pagehead h1,
+    body.app[data-theme="auto"] .content h1,
+    body.app[data-theme="auto"] .content h2,
+    body.app[data-theme="auto"] .content h3,
+    body.app[data-theme="auto"] .content h4,
+    body.app[data-theme="auto"] .content label,
+    body.app[data-theme="auto"] .content legend,
+    body.app[data-theme="auto"] .content th { color: var(--text); }
+    body.app[data-theme="auto"] .sidebar__nav a { color: var(--muted); }
+    body.app[data-theme="auto"] .sidebar__nav a:before { background: #53635b; }
+    body.app[data-theme="auto"] .sidebar__nav a.active,
+    body.app[data-theme="auto"] .sidebar__nav a:hover { background: #202a25; }
+    body.app[data-theme="auto"] .sidebar__nav a.active:before { background: #f5f7f5; }
+    body.app[data-theme="auto"] .sidebar .sidebar-foot,
+    body.app[data-theme="auto"] .sidebar > small,
+    body.app[data-theme="auto"] .muted,
+    body.app[data-theme="auto"] .content small { color: var(--muted); }
+    body.app[data-theme="auto"] .main,
+    body.app[data-theme="auto"] .content,
+    body.app[data-theme="auto"] .pagehead { background: var(--background); color: var(--text); }
+    body.app[data-theme="auto"][data-banner="rose"] .banner {
+        background-color: #fad4dd;
+        background-image: repeating-linear-gradient(92deg, transparent 0 15px, #efb7c455 16px 18px, transparent 19px 29px), repeating-linear-gradient(88deg, transparent 0 36px, #e8a2b33b 37px 39px, transparent 40px 53px);
+        color: #182422;
+    }
+    body.app[data-theme="auto"][data-banner="night"] .banner {
+        background-color: #171a40;
+        background-image: radial-gradient(circle at 5% 23%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 15% 75%, #e9ebff 0 1px, transparent 1.8px), radial-gradient(circle at 26% 18%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 39% 58%, #e9ebff 0 1px, transparent 1.8px), radial-gradient(circle at 51% 25%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 65% 78%, #e9ebff 0 1px, transparent 1.8px), radial-gradient(circle at 78% 17%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 91% 62%, #e9ebff 0 1px, transparent 1.8px), linear-gradient(110deg, #171a40, #252552 55%, #171a40);
+        color: #fff;
+    }
+    body.app[data-theme="auto"][data-banner="dawn"] .banner {
+        background-color: #f3d78b;
+        background-image: radial-gradient(circle at 13% 50%, #fff4bd 0 22px, #ffe49a99 23px 50px, transparent 82px), linear-gradient(110deg, #f3d78b, #f5e5ba 58%, #f7efdf);
+        color: #182422;
+    }
+    body.app[data-theme="auto"] .banner .gear,
+    body.app[data-theme="auto"] .banner .pill,
+    body.app[data-theme="auto"] .banner a,
+    body.app[data-theme="auto"] .banner button,
+    body.app[data-theme="auto"] .banner select { color: #f5f7f5; }
+    body.app[data-theme="auto"] .banner [class*="clock"] { color: #fff; }
+    body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown),
+    body.app[data-theme="auto"] .content .pill,
+    body.app[data-theme="auto"] .content .gear,
+    body.app[data-theme="auto"] .content .list-toolbar,
+    body.app[data-theme="auto"] .content .empty-state,
+    body.app[data-theme="auto"] .content .welcome,
+    body.app[data-theme="auto"] .content .tabs,
+    body.app[data-theme="auto"] .content .rules { background-color: var(--surface); background-image: none; border-color: var(--border); color: var(--text); }
+    body.app[data-theme="auto"] .content .welcome {
+        background-color: #37311d;
+        background-image: radial-gradient(ellipse at 8% 0%, #d6a93b24, transparent 48%), linear-gradient(110deg, #584411 0%, #36301b 48%, #1b2620 100%);
+        border-color: #4b4328;
+    }
+    body.app[data-theme="auto"] .content .welcome h2 { color: #fffaf0; }
+    body.app[data-theme="auto"] .content .welcome p { color: #d8c99a; }
+    body.app[data-theme="auto"] .content .tabs a { color: var(--muted); }
+    body.app[data-theme="auto"] .content .tabs a.selected { background-color: #405cdd; color: #fff; }
+    body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) p,
+    body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dt,
+    body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dd { color: inherit; }
+    body.app[data-theme="auto"] .content .card.blue,
+    body.app[data-theme="auto"] .content .card.pink,
+    body.app[data-theme="auto"] .content .card.purple,
+    body.app[data-theme="auto"] .content .card.cyan,
+    body.app[data-theme="auto"] .content .card.brown { color: #fff; }
+    body.app[data-theme="auto"] .content .card.blue .muted,
+    body.app[data-theme="auto"] .content .card.pink .muted,
+    body.app[data-theme="auto"] .content .card.purple .muted,
+    body.app[data-theme="auto"] .content .card.cyan .muted,
+    body.app[data-theme="auto"] .content .card.brown .muted,
+    body.app[data-theme="auto"] .content .card.blue small,
+    body.app[data-theme="auto"] .content .card.pink small,
+    body.app[data-theme="auto"] .content .card.purple small,
+    body.app[data-theme="auto"] .content .card.cyan small,
+    body.app[data-theme="auto"] .content .card.brown small { color: rgba(255,255,255,.88); }
+    body.app[data-theme="auto"] .content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    body.app[data-theme="auto"] .content select,
+    body.app[data-theme="auto"] .content textarea { background-color: var(--surface-alt); border-color: #344139; color: var(--text); color-scheme: dark; }
+    body.app[data-theme="auto"] .content input::placeholder,
+    body.app[data-theme="auto"] .content textarea::placeholder { color: #9daaa3; opacity: 1; }
+    body.app[data-theme="auto"] .content input[type="checkbox"],
+    body.app[data-theme="auto"] .content input[type="radio"] { accent-color: #405cdd; }
+    body.app[data-theme="auto"] .content .segmented { background-color: var(--surface-alt); border-color: var(--border); }
+    body.app[data-theme="auto"] .content .field-group { border-color: var(--border); }
+    body.app[data-theme="auto"] .content .button.neutral,
+    body.app[data-theme="auto"] .content .button.neutral.block,
+    body.app[data-theme="auto"] .content .form-actions .neutral,
+    body.app[data-theme="auto"] .content button:not(.button):not([class*="primary"]) { background-color: var(--surface-alt); border-color: #344139; color: var(--text); }
+    body.app[data-theme="auto"] .content a:not(.button) { color: #7caaff; }
+    body.app[data-theme="auto"] .content table,
+    body.app[data-theme="auto"] .content th,
+    body.app[data-theme="auto"] .content td,
+    body.app[data-theme="auto"] .content .table-scroll { border-color: var(--border); }
+    body.app[data-theme="auto"] .content .entries th { background: transparent; color: #aebbb4; }
+    body.app[data-theme="auto"] .content .entries td { background: #202a25; color: #aebbb4; }
+    body.app[data-theme="auto"] .content .entries td:first-child { color: #f5f7f5; }
+    body.app[data-theme="auto"] .content .entries .row-actions a,
+    body.app[data-theme="auto"] .content .entries a { color: #7caaff; }
+    body.app[data-theme="auto"] .content .swatch--rose { background-color: #f9d3da; }
+    body.app[data-theme="auto"] .content .swatch--night { background-color: #111b16; }
+    body.app[data-theme="auto"] .content .swatch--dawn { background-color: #f3d78b; }
+    body.app[data-theme="auto"] .dashboard-side .card { padding: 20px 22px; }
+    body.app[data-theme="auto"] .dashboard-side .card h2 { margin: 0 0 12px; }
+    body.app[data-theme="auto"] .recent-night-list { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+    body.app[data-theme="auto"] .recent-night-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 12px; background: #202a25; color: #fff; }
+    body.app[data-theme="auto"] .recent-night-list time { color: rgba(255,255,255,.9); }
+    body.app[data-theme="auto"] .recent-nights-link { color: #fff !important; }
+}
