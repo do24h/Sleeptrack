@@ -1,8 +1,9 @@
 @model BuyCreditsViewModel
 @using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Acheter des crédits";   // Maquette 12_achat_credits
+    ViewData["Title"] = "Acheter des crédits";
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
@@ -40,6 +41,47 @@
                 <li>@SleeptrackRules.FreeCreditsOnSignup crédits offerts à l'inscription</li>
                 <li>Historique de chaque transaction</li>
             </ul>
+        </section>
+
+        <section class="card">
+            <h2>Historique de mes crédits</h2>
+            @if (Model.Transactions.Count == 0)
+            {
+                <p class="muted">Aucune transaction pour l'instant.</p>
+            }
+            else
+            {
+                <table class="entries">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Opération</th>
+                            <th scope="col">Crédits</th>
+                            <th scope="col">Solde</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var transaction in Model.Transactions)
+                        {
+                            <tr>
+                                <td>@transaction.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    @(transaction.Type switch
+                                    {
+                                        CreditTransactionType.FreeGrant => "Crédits offerts",
+                                        CreditTransactionType.Purchase => "Achat",
+                                        _ => "Rapport généré"
+                                    })
+                                </td>
+                                <td class="@(transaction.Amount < 0 ? "st-neg" : "st-pos")">
+                                    @(transaction.Amount > 0 ? "+" : "")@transaction.Amount
+                                </td>
+                                <td>@transaction.Balance</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
         </section>
 
         <section class="card">

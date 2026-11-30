@@ -1,20 +1,25 @@
-using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Sleeptrack_SaaS.Models.ViewModels;
+using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
 [Area("Member"), Authorize]
-public class CreditsController : Controller
+public class CreditsController(ICreditService credits) : Controller
 {
-    // Écran 19
-    [HttpGet("credits")]
-    public IActionResult Index() => View(PreviewData.Buy());
+    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
+    // Écran 19 — US-42 : solde et historique réels.
+    [HttpGet("credits")]
+    public async Task<IActionResult> Index(CancellationToken ct) =>
+        View(await credits.GetMemberPageAsync(UserId, ct));
+
+    // Le paiement lui-même est l'US-43 (phase 9) : ces écrans restent simulés.
     [HttpPost("credits/checkout")]
     public IActionResult Checkout() => RedirectToAction(nameof(FakeCheckout));
 
-    // Page de paiement simulée
     [HttpGet("credits/checkout")]
     public IActionResult FakeCheckout() => View(PreviewData.PendingOrder());
 
@@ -23,17 +28,17 @@ public class CreditsController : Controller
 
     // Écran 20
     [HttpGet("credits/success")]
-    public IActionResult Success()
+    public async Task<IActionResult> Success(CancellationToken ct)
     {
-        ViewBag.Balance = 40;
+        ViewBag.Balance = await credits.GetBalanceAsync(UserId, ct);
         return View(PreviewData.PaidOrder());
     }
 
     // Écran 21
     [HttpGet("credits/cancel")]
-    public IActionResult Cancel()
+    public async Task<IActionResult> Cancel(CancellationToken ct)
     {
-        ViewBag.Balance = 10;
+        ViewBag.Balance = await credits.GetBalanceAsync(UserId, ct);
         return View(PreviewData.CanceledOrder());
     }
 }
