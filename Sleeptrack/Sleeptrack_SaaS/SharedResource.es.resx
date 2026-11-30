@@ -1066,4 +1066,24 @@
   <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>Confirma la eliminación de la cuenta.</value></data>
   <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>Selecciona un rol válido.</value></data>
   <data name="Admin.Users.SaveError" xml:space="preserve"><value>No se pudo actualizar la cuenta.</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>Este campo es obligatorio.</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>Este campo no debe superar los {1} caracteres.</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>Introduce una URL HTTP o HTTPS válida.</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>URL de la imagen</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>Confirmo la eliminación permanente.</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>Confirma la eliminación.</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>Crear un artículo</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>Editar artículo</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>Título</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>Slug (dirección del artículo)</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>Usa letras minúsculas, números y guiones entre palabras.</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>Esta dirección ya está en uso.</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>Selecciona un tipo de artículo válido.</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>Etiquetas separadas por comas</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>Contenido</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>Borrador</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>Publicado</value></data>
 </root>
