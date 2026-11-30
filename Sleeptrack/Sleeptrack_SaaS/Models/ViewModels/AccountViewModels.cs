@@ -29,6 +29,7 @@ public class VerifyTwoFactorViewModel : IValidatableObject
 {
     public string Code { get; set; } = string.Empty;
 
+    public string? ReturnUrl { get; set; }
     public bool RememberMachine { get; set; }
     public bool RememberMe { get; set; }
     public string? RecoveryCode { get; set; }
@@ -91,20 +92,21 @@ public class ProfileViewModel
 /// </summary>
 public class PreferencesViewModel
 {
-    [RegularExpression("light|dark|auto")]
-    public string Theme { get; set; } = "auto";
+    [Display(Name = "Settings.Theme"), RegularExpression("^(light|dark|auto)$", ErrorMessage = "Settings.InvalidTheme")]
+    public string Theme { get; set; } = "light";
 
-    [RegularExpression("rose|night|dawn|custom")]
+    [Display(Name = "Settings.Banner"), RegularExpression("^(rose|night|dawn)$", ErrorMessage = "Settings.InvalidBanner")]
     public string Banner { get; set; } = "rose";
 
+    [Display(Name = "Settings.ShowClock")]
     public bool ShowClock { get; set; } = true;
 
-    [RegularExpression("12|24")]
+    [Display(Name = "Settings.ClockFormat"), RegularExpression("^(12|24)$", ErrorMessage = "Settings.InvalidClockFormat")]
     public string ClockFormat { get; set; } = "24";
 
-    [Required, StringLength(64)]
+    [Display(Name = "Settings.Timezone"), Required, StringLength(64)]
     public string Timezone { get; set; } = "America/Toronto";
 
-    [RegularExpression("fr|en|es")]
+    [Display(Name = "Settings.Language"), RegularExpression("^(fr|en|es)$", ErrorMessage = "Settings.InvalidLanguage")]
     public string Language { get; set; } = "fr";
 }

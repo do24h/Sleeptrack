@@ -218,8 +218,8 @@
 .banner-option input:checked + .swatch { border-color: #3e5ce1; }
 .banner-option input:focus-visible + .swatch { outline: 2px solid #3e5ce1; outline-offset: 2px; }
 .swatch--rose { background-color: #f9d3da; }
-.swatch--night { background-color: #1b2048; }
-.swatch--dawn { background-color: #fbd9a8; }
+.swatch--night { background-color: #111b16; }
+.swatch--dawn { background-color: #f3d78b; }
 .swatch--custom { display: grid; place-items: center; border: 1.5px dashed var(--border, #cfd7d3); background-color: var(--surface-alt, #ecf0ee); color: var(--muted, #718080); font-size: 28px; }
 
 /* Résumé du compte */

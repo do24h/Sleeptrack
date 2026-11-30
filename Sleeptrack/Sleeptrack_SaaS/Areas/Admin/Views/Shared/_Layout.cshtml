@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+@{
+    var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"])
+        ? Context.Request.Cookies["Sleeptrack.Theme"]!
+        : "light";
+}
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 
     <head>
@@ -6,9 +11,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>@ViewData["Title"] – Sleeptrack</title>
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/member-theme.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/admin-theme.css" asp-append-version="true" />
     </head>
 
-    <body class="app admin-app">
+    <body class="app admin-app" data-theme="@theme">
         <partial name="_AdminSidebar" />
         <div class="main">
             <partial name="_AdminHeader" />

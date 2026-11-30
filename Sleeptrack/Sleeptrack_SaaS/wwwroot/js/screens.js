@@ -10,6 +10,18 @@ document.querySelector('[data-table-search]')?.addEventListener('input', event =
 document.querySelectorAll('.delete-row').forEach(button => button.addEventListener('click', () => {
     if (confirm('Retirer cette ligne de démonstration ?')) button.closest('tr').remove();
 }));
+
+document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+    button.addEventListener('click', () => {
+        const currentTheme = document.body.dataset.theme ?? 'light';
+        const systemIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentIsDark = currentTheme === 'dark' || (currentTheme === 'auto' && systemIsDark);
+        const nextTheme = currentIsDark ? 'light' : 'dark';
+        document.body.dataset.theme = nextTheme;
+        document.cookie = `Sleeptrack.Theme=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
+    });
+});
+
 document.querySelector('[data-entry-form]')?.addEventListener('submit', event => {
     event.preventDefault();
     event.currentTarget.querySelector('[role="status"]').textContent =
@@ -27,14 +39,21 @@ document.querySelector('[data-night-form]')?.addEventListener('reset', event => 
 });
 
 function updateClock() {
-    const now = new Date();
+    const clock = document.querySelector('.clock[data-clock-format]');
     const h = document.querySelector('[data-hour]');
     const m = document.querySelector('[data-minute]');
-    if (h) h.textContent = String(now.getHours()).padStart(2, '0');
-    if (m) m.textContent = String(now.getMinutes()).padStart(2, '0');
+    if (!clock || !h || !m) return;
+    const options = { hour: '2-digit', minute: '2-digit', hour12: clock.dataset.clockFormat === '12' };
+    if (clock.dataset.timezone) options.timeZone = clock.dataset.timezone;
+    const parts = new Intl.DateTimeFormat(undefined, options).formatToParts(new Date());
+    const hour = parts.find(part => part.type === 'hour')?.value ?? '--';
+    const dayPeriod = parts.find(part => part.type === 'dayPeriod')?.value;
+    h.textContent = dayPeriod ? `${hour} ${dayPeriod}` : hour;
+    m.textContent = parts.find(part => part.type === 'minute')?.value ?? '--';
 }
 updateClock();
 setInterval(updateClock, 30000);
+document.querySelector('.clock[data-clock-format]')?.addEventListener('settingschange', updateClock);
 
 document.querySelectorAll('[data-night-details]').forEach(link => {
     const row = link.closest('tr');

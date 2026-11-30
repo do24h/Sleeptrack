@@ -10,6 +10,14 @@
         <partial name="_LanguageSelector" />
         @if (User.Identity?.IsAuthenticated == true)
         {
+            @if (User.IsInRole(AppRoles.User))
+            {
+                <a class="public-header__dashboard" href="/tableau-de-bord">@L["Navigation.Dashboard"]</a>
+            }
+            else if (User.IsInRole(AppRoles.Administrator))
+            {
+                <a class="public-header__dashboard" href="/admin">@L["Navigation.AdminArea"]</a>
+            }
             <form asp-area="Public" asp-controller="Account" asp-action="Logout" method="post" class="public-header__logout" asp-antiforgery="true">
                 <button class="public-header__login" type="submit">@L["Common.SignOut"]</button>
             </form>

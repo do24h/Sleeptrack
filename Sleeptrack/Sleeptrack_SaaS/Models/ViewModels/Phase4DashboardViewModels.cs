@@ -1,5 +1,28 @@
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
+public sealed record MemberDashboardMetrics(
+    DateTime? LatestDate,
+    decimal? SleepScore,
+    decimal? HabitScore,
+    int? MinutesAsleep,
+    decimal TargetSleepHours,
+    double? BedtimeDeviationMinutes,
+    double? WakeDeviationMinutes)
+{
+    public double? AverageRegularityMinutes =>
+        BedtimeDeviationMinutes is double bedtime && WakeDeviationMinutes is double wake
+            ? (bedtime + wake) / 2
+            : BedtimeDeviationMinutes ?? WakeDeviationMinutes;
+}
+
+public sealed record MemberDashboardViewModel(
+    SleepTrendsViewModel Trends,
+    MemberDashboardMetrics Metrics,
+    IReadOnlyList<RecentSleepNight> RecentNights,
+    string SleepInsight);
+
+public sealed record RecentSleepNight(DateTime Date, decimal? Score);
+
 public record TrendPoint(DateTime Date, decimal? Score, double? MinutesAsleep,
     double? BedtimeDeviation, double? WakeDeviation);
 
