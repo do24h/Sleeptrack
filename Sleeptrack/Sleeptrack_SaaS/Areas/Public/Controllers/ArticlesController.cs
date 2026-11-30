@@ -57,5 +57,9 @@ public class ArticlesController(AppDbContext db) : Controller
     }
 
     [HttpGet("articles/{slug}")]
-    public IActionResult Details(string slug) => View();
+    public async Task<IActionResult> Details(string slug, CancellationToken ct)
+    {
+        var article = await PublishedArticles.SingleOrDefaultAsync(item => item.Slug == slug, ct);
+        return article is null ? NotFound() : View(article);
+    }
 }

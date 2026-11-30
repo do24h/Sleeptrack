@@ -1048,4 +1048,6 @@
   <data name="Articles.Type.Guide" xml:space="preserve"><value>Guía</value></data>
   <data name="Articles.Read" xml:space="preserve"><value>Leer</value></data>
   <data name="Articles.ReadNamed" xml:space="preserve"><value>Leer «{0}»</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>Ruta de navegación</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>Información general que no sustituye el consejo médico.</value></data>
 </root>
