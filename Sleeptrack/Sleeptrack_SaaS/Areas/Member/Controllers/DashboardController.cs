@@ -2,24 +2,50 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
 using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
 [Area("Member")]
-[Authorize]
-public class DashboardController(AppDbContext db, ICurrentUser user, IUserClock clock) : Controller
+[Authorize(Roles = AppRoles.User)]
+public class DashboardController(AppDbContext db, ICurrentUser user, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("tableau-de-bord")]
     public async Task<IActionResult> Index(int days = 7, CancellationToken ct = default)
     {
         if (days is not (7 or 30 or 90)) days = 7;
         var userId = await user.GetUserIdAsync(ct);
+        var profile = await db.Users.AsNoTracking()
+            .Where(account => account.Id == userId)
+            .Select(account => new { account.TargetSleepHours, account.Timezone })
+            .SingleAsync(ct);
+        var recentEntries = await db.SleepEntries.AsNoTracking()
+            .Where(night => night.UserId == userId)
+            .OrderByDescending(night => night.Date)
+            .Take(3)
+            .Select(night => night.Date)
+            .ToListAsync(ct);
+        var recentScores = recentEntries.Count == 0
+            ? new Dictionary<DateTime, decimal>()
+            : await db.SleepScores.AsNoTracking()
+                .Where(score => score.UserId == userId && recentEntries.Contains(score.Date))
+                .ToDictionaryAsync(score => score.Date, score => score.TotalScore, ct);
+        var recentNights = recentEntries
+            .Select(date => new RecentSleepNight(date, recentScores.TryGetValue(date, out var score) ? score : null))
+            .ToList();
+        var zone = TimeZones.Find(profile.Timezone) ?? TimeZoneInfo.Utc;
         var scores = db.SleepScores.AsNoTracking().Where(score => score.UserId == userId);
         var last = await scores.MaxAsync(score => (DateTime?)score.Date, ct);
-        if (last is null) return View(new SleepTrendsViewModel(days, [], 0, null, null));
+        if (last is null)
+            return View(new MemberDashboardViewModel(
+                new SleepTrendsViewModel(days, [], 0, null, null),
+                new MemberDashboardMetrics(null, null, null, null, profile.TargetSleepHours, null, null),
+                recentNights,
+                localizer[recentNights.Count == 0 ? "Dashboard.InsightNoNights" : "Dashboard.InsightNoScores"].Value));
 
         var first = last.Value.AddDays(1 - days);
         var previousStart = first.AddDays(-days);
@@ -30,7 +56,6 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IUserClock 
             from night in entries.DefaultIfEmpty()
             select new { Score = score, Night = night }
         ).ToListAsync(ct);
-        var zone = await clock.GetTimeZoneAsync(ct);
         var mapped = current.ToDictionary(row => row.Score.Date, row =>
         {
             using var json = JsonDocument.Parse(row.Score.ComponentsJson);
@@ -46,11 +71,41 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IUserClock 
         }).ToList();
         var previous = await scores.Where(score => score.Date >= previousStart && score.Date < first)
             .Select(score => (decimal?)score.TotalScore).AverageAsync(ct);
-        return View(new SleepTrendsViewModel(days, points, mapped.Count,
-            current.Average(row => (decimal?)row.Score.TotalScore), previous));
+        var latest = await scores.SingleAsync(score => score.Date == last.Value, ct);
+        var latestNight = await db.SleepEntries.AsNoTracking()
+            .SingleOrDefaultAsync(night => night.UserId == userId && night.Date == last.Value, ct);
+        var routine = ReadRoutine(latest.ComponentsJson);
+        var metrics = new MemberDashboardMetrics(
+            last.Value,
+            latest.TotalScore,
+            latest.HabitScore,
+            latestNight is null ? null : (int)Math.Round(SleepScoring.MinutesAsleep(latestNight, zone), MidpointRounding.AwayFromZero),
+            profile.TargetSleepHours,
+            routine.Bedtime,
+            routine.Wake);
+        var trends = new SleepTrendsViewModel(days, points, mapped.Count,
+            current.Average(row => (decimal?)row.Score.TotalScore), previous);
+        var insight = localizer["Dashboard.InsightScore", latest.TotalScore.ToString("0")].Value;
+        if (latest.HabitScore is null)
+            insight += " " + localizer["Dashboard.InsightHabitMissing"].Value;
+        return View(new MemberDashboardViewModel(trends, metrics, recentNights, insight));
     }
 
     private static double? ReadDeviation(JsonElement routine, string name) =>
         routine.ValueKind == JsonValueKind.Object && routine.TryGetProperty(name, out var value)
         && value.ValueKind == JsonValueKind.Number && value.TryGetDouble(out var number) ? number : null;
+
+    private static (double? Bedtime, double? Wake) ReadRoutine(string componentsJson)
+    {
+        try
+        {
+            using var json = JsonDocument.Parse(componentsJson);
+            if (!json.RootElement.TryGetProperty("routine", out var routine)) return (null, null);
+            return (ReadDeviation(routine, "bedtimeStdDevMin"), ReadDeviation(routine, "wakeStdDevMin"));
+        }
+        catch (JsonException)
+        {
+            return (null, null);
+        }
+    }
 }

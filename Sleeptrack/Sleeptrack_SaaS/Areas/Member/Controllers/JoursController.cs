@@ -9,7 +9,7 @@ using Sleeptrack_SaaS.Services;
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
 [Area("Member")]
-[Authorize]
+[Authorize(Roles = AppRoles.User)]
 public class JoursController(
     IHabitService habits,
     ICurrentUser currentUser,

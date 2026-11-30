@@ -4,7 +4,7 @@ using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
-[Area("Member"), Authorize]
+[Area("Member"), Authorize(Roles = AppRoles.User)]
 public class CreditsController : Controller
 {
     // Écran 19

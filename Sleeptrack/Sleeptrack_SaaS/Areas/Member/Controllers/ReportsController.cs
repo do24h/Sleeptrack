@@ -4,7 +4,7 @@ using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 //Identity ne sont pas branchés. Remplacer par les vrais services (ReportService, CreditService).
-[Area("Member"), Authorize]
+[Area("Member"), Authorize(Roles = AppRoles.User)]
 public class ReportsController : Controller
 {
     // Écran 17

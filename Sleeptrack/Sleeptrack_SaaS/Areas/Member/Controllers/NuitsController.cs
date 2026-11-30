@@ -12,7 +12,7 @@ using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
-[Area("Member"), Authorize]
+[Area("Member"), Authorize(Roles = AppRoles.User)]
 public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> localizer) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;

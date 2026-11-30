@@ -3,6 +3,9 @@ if (demoTrends) {
     const canvas = demoTrends.querySelector('canvas');
     const buttons = [...demoTrends.querySelectorAll('[data-demo-days]')];
     const locale = document.documentElement.lang;
+    const darkMode = document.body.dataset.theme === 'dark'
+        || (document.body.dataset.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const lineColor = darkMode ? '#59d21b' : '#5d9833';
     const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
     const today = new Date();
     const series = Array.from({ length: 90 }, (_, index) => {
@@ -20,12 +23,12 @@ if (demoTrends) {
             datasets: [{
                 data: [],
                 label: canvas.dataset.demoScoreLabel,
-                borderColor: '#5d9833',
-                pointBackgroundColor: '#5d9833',
+                borderColor: lineColor,
+                pointBackgroundColor: lineColor,
                 pointRadius: 4,
                 pointHoverRadius: 6,
                 borderWidth: 3,
-                backgroundColor: '#5d983326',
+                backgroundColor: darkMode ? '#59d21b26' : '#5d983326',
                 fill: true,
                 tension: 0
             }]
@@ -37,10 +40,10 @@ if (demoTrends) {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#f0f1ef',
-                    borderColor: '#d2d7d3',
+                    backgroundColor: darkMode ? '#17201b' : '#f0f1ef',
+                    borderColor: darkMode ? '#2c3933' : '#d2d7d3',
                     borderWidth: 1,
-                    bodyColor: '#182422',
+                    bodyColor: darkMode ? '#f5f7f5' : '#182422',
                     displayColors: false,
                     padding: 10,
                     callbacks: {
