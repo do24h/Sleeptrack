@@ -1050,4 +1050,20 @@
   <data name="Articles.ReadNamed" xml:space="preserve"><value>Leer «{0}»</value></data>
   <data name="Articles.Breadcrumb" xml:space="preserve"><value>Ruta de navegación</value></data>
   <data name="Articles.Disclaimer" xml:space="preserve"><value>Información general que no sustituye el consejo médico.</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>Usuario</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>Administrador</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>Registro</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>No se encontraron usuarios.</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>Editar un usuario</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>Cuenta bloqueada</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>Cuenta activa</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>Bloquear cuenta</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>Desbloquear cuenta</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>Eliminar cuenta</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>Confirmo la eliminación permanente de la cuenta y sus datos.</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>Confirma la eliminación de la cuenta.</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>Selecciona un rol válido.</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>No se pudo actualizar la cuenta.</value></data>
 </root>

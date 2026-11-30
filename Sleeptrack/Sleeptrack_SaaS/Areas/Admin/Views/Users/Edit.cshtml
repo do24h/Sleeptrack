@@ -1,151 +1,52 @@
+@model Sleeptrack_SaaS.Models.ViewModels.UserEditViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
 @{
-    ViewData["Title"] = "Admin · Modifier un utilisateur";
+    ViewData["Title"] = L["Admin.Users.Edit"].Value;
 }
 
 <section class="admin-user-edit">
-    <form class="admin-user-edit__panel">
-        <a class="admin-user-edit__back"
-           asp-area="Admin"
-           asp-controller="Users"
-           asp-action="Index">
-            ← Retour aux utilisateurs
-        </a>
-
-        <h2>Modifier l’utilisateur</h2>
-
-        <div class="admin-user-edit__fields">
-            <div class="admin-user-edit__field--full">
-                <label for="user-email">Courriel</label>
-                <input id="user-email"
-                       name="Email"
-                       type="email"
-                       value="nom@exemple.com" />
-            </div>
-
-            <div>
-                <label for="user-role">Rôle</label>
-                <select id="user-role" name="Role">
-                    <option>Utilisateur</option>
-                    <option>Administrateur</option>
+    <div class="admin-user-edit__panel">
+        <a asp-action="Index">@L["Admin.Navigation.Users"]</a>
+        <h1>@ViewData["Title"]</h1>
+        <p>@Model.Email</p>
+        <p>@L[Model.IsLocked ? "Admin.Users.Locked" : "Admin.Users.Active"]</p>
+        <div asp-validation-summary="All" role="alert"></div>
+        @if (Model.CanManage)
+        {
+            <form method="post" asp-action="Edit" asp-route-id="@Model.Id">
+                <label asp-for="Role">@L["Admin.Users.Role"]</label>
+                <select asp-for="Role">
+                    <option value="@AppRoles.User">@L["Admin.Users.Role.User"]</option>
+                    <option value="@AppRoles.Administrator">@L["Admin.Users.Role.Administrator"]</option>
                 </select>
-            </div>
-
-            <div>
-                <label for="user-timezone">Fuseau horaire</label>
-                <input id="user-timezone"
-                       name="Timezone"
-                       value="America/Toronto" />
-            </div>
-
-            <div>
-                <label for="user-birthdate">Date de naissance</label>
-                <input id="user-birthdate"
-                       name="DateOfBirth"
-                       type="date"
-                       value="2004-05-12" />
-            </div>
-
-            <div>
-                <label for="user-target">Objectif de sommeil (h)</label>
-                <input id="user-target"
-                       name="TargetSleepHours"
-                       type="number"
-                       min="1"
-                       max="24"
-                       step="0.5"
-                       value="8" />
-            </div>
-
-            <div class="admin-user-edit__field--full">
-                <label for="user-goal">But personnel</label>
-                <input id="user-goal"
-                       name="Goal"
-                       value="Dormir plus régulièrement" />
-            </div>
-        </div>
-
-        <p class="admin-user-edit__info">
-            Inscrit le 2026-09-01 · Compte créé
-        </p>
-
-        <div class="admin-user-edit__actions">
-            <button type="button"
-                    class="admin-user-edit__save"
-                    disabled
-                    title="Enregistrement à intégrer">
-                Enregistrer
-            </button>
-
-            <a class="admin-user-edit__cancel"
-               asp-area="Admin"
-               asp-controller="Users"
-               asp-action="Index">
-                Annuler
-            </a>
-        </div>
-    </form>
+                <button type="submit" class="button">@L["Common.Save"]</button>
+            </form>
+            <form method="post" asp-action="Lockout" asp-route-id="@Model.Id">
+                <button type="submit" name="locked" value="@(Model.IsLocked ? "false" : "true")" class="button neutral">
+                    @L[Model.IsLocked ? "Admin.Users.Unlock" : "Admin.Users.Lock"]
+                </button>
+            </form>
+        }
+    </div>
 
     <aside class="admin-user-edit__sidebar">
         <section class="admin-user-credits">
-            <h2>Crédits</h2>
-
-            <p class="admin-user-credits__balance">
-                <strong>10</strong>
-                <span>crédits</span>
-            </p>
-
-            <div class="admin-user-credits__fields">
-                <div>
-                    <label for="credit-adjustment">Ajuster (+ / −)</label>
-                    <input id="credit-adjustment"
-                           type="number"
-                           value="5" />
-                </div>
-
-                <div>
-                    <label for="credit-reason">Motif</label>
-                    <input id="credit-reason"
-                           value="Geste" />
-                </div>
-            </div>
+            <h2>@L["Admin.Navigation.Credits"]</h2>
+            <p class="admin-user-credits__balance">@Model.CreditBalance</p>
         </section>
-
-        <section class="admin-user-transactions">
-            <h2>Dernières transactions</h2>
-
-            <div class="admin-user-transaction">
-                <div>
-                    <span>FreeGrant</span>
-                    <time datetime="2026-09-01">2026-09-01</time>
-                </div>
-
-                <strong class="admin-user-transaction--positive">
-                    +10
-                </strong>
-            </div>
-
-            <div class="admin-user-transaction">
-                <div>
-                    <span>Spend</span>
-                    <time datetime="2026-09-30">2026-09-30</time>
-                </div>
-
-                <strong class="admin-user-transaction--negative">
-                    −1
-                </strong>
-            </div>
-        </section>
-
-        <section class="admin-user-danger">
-            <h2>Zone sensible</h2>
-
-            <p>Suppression du compte et des données</p>
-
-            <button type="button"
-                    disabled
-                    title="Suppression à intégrer">
-                Supprimer le compte
-            </button>
-        </section>
+        @if (Model.CanManage)
+        {
+            <section class="admin-user-danger">
+                <h2>@L["Admin.Users.Delete"]</h2>
+                <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+                    <label>
+                        <input asp-for="ConfirmDelete" required />
+                        @L["Admin.Users.DeleteConfirm"]
+                    </label>
+                    <button type="submit" class="button pink">@L["Admin.Users.Delete"]</button>
+                </form>
+            </section>
+        }
     </aside>
 </section>

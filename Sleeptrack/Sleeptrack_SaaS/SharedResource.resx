@@ -1050,4 +1050,20 @@
   <data name="Articles.ReadNamed" xml:space="preserve"><value>Lire « {0} »</value></data>
   <data name="Articles.Breadcrumb" xml:space="preserve"><value>Fil d’Ariane</value></data>
   <data name="Articles.Disclaimer" xml:space="preserve"><value>Information générale qui ne remplace pas un avis médical.</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>Courriel</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>Rôle</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>Utilisateur</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>Administrateur</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>Inscription</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>Aucun utilisateur trouvé.</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>Modifier un utilisateur</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>Compte verrouillé</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>Compte actif</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>Verrouiller le compte</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>Déverrouiller le compte</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>Supprimer le compte</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>Je confirme la suppression définitive du compte et de ses données.</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>Confirmez la suppression du compte.</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>Sélectionnez un rôle valide.</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>Impossible de mettre à jour le compte.</value></data>
 </root>
