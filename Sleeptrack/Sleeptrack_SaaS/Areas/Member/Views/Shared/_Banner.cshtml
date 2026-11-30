@@ -5,7 +5,7 @@
         <span data-minute>41</span>
     </div>
     <partial name="_LanguageSelector" />
-    <a class="pill gold" href="/credits">@L["Common.CreditsCount", 10]</a>
+    @await Component.InvokeAsync("CreditBalance")
     <a class="pill person" href="/settings/profile">@(User.Identity?.Name ?? L["Navigation.Profile"].Value)</a>
     <a class="gear" href="/settings/preferences" aria-label="@L["Navigation.Preferences"]">⚙</a>
     <form asp-area="Public" asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true">

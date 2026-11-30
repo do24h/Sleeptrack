@@ -5,7 +5,7 @@ using Sleeptrack_SaaS.Models.Entities;
 public class TransactionItemViewModel
 {
     public DateTime CreatedAt { get; set; }
-    public string Type { get; set; } = string.Empty;   // FreeGrant, Purchase, Spend
+    public CreditTransactionType Type { get; set; }
     public int Amount { get; set; }
     public int Balance { get; set; }
 }
@@ -44,6 +44,7 @@ public class BuyCreditsViewModel
     public decimal PriceUsd { get; set; } = 10m;
     public int NewBalance => Balance + PackSize;
     public List<PurchaseRow> Purchases { get; set; } = new();
+    public List<TransactionItemViewModel> Transactions { get; set; } = new();
 }
 
 public record PurchaseRow(DateOnly Date, int Credits, decimal AmountUsd, OrderStatus Status);
