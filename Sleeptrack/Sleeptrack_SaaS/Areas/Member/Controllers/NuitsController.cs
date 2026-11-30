@@ -13,7 +13,10 @@ using Sleeptrack_SaaS.Services;
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 
 [Area("Member"), Authorize(Roles = AppRoles.User)]
-public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> localizer) : Controller
+public class NuitsController(
+    AppDbContext db,
+    IStringLocalizer<SharedResource> localizer,
+    IScoreService scoreService) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -73,8 +76,11 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
         var alreadyRecorded = await Nights.AnyAsync(entry => entry.Date == yesterday, ct);
         return View(new SleepEntryFormViewModel
         {
-            Date = alreadyRecorded ? null : yesterday, SleepOnsetMinutes = 0, Awakenings = 0,
-            QualityRating = 7, RefreshmentRating = 7
+            Date = alreadyRecorded ? null : yesterday,
+            SleepOnsetMinutes = 0,
+            Awakenings = 0,
+            QualityRating = 7,
+            RefreshmentRating = 7
         });
     }
 
@@ -126,7 +132,8 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
 
         db.SleepEntries.Remove(entry);
         await db.SaveChangesAsync(ct);
-        await RecalculateAsync(entry.Date, null, await GetZoneAsync(ct), ct);
+        await scoreService.RecalculateAsync(UserId, entry.Date, null, await GetZoneAsync(ct), ct);
+        await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
         return RedirectToAction(nameof(Index));
     }
@@ -192,46 +199,12 @@ public class NuitsController(AppDbContext db, IStringLocalizer<SharedResource> l
             return View(view, form);
         }
 
-        await RecalculateAsync(date, previousDate, zone, ct);
+        await scoreService.RecalculateAsync(UserId, date, previousDate, zone, ct);
+        await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
         if (id.HasValue) return RedirectToAction(nameof(Details), new { entry.Id });
         TempData["NightSaved"] = localizer["Nights.Saved"].Value;
         return RedirectToAction(nameof(Index), new { days = 0 });
-    }
-
-    private async Task RecalculateAsync(DateTime date, DateTime? previousDate, TimeZoneInfo zone, CancellationToken ct)
-    {
-        var dates = new[] { date, previousDate ?? date };
-        var first = dates.Min();
-        var last = dates.Max().AddDays(13);
-        var windowStart = first.AddDays(-13);
-        var entries = await Nights.AsNoTracking().Where(night => night.Date >= windowStart && night.Date <= last)
-            .OrderBy(night => night.Date).ToListAsync(ct);
-        var scores = await Scores.Where(score => score.Date >= first && score.Date <= last)
-            .ToDictionaryAsync(score => score.Date, ct);
-        var target = await db.Users.Where(user => user.Id == UserId).Select(user => user.TargetSleepHours).SingleAsync(ct);
-
-        var habits = await db.HabitEntries.AsNoTracking()
-            .Where(habit => habit.UserId == UserId && habit.Date >= first && habit.Date <= last)
-            .ToDictionaryAsync(habit => habit.Date, ct);
-        foreach (var night in entries.Where(night => dates.Any(day => night.Date >= day && night.Date <= day.AddDays(13))))
-        {
-            if (!scores.TryGetValue(night.Date, out var score))
-            {
-                score = new SleepScore { UserId = UserId, Date = night.Date };
-                db.SleepScores.Add(score);
-            }
-            var window = entries.Where(item => item.Date >= night.Date.AddDays(-13) && item.Date <= night.Date).ToList();
-            SleepScoring.Update(score, night, window, target, zone);
-            score.HabitScore = HabitScoring.Calculate(habits.GetValueOrDefault(night.Date), night.Bedtime, zone);
-        }
-        var existingDates = entries.Select(night => night.Date).ToHashSet();
-        foreach (var day in dates.Distinct())
-        {
-            if (!existingDates.Contains(day) && scores.TryGetValue(day, out var orphan))
-                db.SleepScores.Remove(orphan);
-        }
-        await db.SaveChangesAsync(ct);
     }
 
     private async Task<TimeZoneInfo> GetZoneAsync(CancellationToken ct)

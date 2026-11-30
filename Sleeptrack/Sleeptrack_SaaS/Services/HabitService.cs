@@ -5,7 +5,7 @@ using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Services;
 
-public class HabitService(AppDbContext db, IUserClock clock) : IHabitService
+public class HabitService(AppDbContext db, IUserClock clock, IScoreService scores) : IHabitService
 {
     public const int PageSize = 20;
 
@@ -98,7 +98,7 @@ public class HabitService(AppDbContext db, IUserClock clock) : IHabitService
         };
 
         db.HabitEntries.Add(habit);
-        await UpdateHabitScoreAsync(userId, date, habit, ct);
+        await scores.RecalculateHabitScoreAsync(userId, date, habit, await clock.GetTimeZoneAsync(ct), ct);
         try
         {
             await db.SaveChangesAsync(ct);
@@ -163,8 +163,10 @@ public class HabitService(AppDbContext db, IUserClock clock) : IHabitService
         entry.Notes = string.IsNullOrWhiteSpace(form.Notes)
             ? null : form.Notes.Trim();
 
-        if (previousDate != date) await UpdateHabitScoreAsync(userId, previousDate, null, ct);
-        await UpdateHabitScoreAsync(userId, date, entry, ct);
+        var zone = await clock.GetTimeZoneAsync(ct);
+        if (previousDate != date)
+            await scores.RecalculateHabitScoreAsync(userId, previousDate, null, zone, ct);
+        await scores.RecalculateHabitScoreAsync(userId, date, entry, zone, ct);
         try
         {
             await db.SaveChangesAsync(ct);
@@ -197,7 +199,7 @@ public class HabitService(AppDbContext db, IUserClock clock) : IHabitService
             return false;
 
         db.HabitEntries.Remove(entry);
-        await UpdateHabitScoreAsync(userId, entry.Date, null, ct);
+        await scores.RecalculateHabitScoreAsync(userId, entry.Date, null, await clock.GetTimeZoneAsync(ct), ct);
         try
         {
             await db.SaveChangesAsync(ct);
@@ -208,21 +210,6 @@ public class HabitService(AppDbContext db, IUserClock clock) : IHabitService
         {
             return false;
         }
-    }
-
-    private async Task UpdateHabitScoreAsync(string userId, DateTime date, HabitEntry? habit, CancellationToken ct)
-    {
-        var score = await db.SleepScores.SingleOrDefaultAsync(item => item.UserId == userId && item.Date == date, ct);
-        if (score is null) return;
-        if (habit is null)
-        {
-            score.HabitScore = null;
-            return;
-        }
-
-        var bedtime = await db.SleepEntries.Where(night => night.UserId == userId && night.Date == date)
-            .Select(night => (DateTime?)night.Bedtime).SingleOrDefaultAsync(ct);
-        score.HabitScore = HabitScoring.Calculate(habit, bedtime, await clock.GetTimeZoneAsync(ct));
     }
 
     private Task<bool> ExistsAsync(string userId, DateTime date, CancellationToken ct) =>
