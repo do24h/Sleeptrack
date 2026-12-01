@@ -1170,4 +1170,5 @@
   <data name="Account.ResendEmail" xml:space="preserve"><value>Reenviar correo</value></data>
   <data name="Account.ChangeEmail" xml:space="preserve"><value>Cambiar dirección de correo</value></data>
   <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>Tus 10 créditos estarán disponibles tras la confirmación.</value></data>
+  <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Se han actualizado las puntuaciones del panel.</value></data>
 </root>

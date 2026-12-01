@@ -16,7 +16,8 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 public class NuitsController(
     AppDbContext db,
     IStringLocalizer<SharedResource> localizer,
-    IScoreService scoreService) : Controller
+    IScoreService scoreService,
+    ScoreUpdatePublisher scoreUpdates) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -132,9 +133,11 @@ public class NuitsController(
 
         db.SleepEntries.Remove(entry);
         await db.SaveChangesAsync(ct);
-        await scoreService.RecalculateAsync(UserId, entry.Date, null, await GetZoneAsync(ct), ct);
+        var zone = await GetZoneAsync(ct);
+        await scoreService.RecalculateAsync(UserId, entry.Date, null, zone, ct);
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
+        await scoreUpdates.PublishNightAsync(UserId, entry.Date, null, zone);
         return RedirectToAction(nameof(Index));
     }
 
@@ -202,6 +205,7 @@ public class NuitsController(
         await scoreService.RecalculateAsync(UserId, date, previousDate, zone, ct);
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
+        await scoreUpdates.PublishNightAsync(UserId, date, previousDate, zone);
         if (id.HasValue) return RedirectToAction(nameof(Details), new { entry.Id });
         TempData["NightSaved"] = localizer["Nights.Saved"].Value;
         return RedirectToAction(nameof(Index), new { days = 0 });
