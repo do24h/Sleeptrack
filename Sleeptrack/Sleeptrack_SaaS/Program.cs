@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS;
 using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Hubs;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Services;
 
@@ -53,6 +54,8 @@ builder.Services.AddScoped<IHabitService, HabitService>();
 builder.Services.AddScoped<IUserClock, UserClock>();
 builder.Services.AddScoped<ICurrentUser, IdentityCurrentUser>();
 builder.Services.AddScoped<IScoreService, ScoreService>();
+builder.Services.AddScoped<ScoreUpdatePublisher>();
+builder.Services.AddSignalR();
 builder.Services.AddScoped<ICreditService, CreditService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 
@@ -74,6 +77,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+app.MapHub<DashboardHub>("/hubs/dashboard", options => options.CloseOnAuthenticationExpiration = true);
 
 app.MapControllerRoute(
     name: "default",

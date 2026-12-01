@@ -5,7 +5,7 @@ using Sleeptrack_SaaS.Models.ViewModels;
 
 namespace Sleeptrack_SaaS.Services;
 
-public class HabitService(AppDbContext db, IUserClock clock, IScoreService scores) : IHabitService
+public class HabitService(AppDbContext db, IUserClock clock, IScoreService scores, ScoreUpdatePublisher scoreUpdates) : IHabitService
 {
     public const int PageSize = 20;
 
@@ -98,11 +98,13 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
         };
 
         db.HabitEntries.Add(habit);
-        await scores.RecalculateHabitScoreAsync(userId, date, habit, await clock.GetTimeZoneAsync(ct), ct);
+        var zone = await clock.GetTimeZoneAsync(ct);
+        await scores.RecalculateHabitScoreAsync(userId, date, habit, zone, ct);
         try
         {
             await db.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);
+            await scoreUpdates.PublishHabitAsync(userId, date, null, zone);
             return HabitSaveStatus.Created;
         }
         catch (DbUpdateException)
@@ -171,6 +173,7 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
         {
             await db.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);
+            await scoreUpdates.PublishHabitAsync(userId, date, previousDate, zone);
             return HabitSaveStatus.Updated;
         }
         catch (DbUpdateConcurrencyException)
@@ -199,11 +202,13 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
             return false;
 
         db.HabitEntries.Remove(entry);
-        await scores.RecalculateHabitScoreAsync(userId, entry.Date, null, await clock.GetTimeZoneAsync(ct), ct);
+        var zone = await clock.GetTimeZoneAsync(ct);
+        await scores.RecalculateHabitScoreAsync(userId, entry.Date, null, zone, ct);
         try
         {
             await db.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);
+            await scoreUpdates.PublishHabitAsync(userId, entry.Date, null, zone);
             return true;
         }
         catch (DbUpdateConcurrencyException)

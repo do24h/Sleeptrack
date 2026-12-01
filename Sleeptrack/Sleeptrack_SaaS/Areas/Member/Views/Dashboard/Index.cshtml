@@ -32,7 +32,7 @@
     <a class="button" href="/nuits/nouvelle">+ @L["Dashboard.LogNight"]</a>
 </section>
 
-<div class="metrics" aria-label="@L["Dashboard.LatestSummary"]">
+<div id="dashboard-metrics" class="metrics" aria-label="@L["Dashboard.LatestSummary"]">
     <section class="card blue" aria-labelledby="sleep-score-title">
         <p id="sleep-score-title">@L["Dashboard.SleepScore"]</p>
         @if (metrics.SleepScore is decimal sleepScore)
@@ -90,7 +90,7 @@
 
 <div class="dashboard-bottom">
     <partial name="_SleepTrends" model="Model.Trends" />
-    <div class="stack dashboard-side">
+    <div id="dashboard-summary" class="stack dashboard-side">
         <section class="card cyan" aria-labelledby="sleep-insight-title">
             <h2 id="sleep-insight-title">@L["Dashboard.SleepInsight"]</h2>
             <p>@Model.SleepInsight</p>
@@ -121,7 +121,12 @@
     </div>
 </div>
 
+<p id="dashboard-score-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"
+   data-updated="@L["Dashboard.ScoresUpdated"]"></p>
+
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@@10.0.0/dist/browser/signalr.min.js"></script>
+    <script src="~/js/dashboard-live.js" asp-append-version="true"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
     <script src="~/js/sleep-trends.js" asp-append-version="true"></script>
 }
