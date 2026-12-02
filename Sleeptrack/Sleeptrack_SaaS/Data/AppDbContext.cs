@@ -20,7 +20,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<ArticleView> ArticleViews => Set<ArticleView>();
     public DbSet<EquipmentClick> EquipmentClicks => Set<EquipmentClick>();
 
-    public Task LockSleepJournalAsync(string userId, CancellationToken ct) =>
+    public virtual Task LockSleepJournalAsync(string userId, CancellationToken ct) =>
         Database.ExecuteSqlInterpolatedAsync(
             $"SELECT [Id] FROM [AspNetUsers] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {userId}", ct);
 

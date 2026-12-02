@@ -1,0 +1,155 @@
+using System.Globalization;
+using System.Net;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Sleeptrack_SaaS.Areas.Public.Controllers;
+using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
+using Sleeptrack_SaaS.Services;
+using Xunit;
+
+namespace Sleeptrack.Tests;
+
+public sealed class CriticalFlowsTests : IDisposable
+{
+    private const string Email = "integration@example.test";
+    private const string Password = "Integration164!";
+    private static readonly string NightDate = DateTime.UtcNow.AddDays(-2).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    private readonly TestDatabase _database = new();
+    private readonly TestEmailSender _email = new();
+    private readonly WebApplicationFactory<AccountController> _factory;
+    private readonly HttpClient _client;
+
+    public CriticalFlowsTests()
+    {
+        _factory = new WebApplicationFactory<AccountController>().WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment("IntegrationTests");
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<AppDbContext>();
+                services.AddScoped<AppDbContext>(_ => _database.CreateContext());
+                services.RemoveAll<IAccountEmailSender>();
+                services.AddSingleton<IAccountEmailSender>(_email);
+            });
+        });
+        _client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+            AllowAutoRedirect = false
+        });
+    }
+
+    [Fact]
+    public async Task Inscription_confirme_le_courriel_et_permet_la_connexion()
+    {
+        await RegisterAsync();
+        await using var db = _database.CreateContext();
+        var user = await db.Users.SingleAsync(user => user.Email == Email);
+        Assert.False(user.EmailConfirmed);
+        Assert.NotNull(user.SensitiveDataConsentAt);
+
+        using var unconfirmed = await LoginAsync();
+        Assert.Equal(HttpStatusCode.OK, unconfirmed.StatusCode);
+
+        await ConfirmAsync();
+        await db.Entry(user).ReloadAsync();
+        Assert.True(user.EmailConfirmed);
+        using var login = await LoginAsync();
+        AssertRedirect(login, "/tableau-de-bord");
+    }
+
+    private async Task RegisterAsync()
+    {
+        using var response = await PostFormAsync("/register", "/register", new()
+        {
+            ["Email"] = Email,
+            ["Password"] = Password,
+            ["ConfirmPassword"] = Password,
+            ["DateOfBirth"] = "2000-01-01",
+            ["Timezone"] = "America/Toronto",
+            ["TargetSleepHours"] = "8",
+            ["Goal"] = "Mieux dormir",
+            ["ConsentData"] = "true",
+            ["AcknowledgeNotMedical"] = "true"
+        });
+        AssertRedirect(response, "/confirm-email");
+    }
+
+    private async Task ConfirmAsync()
+    {
+        var link = Assert.IsType<string>(_email.ConfirmationLink);
+        using var response = await _client.GetAsync(link);
+        response.EnsureSuccessStatusCode();
+    }
+
+    private Task<HttpResponseMessage> LoginAsync() => PostFormAsync("/login", "/login", new()
+    {
+        ["Email"] = Email,
+        ["Password"] = Password
+    });
+
+    private async Task SignInNewMemberAsync()
+    {
+        await RegisterAsync();
+        await ConfirmAsync();
+        using var login = await LoginAsync();
+        AssertRedirect(login, "/tableau-de-bord");
+    }
+
+    private Task<HttpResponseMessage> SaveNightAsync() => PostFormAsync("/nuits/nouvelle", "/nuits/nouvelle", new()
+    {
+        ["Date"] = NightDate,
+        ["Bedtime"] = "23:00",
+        ["WakeTime"] = "07:00",
+        ["SleepOnsetMinutes"] = "10",
+        ["Awakenings"] = "0",
+        ["QualityRating"] = "8",
+        ["RefreshmentRating"] = "8"
+    });
+
+    private async Task<HttpResponseMessage> PostFormAsync(
+        string formPath, string postPath, Dictionary<string, string> fields)
+    {
+        using var page = await _client.GetAsync(formPath);
+        page.EnsureSuccessStatusCode();
+        var html = await page.Content.ReadAsStringAsync();
+        var token = Regex.Match(html, """name="__RequestVerificationToken"[^>]*value="([^"]+)"[^>]*>""");
+        Assert.True(token.Success, $"Jeton anti-CSRF absent sur {formPath}.");
+        fields.Add("__RequestVerificationToken", WebUtility.HtmlDecode(token.Groups[1].Value));
+        using var content = new FormUrlEncodedContent(fields);
+        return await _client.PostAsync(postPath, content);
+    }
+
+    private static void AssertRedirect(HttpResponseMessage response, string path)
+    {
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        var location = response.Headers.Location?.OriginalString;
+        Assert.Equal(path, location?.Split('?', 2)[0]);
+    }
+
+    public void Dispose()
+    {
+        _client.Dispose();
+        _factory.Dispose();
+        _database.Dispose();
+    }
+
+    private sealed class TestEmailSender : IAccountEmailSender
+    {
+        public string? ConfirmationLink { get; private set; }
+
+        public Task SendAsync(string email, string subject, string link)
+        {
+            ConfirmationLink = link;
+            return Task.CompletedTask;
+        }
+
+        public Task SendCodeAsync(string email, string subject, string code) => Task.CompletedTask;
+    }
+}

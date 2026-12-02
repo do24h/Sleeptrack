@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.Sqlite;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
@@ -16,6 +16,9 @@ internal sealed class TestDatabase : IDisposable
 
     private sealed class TestDbContext(DbContextOptions<AppDbContext> options) : AppDbContext(options)
     {
+        // Les requêtes de chaque scénario SQLite sont exécutées séquentiellement.
+        public override Task LockSleepJournalAsync(string userId, CancellationToken ct) => Task.CompletedTask;
+
         protected override void ConfigureConventions(ModelConfigurationBuilder builder)
         {
             base.ConfigureConventions(builder);
@@ -28,11 +31,7 @@ internal sealed class TestDatabase : IDisposable
         _connection = new SqliteConnection("DataSource=:memory:");
         _connection.Open();
 
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(_connection)
-            .Options;
-
-        Db = new TestDbContext(options);
+        Db = CreateContext();
         Db.Database.EnsureCreated();
 
         Db.Users.Add(new ApplicationUser
@@ -48,6 +47,9 @@ internal sealed class TestDatabase : IDisposable
     }
 
     public AppDbContext Db { get; }
+
+    public AppDbContext CreateContext() => new TestDbContext(
+        new DbContextOptionsBuilder<AppDbContext>().UseSqlite(_connection).Options);
 
     public IScoreService Service => new ScoreService(Db);
 
