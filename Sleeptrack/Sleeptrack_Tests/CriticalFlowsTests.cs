@@ -83,6 +83,33 @@ public sealed class CriticalFlowsTests : IDisposable
         Assert.InRange(score.TotalScore, 1m, 100m);
     }
 
+    [Fact]
+    public async Task Credits_inscription_ajoute_dix_et_rapport_debite_un()
+    {
+        await SignInNewMemberAsync();
+        using var created = await SaveNightAsync();
+        AssertRedirect(created, "/nuits");
+
+        using var report = await PostFormAsync("/reports", "/reports/generate", new()
+        {
+            ["Form.Start"] = NightDate,
+            ["Form.End"] = NightDate
+        });
+
+        await using var db = _database.CreateContext();
+        var savedReport = await db.Reports.SingleAsync();
+        AssertRedirect(report, $"/reports/{savedReport.Id}");
+        var entries = await db.CreditTransactions
+            .Where(entry => entry.UserId == savedReport.UserId).ToListAsync();
+        Assert.Equal(2, entries.Count);
+        var grant = Assert.Single(entries, entry => entry.Type == CreditTransactionType.FreeGrant);
+        Assert.Equal(10, grant.Amount);
+        Assert.Equal(10, grant.Balance);
+        var spend = Assert.Single(entries, entry => entry.Type == CreditTransactionType.Spend);
+        Assert.Equal(-1, spend.Amount);
+        Assert.Equal(9, spend.Balance);
+    }
+
     private async Task RegisterAsync()
     {
         using var response = await PostFormAsync("/register", "/register", new()
