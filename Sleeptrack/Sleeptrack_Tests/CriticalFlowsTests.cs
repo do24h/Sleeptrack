@@ -64,6 +64,25 @@ public sealed class CriticalFlowsTests : IDisposable
         AssertRedirect(login, "/tableau-de-bord");
     }
 
+    [Fact]
+    public async Task Saisie_enregistre_la_nuit_et_le_score_et_refuse_un_doublon()
+    {
+        await SignInNewMemberAsync();
+        using var created = await SaveNightAsync();
+        AssertRedirect(created, "/nuits");
+        using var duplicate = await SaveNightAsync();
+        Assert.Equal(HttpStatusCode.OK, duplicate.StatusCode);
+
+        await using var db = _database.CreateContext();
+        var night = await db.SleepEntries.SingleAsync();
+        Assert.Equal(NightDate, night.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        Assert.Equal(8, night.QualityRating);
+        var score = await db.SleepScores.SingleAsync();
+        Assert.Equal(night.UserId, score.UserId);
+        Assert.Equal(night.Date, score.Date);
+        Assert.InRange(score.TotalScore, 1m, 100m);
+    }
+
     private async Task RegisterAsync()
     {
         using var response = await PostFormAsync("/register", "/register", new()
