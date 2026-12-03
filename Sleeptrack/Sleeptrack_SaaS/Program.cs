@@ -51,6 +51,7 @@ builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResou
 });
 
 builder.Services.AddScoped<IHabitService, HabitService>();
+builder.Services.AddScoped<SleepJournalService>();
 builder.Services.AddScoped<IUserClock, UserClock>();
 builder.Services.AddScoped<ICurrentUser, IdentityCurrentUser>();
 builder.Services.AddScoped<IScoreService, ScoreService>();
@@ -77,6 +78,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+app.MapControllers();
 app.MapHub<DashboardHub>("/hubs/dashboard", options => options.CloseOnAuthenticationExpiration = true);
 
 app.MapControllerRoute(
