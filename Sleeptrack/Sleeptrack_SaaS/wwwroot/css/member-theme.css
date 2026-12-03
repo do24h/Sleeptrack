@@ -46,6 +46,7 @@ body.app[data-theme="dark"] .pagehead {
     background: var(--background);
     color: var(--text);
 }
+body.app[data-theme="dark"] .moon { color: #c6c2f2; }
 
 /* The banner is an independent user choice: Rose stays pink, even in dark mode. */
 body.app[data-banner="rose"] .banner,
@@ -80,9 +81,7 @@ body.app[data-banner="night"] .banner {
 }
 body.app[data-banner="dawn"] .banner {
     background-color: #f3d78b;
-    background-image:
-        radial-gradient(circle at 13% 50%, #fff4bd 0 22px, #ffe49a99 23px 50px, transparent 82px),
-        linear-gradient(110deg, #f3d78b, #f5e5ba 58%, #f7efdf);
+    background-image: linear-gradient(110deg, #f3d78b, #f5e5ba 58%, #f7efdf);
     color: #182422;
 }
 body.app[data-banner="rose"] .banner::before,
@@ -165,21 +164,33 @@ body.app[data-theme="dark"] .content .card:not(.blue):not(.purple):not(.pink):no
 body.app[data-theme="dark"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dd {
     color: inherit;
 }
-body.app[data-theme="dark"] .content .card.blue,
+body.app[data-theme="dark"] .content .card.blue { color: #fff; }
 body.app[data-theme="dark"] .content .card.pink,
 body.app[data-theme="dark"] .content .card.purple,
 body.app[data-theme="dark"] .content .card.cyan,
 body.app[data-theme="dark"] .content .card.brown { color: #fff; }
-body.app[data-theme="dark"] .content .card.blue .muted,
 body.app[data-theme="dark"] .content .card.pink .muted,
 body.app[data-theme="dark"] .content .card.purple .muted,
 body.app[data-theme="dark"] .content .card.cyan .muted,
-body.app[data-theme="dark"] .content .card.brown .muted,
-body.app[data-theme="dark"] .content .card.blue small,
+body.app[data-theme="dark"] .content .card.brown .muted { color: #fff; }
 body.app[data-theme="dark"] .content .card.pink small,
 body.app[data-theme="dark"] .content .card.purple small,
 body.app[data-theme="dark"] .content .card.cyan small,
-body.app[data-theme="dark"] .content .card.brown small { color: rgba(255,255,255,.88); }
+body.app[data-theme="dark"] .content .card.brown small { color: #fff; }
+body.app[data-theme="dark"] .content .card.blue small { color: #fff; }
+body.app[data-theme="dark"] .content .card.pink a:not(.button),
+body.app[data-theme="dark"] .content .card.purple a:not(.button),
+body.app[data-theme="dark"] .content .card.cyan a:not(.button),
+body.app[data-theme="dark"] .content .card.brown a:not(.button) {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+body.app[data-theme="dark"] .content .card.blue a:not(.button),
+body.app[data-theme="dark"] .content .card.pink a:not(.button),
+body.app[data-theme="dark"] .content .card.purple a:not(.button),
+body.app[data-theme="dark"] .content .card.cyan a:not(.button),
+body.app[data-theme="dark"] .content .card.brown a:not(.button) { color: #fff; text-decoration: underline; }
 
 body.app[data-theme="dark"] .content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 body.app[data-theme="dark"] .content select,
@@ -241,7 +252,7 @@ body.app[data-theme="dark"] .dashboard-side .card h2 { margin: 0 0 12px; }
 body.app[data-theme="dark"] .recent-night-list { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
 body.app[data-theme="dark"] .recent-night-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 12px; background: #202a25; color: #fff; }
 body.app[data-theme="dark"] .recent-night-list time { color: rgba(255,255,255,.9); }
-body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; }
+body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; text-decoration: underline; }
 
 @media (prefers-color-scheme: dark) {
     body.app[data-theme="auto"] {
@@ -278,6 +289,7 @@ body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; }
     body.app[data-theme="auto"] .main,
     body.app[data-theme="auto"] .content,
     body.app[data-theme="auto"] .pagehead { background: var(--background); color: var(--text); }
+    body.app[data-theme="auto"] .moon { color: #c6c2f2; }
     body.app[data-theme="auto"][data-banner="rose"] .banner {
         background-color: #fad4dd;
         background-image: repeating-linear-gradient(92deg, transparent 0 15px, #efb7c455 16px 18px, transparent 19px 29px), repeating-linear-gradient(88deg, transparent 0 36px, #e8a2b33b 37px 39px, transparent 40px 53px);
@@ -290,7 +302,7 @@ body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; }
     }
     body.app[data-theme="auto"][data-banner="dawn"] .banner {
         background-color: #f3d78b;
-        background-image: radial-gradient(circle at 13% 50%, #fff4bd 0 22px, #ffe49a99 23px 50px, transparent 82px), linear-gradient(110deg, #f3d78b, #f5e5ba 58%, #f7efdf);
+        background-image: linear-gradient(110deg, #f3d78b, #f5e5ba 58%, #f7efdf);
         color: #182422;
     }
     body.app[data-theme="auto"] .banner .gear,
@@ -319,21 +331,33 @@ body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; }
     body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) p,
     body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dt,
     body.app[data-theme="auto"] .content .card:not(.blue):not(.purple):not(.pink):not(.cyan):not(.brown) dd { color: inherit; }
-    body.app[data-theme="auto"] .content .card.blue,
+    body.app[data-theme="auto"] .content .card.blue { color: #fff; }
     body.app[data-theme="auto"] .content .card.pink,
     body.app[data-theme="auto"] .content .card.purple,
     body.app[data-theme="auto"] .content .card.cyan,
     body.app[data-theme="auto"] .content .card.brown { color: #fff; }
-    body.app[data-theme="auto"] .content .card.blue .muted,
     body.app[data-theme="auto"] .content .card.pink .muted,
     body.app[data-theme="auto"] .content .card.purple .muted,
     body.app[data-theme="auto"] .content .card.cyan .muted,
-    body.app[data-theme="auto"] .content .card.brown .muted,
-    body.app[data-theme="auto"] .content .card.blue small,
+    body.app[data-theme="auto"] .content .card.brown .muted { color: #fff; }
     body.app[data-theme="auto"] .content .card.pink small,
     body.app[data-theme="auto"] .content .card.purple small,
     body.app[data-theme="auto"] .content .card.cyan small,
-    body.app[data-theme="auto"] .content .card.brown small { color: rgba(255,255,255,.88); }
+    body.app[data-theme="auto"] .content .card.brown small { color: #fff; }
+    body.app[data-theme="auto"] .content .card.blue small { color: #fff; }
+    body.app[data-theme="auto"] .content .card.pink a:not(.button),
+    body.app[data-theme="auto"] .content .card.purple a:not(.button),
+    body.app[data-theme="auto"] .content .card.cyan a:not(.button),
+    body.app[data-theme="auto"] .content .card.brown a:not(.button) {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: .15em;
+    }
+    body.app[data-theme="auto"] .content .card.blue a:not(.button),
+    body.app[data-theme="auto"] .content .card.pink a:not(.button),
+    body.app[data-theme="auto"] .content .card.purple a:not(.button),
+    body.app[data-theme="auto"] .content .card.cyan a:not(.button),
+    body.app[data-theme="auto"] .content .card.brown a:not(.button) { color: #fff; text-decoration: underline; }
     body.app[data-theme="auto"] .content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
     body.app[data-theme="auto"] .content select,
     body.app[data-theme="auto"] .content textarea { background-color: var(--surface-alt); border-color: #344139; color: var(--text); color-scheme: dark; }
@@ -365,5 +389,5 @@ body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; }
     body.app[data-theme="auto"] .recent-night-list { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
     body.app[data-theme="auto"] .recent-night-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 12px; background: #202a25; color: #fff; }
     body.app[data-theme="auto"] .recent-night-list time { color: rgba(255,255,255,.9); }
-    body.app[data-theme="auto"] .recent-nights-link { color: #fff !important; }
+    body.app[data-theme="auto"] .recent-nights-link { color: #fff !important; text-decoration: underline; }
 }

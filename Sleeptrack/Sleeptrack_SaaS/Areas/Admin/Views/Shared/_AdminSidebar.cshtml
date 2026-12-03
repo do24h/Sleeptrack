@@ -18,13 +18,12 @@
     <a class="logo" href="/admin">Sleeptrack</a>
     <small class="muted">@L["Navigation.AdminArea"]</small>
     <nav class="sidebar__nav" aria-label="@L["Navigation.AdminArea"]">
-        <a class="@Active("/admin", true)" href="/admin">@L["Admin.Navigation.Overview"]</a>
-        <a class="@Active("/admin/users")" href="/admin/users">@L["Admin.Navigation.Users"]</a>
-        <a class="@Active("/admin/articles")" href="/admin/articles">@L["Navigation.Articles"]</a>
-        <a class="@Active("/admin/equipment")" href="/admin/equipment">@L["Navigation.Equipment"]</a>
-        <a class="@Active("/admin/reports")" href="/admin/reports">@L["Admin.Navigation.Reports"]</a>
-        <a class="@Active("/admin/credits")" href="/admin/credits">@L["Admin.Navigation.Credits"]</a>
+        <a class="@Active("/admin", true)" href="/admin" aria-current="@(Active("/admin", true) == "active" ? "page" : null)">@L["Admin.Navigation.Overview"]</a>
+        <a class="@Active("/admin/users")" href="/admin/users" aria-current="@(Active("/admin/users") == "active" ? "page" : null)">@L["Admin.Navigation.Users"]</a>
+        <a class="@Active("/admin/articles")" href="/admin/articles" aria-current="@(Active("/admin/articles") == "active" ? "page" : null)">@L["Navigation.Articles"]</a>
+        <a class="@Active("/admin/equipment")" href="/admin/equipment" aria-current="@(Active("/admin/equipment") == "active" ? "page" : null)">@L["Navigation.Equipment"]</a>
+        <a class="@Active("/admin/reports")" href="/admin/reports" aria-current="@(Active("/admin/reports") == "active" ? "page" : null)">@L["Admin.Navigation.Reports"]</a>
+        <a class="@Active("/admin/credits")" href="/admin/credits" aria-current="@(Active("/admin/credits") == "active" ? "page" : null)">@L["Admin.Navigation.Credits"]</a>
         <a href="/">@L["Navigation.Home"]</a>
     </nav>
-    <small class="sidebar-foot">@L["Common.WireframeVersion"]</small>
 </aside>

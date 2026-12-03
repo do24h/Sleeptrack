@@ -20,7 +20,7 @@
 }
 
 .st-sub {
-    color: #718080;
+    color: #53615c;
     font-size: 12px;
     margin: -8px 0 18px;
 }
@@ -51,12 +51,12 @@
 }
 
 .st-pos {
-    color: #38a510;
+    color: #277c0a;
     font-weight: bold;
 }
 
 .st-neg {
-    color: #c84d8e;
+    color: #a52d66;
     font-weight: bold;
 }
 
@@ -70,7 +70,7 @@
 
 .st-generate label {
     display: block;
-    color: #ffffffd9;
+    color: #fff;
     font-size: 13px;
 }
 
@@ -276,7 +276,7 @@
 }
 
 .st-muted-cell {
-    color: #718080;
+    color: #53615c;
     font-size: 12px;
 }
 
@@ -308,12 +308,12 @@
 
 .st-pack p {
     margin: 14px 0 2px;
-    color: #ffffffd9;
+    color: #fff;
     font-size: 14px;
 }
 
 .st-pack small {
-    color: #ffffffb3;
+    color: #fff;
 }
 
 .st-recap__row {
@@ -590,8 +590,18 @@
 .st-error-text {
     display: block;
     margin-top: 4px;
-    color: #c84d8e;
+    color: #a52d66;
     font-size: 12px;
+}
+
+body.app[data-theme="dark"] .st-pos { color: #77df50; }
+body.app[data-theme="dark"] .st-neg,
+body.app[data-theme="dark"] .st-error-text { color: #ff8fbc; }
+
+@media (prefers-color-scheme: dark) {
+    body.app[data-theme="auto"] .st-pos { color: #77df50; }
+    body.app[data-theme="auto"] .st-neg,
+    body.app[data-theme="auto"] .st-error-text { color: #ff8fbc; }
 }
 
     .st-error-text:empty {

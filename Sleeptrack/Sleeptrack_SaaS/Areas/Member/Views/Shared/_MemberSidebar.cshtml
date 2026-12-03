@@ -11,8 +11,8 @@
     <nav class="sidebar__nav" aria-label="@L["Navigation.MemberArea"]">
         @foreach (var item in items)
         {
-            <a class="@((path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"))) ? "active" : "")" href="@item.Item1">@L[item.Item2]</a>
+            var isActive = path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"));
+            <a class="@(isActive ? "active" : "")" href="@item.Item1" aria-current="@(isActive ? "page" : null)">@L[item.Item2]</a>
         }
     </nav>
-    <small class="sidebar-foot">@L["Common.WireframeVersion"]</small>
 </aside>

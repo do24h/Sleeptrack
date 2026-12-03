@@ -29,8 +29,8 @@
         <div class="st-head">
             <h2>Rapports générés</h2>
             <form method="get" class="st-filter" role="search">
-                <label for="q" class="sr-only">Rechercher par courriel</label>
-                <input id="q" name="q" value="@Model.Q" placeholder="Utilisateur" />
+                <label for="q" class="sr-only">@L["Admin.Reports.SearchLabel"]</label>
+                <input id="q" name="q" value="@Model.Q" placeholder="@L["Admin.Users.Email"]" />
                 <button type="submit" class="button">Rechercher</button>
             </form>
         </div>
@@ -44,7 +44,7 @@
             <div class="table-scroll">
                 <table class="entries">
                     <thead>
-                        <tr><th>Utilisateur</th><th>Plage</th><th>Créé le</th><th>Score</th><th>Actions</th></tr>
+                        <tr><th scope="col">Utilisateur</th><th scope="col">Plage</th><th scope="col">Créé le</th><th scope="col">Score</th><th scope="col">Actions</th></tr>
                     </thead>
                     <tbody>
                         @foreach (var r in Model.Items)

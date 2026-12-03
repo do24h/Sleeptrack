@@ -43,9 +43,9 @@
     else
     {
         <div class="sleep-trends-chart">
-            <canvas id="sleep-trends" role="img" aria-label="@L["Dashboard.Trends"]" data-series="@JsonSerializer.Serialize(chart)"></canvas>
+            <canvas id="sleep-trends" role="img" aria-label="@L["Dashboard.Trends"]" aria-describedby="sleep-trends-description" data-series="@JsonSerializer.Serialize(chart)"></canvas>
         </div>
-        <p>@L["Phase4.Coverage", Model.AvailableDays, Model.Days] · @L["Phase4.Average", Model.AverageScore.GetValueOrDefault()]</p>
+        <p id="sleep-trends-description">@L["Phase4.Coverage", Model.AvailableDays, Model.Days] · @L["Phase4.Average", Model.AverageScore.GetValueOrDefault()]</p>
         @if (Model.PreviousAverage is decimal previous && Model.AverageScore is decimal average)
         {
             <p>@L["Phase4.Comparison", average - previous]</p>
