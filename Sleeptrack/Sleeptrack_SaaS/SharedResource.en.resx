@@ -1172,4 +1172,6 @@
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Dashboard scores have been updated.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
   <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Search reports by email</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Sign in with a member account at [/login](/login), then return to Swagger in the same browser. To write data, run `GET /api/antiforgery` and copy `requestToken` into the header named by `headerName`. Enter sleep times as `HH:mm:ss` and dates as `YYYY-MM-DD`. Lists are sorted newest first. Use `offset` and `limit` to page through them.</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>The `requestToken` value returned by `GET /api/antiforgery` in the same session.</value></data>
 </root>

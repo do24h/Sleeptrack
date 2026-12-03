@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Microsoft.OpenApi;
 using Sleeptrack_SaaS;
+using Sleeptrack_SaaS.Controllers.Api;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Hubs;
 using Sleeptrack_SaaS.Models.Entities;
@@ -15,6 +17,23 @@ builder.Services.AddControllersWithViews()
     .AddSleeptrackMvcLocalization();
 builder.Services.AddSleeptrackLocalization();
 builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "SleepTrack API", Version = "v1" });
+    options.DocInclusionPredicate((_, action) => action.RelativePath?.StartsWith("api/") == true);
+    options.AddSecurityDefinition("identity", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.ApiKey,
+        In = ParameterLocation.Cookie,
+        Name = ".AspNetCore.Identity.Application"
+    });
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("identity", document)] = []
+    });
+    options.OperationFilter<AntiforgeryHeaderFilter>();
+});
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -71,6 +90,16 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseSleeptrackLocalization();
+
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
+{
+    app.UseSwagger(options => options.PreSerializeFilters.Add((document, request) =>
+    {
+        var localizer = request.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+        document.Info.Description = localizer["Api.Documentation"];
+    }));
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("./v1/swagger.json", "SleepTrack API v1"));
+}
 
 app.UseRouting();
 
