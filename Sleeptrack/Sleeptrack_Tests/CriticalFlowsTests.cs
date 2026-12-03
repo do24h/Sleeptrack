@@ -110,6 +110,32 @@ public sealed class CriticalFlowsTests : IDisposable
         Assert.Equal(9, spend.Balance);
     }
 
+    [Fact]
+    public async Task Credits_solde_nul_refuse_le_rapport_sans_debit()
+    {
+        await SignInNewMemberAsync();
+        using var created = await SaveNightAsync();
+        AssertRedirect(created, "/nuits");
+
+        await using var db = _database.CreateContext();
+        var user = await db.Users.SingleAsync(user => user.Email == Email);
+        var grant = await db.CreditTransactions.SingleAsync(entry => entry.UserId == user.Id);
+        db.CreditTransactions.Remove(grant);
+        await db.SaveChangesAsync();
+        Assert.True(await db.SleepScores.AnyAsync(score => score.UserId == user.Id));
+
+        using var report = await PostFormAsync("/reports", "/reports/generate", new()
+        {
+            ["Form.Start"] = NightDate,
+            ["Form.End"] = NightDate
+        });
+
+        AssertRedirect(report, "/reports");
+        Assert.Contains("insufficient=true", report.Headers.Location!.OriginalString, StringComparison.OrdinalIgnoreCase);
+        Assert.False(await db.Reports.AnyAsync(entry => entry.UserId == user.Id));
+        Assert.False(await db.CreditTransactions.AnyAsync(entry => entry.UserId == user.Id));
+    }
+
     private async Task RegisterAsync()
     {
         using var response = await PostFormAsync("/register", "/register", new()
