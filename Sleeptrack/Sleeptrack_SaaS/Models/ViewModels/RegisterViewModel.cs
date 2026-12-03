@@ -45,8 +45,7 @@ public class RegisterViewModel : IValidatableObject
         else if (DateOfBirth.Date >= DateTime.UtcNow.Date)
             yield return new ValidationResult("Validation.DateOfBirthPast", [nameof(DateOfBirth)]);
 
-        var timeZones = new[] { "America/Toronto", "America/Halifax", "America/Vancouver", "Europe/Paris", "UTC" };
-        if (!timeZones.Contains(Timezone, StringComparer.Ordinal))
+        if (!Sleeptrack_SaaS.Services.TimeZones.IsValid(Timezone))
             yield return new ValidationResult("Validation.TimezoneInvalid", [nameof(Timezone)]);
     }
 }

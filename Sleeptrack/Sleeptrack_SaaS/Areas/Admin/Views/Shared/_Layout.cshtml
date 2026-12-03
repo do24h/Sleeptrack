@@ -16,10 +16,11 @@
     </head>
 
     <body class="app admin-app" data-theme="@theme">
+        <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
         <partial name="_AdminSidebar" />
         <div class="main">
             <partial name="_AdminHeader" />
-            <main class="content">@RenderBody()</main>
+            <main class="content" id="main-content" tabindex="-1">@RenderBody()</main>
         </div>
         <script src="~/js/screens.js" asp-append-version="true"></script>
         @await RenderSectionAsync("Scripts", required: false)

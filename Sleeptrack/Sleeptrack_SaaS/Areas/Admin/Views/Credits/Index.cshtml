@@ -20,7 +20,7 @@
     <div class="table-scroll">
         <table class="entries">
             <thead>
-                <tr><th>Utilisateur</th><th>Type</th><th>Montant</th><th>Solde</th><th>Référence</th><th>Date</th></tr>
+                <tr><th scope="col">Utilisateur</th><th scope="col">Type</th><th scope="col">Montant</th><th scope="col">Solde</th><th scope="col">Référence</th><th scope="col">Date</th></tr>
             </thead>
             <tbody>
                 @foreach (var t in Model.Transactions)
@@ -49,7 +49,7 @@
     <div class="table-scroll">
         <table class="entries">
             <thead>
-                <tr><th>Utilisateur</th><th>StripeSessionId</th><th>Montant</th><th>Crédits</th><th>Statut</th></tr>
+                <tr><th scope="col">Utilisateur</th><th scope="col">StripeSessionId</th><th scope="col">Montant</th><th scope="col">Crédits</th><th scope="col">Statut</th></tr>
             </thead>
             <tbody>
                 @foreach (var o in Model.Orders)

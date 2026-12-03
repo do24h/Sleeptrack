@@ -17,8 +17,9 @@
     </head>
 
     <body class="public" data-theme="@theme">
+        <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
         <partial name="_PublicHeader" />
-        <main class="container"> @RenderBody() </main>
+        <main class="container" id="main-content" tabindex="-1"> @RenderBody() </main>
         <partial name="_PublicFooter" />
         <script src="~/js/site.js" asp-append-version="true"></script>
         @await RenderSectionAsync("Scripts", required: false)

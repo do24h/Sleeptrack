@@ -54,7 +54,7 @@
             <div class="table-scroll">
                 <table class="entries">
                     <thead>
-                        <tr><th>Période</th><th>Créé le</th><th>Score</th><th>Actions</th></tr>
+                        <tr><th scope="col">Période</th><th scope="col">Créé le</th><th scope="col">Score</th><th scope="col">Actions</th></tr>
                     </thead>
                     <tbody>
                     @foreach (var r in Model.Reports)
@@ -86,7 +86,7 @@
             <div class="table-scroll">
                 <table class="entries">
                     <thead>
-                        <tr><th>Date</th><th>Type</th><th>Montant</th><th>Solde</th></tr>
+                        <tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Montant</th><th scope="col">Solde</th></tr>
                     </thead>
                     <tbody>
                     @foreach (var t in Model.Transactions)

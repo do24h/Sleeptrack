@@ -107,6 +107,9 @@ public class PreferencesViewModel
     [Display(Name = "Settings.Timezone"), Required, StringLength(64)]
     public string Timezone { get; set; } = "America/Toronto";
 
+    [Display(Name = "Settings.TimezoneAuto")]
+    public bool UseDeviceTimezone { get; set; }
+
     [Display(Name = "Settings.Language"), RegularExpression("^(fr|en|es)$", ErrorMessage = "Settings.InvalidLanguage")]
     public string Language { get; set; } = "fr";
 }

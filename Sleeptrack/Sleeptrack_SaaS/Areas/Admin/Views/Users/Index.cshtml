@@ -7,7 +7,7 @@
 
 <section class="admin-users-page">
     <h1>@ViewData["Title"]</h1>
-    <form method="get" asp-action="Index">
+    <form method="get" asp-action="Index" role="search">
         <label asp-for="Search">@L["Admin.Users.Email"]</label>
         <input asp-for="Search" type="search" />
         <button class="button" type="submit">@L["Common.Search"]</button>

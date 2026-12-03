@@ -236,9 +236,6 @@
   <data name="Common.NoMedicalAdvice" xml:space="preserve">
     <value>Solo con fines informativos; no es un diagnóstico médico.</value>
   </data>
-  <data name="Common.WireframeVersion" xml:space="preserve">
-    <value>Maqueta v1 – Sleeptrack</value>
-  </data>
   <data name="Navigation.Articles" xml:space="preserve">
     <value>Artículos</value>
   </data>
@@ -1132,6 +1129,8 @@
   <data name="Settings.Clock24" xml:space="preserve"><value>24 horas</value></data>
   <data name="Settings.Clock12" xml:space="preserve"><value>12 horas</value></data>
   <data name="Settings.Timezone" xml:space="preserve"><value>Zona horaria</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>Detectar automáticamente la zona horaria de mi dispositivo</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>El modo automático sigue la zona horaria configurada en tu dispositivo. Desactívalo para elegir manualmente.</value></data>
   <data name="Settings.ZoneToronto" xml:space="preserve"><value>Montreal / Toronto</value></data>
   <data name="Settings.ZoneHalifax" xml:space="preserve"><value>Halifax</value></data>
   <data name="Settings.ZoneVancouver" xml:space="preserve"><value>Vancouver</value></data>
@@ -1171,4 +1170,6 @@
   <data name="Account.ChangeEmail" xml:space="preserve"><value>Cambiar dirección de correo</value></data>
   <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>Tus 10 créditos estarán disponibles tras la confirmación.</value></data>
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Se han actualizado las puntuaciones del panel.</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Saltar al contenido principal</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Buscar informes por correo electrónico</value></data>
 </root>

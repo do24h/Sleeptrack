@@ -15,16 +15,29 @@
     </head>
 
     <body class="app" data-theme="@theme" data-banner="@banner">
+        <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
         <partial name="_MemberSidebar" />
         <div class="main">
             <partial name="_Banner" />
             <div class="pagehead">
-                <span class="moon">☾</span>
+                <span class="moon" aria-hidden="true">
+                    <svg viewBox="0 0 68 64" focusable="false">
+                        <defs>
+                            <mask id="moon-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="68" height="64">
+                                <rect width="68" height="64" fill="white" />
+                                <circle cx="51" cy="14" r="15" fill="black" />
+                            </mask>
+                        </defs>
+                        <circle cx="42" cy="21" r="17" fill="currentColor" mask="url(#moon-cutout)" />
+                        <path d="M8 45c0-6.4 5.2-11.6 11.6-11.6 1.1 0 2.2.2 3.2.5C25 26.7 31.1 22 38.2 22c8.7 0 15.8 6.8 16.2 15.4h.8c6 0 10.8 4.7 10.8 10.4S61.2 58 55.2 58H20.8C13.7 58 8 52.2 8 45Z" fill="currentColor" />
+                    </svg>
+                </span>
                 <h1>@ViewData["Title"]</h1>
             </div>
-            <main class="content">@RenderBody()</main>
+            <main class="content" id="main-content" tabindex="-1">@RenderBody()</main>
         </div>
         <script src="~/js/screens.js" asp-append-version="true"></script>
+        <script src="~/js/device-timezone.js" asp-append-version="true"></script>
         @await RenderSectionAsync("Scripts", required: false)
     </body>
 

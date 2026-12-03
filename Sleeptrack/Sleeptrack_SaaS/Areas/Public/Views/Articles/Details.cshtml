@@ -15,7 +15,7 @@
 
     @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
     {
-        <img class="article-detail__cover" src="@Model.CoverImageUrl" alt="" />
+        <img class="article-detail__cover" src="@Model.CoverImageUrl" alt="@Model.Title" />
     }
 
     <h1>@Model.Title</h1>

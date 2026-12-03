@@ -23,7 +23,7 @@
 <div class="list-toolbar">
     <div class="tabs">
         <a href="/nuits">@L["Entry.TabNights"]</a>
-        <a class="selected" href="/jours">@L["Entry.TabDays"]</a>
+        <a class="selected" href="/jours" aria-current="page">@L["Entry.TabDays"]</a>
         <form method="get" asp-area="Member" asp-controller="Jours" asp-action="Index" class="st-inline-search" role="search">
             <input type="hidden" name="days" value="@Model.Days" />
             <label for="search" class="sr-only">@L["Habits.SearchLabel"]</label>
