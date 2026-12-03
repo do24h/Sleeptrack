@@ -1172,4 +1172,6 @@
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Se han actualizado las puntuaciones del panel.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Saltar al contenido principal</value></data>
   <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Buscar informes por correo electrónico</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Inicia sesión con una cuenta de miembro en [/login](/login) y vuelve a Swagger en el mismo navegador. Para guardar datos, ejecuta `GET /api/antiforgery` y copia `requestToken` en la cabecera indicada por `headerName`. Introduce las horas de sueño como `HH:mm:ss` y las fechas como `AAAA-MM-DD`. Las listas se ordenan de más reciente a más antigua. Usa `offset` y `limit` para paginarlas.</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>Valor de `requestToken` devuelto por `GET /api/antiforgery` en la misma sesión.</value></data>
 </root>

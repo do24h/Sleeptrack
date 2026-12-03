@@ -16,7 +16,7 @@ public interface IHabitService
         DateTime today, CancellationToken ct = default);
 
     //US-22 — crée une journée d'habitudes
-    Task<HabitSaveStatus> CreateAsync(string userId, HabitEntryFormViewModel form, CancellationToken ct = default);
+    Task<(HabitSaveStatus Status, int? Id)> CreateAsync(string userId, HabitEntryFormViewModel form, CancellationToken ct = default);
     Task<HabitEntryFormViewModel?> FindAsync(string userId, int id, CancellationToken ct = default);
 
     // US-24 - Modification et suppression

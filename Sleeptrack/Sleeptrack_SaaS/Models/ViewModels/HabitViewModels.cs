@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Sleeptrack_SaaS.Models.ViewModels;
@@ -7,9 +8,10 @@ namespace Sleeptrack_SaaS.Models.ViewModels;
 // elles s'affichent en français, en anglais ou en espagnol selon la langue de l'utilisateur (US-54).
 public class HabitEntryFormViewModel
 {
+    [JsonIgnore]
     public int? Id { get; set; }
 
-    [BindNever]
+    [BindNever, JsonIgnore]
     public decimal? HabitScore { get; set; }
 
     [Required(ErrorMessage = "Validation.DateRequired")]
@@ -38,6 +40,19 @@ public class HabitEntryFormViewModel
 
     [StringLength(1000, ErrorMessage = "Validation.NotesTooLong")]
     public string? Notes { get; set; }
+
+    public IEnumerable<(string Field, string Resource)> GetJournalErrors(DateTime today)
+    {
+        if (Date == default)
+            yield return (nameof(Date), "Validation.DateRequired");
+        else if (Date.Date > today)
+            yield return (nameof(Date), "Validation.DateFuture");
+        else if (Date.Date < today.AddYears(-5))
+            yield return (nameof(Date), "Validation.DateTooOld");
+
+        if (CaffeineLastTime is TimeSpan time && (time < TimeSpan.Zero || time >= TimeSpan.FromDays(1)))
+            yield return (nameof(CaffeineLastTime), "Validation.HabitTime");
+    }
 }
 
 public class HabitEntryListItemViewModel

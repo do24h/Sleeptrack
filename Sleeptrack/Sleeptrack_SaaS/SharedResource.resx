@@ -1176,4 +1176,6 @@
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Les scores du tableau de bord ont été mis à jour.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Aller au contenu principal</value></data>
   <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Rechercher les rapports par courriel</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Connectez-vous avec un compte membre sur [/login](/login), puis revenez sur Swagger dans le même navigateur. Pour écrire des données, exécutez `GET /api/antiforgery` et copiez `requestToken` dans l’en-tête indiqué par `headerName`. Saisissez les heures de sommeil au format `HH:mm:ss` et les dates au format `AAAA-MM-JJ`. Les listes sont triées de la plus récente à la plus ancienne. Utilisez `offset` et `limit` pour les parcourir.</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>Valeur de `requestToken` obtenue avec `GET /api/antiforgery` dans la même session.</value></data>
 </root>

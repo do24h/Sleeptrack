@@ -75,14 +75,14 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
     }
 
     // ---------------- US-22 : création ----------------
-    public async Task<HabitSaveStatus> CreateAsync(string userId, HabitEntryFormViewModel form,
+    public async Task<(HabitSaveStatus Status, int? Id)> CreateAsync(string userId, HabitEntryFormViewModel form,
         CancellationToken ct = default)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         await db.LockSleepJournalAsync(userId, ct);
         var date = form.Date.Date;
 
-        if (await ExistsAsync(userId, date, ct)) return HabitSaveStatus.DuplicateDate;
+        if (await ExistsAsync(userId, date, ct)) return (HabitSaveStatus.DuplicateDate, null);
 
         var habit = new HabitEntry
         {
@@ -105,12 +105,12 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
             await db.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);
             await scoreUpdates.PublishHabitAsync(userId, date, null, zone);
-            return HabitSaveStatus.Created;
+            return (HabitSaveStatus.Created, habit.Id);
         }
         catch (DbUpdateException)
         {
             db.ChangeTracker.Clear();
-            if (await ExistsAsync(userId, date, ct)) return HabitSaveStatus.DuplicateDate;
+            if (await ExistsAsync(userId, date, ct)) return (HabitSaveStatus.DuplicateDate, null);
             throw;
         }
     }
