@@ -59,8 +59,7 @@ public class SettingsController : Controller
         ModelState.Remove(nameof(model.ReportsCount));
         if (model.DateOfBirth.Date >= DateTime.UtcNow.Date)
             ModelState.AddModelError(nameof(model.DateOfBirth), "La date de naissance doit être dans le passé.");
-        if (!Sleeptrack_SaaS.Services.LocalizationSetup.DefaultCultures.Contains(model.Timezone, StringComparer.OrdinalIgnoreCase)
-            && model.Timezone is not ("America/Toronto" or "America/Halifax" or "America/Vancouver" or "Europe/Paris" or "UTC"))
+        if (!TimeZones.IsValid(model.Timezone))
             ModelState.AddModelError(nameof(model.Timezone), "Le fuseau horaire sélectionné est invalide.");
         if (!ModelState.IsValid) return await ProfileWithErrors(model, user);
         user.DateOfBirth = model.DateOfBirth.Date;
@@ -73,6 +72,10 @@ public class SettingsController : Controller
             foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
             return await ProfileWithErrors(model, user);
         }
+        // The banner clock reads this preference cookie, so keep it in sync when
+        // the timezone is changed from the profile page as well.
+        SavePreferenceCookie("Sleeptrack.Timezone", model.Timezone);
+        SavePreferenceCookie("Sleeptrack.TimezoneMode", "manual");
         TempData["ProfileSaved"] = true;
         return RedirectToAction(nameof(Profile));
     }
@@ -106,6 +109,7 @@ public class SettingsController : Controller
             ShowClock = !bool.TryParse(Request.Cookies["Sleeptrack.ShowClock"], out var showClock) || showClock,
             ClockFormat = ValidCookie("Sleeptrack.ClockFormat", ["12", "24"], "24"),
             Timezone = user.Timezone,
+            UseDeviceTimezone = Request.Cookies["Sleeptrack.TimezoneMode"] == "device",
             Language = language
         });
     }
@@ -116,7 +120,7 @@ public class SettingsController : Controller
         var user = await _users.GetUserAsync(User);
         if (user is null) return Challenge();
 
-        if (!SupportedTimeZoneIds.Contains(model.Timezone))
+        if (!TimeZones.IsValid(model.Timezone))
             ModelState.AddModelError(nameof(model.Timezone), _localizer["Settings.InvalidTimezone"]);
         if (!ModelState.IsValid)
         {
@@ -139,6 +143,7 @@ public class SettingsController : Controller
         SavePreferenceCookie("Sleeptrack.ShowClock", model.ShowClock ? "true" : "false");
         SavePreferenceCookie("Sleeptrack.ClockFormat", model.ClockFormat);
         SavePreferenceCookie("Sleeptrack.Timezone", model.Timezone);
+        SavePreferenceCookie("Sleeptrack.TimezoneMode", model.UseDeviceTimezone ? "device" : "manual");
         Response.Cookies.Append(LocalizationSetup.CultureCookieName,
             LocalizationSetup.CookieValue(model.Language), PreferenceCookieOptions());
         TempData["PreferencesSaved"] = true;
@@ -163,10 +168,24 @@ public class SettingsController : Controller
         SameSite = SameSiteMode.Lax
     };
 
-    private static readonly HashSet<string> SupportedTimeZoneIds = new(StringComparer.Ordinal)
+    [HttpPost("settings/timezone/device"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateDeviceTimezone([FromForm] string timezone, CancellationToken ct)
     {
-        "America/Toronto", "America/Halifax", "America/Vancouver", "Europe/Paris", "UTC"
-    };
+        if (Request.Cookies["Sleeptrack.TimezoneMode"] != "device" || !TimeZones.IsValid(timezone))
+            return BadRequest();
+
+        var user = await _users.GetUserAsync(User);
+        if (user is null) return Challenge();
+        if (!string.Equals(user.Timezone, timezone, StringComparison.Ordinal))
+        {
+            user.Timezone = timezone;
+            var result = await _users.UpdateAsync(user);
+            if (!result.Succeeded) return BadRequest();
+        }
+
+        SavePreferenceCookie("Sleeptrack.Timezone", timezone);
+        return NoContent();
+    }
 
     [HttpGet("settings/2fa")]
     public async Task<IActionResult> TwoFactor()

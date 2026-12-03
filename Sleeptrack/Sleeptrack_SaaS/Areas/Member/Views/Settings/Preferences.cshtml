@@ -54,16 +54,21 @@
                 </div>
                 <span asp-validation-for="ClockFormat" class="text-danger"></span>
             </fieldset>
-            <label asp-for="Timezone">@L["Settings.Timezone"]
-                <select asp-for="Timezone">
-                    <option value="America/Toronto">@L["Settings.ZoneToronto"]</option>
-                    <option value="America/Halifax">@L["Settings.ZoneHalifax"]</option>
-                    <option value="America/Vancouver">@L["Settings.ZoneVancouver"]</option>
-                    <option value="Europe/Paris">@L["Settings.ZoneParis"]</option>
-                    <option value="UTC">UTC</option>
+            <div class="timezone-field">
+                <label class="check timezone-auto-option">
+                    <input asp-for="UseDeviceTimezone" />
+                    @L["Settings.TimezoneAuto"]
+                </label>
+                <label asp-for="Timezone">@L["Settings.Timezone"]</label>
+                <select asp-for="Timezone" class="timezone-select">
+                    @foreach (var zone in Sleeptrack_SaaS.Services.TimeZones.All)
+                    {
+                        <option value="@zone.Id" data-search="@(zone.CityName + " " + zone.Id + " " + zone.DisplayName)">@zone.Label</option>
+                    }
                 </select>
                 <span asp-validation-for="Timezone" class="text-danger"></span>
-            </label>
+                <p class="timezone-hint">@L["Settings.TimezoneHint"]</p>
+            </div>
 
             <h2 class="section-title">@L["Settings.Language"]</h2>
             <fieldset class="field-group">

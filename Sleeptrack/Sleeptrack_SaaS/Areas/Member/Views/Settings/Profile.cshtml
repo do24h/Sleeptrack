@@ -16,10 +16,10 @@
                 <label>Date de naissance<input asp-for="DateOfBirth" type="date" required /><span asp-validation-for="DateOfBirth" class="text-danger"></span></label>
                 <label>Fuseau horaire
                     <select asp-for="Timezone">
-                        <option value="America/Toronto">Montréal / Toronto</option>
-                        <option value="America/Halifax">Halifax</option>
-                        <option value="America/Vancouver">Vancouver</option>
-                        <option value="Europe/Paris">Paris</option><option value="UTC">UTC</option>
+                        @foreach (var zone in Sleeptrack_SaaS.Services.TimeZones.All)
+                        {
+                            <option value="@zone.Id">@zone.Label</option>
+                        }
                     </select>
                 </label>
                 <label>Objectif de sommeil (h)<input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required /><span asp-validation-for="TargetSleepHours" class="text-danger"></span></label>

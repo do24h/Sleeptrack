@@ -3,6 +3,19 @@ const preferencesForm = document.querySelector('#preferences-form');
 if (preferencesForm) {
     const selectedValue = name => preferencesForm.querySelector(`input[name="${name}"]:checked`)?.value;
     const clock = document.querySelector('.clock[data-clock-format]');
+    const timezoneSelect = preferencesForm.querySelector('[name="Timezone"]');
+    const deviceTimezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    function ensureTimezoneOption(timezone) {
+        if (!timezoneSelect || !timezone) return;
+        let option = [...timezoneSelect.options].find(item => item.value === timezone);
+        if (!option) {
+            option = new Option(`(device) ${timezone} · ${timezone}`, timezone);
+            option.dataset.search = timezone;
+            timezoneSelect.add(option);
+        }
+        timezoneSelect.value = timezone;
+    }
 
     function previewPreferences() {
         const theme = selectedValue('Theme');
@@ -15,11 +28,21 @@ if (preferencesForm) {
 
         if (clock) {
             clock.dataset.clockFormat = selectedValue('ClockFormat') ?? clock.dataset.clockFormat;
-            clock.dataset.timezone = preferencesForm.querySelector('[name="Timezone"]')?.value ?? clock.dataset.timezone;
+            const useDeviceTimezone = preferencesForm.querySelector('[name="UseDeviceTimezone"]')?.checked;
+            if (useDeviceTimezone) {
+                ensureTimezoneOption(deviceTimezone());
+            }
+            if (timezoneSelect) timezoneSelect.disabled = Boolean(useDeviceTimezone);
+            clock.dataset.timezone = timezoneSelect?.value ?? clock.dataset.timezone;
             clock.dispatchEvent(new Event('settingschange'));
         }
     }
 
     preferencesForm.addEventListener('change', previewPreferences);
+    preferencesForm.addEventListener('submit', () => {
+        const useDeviceTimezone = preferencesForm.querySelector('[name="UseDeviceTimezone"]')?.checked;
+        if (useDeviceTimezone) ensureTimezoneOption(deviceTimezone());
+        if (timezoneSelect) timezoneSelect.disabled = false;
+    });
     previewPreferences();
 }
