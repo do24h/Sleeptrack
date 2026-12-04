@@ -1,0 +1,116 @@
+(() => {
+    const root = document.getElementById('react-night-form');
+    if (!window.React || !window.ReactDOM) return;
+
+    const settings = root.dataset;
+    const labels = JSON.parse(settings.labels);
+    const { createElement: h, useEffect, useRef, useState } = React;
+    // Les champs Razor partagés fournissent les libellés et les contraintes du formulaire.
+    const fields = Array.from(root.querySelectorAll('.form-grid label'), label => {
+        const input = label.querySelector('input, textarea');
+        return {
+            name: input.name,
+            type: input.tagName === 'TEXTAREA' ? 'textarea' : input.type,
+            initialValue: input.value,
+            label: label.firstChild.textContent.trim(),
+            constraints: Object.fromEntries(['required', 'min', 'max', 'step', 'maxlength', 'rows']
+                .filter(attribute => input.hasAttribute(attribute))
+                .map(attribute => [attribute === 'maxlength' ? 'maxLength' : attribute,
+                    attribute === 'required' ? true : input.getAttribute(attribute)]))
+        };
+    });
+
+    function NightForm() {
+        const [values, setValues] = useState(() =>
+            Object.fromEntries(fields.map(field => [field.name, field.initialValue])));
+        const [errors, setErrors] = useState({});
+        const [message, setMessage] = useState('');
+        const [saving, setSaving] = useState(false);
+        const form = useRef(null);
+        const pending = useRef(false);
+
+        useEffect(() => {
+            form.current.querySelector('[aria-invalid="true"]')?.focus();
+        }, [errors]);
+
+        async function submit(event) {
+            event.preventDefault();
+            if (pending.current) return;
+            pending.current = true;
+            setSaving(true);
+            setErrors({});
+            setMessage('');
+
+            try {
+                const token = await fetch(settings.tokenUrl, { cache: 'no-store' });
+                if (!token.ok || token.redirected) throw new Error();
+                const { headerName, requestToken } = await token.json();
+
+                const payload = Object.fromEntries(fields.map(({ name, type }) => {
+                    const value = values[name];
+                    if (value === '') return [name, null];
+                    if (type === 'number' || type === 'range') return [name, Number(value)];
+                    if (type === 'time') return [name, value + ':00'];
+                    return [name, value];
+                }));
+                const result = await fetch(settings.saveUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', [headerName]: requestToken },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!result.redirected && result.status === 201) {
+                    window.location.assign(settings.listUrl);
+                    return;
+                }
+                if (result.status === 409) {
+                    setErrors({ Date: [labels['Nights.DuplicateDate']] });
+                } else if (result.status === 400 && result.headers.get('content-type')?.includes('json')) {
+                    const problem = await result.json();
+                    const mapped = {};
+                    for (const [key, messages] of Object.entries(problem.errors || {})) {
+                        const name = key.split('.').pop().toLowerCase();
+                        const field = fields.find(item => item.name.toLowerCase() === name);
+                        if (field) mapped[field.name] = messages;
+                    }
+                    if (!Object.keys(mapped).length) throw new Error();
+                    setErrors(mapped);
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                setMessage(labels['Nights.React.Failed']);
+            }
+            pending.current = false;
+            setSaving(false);
+        }
+
+        return h('form', { ref: form, className: 'card entry-form', onSubmit: submit, 'aria-busy': saving },
+            message && h('p', { role: 'alert' }, message),
+            h('div', { className: 'form-grid' }, fields.map(({ name, type, label, constraints }) => {
+                const id = 'react-night-' + name;
+                const range = type === 'range';
+                const props = {
+                    ...constraints, id, name, value: values[name],
+                    'aria-invalid': Boolean(errors[name]), 'aria-describedby': id + '-error',
+                    onChange: event => {
+                        const value = event.target.value;
+                        setValues(previous => ({ ...previous, [name]: value }));
+                    }
+                };
+                return h('label', { key: name, htmlFor: id,
+                    className: range ? 'wide range-label' : type === 'textarea' ? 'wide' : undefined },
+                    label,
+                    range && h('output', { htmlFor: id }, values[name] + '/10'),
+                    type === 'textarea' ? h('textarea', props) : h('input', { ...props, type }),
+                    h('span', { id: id + '-error', className: 'st-error-text', 'aria-live': 'polite' },
+                        errors[name]?.join(' ')));
+            })),
+            h('div', { className: 'form-actions' },
+                h('button', { className: 'button', type: 'submit', disabled: saving },
+                    labels[saving ? 'Nights.React.Sending' : 'Nights.Save']),
+                h('a', { className: 'button neutral', href: settings.listUrl }, labels['Nights.Back'])));
+    }
+
+    ReactDOM.createRoot(root).render(h(NightForm));
+})();

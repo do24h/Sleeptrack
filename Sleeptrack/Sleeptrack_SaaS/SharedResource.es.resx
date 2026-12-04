@@ -1307,4 +1307,6 @@
   <data name="Dashboard.React.Loading" xml:space="preserve"><value>Cargando el panel…</value></data>
   <data name="Dashboard.React.Failed" xml:space="preserve"><value>No se pudo cargar el panel.</value></data>
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>No se pudo guardar la noche. Inténtalo de nuevo.</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>Guardando la noche…</value></data>
 </root>

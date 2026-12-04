@@ -1,0 +1,31 @@
+@using System.Text.Json
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepEntryFormViewModel
+@{
+    ViewData["Title"] = L["Nights.Create"];
+    var keys = new[] {
+        "Nights.Save", "Nights.Back", "Nights.DuplicateDate", "Nights.React.Failed", "Nights.React.Sending"
+    };
+}
+<div id="react-night-form"
+     data-token-url="@Url.Content("~/api/antiforgery")"
+     data-save-url="@Url.Content("~/api/sleep")"
+     data-list-url="@Url.Action("Index", new { days = 0 })"
+     data-labels="@JsonSerializer.Serialize(keys.ToDictionary(key => key, key => L[key].Value))">
+    <form class="card entry-form" asp-action="Create" method="post">
+        <div class="form-grid">
+            <partial name="_Fields" model="Model" />
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">@L["Nights.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Nights.Back"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/react@@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="~/js/react-night-form.js" asp-append-version="true"></script>
+}

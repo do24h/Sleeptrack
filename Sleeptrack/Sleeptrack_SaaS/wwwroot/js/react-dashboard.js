@@ -108,7 +108,7 @@
 
         return h(React.Fragment, null,
             h('p', { className: 'sr-only', role: 'status' }, announcement),
-            h('p', null, h('a', { className: 'button', href: '/nuits/nouvelle' }, label('Dashboard.LogNight'))),
+            h('p', null, h('a', { className: 'button', href: '/nuits/nouvelle/react' }, label('Dashboard.LogNight'))),
             data && h(Metrics, { metrics: data.metrics }),
             h('div', { className: 'dashboard-bottom' },
                 h('section', { className: 'card', 'aria-labelledby': 'react-trends-title' },

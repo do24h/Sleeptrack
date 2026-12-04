@@ -1307,4 +1307,6 @@
   <data name="Dashboard.React.Loading" xml:space="preserve"><value>Loading dashboard…</value></data>
   <data name="Dashboard.React.Failed" xml:space="preserve"><value>Could not load the dashboard.</value></data>
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>Could not save the night. Try again.</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>Saving the night…</value></data>
 </root>
