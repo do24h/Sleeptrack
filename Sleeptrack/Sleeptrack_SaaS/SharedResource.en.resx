@@ -236,6 +236,9 @@
   <data name="Common.NoMedicalAdvice" xml:space="preserve">
     <value>For information only; not a medical diagnosis.</value>
   </data>
+  <data name="Common.WireframeVersion" xml:space="preserve">
+    <value>Wireframe v1 – Sleeptrack</value>
+  </data>
   <data name="Navigation.Articles" xml:space="preserve">
     <value>Articles</value>
   </data>
@@ -1129,8 +1132,6 @@
   <data name="Settings.Clock24" xml:space="preserve"><value>24 hour</value></data>
   <data name="Settings.Clock12" xml:space="preserve"><value>12 hour</value></data>
   <data name="Settings.Timezone" xml:space="preserve"><value>Time zone</value></data>
-  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>Automatically detect my device time zone</value></data>
-  <data name="Settings.TimezoneHint" xml:space="preserve"><value>Automatic follows the time zone configured on your device. Turn it off to choose manually.</value></data>
   <data name="Settings.ZoneToronto" xml:space="preserve"><value>Montreal / Toronto</value></data>
   <data name="Settings.ZoneHalifax" xml:space="preserve"><value>Halifax</value></data>
   <data name="Settings.ZoneVancouver" xml:space="preserve"><value>Vancouver</value></data>
@@ -1170,6 +1171,133 @@
   <data name="Account.ChangeEmail" xml:space="preserve"><value>Change email address</value></data>
   <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>Your 10 credits will be available after confirmation.</value></data>
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Dashboard scores have been updated.</value></data>
-  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
-  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Search reports by email</value></data>
+  <data name="Reports.Title" xml:space="preserve"><value>Reports and credits</value></data>
+  <data name="Reports.Generate" xml:space="preserve"><value>Generate a premium report</value></data>
+  <data name="Reports.Cost" xml:space="preserve"><value>Cost: {0} credit · Balance: {1}</value></data>
+  <data name="Reports.GenerateButton" xml:space="preserve"><value>Generate report</value></data>
+  <data name="Reports.Balance" xml:space="preserve"><value>Credit balance</value></data>
+  <data name="Reports.CreditExplain" xml:space="preserve"><value>1 credit = 1 premium report · no subscription</value></data>
+  <data name="Reports.BuyCredits" xml:space="preserve"><value>Buy credits</value></data>
+  <data name="Reports.History" xml:space="preserve"><value>Report history</value></data>
+  <data name="Reports.EmptyReports" xml:space="preserve"><value>No reports yet.</value></data>
+  <data name="Reports.ColRange" xml:space="preserve"><value>Period</value></data>
+  <data name="Reports.ColCreated" xml:space="preserve"><value>Created</value></data>
+  <data name="Reports.ColScore" xml:space="preserve"><value>Score</value></data>
+  <data name="Reports.View" xml:space="preserve"><value>View</value></data>
+  <data name="Reports.Transactions" xml:space="preserve"><value>Transaction history</value></data>
+  <data name="Reports.EmptyTransactions" xml:space="preserve"><value>No transactions.</value></data>
+  <data name="Reports.ColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="Reports.ColType" xml:space="preserve"><value>Type</value></data>
+  <data name="Reports.ColAmount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Reports.ColBalance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Reports.InsufficientTitle" xml:space="preserve"><value>Not enough credits</value></data>
+  <data name="Reports.InsufficientBody" xml:space="preserve"><value>Generating a report costs {0} credit.</value></data>
+  <data name="Reports.InsufficientBalance" xml:space="preserve"><value>Your balance is {0}.</value></data>
+  <data name="Reports.BuyPack" xml:space="preserve"><value>Buy {0} credits · {1}</value></data>
+  <data name="Reports.Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Reports.DetailsTitle" xml:space="preserve"><value>Report for {0}</value></data>
+  <data name="Reports.ReportHeading" xml:space="preserve"><value>Report · {0} {1}</value></data>
+  <data name="Reports.GeneratedOn" xml:space="preserve"><value>Generated on {0} · {1} credit used</value></data>
+  <data name="Reports.AvgAria" xml:space="preserve"><value>Average score {0} out of 100</value></data>
+  <data name="Reports.Average" xml:space="preserve"><value>average</value></data>
+  <data name="Reports.TrendTitle" xml:space="preserve"><value>Score trends</value></data>
+  <data name="Reports.TrendAria" xml:space="preserve"><value>Sleep score trend over the period</value></data>
+  <data name="Reports.TrendCaption" xml:space="preserve"><value>Sleep score per night · change: {0} points</value></data>
+  <data name="Reports.Recommendations" xml:space="preserve"><value>Recommendations</value></data>
+  <data name="Reports.AiTitle" xml:space="preserve"><value>AI summary</value></data>
+  <data name="Reports.AiBody" xml:space="preserve"><value>The AI summary arrives in phase 9: a text generated from the scores already calculated.</value></data>
+  <data name="Reports.AiNote" xml:space="preserve"><value>The AI never calculates the score: the scoring engine stays deterministic.</value></data>
+  <data name="Reports.PdfPreview" xml:space="preserve"><value>PDF preview</value></data>
+  <data name="Reports.DownloadPdf" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="Reports.SendEmail" xml:space="preserve"><value>Send by email</value></data>
+  <data name="Reports.SentTo" xml:space="preserve"><value>Sent to: {0}</value></data>
+  <data name="Reports.Disclaimer" xml:space="preserve"><value>This report is informational and is not medical advice.</value></data>
+  <data name="Reports.Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Reports.End" xml:space="preserve"><value>End</value></data>
+  <data name="Credits.Title" xml:space="preserve"><value>Buy credits</value></data>
+  <data name="Credits.NoExpiry" xml:space="preserve"><value>Credits never expire.</value></data>
+  <data name="Credits.Recap" xml:space="preserve"><value>Summary</value></data>
+  <data name="Credits.CurrentBalance" xml:space="preserve"><value>Current balance</value></data>
+  <data name="Credits.Purchased" xml:space="preserve"><value>Credits purchased</value></data>
+  <data name="Credits.NewBalance" xml:space="preserve"><value>New balance</value></data>
+  <data name="Credits.Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Credits.PayStripe" xml:space="preserve"><value>Pay with Stripe</value></data>
+  <data name="Credits.SecureNote" xml:space="preserve"><value>Payment secured by Stripe. Sleeptrack stores no card details.</value></data>
+  <data name="Credits.WhyTitle" xml:space="preserve"><value>Why credits?</value></data>
+  <data name="Credits.Why1" xml:space="preserve"><value>You pay only for the reports you want</value></data>
+  <data name="Credits.Why2" xml:space="preserve"><value>{0} free credits when you sign up</value></data>
+  <data name="Credits.Why3" xml:space="preserve"><value>A history of every transaction</value></data>
+  <data name="Credits.HistoryTitle" xml:space="preserve"><value>My credit history</value></data>
+  <data name="Credits.EmptyHistory" xml:space="preserve"><value>No transactions yet.</value></data>
+  <data name="Credits.ColOperation" xml:space="preserve"><value>Operation</value></data>
+  <data name="Credits.ColCredits" xml:space="preserve"><value>Credits</value></data>
+  <data name="Credits.PurchasesTitle" xml:space="preserve"><value>My purchases</value></data>
+  <data name="Credits.EmptyPurchases" xml:space="preserve"><value>No purchases yet.</value></data>
+  <data name="Credits.TypeFreeGrant" xml:space="preserve"><value>Free credits</value></data>
+  <data name="Credits.TypePurchase" xml:space="preserve"><value>Purchase</value></data>
+  <data name="Credits.TypeSpend" xml:space="preserve"><value>Spend</value></data>
+  <data name="Credits.StatusPending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Credits.StatusPaid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Credits.StatusFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Credits.StatusCanceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="Credits.SuccessTitle" xml:space="preserve"><value>Payment successful</value></data>
+  <data name="Credits.SuccessBody" xml:space="preserve"><value>{0} credits were added to your account.</value></data>
+  <data name="Credits.OrderRef" xml:space="preserve"><value>Order #{0}</value></data>
+  <data name="Credits.GenerateReport" xml:space="preserve"><value>Generate a report</value></data>
+  <data name="Credits.BackToCredits" xml:space="preserve"><value>Back to credits</value></data>
+  <data name="Credits.CancelTitle" xml:space="preserve"><value>Payment canceled</value></data>
+  <data name="Credits.CancelBody" xml:space="preserve"><value>No amount was charged.</value></data>
+  <data name="Credits.CancelBalance" xml:space="preserve"><value>Your balance stays at {0} credits.</value></data>
+  <data name="Credits.Retry" xml:space="preserve"><value>Try the payment again</value></data>
+  <data name="Credits.Help" xml:space="preserve"><value>A problem? Write to us from the Profile page.</value></data>
+  <data name="Credits.FakeTitle" xml:space="preserve"><value>Payment (simulation)</value></data>
+  <data name="Credits.FakeBody" xml:space="preserve"><value>Development simulation: Stripe will be connected in phase 9.</value></data>
+  <data name="Credits.FakePay" xml:space="preserve"><value>Pay (simulation)</value></data>
+  <data name="Admin.Reports.Title" xml:space="preserve"><value>Admin · Reports</value></data>
+  <data name="Admin.Reports.Last30" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Search by email</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>User</value></data>
+  <data name="Admin.Reports.Empty" xml:space="preserve"><value>No reports found.</value></data>
+  <data name="Admin.Reports.ColUser" xml:space="preserve"><value>User</value></data>
+  <data name="Admin.Reports.ColRange" xml:space="preserve"><value>Range</value></data>
+  <data name="Admin.Reports.Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Admin.Reports.Detail" xml:space="preserve"><value>Report details</value></data>
+  <data name="Admin.Reports.ChooseOne" xml:space="preserve"><value>Select a report from the list to see its details.</value></data>
+  <data name="Admin.Reports.DownloadPdf" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="Admin.Reports.ViewReport" xml:space="preserve"><value>View report</value></data>
+  <data name="Admin.Credits.Title" xml:space="preserve"><value>Admin · Credits and orders</value></data>
+  <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Credits granted</value></data>
+  <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe purchases</value></data>
+  <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revenue</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Credit transactions (CreditTransaction)</value></data>
+  <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Reference</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe orders (Order)</value></data>
+  <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>No orders.</value></data>
+  <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Read-only: history kept for audit.</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profile</value></data>
+  <data name="Profile.MyInfo" xml:space="preserve"><value>My information</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Profile saved.</value></data>
+  <data name="Profile.TargetSleep" xml:space="preserve"><value>Sleep goal (h)</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>This information personalizes your scores and reports.</value></data>
+  <data name="Profile.CreditUnit" xml:space="preserve"><value>1 credit = 1 premium report</value></data>
+  <data name="Profile.MyAccount" xml:space="preserve"><value>My account</value></data>
+  <data name="Profile.NightsCount" xml:space="preserve"><value>Nights recorded</value></data>
+  <data name="Profile.TwoFactorStatus" xml:space="preserve"><value>Two-factor authentication: {0}</value></data>
+  <data name="Profile.Enabled" xml:space="preserve"><value>enabled</value></data>
+  <data name="Profile.Disabled" xml:space="preserve"><value>disabled</value></data>
+  <data name="Profile.Manage2fa" xml:space="preserve"><value>Manage two-factor authentication</value></data>
+  <data name="Profile.ResetPassword" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Profile.SensitiveHint" xml:space="preserve"><value>Your sleep data is sensitive.</value></data>
+  <data name="Profile.DeleteWarning" xml:space="preserve"><value>This action is permanent and deletes the associated data.</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>Detect my device's time zone automatically</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>Automatic follows the time zone set on your device. Turn it off to choose manually.</value></data>
+  <data name="Advice.TrendDown" xml:space="preserve"><value>Your scores dropped by {0} points over the second half of the period. Look at what changed in your habits around then.</value></data>
+  <data name="Advice.Quality" xml:space="preserve"><value>Your sleep is broken up: the time spent in bed clearly exceeds the time asleep. Keeping the bed for sleep and getting up after a long awakening often helps.</value></data>
+  <data name="Advice.AllGood" xml:space="preserve"><value>Your scores are steady and good across the whole period. Nothing to correct: keep logging your nights to follow how they change.</value></data>
+  <data name="Advice.Duration" xml:space="preserve"><value>Your sleep duration often falls short of your goal. Try moving your bedtime fifteen minutes earlier each week until you reach the target.</value></data>
+  <data name="Advice.FewNights" xml:space="preserve"><value>The period analyzed contains few nights. A range of at least two weeks gives a more reliable reading of the trends.</value></data>
+  <data name="Advice.Habits" xml:space="preserve"><value>Your daytime habits weigh on your nights. Late caffeine and screens before bed are the two areas where a small change shows up fastest.</value></data>
+  <data name="Advice.TrendUp" xml:space="preserve"><value>Your scores rose by {0} points over the second half of the period. What you are doing now is working, keep it up.</value></data>
+  <data name="Advice.Routine" xml:space="preserve"><value>Your bedtimes and wake times vary a lot from one day to the next. Keeping the same wake-up time, weekends included, is the most effective lever on regularity.</value></data>
 </root>

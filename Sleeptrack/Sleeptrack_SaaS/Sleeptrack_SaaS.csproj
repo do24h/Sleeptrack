@@ -19,5 +19,10 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
-
+  <ItemGroup>
+    <EmbeddedResource Update="SharedResource.ht.resx">
+      <Culture>ht</Culture>
+      <WithCulture>true</WithCulture>
+    </EmbeddedResource>
+  </ItemGroup>
 </Project>

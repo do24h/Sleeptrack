@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Common.All" xml:space="preserve"><value>全部</value></data>
+  <data name="Common.Days" xml:space="preserve"><value>{0}天</value></data>
+  <data name="Common.Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Unit.Min" xml:space="preserve"><value>分钟</value></data>
+  <data name="Unit.Drinks" xml:space="preserve"><value>杯</value></data>
+  <data name="Entry.Title" xml:space="preserve"><value>记录</value></data>
+  <data name="Entry.TabNights" xml:space="preserve"><value>夜间（睡眠）</value></data>
+  <data name="Entry.TabDays" xml:space="preserve"><value>白天（习惯）</value></data>
+  <data name="Habits.PageTitle" xml:space="preserve"><value>记录 · 白天</value></data>
+  <data name="Habits.New" xml:space="preserve"><value>＋ 新增一天</value></data>
+  <data name="Habits.SearchLabel" xml:space="preserve"><value>搜索某一天</value></data>
+  <data name="Habits.SearchPlaceholder" xml:space="preserve"><value>日期（2026-11-21）或备注中的词…</value></data>
+  <data name="Habits.PeriodLabel" xml:space="preserve"><value>时间范围</value></data>
+  <data name="Habits.Col.Date" xml:space="preserve"><value>日期</value></data>
+  <data name="Habits.Col.Caffeine" xml:space="preserve"><value>最后一次咖啡因</value></data>
+  <data name="Habits.Col.Alcohol" xml:space="preserve"><value>酒精</value></data>
+  <data name="Habits.Col.Screen" xml:space="preserve"><value>睡前屏幕时间</value></data>
+  <data name="Habits.Col.Exercise" xml:space="preserve"><value>运动</value></data>
+  <data name="Habits.Col.Stress" xml:space="preserve"><value>压力</value></data>
+  <data name="Habits.Col.Naps" xml:space="preserve"><value>小睡</value></data>
+  <data name="Habits.Col.Score" xml:space="preserve"><value>习惯评分</value></data>
+  <data name="Habits.Empty" xml:space="preserve"><value>尚未记录任何一天。</value></data>
+  <data name="Habits.EmptyFiltered" xml:space="preserve"><value>没有符合此搜索的日期。</value></data>
+  <data name="Habits.ScorePending" xml:space="preserve"><value>评分引擎接入后将显示习惯评分。</value></data>
+  <data name="Habits.Count" xml:space="preserve"><value>已显示{0}天</value></data>
+  <data name="Habits.AddTitle" xml:space="preserve"><value>添加一天</value></data>
+  <data name="Habits.Back" xml:space="preserve"><value>返回白天列表</value></data>
+  <data name="Habits.Field.Date" xml:space="preserve"><value>日期</value></data>
+  <data name="Habits.Field.Caffeine" xml:space="preserve"><value>最后一次咖啡因</value></data>
+  <data name="Habits.Field.CaffeineHint" xml:space="preserve"><value>若未摄入咖啡因，请留空。</value></data>
+  <data name="Habits.Field.Alcohol" xml:space="preserve"><value>酒精（杯）</value></data>
+  <data name="Habits.Field.Screen" xml:space="preserve"><value>睡前屏幕时间（分钟）</value></data>
+  <data name="Habits.Field.Exercise" xml:space="preserve"><value>运动（分钟）</value></data>
+  <data name="Habits.Field.Naps" xml:space="preserve"><value>小睡（分钟）</value></data>
+  <data name="Habits.Field.Stress" xml:space="preserve"><value>压力程度</value></data>
+  <data name="Habits.Field.Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Habits.NotesPlaceholder" xml:space="preserve"><value>忙碌的一天…</value></data>
+  <data name="Habits.Saved" xml:space="preserve"><value>已保存这一天。</value></data>
+  <data name="Habits.Rules.Title" xml:space="preserve"><value>填写规则</value></data>
+  <data name="Habits.Rules.OnePerDay" xml:space="preserve"><value>每天一条记录。</value></data>
+  <data name="Habits.Rules.Rating" xml:space="preserve"><value>压力从1到10。</value></data>
+  <data name="Habits.Rules.Positive" xml:space="preserve"><value>时长以分钟计，不能为负数。</value></data>
+  <data name="Habits.Rules.NoDiagnosis" xml:space="preserve"><value>Sleeptrack提供信息与记录，绝不作出医学诊断。</value></data>
+  <data name="Habits.EditComingSoon" xml:space="preserve"><value>编辑某一天将在用户故事US-24中实现。</value></data>
+  <data name="Validation.Summary" xml:space="preserve"><value>请修正高亮显示的字段。</value></data>
+  <data name="Validation.DateRequired" xml:space="preserve"><value>日期为必填项。</value></data>
+  <data name="Validation.DateFuture" xml:space="preserve"><value>日期不能是将来的日期。</value></data>
+  <data name="Validation.DateTooOld" xml:space="preserve"><value>日期不能早于五年前。</value></data>
+  <data name="Validation.NumberRange" xml:space="preserve"><value>请输入{1}到{2}之间的数字。</value></data>
+  <data name="Validation.Rating" xml:space="preserve"><value>评分必须在{1}到{2}之间。</value></data>
+  <data name="Validation.NotesTooLong" xml:space="preserve"><value>备注不能超过{1}个字符。</value></data>
+  <data name="Validation.DuplicateDate" xml:space="preserve"><value>该日期已有记录。请编辑现有记录，而不是新建。</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Common.Timezone" xml:space="preserve"><value>时区</value></data>
+  <data name="Common.Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Popup.Title" xml:space="preserve"><value>请检查以下几点</value></data>
+  <data name="Popup.Close" xml:space="preserve"><value>我已了解</value></data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0}个积分</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>演示数据</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>当地时间</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>仅供参考，并非医学诊断。</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>线框图 v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>文章</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>概览面板</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>装备</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>会员专区</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>设置</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>个人资料</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>报告与积分</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>记录</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>睡眠追踪</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>入睡 23:20 · 起床 06:32</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>睡眠时长</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>目标</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>咖啡因 · 屏幕 · 压力</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>习惯评分</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>仅供参考</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>最近14天</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>最近几晚</value></data>
+  <data name="Dashboard.SleepInsight" xml:space="preserve"><value>睡眠小结</value></data>
+  <data name="Dashboard.InsightSource" xml:space="preserve"><value>根据你的睡眠数据自动生成的概览。</value></data>
+  <data name="Dashboard.InsightNoNights" xml:space="preserve"><value>记录几晚后即可看到睡眠概览。</value></data>
+  <data name="Dashboard.InsightNoScores" xml:space="preserve"><value>你的记录已保存。评分计算完成后即会显示。</value></data>
+  <data name="Dashboard.InsightScore" xml:space="preserve"><value>你最近的睡眠评分是{0}/100。继续记录即可跟踪变化。</value></data>
+  <data name="Dashboard.InsightHabitMissing" xml:space="preserve"><value>记录习惯后也能看到习惯评分。</value></data>
+  <data name="Dashboard.AllNights" xml:space="preserve"><value>查看我的全部记录</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>记录今晚</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>9月28日 周一</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>9月27日 周日</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>9月26日 周六</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7天</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30天</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90天</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>规律性</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>入睡 15/15 · 起床 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>时长 34 · 质量 26 · 规律性 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>睡眠评分</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>小结</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>你的规律性正在改善。减少睡前屏幕时间可能会有帮助。</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>每晚的评分、时长与规律性</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>睡眠评分变化</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>趋势</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>欢迎来到你的睡眠空间。</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>查看最新评分与睡眠变化。</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>隐私</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>注册</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>登录</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>免费开始</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>条款</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>9月23日 周三</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>创建我的账户</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>赠送{0}个积分</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>0到100的睡眠评分，</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>依据你的夜晚与习惯计算。</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>睡得更好，</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>并明白原因。</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>运作方式</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>了解运作方式</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>无需传感器的睡眠追踪</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>评分实时更新</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>新评分</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>无需传感器</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>图示各时段</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>准备好睡得更好了吗？</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>你的夜晚与习惯</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>记录</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>0到100的清晰结果</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>获得评分</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>趋势、报告与建议</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>持续进步</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>首页</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>7天、30天、90天的图表，</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>无需刷新页面即可实时更新。</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>跟踪你的趋势</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>时长 · 质量 · 规律性</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>你的睡眠评分</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>主导航</value></data>
+  <data name="Nights.Title" xml:space="preserve"><value>夜间记录</value></data>
+  <data name="Nights.Habits" xml:space="preserve"><value>白天（习惯）</value></data>
+  <data name="Nights.Create" xml:space="preserve"><value>新增一晚</value></data>
+  <data name="Nights.Edit" xml:space="preserve"><value>编辑这一晚</value></data>
+  <data name="Nights.Delete" xml:space="preserve"><value>删除这一晚</value></data>
+  <data name="Nights.Details" xml:space="preserve"><value>夜间详情</value></data>
+  <data name="Nights.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Nights.Back" xml:space="preserve"><value>返回夜间列表</value></data>
+  <data name="Nights.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Nights.Date" xml:space="preserve"><value>夜间日期</value></data>
+  <data name="Nights.Bedtime" xml:space="preserve"><value>入睡时间</value></data>
+  <data name="Nights.WakeTime" xml:space="preserve"><value>起床时间</value></data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>入睡所需时间（分钟）</value></data>
+  <data name="Nights.Awakenings" xml:space="preserve"><value>夜间醒来次数</value></data>
+  <data name="Nights.QualityRating" xml:space="preserve"><value>睡眠质量</value></data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>休息感</value></data>
+  <data name="Nights.Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Nights.FilterDate" xml:space="preserve"><value>按日期筛选</value></data>
+  <data name="Nights.Filter" xml:space="preserve"><value>筛选</value></data>
+  <data name="Nights.Reset" xml:space="preserve"><value>清除筛选</value></data>
+  <data name="Nights.Empty" xml:space="preserve"><value>没有符合条件的夜间记录。</value></data>
+  <data name="Nights.Duration" xml:space="preserve"><value>睡眠时长</value></data>
+  <data name="Nights.Minutes" xml:space="preserve"><value>{0}分钟</value></data>
+  <data name="Nights.Score" xml:space="preserve"><value>评分</value></data>
+  <data name="Nights.Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>要删除{0}的夜间记录吗？</value></data>
+  <data name="Nights.InsufficientData" xml:space="preserve"><value>数据不足，无法评估规律性。</value></data>
+  <data name="Nights.TimeRequired" xml:space="preserve"><value>请输入时间。</value></data>
+  <data name="Nights.RatingRequired" xml:space="preserve"><value>请输入评分。</value></data>
+  <data name="Nights.InvalidTime" xml:space="preserve"><value>请按你所在时区输入精确到分钟的有效时间。</value></data>
+  <data name="Nights.InvalidDuration" xml:space="preserve"><value>卧床时间必须在1到16小时之间。</value></data>
+  <data name="Nights.DuplicateDate" xml:space="preserve"><value>该日期已有夜间记录。</value></data>
+  <data name="Nights.InvalidValue" xml:space="preserve"><value>请输入有效的值。</value></data>
+  <data name="Nights.RestoreFields" xml:space="preserve"><value>重置字段</value></data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>保存后，夜间详情会显示你的评分。</value></data>
+  <data name="Nights.Rules" xml:space="preserve"><value>校验规则</value></data>
+  <data name="Nights.OnePerDate" xml:space="preserve"><value>每晚一条记录。</value></data>
+  <data name="Nights.Tip" xml:space="preserve"><value>提示</value></data>
+  <data name="Nights.TipText" xml:space="preserve"><value>每天早上记录时间，便于跟踪规律性。</value></data>
+  <data name="Nights.HistoryTitle" xml:space="preserve"><value>记录 · 夜间</value></data>
+  <data name="Nights.SleepTab" xml:space="preserve"><value>夜间（睡眠）</value></data>
+  <data name="Nights.Search" xml:space="preserve"><value>搜索日期或备注…</value></data>
+  <data name="Nights.Period" xml:space="preserve"><value>{0}天</value></data>
+  <data name="Nights.Pagination" xml:space="preserve"><value>夜间记录分页</value></data>
+  <data name="Nights.ShortBed" xml:space="preserve"><value>入睡</value></data>
+  <data name="Nights.ShortWake" xml:space="preserve"><value>起床</value></data>
+  <data name="Nights.ShortDuration" xml:space="preserve"><value>时长</value></data>
+  <data name="Nights.ShortQuality" xml:space="preserve"><value>质量</value></data>
+  <data name="Nights.ShortRest" xml:space="preserve"><value>休息</value></data>
+  <data name="Nights.ShortEdit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Nights.ShortDelete" xml:space="preserve"><value>删除</value></data>
+  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0}小时{1:00}分</value></data>
+  <data name="Nights.HistoryHint" xml:space="preserve"><value>每晚一条记录 · 选择「编辑」可打开编辑页面。</value></data>
+  <data name="Nights.Indicators" xml:space="preserve"><value>夜间指标</value></data>
+  <data name="Nights.NoNotes" xml:space="preserve"><value>这一晚没有备注。</value></data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>请输入入睡时间。</value></data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>请输入起床时间。</value></data>
+  <data name="Nights.Saved" xml:space="preserve"><value>已保存这一晚。</value></data>
+  <data name="Nights.CountSingle" xml:space="preserve"><value>已显示{0}条夜间记录。</value></data>
+  <data name="Nights.Count" xml:space="preserve"><value>已显示{0}条夜间记录。</value></data>
+  <data name="Nights.SavedScore" xml:space="preserve"><value>已保存的评分</value></data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>保存修改后会重新计算评分。</value></data>
+  <data name="Nights.ServerValidation" xml:space="preserve"><value>数值在服务器端校验。</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>日期（2026-11-21）</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>创建账户</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>填写一些信息，让追踪更贴合你。</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>电子邮箱</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>密码</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>确认密码</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>出生日期</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>时区</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>睡眠目标（小时）</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>个人目标</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>例如：作息更规律</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>至少8个字符，包含大写字母、数字和符号。</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>请在4到12小时之间选择。</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>我同意处理我的敏感睡眠数据。</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>我理解Sleeptrack不提供医疗建议。</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>创建账户 · 赠送10个积分</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>已经有账户了？</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>你将获得</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>赠送10个积分</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>0到100的睡眠评分</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>7天、30天、90天趋势</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>PDF报告与AI小结</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>无需银行卡。</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>你的数据保持私密</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>你可以随时导出或删除账户。</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>两次输入的密码不一致。</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>需要你的同意。</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>请确认你已理解这项信息。</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>电子邮箱为必填项。</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>请输入有效的电子邮箱地址。</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>密码为必填项。</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>密码至少需要{1}个字符。</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>请确认你的密码。</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>出生日期为必填项。</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>出生日期必须早于今天。</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>时区为必填项。</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>请从可用时区中选择。</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>睡眠目标为必填项。</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>睡眠目标必须在{1}到{2}小时之间。</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>个人目标为必填项。</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>个人目标不能超过{1}个字符。</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>退出登录</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>邮箱或密码不正确。</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>账户已临时锁定。请稍后再试。</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>忘记密码</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>请输入你的邮箱。我们会发送一个验证码，供你在网站上输入。</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>电子邮箱</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>发送验证码</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>如果该地址对应已确认的账户，重置链接已发送。</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>返回登录</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>还没有账户？</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>创建账户</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>新密码</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>请选择一个你没有在别处使用的密码。</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>新密码</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>确认密码</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>至少8个字符，包含大写字母、数字和符号。</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>保存新密码</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>密码已更改。你现在可以登录了。</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>该请求无效或已过期。请重新获取验证码。</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>重置你的Sleeptrack密码</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>验证码</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>如果该地址对应已确认的账户，验证码已发送。10分钟后失效。</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>验证码无效、已过期或已使用。请重新获取。</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>邮件发送失败。请检查邮件服务配置后重试。</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>重新获取验证码</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>启用两步验证</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>两步验证已启用</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>登录时将要求输入验证器应用中的验证码。</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. 设置验证器应用</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>在应用中添加账户，选择输入设置密钥，然后选择基于时间的验证码。</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>设置密钥</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>复制密钥</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>密钥已复制。</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>复制失败。请选中密钥并手动复制。</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. 验证6位数字验证码</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>第{0}位</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>启用两步验证</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>恢复码</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>每个恢复码只能使用一次。</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>验证后会显示恢复码。请妥善保存。</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>兼容的应用</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator、Microsoft Authenticator、Authy 及其他 TOTP 应用。</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>验证码无效。请检查设备时间后重试。</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>返回个人资料</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>两步验证已启用。</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>请将这些恢复码保存在安全的地方。它们不会再次显示。</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>完成</value></data>
+  <data name="Habits.EditTitle" xml:space="preserve"><value>编辑某一天</value></data>
+  <data name="Habits.DeleteTitle" xml:space="preserve"><value>删除某一天</value></data>
+  <data name="Habits.Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Habits.DeletePrompt" xml:space="preserve"><value>要删除{0}的习惯记录吗？</value></data>
+  <data name="Habits.Updated" xml:space="preserve"><value>习惯记录已更新。</value></data>
+  <data name="Habits.Deleted" xml:space="preserve"><value>习惯记录已删除。</value></data>
+  <data name="Validation.HabitTime" xml:space="preserve"><value>请输入00:00到23:59之间的时间。</value></data>
+  <data name="Navigation.AdminArea" xml:space="preserve"><value>管理区</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>返回首页</value></data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve"><value>总览</value></data>
+  <data name="Admin.Navigation.Users" xml:space="preserve"><value>用户</value></data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve"><value>报告</value></data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve"><value>积分</value></data>
+  <data name="Account.AccessDenied" xml:space="preserve"><value>访问被拒绝</value></data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve"><value>此页面仅限管理员访问。</value></data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve"><value>无法创建账户。请稍后再试。</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>登录</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>欢迎回来。</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>电子邮箱</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>密码</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>记住我</value></data>
+  <data name="Account.ForgotPassword" xml:space="preserve"><value>忘记密码？</value></data>
+  <data name="Account.SignIn" xml:space="preserve"><value>登录</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>还没有账户？</value></data>
+  <data name="Account.CreateAccount" xml:space="preserve"><value>创建账户</value></data>
+  <data name="Account.TwoFactorHint" xml:space="preserve"><value>若已启用两步验证，系统会要求输入验证码。</value></data>
+  <data name="Account.SleepBetter" xml:space="preserve"><value>日复一日，睡得更好。</value></data>
+  <data name="Account.SleepScore" xml:space="preserve"><value>你的睡眠评分</value></data>
+  <data name="Account.FreeCredits" xml:space="preserve"><value>注册即赠10个积分</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>邮箱或密码不正确。</value></data>
+  <data name="Account.EmailRequired" xml:space="preserve"><value>请输入你的电子邮箱。</value></data>
+  <data name="Account.EmailInvalid" xml:space="preserve"><value>请输入有效的电子邮箱。</value></data>
+  <data name="Account.PasswordRequired" xml:space="preserve"><value>请输入你的密码。</value></data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>管理 · 概览面板</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>用户</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>注册 · 最近30天</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>已生成的报告</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>已消耗积分</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>收入 · 最近30天</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>最近动态</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>没有最近动态。</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>注册</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>生成报告</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>购买积分</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>时间范围</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>记录一晚即可查看趋势。</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{1}天中的{0}天</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>平均评分：{0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>与上一期相比：{0:+0.0;-0.0;0.0}分</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>查看图表数据</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>睡眠时长（小时）</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>入睡时间标准差（小时）</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床时间标准差（小时）</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>睡眠相关文章</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>查看文章</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>已发布的文章将显示在这里。</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>已记录的夜晚（30天）</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>最近30天共{0}条</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>积分总额：{0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>已付款的购买：{0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>注册</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>{0}天内的注册：{1}</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>每周报告</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>最近6周</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>阅读最多的文章（{0}天）</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>此期间没有阅读记录。</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>标题</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>阅读量</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>独立读者</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>联盟链接点击（{0}天）</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>此期间没有点击记录。</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>发布文章</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>显示更多</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>显示更少</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>助你睡得更好的简单建议。</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>标签</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>筛选</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>没有文章。</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>文章</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>指南</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>阅读</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>阅读《{0}》</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>面包屑导航</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>一般性信息，不能替代医疗建议。</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>电子邮箱</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>角色</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>用户</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>管理员</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>注册日期</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>没有用户。</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>编辑用户</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>账户已锁定</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>账户正常</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>锁定账户</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>解锁账户</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>删除账户</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>我确认永久删除该账户及其数据。</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>请确认删除该账户。</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>请选择有效的角色。</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>无法更新该账户。</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>此字段为必填项。</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>此字段不能超过{1}个字符。</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>请输入有效的HTTP或HTTPS地址。</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>图片地址</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>我确认永久删除。</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>请确认删除。</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>创建文章</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>编辑文章</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>标题</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>别名（文章地址）</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>请使用小写字母、数字，并用连字符分隔单词。</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>该地址已被使用。</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>请选择有效的文章类型。</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>以逗号分隔的标签</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>摘要</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>正文</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>已发布</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>类别</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>通过联盟链接完成的购买，我们可能获得佣金。</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>没有装备。</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>前往合作方查看</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>前往合作方查看《{0}》</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>添加装备</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>编辑装备</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>描述</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>联盟链接</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>显示顺序</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>请输入大于或等于0的顺序。</value></data>
+  <data name="Dashboard.LatestSummary" xml:space="preserve"><value>最近一晚小结</value></data>
+  <data name="Dashboard.NoScore" xml:space="preserve"><value>暂无评分。</value></data>
+  <data name="Dashboard.LogFirstNight" xml:space="preserve"><value>记录我的第一晚</value></data>
+  <data name="Dashboard.NoHabitScore" xml:space="preserve"><value>暂无习惯评分。</value></data>
+  <data name="Dashboard.LogHabits" xml:space="preserve"><value>记录我的习惯</value></data>
+  <data name="Dashboard.DurationValue" xml:space="preserve"><value>{0}小时{1:00}分</value></data>
+  <data name="Dashboard.GoalHours" xml:space="preserve"><value>{0}小时</value></data>
+  <data name="Dashboard.DurationProgress" xml:space="preserve"><value>距离睡眠目标的进度</value></data>
+  <data name="Dashboard.LatestNight" xml:space="preserve"><value>最近记录的一晚</value></data>
+  <data name="Dashboard.RegularityValue" xml:space="preserve"><value>± {0}分钟</value></data>
+  <data name="Dashboard.RegularityProgress" xml:space="preserve"><value>作息规律性</value></data>
+  <data name="Dashboard.RegularityBreakdownValue" xml:space="preserve"><value>入睡 ±{0}分 · 起床 ±{1}分</value></data>
+  <data name="Dashboard.NoRegularity" xml:space="preserve"><value>记录几晚后即可计算规律性。</value></data>
+  <data name="Dashboard.ScoreDate" xml:space="preserve"><value>{0}的夜晚</value></data>
+  <data name="Dashboard.LastScoreRecorded" xml:space="preserve"><value>最近记录的一晚是{0}。</value></data>
+  <data name="Dashboard.NoNightYet" xml:space="preserve"><value>记录第一晚后即会显示评分。</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>主题</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>浅色</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings.ThemeAuto" xml:space="preserve"><value>自动</value></data>
+  <data name="Settings.Banner" xml:space="preserve"><value>横幅</value></data>
+  <data name="Settings.BannerRose" xml:space="preserve"><value>玫瑰</value></data>
+  <data name="Settings.BannerNight" xml:space="preserve"><value>夜色</value></data>
+  <data name="Settings.BannerDawn" xml:space="preserve"><value>黎明</value></data>
+  <data name="Settings.Clock" xml:space="preserve"><value>时钟</value></data>
+  <data name="Settings.ShowClock" xml:space="preserve"><value>在横幅中显示时间</value></data>
+  <data name="Settings.ClockFormat" xml:space="preserve"><value>时间格式</value></data>
+  <data name="Settings.Clock24" xml:space="preserve"><value>24小时制</value></data>
+  <data name="Settings.Clock12" xml:space="preserve"><value>12小时制</value></data>
+  <data name="Settings.Timezone" xml:space="preserve"><value>时区</value></data>
+  <data name="Settings.ZoneToronto" xml:space="preserve"><value>蒙特利尔 / 多伦多</value></data>
+  <data name="Settings.ZoneHalifax" xml:space="preserve"><value>哈利法克斯</value></data>
+  <data name="Settings.ZoneVancouver" xml:space="preserve"><value>温哥华</value></data>
+  <data name="Settings.ZoneParis" xml:space="preserve"><value>巴黎</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Settings.Security" xml:space="preserve"><value>安全</value></data>
+  <data name="Settings.TwoFactorOn" xml:space="preserve"><value>两步验证已启用。</value></data>
+  <data name="Settings.TwoFactorOff" xml:space="preserve"><value>两步验证未启用。</value></data>
+  <data name="Settings.ManageTwoFactor" xml:space="preserve"><value>管理两步验证</value></data>
+  <data name="Settings.EnableTwoFactor" xml:space="preserve"><value>启用两步验证</value></data>
+  <data name="Settings.ChangePassword" xml:space="preserve"><value>修改密码</value></data>
+  <data name="Settings.Data" xml:space="preserve"><value>我的数据</value></data>
+  <data name="Settings.SensitiveDataHint" xml:space="preserve"><value>你的睡眠数据是私密的。你可以下载一份副本。</value></data>
+  <data name="Settings.Export" xml:space="preserve"><value>下载我的数据</value></data>
+  <data name="Settings.ExportFormat" xml:space="preserve"><value>下载一份清晰的PDF，包含你的个人资料、夜间记录、习惯、评分、报告、建议、积分与购买记录。</value></data>
+  <data name="Settings.DeleteTitle" xml:space="preserve"><value>删除我的账户</value></data>
+  <data name="Settings.DeleteWarning" xml:space="preserve"><value>此操作不可撤销，将删除你的账户及相关数据。</value></data>
+  <data name="Settings.CurrentPassword" xml:space="preserve"><value>当前密码</value></data>
+  <data name="Settings.DeleteConfirm" xml:space="preserve"><value>我确认永久删除我的账户。</value></data>
+  <data name="Settings.DeleteButton" xml:space="preserve"><value>删除我的账户</value></data>
+  <data name="Settings.DeleteCheckError" xml:space="preserve"><value>请确认删除并检查密码。</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>设置已保存。</value></data>
+  <data name="Settings.InvalidTimezone" xml:space="preserve"><value>请选择有效的时区。</value></data>
+  <data name="Settings.InvalidTheme" xml:space="preserve"><value>请选择可用的主题。</value></data>
+  <data name="Settings.InvalidBanner" xml:space="preserve"><value>请选择可用的横幅。</value></data>
+  <data name="Settings.InvalidClockFormat" xml:space="preserve"><value>请选择12小时制或24小时制。</value></data>
+  <data name="Settings.InvalidLanguage" xml:space="preserve"><value>请选择可用的语言。</value></data>
+  <data name="Account.ConfirmTitle" xml:space="preserve"><value>邮箱确认</value></data>
+  <data name="Account.EmailConfirmed" xml:space="preserve"><value>邮箱已确认</value></data>
+  <data name="Account.EmailConfirmedBody" xml:space="preserve"><value>你的邮箱已确认。现在可以登录了。</value></data>
+  <data name="Account.CheckEmail" xml:space="preserve"><value>请查收邮件</value></data>
+  <data name="Account.ConfirmationPreparedFor" xml:space="preserve"><value>确认链接将发送至此地址：</value></data>
+  <data name="Account.EmailDevelopmentInfo" xml:space="preserve"><value>开发环境未配置SMTP时，链接会写入应用程序输出。</value></data>
+  <data name="Account.EmailResentGeneric" xml:space="preserve"><value>若该账户存在，新的链接已发送。</value></data>
+  <data name="Account.ConfirmationEmailFailed" xml:space="preserve"><value>邮件发送失败。请检查SMTP配置后重试。</value></data>
+  <data name="Account.ResendEmail" xml:space="preserve"><value>重新发送邮件</value></data>
+  <data name="Account.ChangeEmail" xml:space="preserve"><value>更改邮箱地址</value></data>
+  <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>确认后即可使用你的10个积分。</value></data>
+  <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>概览面板评分已更新。</value></data>
+  <data name="Reports.Title" xml:space="preserve"><value>报告与积分</value></data>
+  <data name="Reports.Generate" xml:space="preserve"><value>生成高级报告</value></data>
+  <data name="Reports.Cost" xml:space="preserve"><value>费用：{0}个积分 · 余额：{1}</value></data>
+  <data name="Reports.GenerateButton" xml:space="preserve"><value>生成报告</value></data>
+  <data name="Reports.Balance" xml:space="preserve"><value>积分余额</value></data>
+  <data name="Reports.CreditExplain" xml:space="preserve"><value>1个积分 = 1份高级报告 · 无需订阅</value></data>
+  <data name="Reports.BuyCredits" xml:space="preserve"><value>购买积分</value></data>
+  <data name="Reports.History" xml:space="preserve"><value>报告历史</value></data>
+  <data name="Reports.EmptyReports" xml:space="preserve"><value>暂无报告。</value></data>
+  <data name="Reports.ColRange" xml:space="preserve"><value>时间范围</value></data>
+  <data name="Reports.ColCreated" xml:space="preserve"><value>创建日期</value></data>
+  <data name="Reports.ColScore" xml:space="preserve"><value>评分</value></data>
+  <data name="Reports.View" xml:space="preserve"><value>查看</value></data>
+  <data name="Reports.Transactions" xml:space="preserve"><value>交易记录</value></data>
+  <data name="Reports.EmptyTransactions" xml:space="preserve"><value>没有交易。</value></data>
+  <data name="Reports.ColDate" xml:space="preserve"><value>日期</value></data>
+  <data name="Reports.ColType" xml:space="preserve"><value>类型</value></data>
+  <data name="Reports.ColAmount" xml:space="preserve"><value>数量</value></data>
+  <data name="Reports.ColBalance" xml:space="preserve"><value>余额</value></data>
+  <data name="Reports.InsufficientTitle" xml:space="preserve"><value>积分不足</value></data>
+  <data name="Reports.InsufficientBody" xml:space="preserve"><value>生成一份报告需要{0}个积分。</value></data>
+  <data name="Reports.InsufficientBalance" xml:space="preserve"><value>你的余额为{0}。</value></data>
+  <data name="Reports.BuyPack" xml:space="preserve"><value>购买{0}个积分 · {1}</value></data>
+  <data name="Reports.Later" xml:space="preserve"><value>稍后</value></data>
+  <data name="Reports.DetailsTitle" xml:space="preserve"><value>{0}的报告</value></data>
+  <data name="Reports.ReportHeading" xml:space="preserve"><value>报告 · {0} {1}</value></data>
+  <data name="Reports.GeneratedOn" xml:space="preserve"><value>生成于{0} · 使用{1}个积分</value></data>
+  <data name="Reports.AvgAria" xml:space="preserve"><value>平均评分{0}，满分100</value></data>
+  <data name="Reports.Average" xml:space="preserve"><value>平均</value></data>
+  <data name="Reports.TrendTitle" xml:space="preserve"><value>评分趋势</value></data>
+  <data name="Reports.TrendAria" xml:space="preserve"><value>该期间的睡眠评分变化</value></data>
+  <data name="Reports.TrendCaption" xml:space="preserve"><value>每晚睡眠评分 · 变化：{0}分</value></data>
+  <data name="Reports.Recommendations" xml:space="preserve"><value>建议</value></data>
+  <data name="Reports.AiTitle" xml:space="preserve"><value>AI小结</value></data>
+  <data name="Reports.AiBody" xml:space="preserve"><value>AI小结将在第9阶段加入：根据已计算的评分生成的文本。</value></data>
+  <data name="Reports.AiNote" xml:space="preserve"><value>AI从不计算评分：评分引擎始终是确定性的。</value></data>
+  <data name="Reports.PdfPreview" xml:space="preserve"><value>PDF预览</value></data>
+  <data name="Reports.DownloadPdf" xml:space="preserve"><value>下载PDF</value></data>
+  <data name="Reports.SendEmail" xml:space="preserve"><value>通过邮件发送</value></data>
+  <data name="Reports.SentTo" xml:space="preserve"><value>发送至：{0}</value></data>
+  <data name="Reports.Disclaimer" xml:space="preserve"><value>本报告仅供参考，不构成医疗意见。</value></data>
+  <data name="Reports.Start" xml:space="preserve"><value>开始日期</value></data>
+  <data name="Reports.End" xml:space="preserve"><value>结束日期</value></data>
+  <data name="Credits.Title" xml:space="preserve"><value>购买积分</value></data>
+  <data name="Credits.NoExpiry" xml:space="preserve"><value>积分永不过期。</value></data>
+  <data name="Credits.Recap" xml:space="preserve"><value>明细</value></data>
+  <data name="Credits.CurrentBalance" xml:space="preserve"><value>当前余额</value></data>
+  <data name="Credits.Purchased" xml:space="preserve"><value>购买的积分</value></data>
+  <data name="Credits.NewBalance" xml:space="preserve"><value>新余额</value></data>
+  <data name="Credits.Total" xml:space="preserve"><value>合计</value></data>
+  <data name="Credits.PayStripe" xml:space="preserve"><value>使用Stripe支付</value></data>
+  <data name="Credits.SecureNote" xml:space="preserve"><value>由Stripe提供安全支付。Sleeptrack不保存任何银行卡信息。</value></data>
+  <data name="Credits.WhyTitle" xml:space="preserve"><value>为什么采用积分？</value></data>
+  <data name="Credits.Why1" xml:space="preserve"><value>你只为需要的报告付费</value></data>
+  <data name="Credits.Why2" xml:space="preserve"><value>注册即赠{0}个积分</value></data>
+  <data name="Credits.Why3" xml:space="preserve"><value>每笔交易都有记录</value></data>
+  <data name="Credits.HistoryTitle" xml:space="preserve"><value>我的积分记录</value></data>
+  <data name="Credits.EmptyHistory" xml:space="preserve"><value>暂无交易。</value></data>
+  <data name="Credits.ColOperation" xml:space="preserve"><value>操作</value></data>
+  <data name="Credits.ColCredits" xml:space="preserve"><value>积分</value></data>
+  <data name="Credits.PurchasesTitle" xml:space="preserve"><value>我的购买</value></data>
+  <data name="Credits.EmptyPurchases" xml:space="preserve"><value>暂无购买。</value></data>
+  <data name="Credits.TypeFreeGrant" xml:space="preserve"><value>赠送积分</value></data>
+  <data name="Credits.TypePurchase" xml:space="preserve"><value>购买</value></data>
+  <data name="Credits.TypeSpend" xml:space="preserve"><value>消耗</value></data>
+  <data name="Credits.StatusPending" xml:space="preserve"><value>处理中</value></data>
+  <data name="Credits.StatusPaid" xml:space="preserve"><value>已支付</value></data>
+  <data name="Credits.StatusFailed" xml:space="preserve"><value>失败</value></data>
+  <data name="Credits.StatusCanceled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Credits.SuccessTitle" xml:space="preserve"><value>支付成功</value></data>
+  <data name="Credits.SuccessBody" xml:space="preserve"><value>已向你的账户添加{0}个积分。</value></data>
+  <data name="Credits.OrderRef" xml:space="preserve"><value>订单 #{0}</value></data>
+  <data name="Credits.GenerateReport" xml:space="preserve"><value>生成报告</value></data>
+  <data name="Credits.BackToCredits" xml:space="preserve"><value>返回积分页面</value></data>
+  <data name="Credits.CancelTitle" xml:space="preserve"><value>支付已取消</value></data>
+  <data name="Credits.CancelBody" xml:space="preserve"><value>未扣除任何费用。</value></data>
+  <data name="Credits.CancelBalance" xml:space="preserve"><value>你的余额仍为{0}个积分。</value></data>
+  <data name="Credits.Retry" xml:space="preserve"><value>重新支付</value></data>
+  <data name="Credits.Help" xml:space="preserve"><value>遇到问题？请从个人资料页面联系我们。</value></data>
+  <data name="Credits.FakeTitle" xml:space="preserve"><value>支付（模拟）</value></data>
+  <data name="Credits.FakeBody" xml:space="preserve"><value>开发环境下的模拟：Stripe将在第9阶段接入。</value></data>
+  <data name="Credits.FakePay" xml:space="preserve"><value>支付（模拟）</value></data>
+  <data name="Admin.Reports.Title" xml:space="preserve"><value>管理 · 报告</value></data>
+  <data name="Admin.Reports.Last30" xml:space="preserve"><value>最近30天</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>按邮箱搜索</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>用户</value></data>
+  <data name="Admin.Reports.Empty" xml:space="preserve"><value>未找到报告。</value></data>
+  <data name="Admin.Reports.ColUser" xml:space="preserve"><value>用户</value></data>
+  <data name="Admin.Reports.ColRange" xml:space="preserve"><value>区间</value></data>
+  <data name="Admin.Reports.Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Admin.Reports.Detail" xml:space="preserve"><value>报告详情</value></data>
+  <data name="Admin.Reports.ChooseOne" xml:space="preserve"><value>请从列表中选择一份报告以查看详情。</value></data>
+  <data name="Admin.Reports.DownloadPdf" xml:space="preserve"><value>下载PDF</value></data>
+  <data name="Admin.Reports.ViewReport" xml:space="preserve"><value>查看报告</value></data>
+  <data name="Admin.Credits.Title" xml:space="preserve"><value>管理 · 积分与订单</value></data>
+  <data name="Admin.Credits.Awarded" xml:space="preserve"><value>已发放积分</value></data>
+  <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe购买</value></data>
+  <data name="Admin.Credits.Revenue" xml:space="preserve"><value>收入</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>积分交易（CreditTransaction）</value></data>
+  <data name="Admin.Credits.ColReference" xml:space="preserve"><value>参考</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe订单（Order）</value></data>
+  <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>状态</value></data>
+  <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>没有订单。</value></data>
+  <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>只读：保留历史记录以供审计。</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>个人资料</value></data>
+  <data name="Profile.MyInfo" xml:space="preserve"><value>我的信息</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>个人资料已保存。</value></data>
+  <data name="Profile.TargetSleep" xml:space="preserve"><value>睡眠目标（小时）</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>这些信息用于为你定制评分与报告。</value></data>
+  <data name="Profile.CreditUnit" xml:space="preserve"><value>1个积分 = 1份高级报告</value></data>
+  <data name="Profile.MyAccount" xml:space="preserve"><value>我的账户</value></data>
+  <data name="Profile.NightsCount" xml:space="preserve"><value>已记录的夜晚</value></data>
+  <data name="Profile.TwoFactorStatus" xml:space="preserve"><value>两步验证：{0}</value></data>
+  <data name="Profile.Enabled" xml:space="preserve"><value>已启用</value></data>
+  <data name="Profile.Disabled" xml:space="preserve"><value>未启用</value></data>
+  <data name="Profile.Manage2fa" xml:space="preserve"><value>管理两步验证</value></data>
+  <data name="Profile.ResetPassword" xml:space="preserve"><value>重置密码</value></data>
+  <data name="Profile.SensitiveHint" xml:space="preserve"><value>你的睡眠数据属于敏感信息。</value></data>
+  <data name="Profile.DeleteWarning" xml:space="preserve"><value>此操作不可撤销，将删除相关数据。</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>自动检测我设备的时区</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>自动模式会跟随你设备上设置的时区。关闭后可手动选择。</value></data>
+  <data name="Advice.TrendDown" xml:space="preserve"><value>在后半段期间，你的评分下降了{0}分。看看那段时间你的习惯发生了什么变化。</value></data>
+  <data name="Advice.Quality" xml:space="preserve"><value>你的睡眠是断续的：卧床时间明显超过实际睡着的时间。把床只用于睡觉，长时间醒来时起身活动，通常会有帮助。</value></data>
+  <data name="Advice.AllGood" xml:space="preserve"><value>整个时间段内你的评分稳定且良好。没有需要纠正的地方：继续记录，以便跟踪变化。</value></data>
+  <data name="Advice.Duration" xml:space="preserve"><value>你的睡眠时长常常偏离目标。试着每周把就寝时间提前十五分钟，直到达到目标。</value></data>
+  <data name="Advice.FewNights" xml:space="preserve"><value>所分析的时间段夜晚数量偏少。至少两周的范围能更可靠地反映趋势。</value></data>
+  <data name="Advice.Habits" xml:space="preserve"><value>白天的习惯影响着你的夜晚。较晚的咖啡因和睡前的屏幕，是小改变见效最快的两个方面。</value></data>
+  <data name="Advice.TrendUp" xml:space="preserve"><value>在后半段期间，你的评分提高了{0}分。你现在的做法是有效的，继续保持。</value></data>
+  <data name="Advice.Routine" xml:space="preserve"><value>你的就寝和起床时间每天变化很大。保持同一个起床时间，周末也不例外，是提升规律性最有效的办法。</value></data>
+</root>

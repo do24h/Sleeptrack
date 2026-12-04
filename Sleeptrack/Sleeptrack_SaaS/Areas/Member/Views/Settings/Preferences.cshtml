@@ -1,5 +1,6 @@
 @using Sleeptrack_SaaS.Models.ViewModels
 @model PreferencesViewModel
+@using Sleeptrack_SaaS.Services
 @{
     ViewData["Title"] = L["Navigation.Preferences"];
     var twoFactorEnabled = ViewData["TwoFactorEnabled"] is true;
@@ -74,9 +75,13 @@
             <fieldset class="field-group">
                 <legend>@L["Settings.Language"]</legend>
                 <div class="segmented">
-                    <label><input asp-for="Language" type="radio" value="fr" /><span>Français</span></label>
-                    <label><input asp-for="Language" type="radio" value="en" /><span>English</span></label>
-                    <label><input asp-for="Language" type="radio" value="es" /><span>Español</span></label>
+                    @foreach (var option in LocalizationSetup.SelectableLanguages)
+                    {
+                        <label>
+                            <input asp-for="Language" type="radio" value="@option.Language" />
+                            <span lang="@option.Language">@option.NativeName</span>
+                        </label>
+                    }
                 </div>
                 <span asp-validation-for="Language" class="text-danger"></span>
             </fieldset>

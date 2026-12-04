@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Save" xml:space="preserve"><value>Anrejistre</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Anile</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Modifye</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Chèche</value></data>
+  <data name="Common.All" xml:space="preserve"><value>Tout</value></data>
+  <data name="Common.Days" xml:space="preserve"><value>{0} j</value></data>
+  <data name="Common.Actions" xml:space="preserve"><value>Aksyon</value></data>
+  <data name="Unit.Min" xml:space="preserve"><value>min</value></data>
+  <data name="Unit.Drinks" xml:space="preserve"><value>vè</value></data>
+  <data name="Entry.Title" xml:space="preserve"><value>Sezi done</value></data>
+  <data name="Entry.TabNights" xml:space="preserve"><value>Nwit (dòmi)</value></data>
+  <data name="Entry.TabDays" xml:space="preserve"><value>Jounen (abitid)</value></data>
+  <data name="Habits.PageTitle" xml:space="preserve"><value>Sezi done · Jounen</value></data>
+  <data name="Habits.New" xml:space="preserve"><value>+ Nouvo jounen</value></data>
+  <data name="Habits.SearchLabel" xml:space="preserve"><value>Chèche yon jounen</value></data>
+  <data name="Habits.SearchPlaceholder" xml:space="preserve"><value>Yon dat (2026-11-21) oswa yon mo nan nòt yo…</value></data>
+  <data name="Habits.PeriodLabel" xml:space="preserve"><value>Peryòd</value></data>
+  <data name="Habits.Col.Date" xml:space="preserve"><value>Dat</value></data>
+  <data name="Habits.Col.Caffeine" xml:space="preserve"><value>Dènye kafeyin</value></data>
+  <data name="Habits.Col.Alcohol" xml:space="preserve"><value>Alkòl</value></data>
+  <data name="Habits.Col.Screen" xml:space="preserve"><value>Ekran anvan dòmi</value></data>
+  <data name="Habits.Col.Exercise" xml:space="preserve"><value>Egzèsis</value></data>
+  <data name="Habits.Col.Stress" xml:space="preserve"><value>Estrès</value></data>
+  <data name="Habits.Col.Naps" xml:space="preserve"><value>Kabicha</value></data>
+  <data name="Habits.Col.Score" xml:space="preserve"><value>Nòt abitid</value></data>
+  <data name="Habits.Empty" xml:space="preserve"><value>Poko gen okenn jounen anrejistre.</value></data>
+  <data name="Habits.EmptyFiltered" xml:space="preserve"><value>Pa gen jounen ki koresponn ak rechèch sa a.</value></data>
+  <data name="Habits.ScorePending" xml:space="preserve"><value>Nòt abitid la ap parèt lè motè kalkil la konekte.</value></data>
+  <data name="Habits.Count" xml:space="preserve"><value>{0} jounen afiche</value></data>
+  <data name="Habits.AddTitle" xml:space="preserve"><value>Ajoute yon jounen</value></data>
+  <data name="Habits.Back" xml:space="preserve"><value>Retounen nan jounen yo</value></data>
+  <data name="Habits.Field.Date" xml:space="preserve"><value>Dat</value></data>
+  <data name="Habits.Field.Caffeine" xml:space="preserve"><value>Dènye kafeyin</value></data>
+  <data name="Habits.Field.CaffeineHint" xml:space="preserve"><value>Kite vid si pa te gen kafeyin.</value></data>
+  <data name="Habits.Field.Alcohol" xml:space="preserve"><value>Alkòl (vè)</value></data>
+  <data name="Habits.Field.Screen" xml:space="preserve"><value>Ekran anvan dòmi (min)</value></data>
+  <data name="Habits.Field.Exercise" xml:space="preserve"><value>Egzèsis (min)</value></data>
+  <data name="Habits.Field.Naps" xml:space="preserve"><value>Kabicha (min)</value></data>
+  <data name="Habits.Field.Stress" xml:space="preserve"><value>Nivo estrès</value></data>
+  <data name="Habits.Field.Notes" xml:space="preserve"><value>Nòt</value></data>
+  <data name="Habits.NotesPlaceholder" xml:space="preserve"><value>Jounen chaje…</value></data>
+  <data name="Habits.Saved" xml:space="preserve"><value>Jounen an anrejistre.</value></data>
+  <data name="Habits.Rules.Title" xml:space="preserve"><value>Règ pou sezi done</value></data>
+  <data name="Habits.Rules.OnePerDay" xml:space="preserve"><value>Yon sèl antre pa jou.</value></data>
+  <data name="Habits.Rules.Rating" xml:space="preserve"><value>Estrès la ale de 1 a 10.</value></data>
+  <data name="Habits.Rules.Positive" xml:space="preserve"><value>Dire yo an minit e yo pa ka negatif.</value></data>
+  <data name="Habits.Rules.NoDiagnosis" xml:space="preserve"><value>Sleeptrack enfòme epi swiv: li pa janm bay dyagnostik medikal.</value></data>
+  <data name="Habits.EditComingSoon" xml:space="preserve"><value>Modifikasyon jounen an ap vini ak istwa US-24.</value></data>
+  <data name="Validation.Summary" xml:space="preserve"><value>Tanpri korije chan ki make yo.</value></data>
+  <data name="Validation.DateRequired" xml:space="preserve"><value>Dat la obligatwa.</value></data>
+  <data name="Validation.DateFuture" xml:space="preserve"><value>Dat la pa ka nan lavni.</value></data>
+  <data name="Validation.DateTooOld" xml:space="preserve"><value>Dat la pa ka gen plis pase 5 an.</value></data>
+  <data name="Validation.NumberRange" xml:space="preserve"><value>Antre yon nonb ant {1} ak {2}.</value></data>
+  <data name="Validation.Rating" xml:space="preserve"><value>Nòt la dwe ant {1} ak {2}.</value></data>
+  <data name="Validation.NotesTooLong" xml:space="preserve"><value>Nòt yo pa ka depase {1} karaktè.</value></data>
+  <data name="Validation.DuplicateDate" xml:space="preserve"><value>Gen deja yon antre pou dat sa a. Modifye li olye ou kreye yon nouvo.</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>Lang</value></data>
+  <data name="Common.Timezone" xml:space="preserve"><value>Fizo orè</value></data>
+  <data name="Common.Apply" xml:space="preserve"><value>Aplike</value></data>
+  <data name="Popup.Title" xml:space="preserve"><value>Tcheke pwen sa yo</value></data>
+  <data name="Popup.Close" xml:space="preserve"><value>Mwen konprann</value></data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0} kredi</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>done demo</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>Lè lokal</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>Se pou enfòmasyon sèlman; se pa yon dyagnostik medikal.</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>Eskèt v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>Atik</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>Tablo bò</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>Materyèl</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>Espas manm</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>Paramèt</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>Pwofil</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>Rapò ak kredi</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>Sezi done</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>Swivi dòmi</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>Kouche 23:20 · Leve 06:32</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>Dire</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>Objektif</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>Kafeyin · Ekran · Estrès</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>Nòt abitid</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>enfòmatif</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>14 dènye jou yo</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>Dènye nwit yo</value></data>
+  <data name="Dashboard.SleepInsight" xml:space="preserve"><value>Rezime dòmi</value></data>
+  <data name="Dashboard.InsightSource" xml:space="preserve"><value>Yon apèsi otomatik ki baze sou done dòmi ou.</value></data>
+  <data name="Dashboard.InsightNoNights" xml:space="preserve"><value>Antre kèk nwit pou w jwenn yon apèsi sou dòmi ou.</value></data>
+  <data name="Dashboard.InsightNoScores" xml:space="preserve"><value>Nwit ou yo anrejistre. Nòt yo ap parèt lè kalkil la fini.</value></data>
+  <data name="Dashboard.InsightScore" xml:space="preserve"><value>Dènye nòt dòmi ou se {0}/100. Kontinye antre nwit ou yo pou w swiv chanjman an.</value></data>
+  <data name="Dashboard.InsightHabitMissing" xml:space="preserve"><value>Antre abitid ou yo pou w wè nòt abitid la tou.</value></data>
+  <data name="Dashboard.AllNights" xml:space="preserve"><value>Wè tout nwit mwen yo</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>Antre nwit mwen an</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>Len 28 sep</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>Dim 27 sep</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>Sam 26 sep</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7 j</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30 j</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90 j</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>Regilarite</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>Kouche 15/15 · Leve 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>Dire 34 · Kalite 26 · Regilarite 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>Nòt dòmi</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>Rezime</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>Regilarite ou ap amelyore. Diminye tan ekran anvan dòmi ka ede.</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>Nòt, dire ak regilarite chak nwit</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>Evolisyon nòt dòmi an</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>Tandans</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>Byenveni nan espas dòmi ou.</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>Gade dènye nòt ou yo ak evolisyon nwit ou yo.</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>Konfidansyalite</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>Enskri</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>Konekte</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>Kòmanse gratis</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>Kondisyon</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>Mèk 23 sep</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>Kreye kont mwen</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>{0} kredi gratis</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>Yon nòt dòmi de 0 a 100, kalkile apati</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>nwit ou yo ak abitid ou yo.</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>Dòmi pi byen,</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>konprann poukisa.</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>Kijan li mache</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>Wè kijan li mache</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>Swivi dòmi, san kapte</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>Nòt la mete ajou an dirèk</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>Nouvo nòt</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>San kapte</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>Peryòd ilistre</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>Ou pare pou w dòmi pi byen?</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>Nwit ou ak abitid ou</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>Antre</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>Yon rezilta klè, de 0 a 100</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>Jwenn yon nòt</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>Tandans, rapò ak konsèy</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>Avanse</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>Akèy</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>Grafik sou 7, 30 ak 90 jou,</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>mete ajou an dirèk san rechaje paj la.</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>Swiv tandans ou yo</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>Dire · Kalite · Regilarite</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>Nòt dòmi ou</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>Navigasyon prensipal</value></data>
+  <data name="Nights.Title" xml:space="preserve"><value>Nwit</value></data>
+  <data name="Nights.Habits" xml:space="preserve"><value>Jounen (abitid)</value></data>
+  <data name="Nights.Create" xml:space="preserve"><value>Nouvo nwit</value></data>
+  <data name="Nights.Edit" xml:space="preserve"><value>Modifye nwit la</value></data>
+  <data name="Nights.Delete" xml:space="preserve"><value>Efase nwit la</value></data>
+  <data name="Nights.Details" xml:space="preserve"><value>Detay nwit la</value></data>
+  <data name="Nights.Save" xml:space="preserve"><value>Anrejistre</value></data>
+  <data name="Nights.Back" xml:space="preserve"><value>Retounen nan nwit yo</value></data>
+  <data name="Nights.Cancel" xml:space="preserve"><value>Anile</value></data>
+  <data name="Nights.Date" xml:space="preserve"><value>Dat nwit la</value></data>
+  <data name="Nights.Bedtime" xml:space="preserve"><value>Lè kouche</value></data>
+  <data name="Nights.WakeTime" xml:space="preserve"><value>Lè leve</value></data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>Tan pou w dòmi (minit)</value></data>
+  <data name="Nights.Awakenings" xml:space="preserve"><value>Reveye nan nwit</value></data>
+  <data name="Nights.QualityRating" xml:space="preserve"><value>Kalite dòmi</value></data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>Santiman repo</value></data>
+  <data name="Nights.Notes" xml:space="preserve"><value>Nòt</value></data>
+  <data name="Nights.FilterDate" xml:space="preserve"><value>Filtre pa dat</value></data>
+  <data name="Nights.Filter" xml:space="preserve"><value>Filtre</value></data>
+  <data name="Nights.Reset" xml:space="preserve"><value>Retire filt la</value></data>
+  <data name="Nights.Empty" xml:space="preserve"><value>Pa gen nwit pou seleksyon sa a.</value></data>
+  <data name="Nights.Duration" xml:space="preserve"><value>Tan dòmi</value></data>
+  <data name="Nights.Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Nights.Score" xml:space="preserve"><value>Nòt</value></data>
+  <data name="Nights.Actions" xml:space="preserve"><value>Aksyon</value></data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>Èske ou vle efase nwit {0} la?</value></data>
+  <data name="Nights.InsufficientData" xml:space="preserve"><value>Pa gen ase done pou evalye regilarite a.</value></data>
+  <data name="Nights.TimeRequired" xml:space="preserve"><value>Antre lè a.</value></data>
+  <data name="Nights.RatingRequired" xml:space="preserve"><value>Antre nòt la.</value></data>
+  <data name="Nights.InvalidTime" xml:space="preserve"><value>Antre yon lè valab, jiska minit, nan fizo orè ou.</value></data>
+  <data name="Nights.InvalidDuration" xml:space="preserve"><value>Tan nan kabann nan dwe ant 1 ak 16 èdtan.</value></data>
+  <data name="Nights.DuplicateDate" xml:space="preserve"><value>Gen deja yon nwit pou dat sa a.</value></data>
+  <data name="Nights.InvalidValue" xml:space="preserve"><value>Antre yon valè valab.</value></data>
+  <data name="Nights.RestoreFields" xml:space="preserve"><value>Reinisyalize chan yo</value></data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>Detay nwit la ap montre nòt ou apre ou anrejistre.</value></data>
+  <data name="Nights.Rules" xml:space="preserve"><value>Règ validasyon</value></data>
+  <data name="Nights.OnePerDate" xml:space="preserve"><value>Yon sèl antre pa nwit.</value></data>
+  <data name="Nights.Tip" xml:space="preserve"><value>Konsèy</value></data>
+  <data name="Nights.TipText" xml:space="preserve"><value>Anrejistre lè ou yo chak maten pou w swiv regilarite ou.</value></data>
+  <data name="Nights.HistoryTitle" xml:space="preserve"><value>Sezi done · Nwit</value></data>
+  <data name="Nights.SleepTab" xml:space="preserve"><value>Nwit (dòmi)</value></data>
+  <data name="Nights.Search" xml:space="preserve"><value>Chèche yon dat oswa yon nòt…</value></data>
+  <data name="Nights.Period" xml:space="preserve"><value>{0} j</value></data>
+  <data name="Nights.Pagination" xml:space="preserve"><value>Paj nwit yo</value></data>
+  <data name="Nights.ShortBed" xml:space="preserve"><value>Kouche</value></data>
+  <data name="Nights.ShortWake" xml:space="preserve"><value>Leve</value></data>
+  <data name="Nights.ShortDuration" xml:space="preserve"><value>Dire</value></data>
+  <data name="Nights.ShortQuality" xml:space="preserve"><value>Kalite</value></data>
+  <data name="Nights.ShortRest" xml:space="preserve"><value>Repo</value></data>
+  <data name="Nights.ShortEdit" xml:space="preserve"><value>Modifye</value></data>
+  <data name="Nights.ShortDelete" xml:space="preserve"><value>Efase</value></data>
+  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0} è {1:00}</value></data>
+  <data name="Nights.HistoryHint" xml:space="preserve"><value>Yon sèl antre pa nwit · chwazi «Modifye» pou louvri paj modifikasyon an.</value></data>
+  <data name="Nights.Indicators" xml:space="preserve"><value>Endikatè nwit la</value></data>
+  <data name="Nights.NoNotes" xml:space="preserve"><value>Pa gen nòt pou nwit sa a.</value></data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>Tanpri antre lè kouche a.</value></data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>Tanpri antre lè leve a.</value></data>
+  <data name="Nights.Saved" xml:space="preserve"><value>Nwit la anrejistre.</value></data>
+  <data name="Nights.CountSingle" xml:space="preserve"><value>{0} nwit afiche.</value></data>
+  <data name="Nights.Count" xml:space="preserve"><value>{0} nwit afiche.</value></data>
+  <data name="Nights.SavedScore" xml:space="preserve"><value>Nòt anrejistre</value></data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>Nòt la rekalkile lè ou anrejistre chanjman yo.</value></data>
+  <data name="Nights.ServerValidation" xml:space="preserve"><value>Valè yo verifye sou sèvè a.</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>Yon dat (2026-11-21)</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>Kreye yon kont</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>Kèk enfòmasyon pou pèsonalize swivi ou.</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>Imèl</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>Modpas</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>Konfime modpas la</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>Dat nesans</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>Fizo orè</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>Objektif dòmi (èdtan)</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>Objektif pèsonèl</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>Egzanp: dòmi pi regilyèman</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>Omwen 8 karaktè, ak yon gwo lèt, yon chif ak yon senbòl.</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>Chwazi yon valè ant 4 ak 12 èdtan.</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>Mwen dakò pou trete done dòmi sansib mwen yo.</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>Mwen konprann Sleeptrack pa bay konsèy medikal.</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>Kreye kont mwen · 10 kredi gratis</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>Ou gen yon kont deja?</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>Sa ou jwenn</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>10 kredi gratis</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>Yon nòt dòmi de 0 a 100</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>Tandans sou 7, 30 ak 90 jou</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>Rapò PDF ak rezime IA</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>Pa bezwen kat.</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>Done ou yo rete prive</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>Ou ka ekspòte oswa efase kont ou nenpòt kilè.</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>Modpas yo pa menm.</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>Konsantman ou obligatwa.</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>Tanpri konfime ou konprann enfòmasyon sa a.</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>Imèl la obligatwa.</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>Antre yon adrès imèl valab.</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>Modpas la obligatwa.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>Modpas la dwe gen omwen {1} karaktè.</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>Tanpri konfime modpas ou.</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>Dat nesans obligatwa.</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>Dat nesans dwe anvan jodi a.</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>Fizo orè obligatwa.</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>Chwazi youn nan fizo orè ki disponib yo.</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>Objektif dòmi obligatwa.</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>Objektif la dwe ant {1} ak {2} èdtan.</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>Objektif pèsonèl obligatwa.</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>Objektif pèsonèl la pa ka depase {1} karaktè.</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>Dekonekte</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>Imèl oswa modpas pa kòrèk.</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>Kont lan bloke pou kèk tan. Eseye pita.</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>Modpas bliye</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>Antre imèl ou. N ap voye yon kòd verifikasyon pou w antre sou sit la.</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>Imèl</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>Voye kòd verifikasyon</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>Si adrès sa a koresponn ak yon kont konfime, nou voye yon lyen reyinisyalizasyon.</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>Retounen nan koneksyon</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>Ou pa gen kont?</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>Kreye yon kont</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>Nouvo modpas</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>Chwazi yon modpas ou pa itilize lòt kote.</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>Nouvo modpas</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>Konfime modpas la</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>Omwen 8 karaktè, ak yon gwo lèt, yon chif ak yon senbòl.</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>Anrejistre modpas la</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>Modpas ou chanje. Ou ka konekte kounye a.</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>Demann lan pa valab oswa li ekspire. Mande yon nouvo kòd.</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>Reyinisyalize modpas Sleeptrack ou</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>Kòd verifikasyon</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>Si adrès sa a koresponn ak yon kont konfime, nou voye yon kòd. Li ekspire nan 10 minit.</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>Kòd la pa valab, li ekspire oswa li deja itilize. Mande yon nouvo.</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>Nou pa t ka voye imèl la. Tcheke konfigirasyon sèvis imèl la epi eseye ankò.</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>Mande yon nouvo kòd</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>Aktive otantifikasyon de etap</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>Otantifikasyon de etap aktive</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>Y ap mande kòd aplikasyon otantifikasyon ou lè w ap konekte.</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. Konfigire aplikasyon otantifikasyon ou</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>Nan aplikasyon ou, ajoute yon kont, chwazi antre yon kle konfigirasyon, epi chwazi yon kòd ki baze sou lè.</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>Kle konfigirasyon</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>Kopye kle a</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>Kle a kopye.</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>Nou pa t ka kopye. Chwazi kle a epi kopye li alamen.</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. Verifye kòd 6 chif la</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>Chif {0}</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>Aktive otantifikasyon de etap</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>Anile</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>Kòd rekiperasyon</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>Chak kòd rekiperasyon sèvi yon sèl fwa.</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>Kòd yo parèt apre verifikasyon an. Konsève yo yon kote ki an sekirite.</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>Aplikasyon konpatib</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator, Microsoft Authenticator, Authy ak lòt aplikasyon TOTP.</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>Kòd otantifikasyon an pa valab. Tcheke lè aparèy ou epi eseye ankò.</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>Retounen nan pwofil la</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>Otantifikasyon de etap aktive.</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>Konsève kòd sa yo yon kote ki an sekirite. Yo p ap parèt ankò.</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>Fini</value></data>
+  <data name="Habits.EditTitle" xml:space="preserve"><value>Modifye yon jounen</value></data>
+  <data name="Habits.DeleteTitle" xml:space="preserve"><value>Efase yon jounen</value></data>
+  <data name="Habits.Delete" xml:space="preserve"><value>Efase</value></data>
+  <data name="Habits.DeletePrompt" xml:space="preserve"><value>Èske ou vle efase antre abitid {0} la?</value></data>
+  <data name="Habits.Updated" xml:space="preserve"><value>Antre abitid la modifye.</value></data>
+  <data name="Habits.Deleted" xml:space="preserve"><value>Antre abitid la efase.</value></data>
+  <data name="Validation.HabitTime" xml:space="preserve"><value>Antre yon lè ant 00:00 ak 23:59.</value></data>
+  <data name="Navigation.AdminArea" xml:space="preserve"><value>Espas administrasyon</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>Retounen nan akèy</value></data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve"><value>Apèsi jeneral</value></data>
+  <data name="Admin.Navigation.Users" xml:space="preserve"><value>Itilizatè</value></data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve"><value>Rapò</value></data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve"><value>Kredi</value></data>
+  <data name="Account.AccessDenied" xml:space="preserve"><value>Aksè refize</value></data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve"><value>Paj sa a se pou administratè sèlman.</value></data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve"><value>Nou pa t ka kreye kont ou. Eseye pita.</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>Konekte</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>Kontan wè w ankò.</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>Imèl</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>Modpas</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>Sonje m</value></data>
+  <data name="Account.ForgotPassword" xml:space="preserve"><value>Ou bliye modpas ou?</value></data>
+  <data name="Account.SignIn" xml:space="preserve"><value>Konekte</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>Ou poko gen kont?</value></data>
+  <data name="Account.CreateAccount" xml:space="preserve"><value>Kreye yon kont</value></data>
+  <data name="Account.TwoFactorHint" xml:space="preserve"><value>Si otantifikasyon de etap aktive, y ap mande w yon kòd.</value></data>
+  <data name="Account.SleepBetter" xml:space="preserve"><value>Dòmi pi byen, jou apre jou.</value></data>
+  <data name="Account.SleepScore" xml:space="preserve"><value>Nòt dòmi ou</value></data>
+  <data name="Account.FreeCredits" xml:space="preserve"><value>10 kredi gratis lè w enskri</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>Imèl oswa modpas pa kòrèk.</value></data>
+  <data name="Account.EmailRequired" xml:space="preserve"><value>Antre imèl ou.</value></data>
+  <data name="Account.EmailInvalid" xml:space="preserve"><value>Antre yon imèl valab.</value></data>
+  <data name="Account.PasswordRequired" xml:space="preserve"><value>Antre modpas ou.</value></data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>Administrasyon · Tablo bò</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>Itilizatè</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>Enskripsyon · 30 dènye jou yo</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>Rapò ki fèt</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>Kredi depanse</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>Revni · 30 dènye jou yo</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>Aktivite resan</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>Pa gen aktivite resan.</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>Enskripsyon</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>Rapò fèt</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>Acha kredi</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>Peryòd</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>Antre yon nwit pou w wè tandans ou yo.</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{0} jou sou {1}</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>Nòt mwayèn: {0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>Diferans ak peryòd anvan an: {0:+0.0;-0.0;0.0} pwen</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>Wè done grafik la</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>Tan dòmi (è)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Eka tip lè kouche (è)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Eka tip lè leve (è)</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>Atik sou dòmi</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>Wè atik yo</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>Atik ki pibliye yo ap parèt isit la.</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>Nwit anrejistre (30 j)</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>{0} nan 30 dènye jou yo</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>Balans total: {0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>Acha peye: {0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>Enskripsyon</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>Enskripsyon sou {0} jou: {1}</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>Rapò pa semèn</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>6 dènye semèn yo</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>Atik ki pi li yo ({0} j)</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>Pa gen lekti anrejistre pou peryòd sa a.</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>Tit</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>Lekti</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>Lektè inik</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>Klik afilye ({0} j)</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>Pa gen klik anrejistre pou peryòd sa a.</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>Atik pibliye</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>Wè plis</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>Wè mwens</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>Konsèy senp pou w dòmi pi byen.</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>Kalite</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>Etikèt</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>Filtre</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>Pa gen atik.</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>Atik</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>Gid</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>Li</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>Li «{0}»</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>Chemen navigasyon</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>Enfòmasyon jeneral ki pa ranplase yon konsiltasyon medikal.</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>Imèl</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>Wòl</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>Itilizatè</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>Administratè</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>Enskripsyon</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>Pa gen itilizatè.</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>Modifye yon itilizatè</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>Kont bloke</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>Kont aktif</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>Bloke kont lan</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>Debloke kont lan</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>Efase kont lan</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>Mwen konfime efasman definitif kont lan ak done li yo.</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>Konfime efasman kont lan.</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>Chwazi yon wòl valab.</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>Nou pa t ka mete kont lan ajou.</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>Chan sa a obligatwa.</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>Chan sa a pa ka depase {1} karaktè.</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>Antre yon adrès HTTP oswa HTTPS valab.</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>Adrès imaj la</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>Mwen konfime efasman definitif la.</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>Konfime efasman an.</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>Efase</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>Kreye yon atik</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>Modifye atik la</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>Tit</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>Slug (adrès atik la)</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>Sèvi ak ti lèt, chif ak tirè ant mo yo.</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>Adrès sa a deja itilize.</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>Chwazi yon kalite atik valab.</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>Etikèt separe ak vigil</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>Rezime</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>Kontni</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>Estati</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>Bouyon</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>Pibliye</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>Kategori</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>Nou ka touche yon komisyon sou acha ki fèt atravè lyen afilye yo.</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>Pa gen materyèl.</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>Wè lakay patnè a</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>Wè «{0}» lakay patnè a</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>Ajoute yon materyèl</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>Modifye materyèl la</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>Non</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>Deskripsyon</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>Lyen afilye</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>Lòd afichaj</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>Antre yon lòd ki pi gran oswa egal a zewo.</value></data>
+  <data name="Dashboard.LatestSummary" xml:space="preserve"><value>Rezime dènye nwit la</value></data>
+  <data name="Dashboard.NoScore" xml:space="preserve"><value>Pa gen nòt disponib ankò.</value></data>
+  <data name="Dashboard.LogFirstNight" xml:space="preserve"><value>Antre premye nwit mwen an</value></data>
+  <data name="Dashboard.NoHabitScore" xml:space="preserve"><value>Pa gen nòt abitid disponib.</value></data>
+  <data name="Dashboard.LogHabits" xml:space="preserve"><value>Antre abitid mwen yo</value></data>
+  <data name="Dashboard.DurationValue" xml:space="preserve"><value>{0} è {1:00}</value></data>
+  <data name="Dashboard.GoalHours" xml:space="preserve"><value>{0} è</value></data>
+  <data name="Dashboard.DurationProgress" xml:space="preserve"><value>Pwogrè nan objektif dòmi an</value></data>
+  <data name="Dashboard.LatestNight" xml:space="preserve"><value>Dènye nwit anrejistre</value></data>
+  <data name="Dashboard.RegularityValue" xml:space="preserve"><value>± {0} min</value></data>
+  <data name="Dashboard.RegularityProgress" xml:space="preserve"><value>Regilarite orè yo</value></data>
+  <data name="Dashboard.RegularityBreakdownValue" xml:space="preserve"><value>Kouche ±{0} min · Leve ±{1} min</value></data>
+  <data name="Dashboard.NoRegularity" xml:space="preserve"><value>Antre kèk nwit pou kalkile regilarite ou.</value></data>
+  <data name="Dashboard.ScoreDate" xml:space="preserve"><value>Nwit {0}</value></data>
+  <data name="Dashboard.LastScoreRecorded" xml:space="preserve"><value>Dènye nwit anrejistre nan dat {0}.</value></data>
+  <data name="Dashboard.NoNightYet" xml:space="preserve"><value>Nòt ou yo ap parèt apre ou antre premye nwit ou.</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>Aparans</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Tèm</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>Klè</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>Fonse</value></data>
+  <data name="Settings.ThemeAuto" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="Settings.Banner" xml:space="preserve"><value>Banyè</value></data>
+  <data name="Settings.BannerRose" xml:space="preserve"><value>Woz</value></data>
+  <data name="Settings.BannerNight" xml:space="preserve"><value>Nwit</value></data>
+  <data name="Settings.BannerDawn" xml:space="preserve"><value>Douvanjou</value></data>
+  <data name="Settings.Clock" xml:space="preserve"><value>Revèy</value></data>
+  <data name="Settings.ShowClock" xml:space="preserve"><value>Montre lè a nan banyè a</value></data>
+  <data name="Settings.ClockFormat" xml:space="preserve"><value>Fòma lè a</value></data>
+  <data name="Settings.Clock24" xml:space="preserve"><value>24 è</value></data>
+  <data name="Settings.Clock12" xml:space="preserve"><value>12 è</value></data>
+  <data name="Settings.Timezone" xml:space="preserve"><value>Fizo orè</value></data>
+  <data name="Settings.ZoneToronto" xml:space="preserve"><value>Monreyal / Toronto</value></data>
+  <data name="Settings.ZoneHalifax" xml:space="preserve"><value>Halifax</value></data>
+  <data name="Settings.ZoneVancouver" xml:space="preserve"><value>Vancouver</value></data>
+  <data name="Settings.ZoneParis" xml:space="preserve"><value>Pari</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Lang</value></data>
+  <data name="Settings.Security" xml:space="preserve"><value>Sekirite</value></data>
+  <data name="Settings.TwoFactorOn" xml:space="preserve"><value>Otantifikasyon de etap aktive.</value></data>
+  <data name="Settings.TwoFactorOff" xml:space="preserve"><value>Otantifikasyon de etap pa aktive.</value></data>
+  <data name="Settings.ManageTwoFactor" xml:space="preserve"><value>Jere otantifikasyon de etap</value></data>
+  <data name="Settings.EnableTwoFactor" xml:space="preserve"><value>Aktive otantifikasyon de etap</value></data>
+  <data name="Settings.ChangePassword" xml:space="preserve"><value>Chanje modpas</value></data>
+  <data name="Settings.Data" xml:space="preserve"><value>Done mwen yo</value></data>
+  <data name="Settings.SensitiveDataHint" xml:space="preserve"><value>Done dòmi ou yo prive. Ou ka telechaje yon kopi.</value></data>
+  <data name="Settings.Export" xml:space="preserve"><value>Telechaje done mwen yo</value></data>
+  <data name="Settings.ExportFormat" xml:space="preserve"><value>Telechaje yon PDF klè ak pwofil ou, nwit ou yo, abitid ou yo, nòt ou yo, rapò ou yo, rekòmandasyon yo, kredi ak acha ou yo.</value></data>
+  <data name="Settings.DeleteTitle" xml:space="preserve"><value>Efase kont mwen</value></data>
+  <data name="Settings.DeleteWarning" xml:space="preserve"><value>Aksyon sa a definitif epi li efase kont ou ak done ki lye ak li yo.</value></data>
+  <data name="Settings.CurrentPassword" xml:space="preserve"><value>Modpas aktyèl</value></data>
+  <data name="Settings.DeleteConfirm" xml:space="preserve"><value>Mwen konfime efasman definitif kont mwen.</value></data>
+  <data name="Settings.DeleteButton" xml:space="preserve"><value>Efase kont mwen</value></data>
+  <data name="Settings.DeleteCheckError" xml:space="preserve"><value>Konfime efasman an epi tcheke modpas la.</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Paramèt ou yo anrejistre.</value></data>
+  <data name="Settings.InvalidTimezone" xml:space="preserve"><value>Chwazi yon fizo orè valab.</value></data>
+  <data name="Settings.InvalidTheme" xml:space="preserve"><value>Chwazi yon tèm ki disponib.</value></data>
+  <data name="Settings.InvalidBanner" xml:space="preserve"><value>Chwazi yon banyè ki disponib.</value></data>
+  <data name="Settings.InvalidClockFormat" xml:space="preserve"><value>Chwazi fòma 12 oswa 24 è.</value></data>
+  <data name="Settings.InvalidLanguage" xml:space="preserve"><value>Chwazi yon lang ki disponib.</value></data>
+  <data name="Account.ConfirmTitle" xml:space="preserve"><value>Konfimasyon imèl</value></data>
+  <data name="Account.EmailConfirmed" xml:space="preserve"><value>Adrès konfime</value></data>
+  <data name="Account.EmailConfirmedBody" xml:space="preserve"><value>Imèl ou konfime. Ou ka konekte kounye a.</value></data>
+  <data name="Account.CheckEmail" xml:space="preserve"><value>Tcheke imèl ou</value></data>
+  <data name="Account.ConfirmationPreparedFor" xml:space="preserve"><value>Lyen konfimasyon an se pou adrès sa a:</value></data>
+  <data name="Account.EmailDevelopmentInfo" xml:space="preserve"><value>San sèvè SMTP nan devlopman, lyen an ekri nan sòti aplikasyon an.</value></data>
+  <data name="Account.EmailResentGeneric" xml:space="preserve"><value>Si kont lan egziste, nou voye yon nouvo lyen.</value></data>
+  <data name="Account.ConfirmationEmailFailed" xml:space="preserve"><value>Nou pa t ka voye imèl la. Tcheke konfigirasyon SMTP a epi eseye ankò.</value></data>
+  <data name="Account.ResendEmail" xml:space="preserve"><value>Voye imèl la ankò</value></data>
+  <data name="Account.ChangeEmail" xml:space="preserve"><value>Chanje adrès imèl</value></data>
+  <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>10 kredi ou yo ap disponib apre konfimasyon an.</value></data>
+  <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Nòt tablo bò a mete ajou.</value></data>
+  <data name="Reports.Title" xml:space="preserve"><value>Rapò ak kredi</value></data>
+  <data name="Reports.Generate" xml:space="preserve"><value>Fè yon rapò premium</value></data>
+  <data name="Reports.Cost" xml:space="preserve"><value>Pri: {0} kredi · Balans: {1}</value></data>
+  <data name="Reports.GenerateButton" xml:space="preserve"><value>Fè rapò a</value></data>
+  <data name="Reports.Balance" xml:space="preserve"><value>Balans kredi</value></data>
+  <data name="Reports.CreditExplain" xml:space="preserve"><value>1 kredi = 1 rapò premium · san abònman</value></data>
+  <data name="Reports.BuyCredits" xml:space="preserve"><value>Achte kredi</value></data>
+  <data name="Reports.History" xml:space="preserve"><value>Istorik rapò yo</value></data>
+  <data name="Reports.EmptyReports" xml:space="preserve"><value>Pa gen rapò pou kounye a.</value></data>
+  <data name="Reports.ColRange" xml:space="preserve"><value>Peryòd</value></data>
+  <data name="Reports.ColCreated" xml:space="preserve"><value>Kreye le</value></data>
+  <data name="Reports.ColScore" xml:space="preserve"><value>Nòt</value></data>
+  <data name="Reports.View" xml:space="preserve"><value>Wè</value></data>
+  <data name="Reports.Transactions" xml:space="preserve"><value>Istorik tranzaksyon yo</value></data>
+  <data name="Reports.EmptyTransactions" xml:space="preserve"><value>Pa gen tranzaksyon.</value></data>
+  <data name="Reports.ColDate" xml:space="preserve"><value>Dat</value></data>
+  <data name="Reports.ColType" xml:space="preserve"><value>Kalite</value></data>
+  <data name="Reports.ColAmount" xml:space="preserve"><value>Kantite</value></data>
+  <data name="Reports.ColBalance" xml:space="preserve"><value>Balans</value></data>
+  <data name="Reports.InsufficientTitle" xml:space="preserve"><value>Kredi pa sifi</value></data>
+  <data name="Reports.InsufficientBody" xml:space="preserve"><value>Li pran {0} kredi pou fè yon rapò.</value></data>
+  <data name="Reports.InsufficientBalance" xml:space="preserve"><value>Balans ou se {0}.</value></data>
+  <data name="Reports.BuyPack" xml:space="preserve"><value>Achte {0} kredi · {1}</value></data>
+  <data name="Reports.Later" xml:space="preserve"><value>Pita</value></data>
+  <data name="Reports.DetailsTitle" xml:space="preserve"><value>Rapò {0}</value></data>
+  <data name="Reports.ReportHeading" xml:space="preserve"><value>Rapò · {0} {1}</value></data>
+  <data name="Reports.GeneratedOn" xml:space="preserve"><value>Fèt le {0} · {1} kredi itilize</value></data>
+  <data name="Reports.AvgAria" xml:space="preserve"><value>Nòt mwayèn {0} sou 100</value></data>
+  <data name="Reports.Average" xml:space="preserve"><value>mwayèn</value></data>
+  <data name="Reports.TrendTitle" xml:space="preserve"><value>Tandans nòt la</value></data>
+  <data name="Reports.TrendAria" xml:space="preserve"><value>Evolisyon nòt dòmi an pandan peryòd la</value></data>
+  <data name="Reports.TrendCaption" xml:space="preserve"><value>Nòt dòmi pa nwit · evolisyon: {0} pwen</value></data>
+  <data name="Reports.Recommendations" xml:space="preserve"><value>Rekòmandasyon</value></data>
+  <data name="Reports.AiTitle" xml:space="preserve"><value>Rezime IA</value></data>
+  <data name="Reports.AiBody" xml:space="preserve"><value>Rezime IA a ap vini nan faz 9: yon tèks ki soti nan nòt ki deja kalkile yo.</value></data>
+  <data name="Reports.AiNote" xml:space="preserve"><value>IA a pa janm kalkile nòt la: motè kalkil la rete detèminis.</value></data>
+  <data name="Reports.PdfPreview" xml:space="preserve"><value>Apèsi PDF la</value></data>
+  <data name="Reports.DownloadPdf" xml:space="preserve"><value>Telechaje PDF la</value></data>
+  <data name="Reports.SendEmail" xml:space="preserve"><value>Voye pa imèl</value></data>
+  <data name="Reports.SentTo" xml:space="preserve"><value>Voye bay: {0}</value></data>
+  <data name="Reports.Disclaimer" xml:space="preserve"><value>Rapò sa a enfòmatif, li pa yon avi medikal.</value></data>
+  <data name="Reports.Start" xml:space="preserve"><value>Kòmansman</value></data>
+  <data name="Reports.End" xml:space="preserve"><value>Fen</value></data>
+  <data name="Credits.Title" xml:space="preserve"><value>Achte kredi</value></data>
+  <data name="Credits.NoExpiry" xml:space="preserve"><value>Kredi yo pa ekspire.</value></data>
+  <data name="Credits.Recap" xml:space="preserve"><value>Rekapitilasyon</value></data>
+  <data name="Credits.CurrentBalance" xml:space="preserve"><value>Balans aktyèl</value></data>
+  <data name="Credits.Purchased" xml:space="preserve"><value>Kredi achte</value></data>
+  <data name="Credits.NewBalance" xml:space="preserve"><value>Nouvo balans</value></data>
+  <data name="Credits.Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Credits.PayStripe" xml:space="preserve"><value>Peye ak Stripe</value></data>
+  <data name="Credits.SecureNote" xml:space="preserve"><value>Pèman sekirize ak Stripe. Sleeptrack pa konsève okenn kat.</value></data>
+  <data name="Credits.WhyTitle" xml:space="preserve"><value>Poukisa kredi?</value></data>
+  <data name="Credits.Why1" xml:space="preserve"><value>Ou peye sèlman rapò ou vle yo</value></data>
+  <data name="Credits.Why2" xml:space="preserve"><value>{0} kredi gratis lè w enskri</value></data>
+  <data name="Credits.Why3" xml:space="preserve"><value>Yon istorik pou chak tranzaksyon</value></data>
+  <data name="Credits.HistoryTitle" xml:space="preserve"><value>Istorik kredi mwen yo</value></data>
+  <data name="Credits.EmptyHistory" xml:space="preserve"><value>Pa gen tranzaksyon pou kounye a.</value></data>
+  <data name="Credits.ColOperation" xml:space="preserve"><value>Operasyon</value></data>
+  <data name="Credits.ColCredits" xml:space="preserve"><value>Kredi</value></data>
+  <data name="Credits.PurchasesTitle" xml:space="preserve"><value>Acha mwen yo</value></data>
+  <data name="Credits.EmptyPurchases" xml:space="preserve"><value>Pa gen acha pou kounye a.</value></data>
+  <data name="Credits.TypeFreeGrant" xml:space="preserve"><value>Kredi gratis</value></data>
+  <data name="Credits.TypePurchase" xml:space="preserve"><value>Acha</value></data>
+  <data name="Credits.TypeSpend" xml:space="preserve"><value>Depans</value></data>
+  <data name="Credits.StatusPending" xml:space="preserve"><value>Ap tann</value></data>
+  <data name="Credits.StatusPaid" xml:space="preserve"><value>Peye</value></data>
+  <data name="Credits.StatusFailed" xml:space="preserve"><value>Echwe</value></data>
+  <data name="Credits.StatusCanceled" xml:space="preserve"><value>Anile</value></data>
+  <data name="Credits.SuccessTitle" xml:space="preserve"><value>Pèman reyisi</value></data>
+  <data name="Credits.SuccessBody" xml:space="preserve"><value>{0} kredi ajoute nan kont ou.</value></data>
+  <data name="Credits.OrderRef" xml:space="preserve"><value>Kòmand #{0}</value></data>
+  <data name="Credits.GenerateReport" xml:space="preserve"><value>Fè yon rapò</value></data>
+  <data name="Credits.BackToCredits" xml:space="preserve"><value>Retounen nan kredi yo</value></data>
+  <data name="Credits.CancelTitle" xml:space="preserve"><value>Pèman anile</value></data>
+  <data name="Credits.CancelBody" xml:space="preserve"><value>Nou pa debite okenn montan.</value></data>
+  <data name="Credits.CancelBalance" xml:space="preserve"><value>Balans ou rete {0} kredi.</value></data>
+  <data name="Credits.Retry" xml:space="preserve"><value>Eseye pèman an ankò</value></data>
+  <data name="Credits.Help" xml:space="preserve"><value>Gen yon pwoblèm? Ekri nou depi paj Pwofil la.</value></data>
+  <data name="Credits.FakeTitle" xml:space="preserve"><value>Pèman (similasyon)</value></data>
+  <data name="Credits.FakeBody" xml:space="preserve"><value>Similasyon nan mòd devlopman: Stripe ap konekte nan faz 9.</value></data>
+  <data name="Credits.FakePay" xml:space="preserve"><value>Peye (similasyon)</value></data>
+  <data name="Admin.Reports.Title" xml:space="preserve"><value>Administrasyon · Rapò</value></data>
+  <data name="Admin.Reports.Last30" xml:space="preserve"><value>30 dènye jou yo</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Chèche pa imèl</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>Itilizatè</value></data>
+  <data name="Admin.Reports.Empty" xml:space="preserve"><value>Pa jwenn okenn rapò.</value></data>
+  <data name="Admin.Reports.ColUser" xml:space="preserve"><value>Itilizatè</value></data>
+  <data name="Admin.Reports.ColRange" xml:space="preserve"><value>Entèval</value></data>
+  <data name="Admin.Reports.Download" xml:space="preserve"><value>Telechaje</value></data>
+  <data name="Admin.Reports.Detail" xml:space="preserve"><value>Detay rapò a</value></data>
+  <data name="Admin.Reports.ChooseOne" xml:space="preserve"><value>Chwazi yon rapò nan lis la pou w wè detay li.</value></data>
+  <data name="Admin.Reports.DownloadPdf" xml:space="preserve"><value>Telechaje PDF</value></data>
+  <data name="Admin.Reports.ViewReport" xml:space="preserve"><value>Wè rapò a</value></data>
+  <data name="Admin.Credits.Title" xml:space="preserve"><value>Administrasyon · Kredi ak kòmand</value></data>
+  <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Kredi bay</value></data>
+  <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Acha Stripe</value></data>
+  <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revni</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Tranzaksyon kredi (CreditTransaction)</value></data>
+  <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Referans</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Kòmand Stripe (Order)</value></data>
+  <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Estati</value></data>
+  <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>Pa gen kòmand.</value></data>
+  <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Lekti sèlman: istorik konsève pou odit.</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Pwofil</value></data>
+  <data name="Profile.MyInfo" xml:space="preserve"><value>Enfòmasyon mwen yo</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Pwofil anrejistre.</value></data>
+  <data name="Profile.TargetSleep" xml:space="preserve"><value>Objektif dòmi (è)</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Enfòmasyon sa yo sèvi pou pèsonalize nòt ak rapò ou yo.</value></data>
+  <data name="Profile.CreditUnit" xml:space="preserve"><value>1 kredi = 1 rapò premium</value></data>
+  <data name="Profile.MyAccount" xml:space="preserve"><value>Kont mwen</value></data>
+  <data name="Profile.NightsCount" xml:space="preserve"><value>Nwit anrejistre</value></data>
+  <data name="Profile.TwoFactorStatus" xml:space="preserve"><value>Otantifikasyon de etap: {0}</value></data>
+  <data name="Profile.Enabled" xml:space="preserve"><value>aktive</value></data>
+  <data name="Profile.Disabled" xml:space="preserve"><value>dezaktive</value></data>
+  <data name="Profile.Manage2fa" xml:space="preserve"><value>Jere otantifikasyon de etap</value></data>
+  <data name="Profile.ResetPassword" xml:space="preserve"><value>Reyinisyalize modpas la</value></data>
+  <data name="Profile.SensitiveHint" xml:space="preserve"><value>Done dòmi ou yo sansib.</value></data>
+  <data name="Profile.DeleteWarning" xml:space="preserve"><value>Aksyon sa a definitif epi li efase done ki lye yo.</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>Detekte fizo orè aparèy mwen an otomatikman</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>Mòd otomatik la swiv fizo orè ki konfigire sou aparèy ou. Dezaktive li pou w chwazi alamen.</value></data>
+  <data name="Advice.TrendDown" xml:space="preserve"><value>Nòt ou yo bese {0} pwen nan dezyèm mwatye peryòd la. Gade sa ki te chanje nan abitid ou nan moman sa a.</value></data>
+  <data name="Advice.Quality" xml:space="preserve"><value>Dòmi ou koupe: tan ou pase nan kabann nan depase anpil tan ou dòmi reyèlman. Sèvi ak kabann nan sèlman pou dòmi epi leve lè ou reveye lontan konn ede.</value></data>
+  <data name="Advice.AllGood" xml:space="preserve"><value>Nòt ou yo estab e bon sou tout peryòd la. Pa gen anyen pou korije: kontinye antre nwit ou yo pou w swiv evolisyon an.</value></data>
+  <data name="Advice.Duration" xml:space="preserve"><value>Tan dòmi ou souvan lwen objektif ou. Eseye avanse lè kouche a kenz minit chak semèn jiskaske ou rive nan sib la.</value></data>
+  <data name="Advice.FewNights" xml:space="preserve"><value>Peryòd la gen tikras nwit. Yon plaj de omwen de semèn bay yon lekti pi serye sou tandans yo.</value></data>
+  <data name="Advice.Habits" xml:space="preserve"><value>Abitid jounen ou peze sou nwit ou yo. Kafeyin ta nan jounen an ak ekran anvan kouche se de bagay kote yon ti chanjman parèt pi vit.</value></data>
+  <data name="Advice.TrendUp" xml:space="preserve"><value>Nòt ou yo monte {0} pwen nan dezyèm mwatye peryòd la. Sa ou ap fè kounye a ap mache, kontinye konsa.</value></data>
+  <data name="Advice.Routine" xml:space="preserve"><value>Lè kouche ak lè leve ou varye anpil yon jou apre lòt. Kenbe menm lè leve a, menm nan wikenn, se sa ki pi efikas sou regilarite a.</value></data>
+</root>

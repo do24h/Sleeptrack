@@ -2,17 +2,17 @@
 @using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Paiement annulé";   // Maquette 14_paiement_annule
+    ViewData["Title"] = L["Credits.CancelTitle"].Value;   // Maquette 14_paiement_annule
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 <section class="card st-status">
     <div class="st-status__icon st-status__icon--bad" aria-hidden="true">✕</div>
-    <h2>Paiement annulé</h2>
-    <p class="muted">Aucun montant n'a été débité.<br />Votre solde reste à @ViewBag.Balance crédits.</p>
+    <h2>@L["Credits.CancelTitle"]</h2>
+    <p class="muted">@L["Credits.CancelBody"]<br />@L["Credits.CancelBalance", ViewBag.Balance]</p>
     <div class="st-actions" style="margin-top:28px">
-        <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">Réessayer le paiement</a>
-        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Retour aux crédits</a>
+        <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">@L["Credits.Retry"]</a>
+        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">@L["Credits.BackToCredits"]</a>
     </div>
-    <small class="st-foot">Un problème ? Écrivez-nous depuis la page Profil.</small>
+    <small class="st-foot">@L["Credits.Help"]</small>
 </section>

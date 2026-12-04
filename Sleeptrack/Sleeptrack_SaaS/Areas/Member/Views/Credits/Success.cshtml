@@ -1,27 +1,28 @@
 @model Order
+@using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Paiement réussi";   // Maquette 13_paiement_reussi
+    ViewData["Title"] = L["Credits.SuccessTitle"].Value;   // Maquette 13_paiement_reussi
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 <section class="card st-status">
     <div class="st-status__icon st-status__icon--ok" aria-hidden="true">✓</div>
-    <h2>Paiement réussi</h2>
-    <p class="muted">@Model.CreditsGranted crédits ont été ajoutés à votre compte.</p>
+    <h2>@L["Credits.SuccessTitle"]</h2>
+    <p class="muted">@L["Credits.SuccessBody", Model.CreditsGranted]</p>
     <div class="st-status__box">
         <div>
-            <small>Nouveau solde</small>
-            <strong>@ViewBag.Balance crédits</strong>
+            <small>@L["Credits.NewBalance"]</small>
+            <strong>@L["Common.CreditsCount", ViewBag.Balance]</strong>
         </div>
         <div class="st-status__ref">
-            <small>Commande #@Model.Id</small>
+            <small>@L["Credits.OrderRef", Model.Id]</small>
             <small>@DisplayHelpers.Short(Model.StripeSessionId)</small>
         </div>
     </div>
     <div class="st-actions">
-        <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Index">Générer un rapport</a>
-        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">Retour aux crédits</a>
+        <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Index">@L["Credits.GenerateReport"]</a>
+        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">@L["Credits.BackToCredits"]</a>
     </div>
 </section>

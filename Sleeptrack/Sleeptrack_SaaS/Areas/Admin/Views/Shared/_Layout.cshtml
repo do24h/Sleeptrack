@@ -4,7 +4,7 @@
         ? Context.Request.Cookies["Sleeptrack.Theme"]!
         : "light";
 }
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 
     <head>
         <meta charset="utf-8" />

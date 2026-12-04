@@ -4,14 +4,15 @@
 @inject IStringLocalizer<SharedResource> L
 @*
     US-55 — sélecteur de langue visible dans les en-têtes.
+    La liste vient de LocalizationSetup.SelectableLanguages : ajouter une langue
+    traduite la fait apparaître ici sans toucher à cette vue.
 *@
 @{
     var current = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name
                   ?? LocalizationSetup.DefaultCulture;
     var currentLanguage = current.Split('-')[0];
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
-    var languages = LocalizationSetup.LanguageOptions
-        .Where(o => o.Culture is "fr-CA" or "en-CA" or "es-ES");
+    var languages = LocalizationSetup.SelectableLanguages;
 }
 <form class="st-language" method="get" action="/langue" aria-label="@L["Common.Language"]">
     <input type="hidden" name="returnUrl" value="@returnUrl" />

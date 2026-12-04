@@ -3,7 +3,7 @@
     var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"]) ? Context.Request.Cookies["Sleeptrack.Theme"]! : "light";
     var banner = new[] { "rose", "night", "dawn" }.Contains(Context.Request.Cookies["Sleeptrack.Banner"]) ? Context.Request.Cookies["Sleeptrack.Banner"]! : "rose";
 }
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 
     <head>
         <meta charset="utf-8" />
