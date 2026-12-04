@@ -666,4 +666,7 @@
   <data name="Advice.Habits" xml:space="preserve"><value>白天的习惯影响着你的夜晚。较晚的咖啡因和睡前的屏幕，是小改变见效最快的两个方面。</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>在后半段期间，你的评分提高了{0}分。你现在的做法是有效的，继续保持。</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>你的就寝和起床时间每天变化很大。保持同一个起床时间，周末也不例外，是提升规律性最有效的办法。</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>跳转到主要内容</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>在同一会话中通过 `GET /api/antiforgery` 获取的 `requestToken` 值。</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>请在 [/login](/login) 使用会员账户登录，然后在同一浏览器中返回 Swagger。要写入数据，请执行 `GET /api/antiforgery`，并把 `requestToken` 复制到 `headerName` 指定的请求头中。睡眠时间请使用 `HH:mm:ss` 格式，日期请使用 `YYYY-MM-DD` 格式。列表按从新到旧排序。使用 `offset` 和 `limit` 浏览。</value></data>
 </root>

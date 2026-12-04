@@ -666,4 +666,7 @@
   <data name="Advice.Habits" xml:space="preserve"><value>عاداتك في النهار تؤثّر على ليالِيك. الكافيين المتأخّر والشاشات قبل النوم هما المجالان اللذان يظهر فيهما التغيير الصغير أسرع.</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>تحسّنت درجاتك بمقدار {0} نقطة في النصف الثاني من الفترة. ما تفعله الآن ناجح، فواصل عليه.</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>مواعيد نومك واستيقاظك تتغيّر كثيرًا من يوم إلى آخر. الحفاظ على موعد استيقاظ واحد، حتى في عطلة نهاية الأسبوع، هو أقوى عامل في الانتظام.</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>تخطّي إلى المحتوى الرئيسي</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>قيمة `requestToken` التي تحصل عليها عبر `GET /api/antiforgery` في الجلسة نفسها.</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>سجّل الدخول بحساب عضو على [/login](/login)، ثم عُد إلى Swagger في المتصفّح نفسه. لكتابة البيانات، نفِّذ `GET /api/antiforgery` وانسخ `requestToken` إلى الترويسة التي يحدّدها `headerName`. أدخل أوقات النوم بالتنسيق `HH:mm:ss` والتواريخ بالتنسيق `YYYY-MM-DD`. القوائم مرتّبة من الأحدث إلى الأقدم. استخدم `offset` و`limit` للتنقّل فيها.</value></data>
 </root>

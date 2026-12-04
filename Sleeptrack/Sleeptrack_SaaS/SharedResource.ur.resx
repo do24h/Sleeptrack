@@ -666,4 +666,7 @@
   <data name="Advice.Habits" xml:space="preserve"><value>دن کی عادات آپ کی راتوں پر اثر ڈالتی ہیں۔ دیر سے لی گئی کیفین اور سونے سے پہلے کی اسکرین وہ دو چیزیں ہیں جہاں چھوٹی تبدیلی سب سے جلد نظر آتی ہے۔</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>مدت کے دوسرے نصف میں آپ کے اسکور {0} پوائنٹ بڑھے۔ آپ اِس وقت جو کر رہے ہیں وہ کام کر رہا ہے، اسے جاری رکھیں۔</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>آپ کے سونے اور جاگنے کے اوقات دن بہ دن بہت بدلتے ہیں۔ ہفتے کے آخر سمیت ایک ہی وقت پر جاگنا باقاعدگی کے لیے سب سے مؤثر طریقہ ہے۔</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>مرکزی مواد پر جائیں</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>اسی سیشن میں `GET /api/antiforgery` سے حاصل کردہ `requestToken` کی قدر۔</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) پر ممبر اکاؤنٹ سے لاگ اِن کریں، پھر اسی براؤزر میں Swagger پر واپس آئیں۔ ڈیٹا لکھنے کے لیے `GET /api/antiforgery` چلائیں اور `requestToken` کو `headerName` میں بتائی گئی ہیڈر میں کاپی کریں۔ نیند کے اوقات `HH:mm:ss` فارمیٹ میں اور تاریخیں `YYYY-MM-DD` فارمیٹ میں درج کریں۔ فہرستیں نئی سے پرانی ترتیب میں ہیں۔ اُنہیں دیکھنے کے لیے `offset` اور `limit` استعمال کریں۔</value></data>
 </root>

@@ -666,4 +666,7 @@
   <data name="Advice.Habits" xml:space="preserve"><value>日中の習慣が夜に影響しています。遅い時間のカフェインと就寝前の画面は、小さな変化がいちばん早く表れる2つです。</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>期間の後半でスコアが{0}ポイント上がりました。今のやり方はうまくいっています。この調子で続けましょう。</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>就寝と起床の時刻が日によって大きく変わっています。週末も含めて起床時刻を一定に保つことが、規則性に最も効きます。</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>本文へスキップ</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>同じセッションで `GET /api/antiforgery` から取得した `requestToken` の値。</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) でメンバーアカウントにログインし、同じブラウザーで Swagger に戻ってください。データを書き込むには `GET /api/antiforgery` を実行し、`requestToken` を `headerName` が示すヘッダーにコピーします。睡眠時刻は `HH:mm:ss` 形式、日付は `YYYY-MM-DD` 形式で入力してください。一覧は新しい順に並びます。`offset` と `limit` でページを移動できます。</value></data>
 </root>
