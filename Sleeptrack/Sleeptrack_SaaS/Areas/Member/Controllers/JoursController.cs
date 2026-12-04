@@ -16,8 +16,6 @@ public class JoursController(
     IUserClock clock,
     IStringLocalizer<SharedResource> localizer) : Controller
 {
-    private const int MaxYearsInPast = 5;
-
     [HttpGet("jours")]
     public async Task<IActionResult> Index(string? search, int days = 30, int page = 1, CancellationToken ct = default)
     {
@@ -45,7 +43,7 @@ public class JoursController(
         if (!ModelState.IsValid) return View("Form", form);
 
         var userId = await currentUser.GetUserIdAsync(ct);
-        var status = await habits.CreateAsync(userId, form, ct);
+        var (status, _) = await habits.CreateAsync(userId, form, ct);
 
         if (status == HabitSaveStatus.DuplicateDate)
         {
@@ -140,17 +138,10 @@ public class JoursController(
 
     private void ValidateForm(HabitEntryFormViewModel form, DateTime today)
     {
-        if (ModelState.GetFieldValidationState(nameof(form.Date)) != ModelValidationState.Invalid)
+        foreach (var (field, resource) in form.GetJournalErrors(today))
         {
-            if (form.Date == default)
-                ModelState.AddModelError(nameof(form.Date), localizer["Validation.DateRequired"]);
-            else if (form.Date.Date > today)
-                ModelState.AddModelError(nameof(form.Date), localizer["Validation.DateFuture"]);
-            else if (form.Date.Date < today.AddYears(-MaxYearsInPast))
-                ModelState.AddModelError(nameof(form.Date), localizer["Validation.DateTooOld"]);
+            if (ModelState.GetFieldValidationState(field) != ModelValidationState.Invalid)
+                ModelState.AddModelError(field, localizer[resource]);
         }
-
-        if (form.CaffeineLastTime is TimeSpan time && (time < TimeSpan.Zero || time >= TimeSpan.FromDays(1)))
-            ModelState.AddModelError(nameof(form.CaffeineLastTime), localizer["Validation.HabitTime"]);
     }
 }

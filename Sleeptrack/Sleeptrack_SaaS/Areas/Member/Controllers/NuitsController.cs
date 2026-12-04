@@ -2,7 +2,6 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Data;
@@ -16,8 +15,7 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 public class NuitsController(
     AppDbContext db,
     IStringLocalizer<SharedResource> localizer,
-    IScoreService scoreService,
-    ScoreUpdatePublisher scoreUpdates) : Controller
+    SleepJournalService journal) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -126,87 +124,36 @@ public class NuitsController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
     {
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.LockSleepJournalAsync(UserId, ct);
-        var entry = await Nights.SingleOrDefaultAsync(night => night.Id == id, ct);
-        if (entry is null) return NotFound();
-
-        db.SleepEntries.Remove(entry);
-        await db.SaveChangesAsync(ct);
-        var zone = await GetZoneAsync(ct);
-        await scoreService.RecalculateAsync(UserId, entry.Date, null, zone, ct);
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
-        await scoreUpdates.PublishNightAsync(UserId, entry.Date, null, zone);
+        if (!await journal.DeleteAsync(UserId, id, ct)) return NotFound();
         return RedirectToAction(nameof(Index));
     }
 
     private async Task<IActionResult> SaveAsync(int? id, SleepEntryFormViewModel form, CancellationToken ct)
     {
         var view = id.HasValue ? nameof(Edit) : nameof(Create);
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        await db.LockSleepJournalAsync(UserId, ct);
-        var entry = id.HasValue
-            ? await Nights.SingleOrDefaultAsync(night => night.Id == id, ct)
-            : new SleepEntry { UserId = UserId };
-        if (entry is null) return NotFound();
-        var zone = await GetZoneAsync(ct);
-        var today = Today(zone);
         if (id.HasValue)
+        {
+            var entry = await Nights.AsNoTracking().SingleOrDefaultAsync(night => night.Id == id, ct);
+            if (entry is null) return NotFound();
             await SetEditScoreAsync(entry.Date, ct);
+        }
         else
-            SetCreateDateBounds(today);
-        if (!ModelState.IsValid) return View(view, form);
-        var date = form.Date!.Value.Date;
-        if (date > today)
-            AddError(nameof(form.Date), "Validation.DateFuture");
-        else if (date < today.AddYears(-5))
-            AddError(nameof(form.Date), "Validation.DateTooOld");
-        if (!ModelState.IsValid) return View(view, form);
-
-        var bed = form.Bedtime!.Value;
-        var wake = form.WakeTime!.Value;
-        var bedtime = date.AddDays(bed.Hour < 12 ? 1 : 0).Add(bed.ToTimeSpan());
-        var wakeTime = bedtime.Date.Add(wake.ToTimeSpan());
-        if (wakeTime <= bedtime) wakeTime = wakeTime.AddDays(1);
-
-        if (bedtime.Ticks % TimeSpan.TicksPerMinute != 0 || zone.IsInvalidTime(bedtime))
-            AddError(nameof(form.Bedtime), "Nights.InvalidTime");
-        if (wakeTime.Ticks % TimeSpan.TicksPerMinute != 0 || zone.IsInvalidTime(wakeTime))
-            AddError(nameof(form.WakeTime), "Nights.InvalidTime");
-        if (ModelState.IsValid && SleepScoring.MinutesInBed(bedtime, wakeTime, zone) is < 60 or > 960)
-            AddError(nameof(form.WakeTime), "Nights.InvalidDuration");
-
-        if (await Nights.AnyAsync(night => night.Date == date && night.Id != entry.Id, ct))
-            AddError(nameof(form.Date), "Nights.DuplicateDate");
-        if (!ModelState.IsValid) return View(view, form);
-
-        var previousDate = id.HasValue ? entry.Date : (DateTime?)null;
-        entry.Date = date;
-        entry.Bedtime = bedtime;
-        entry.WakeTime = wakeTime;
-        entry.SleepOnsetMinutes = form.SleepOnsetMinutes ?? 0;
-        entry.Awakenings = form.Awakenings ?? 0;
-        entry.QualityRating = form.QualityRating!.Value;
-        entry.RefreshmentRating = form.RefreshmentRating!.Value;
-        entry.Notes = form.Notes;
-        if (!id.HasValue) db.SleepEntries.Add(entry);
-
-        try
         {
-            await db.SaveChangesAsync(ct);
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
-        {
-            AddError(nameof(form.Date), "Nights.DuplicateDate");
-            return View(view, form);
+            SetCreateDateBounds(Today(await GetZoneAsync(ct)));
         }
 
-        await scoreService.RecalculateAsync(UserId, date, previousDate, zone, ct);
-        await db.SaveChangesAsync(ct);
-        await transaction.CommitAsync(ct);
-        await scoreUpdates.PublishNightAsync(UserId, date, previousDate, zone);
-        if (id.HasValue) return RedirectToAction(nameof(Details), new { entry.Id });
+        if (!ModelState.IsValid) return View(view, form);
+        var result = await journal.SaveAsync(UserId, id, form, ct);
+        if (result.DuplicateDate)
+            AddError(nameof(form.Date), "Nights.DuplicateDate");
+        if (result.Errors is not null)
+        {
+            foreach (var (field, resource) in result.Errors)
+                AddError(field, resource);
+        }
+        if (!ModelState.IsValid) return View(view, form);
+        if (result.Entry is null) return NotFound();
+        if (id.HasValue) return RedirectToAction(nameof(Details), new { result.Entry.Id });
         TempData["NightSaved"] = localizer["Nights.Saved"].Value;
         return RedirectToAction(nameof(Index), new { days = 0 });
     }
