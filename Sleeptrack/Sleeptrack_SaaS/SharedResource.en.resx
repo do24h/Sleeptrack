@@ -1303,4 +1303,8 @@
   <data name="Advice.Habits" xml:space="preserve"><value>Your daytime habits weigh on your nights. Late caffeine and screens before bed are the two areas where a small change shows up fastest.</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>Your scores rose by {0} points over the second half of the period. What you are doing now is working, keep it up.</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>Your bedtimes and wake times vary a lot from one day to the next. Keeping the same wake-up time, weekends included, is the most effective lever on regularity.</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>Interactive dashboard</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>Loading dashboard…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>Could not load the dashboard.</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>Retry</value></data>
 </root>

@@ -1307,4 +1307,8 @@
   <data name="Advice.Habits" xml:space="preserve"><value>Vos habitudes de journée pèsent sur vos nuits. La caféine tardive et les écrans avant le coucher sont les deux postes où un petit changement se voit le plus vite.</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>Vos scores progressent de {0} points sur la seconde moitié de la période. Ce que vous faites en ce moment fonctionne, gardez le cap.</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>Vos heures de coucher et de lever varient beaucoup d'un jour à l'autre. Garder le même réveil, même la fin de semaine, est le levier le plus efficace sur la régularité.</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>Tableau de bord interactif</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>Chargement du tableau de bord…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>Impossible de charger le tableau de bord.</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>Réessayer</value></data>
 </root>
