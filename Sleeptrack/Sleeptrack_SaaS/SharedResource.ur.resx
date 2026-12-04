@@ -669,4 +669,14 @@
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>مرکزی مواد پر جائیں</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>اسی سیشن میں `GET /api/antiforgery` سے حاصل کردہ `requestToken` کی قدر۔</value></data>
   <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) پر ممبر اکاؤنٹ سے لاگ اِن کریں، پھر اسی براؤزر میں Swagger پر واپس آئیں۔ ڈیٹا لکھنے کے لیے `GET /api/antiforgery` چلائیں اور `requestToken` کو `headerName` میں بتائی گئی ہیڈر میں کاپی کریں۔ نیند کے اوقات `HH:mm:ss` فارمیٹ میں اور تاریخیں `YYYY-MM-DD` فارمیٹ میں درج کریں۔ فہرستیں نئی سے پرانی ترتیب میں ہیں۔ اُنہیں دیکھنے کے لیے `offset` اور `limit` استعمال کریں۔</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>بہترین رات</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>بدترین رات</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>تجزیہ شدہ راتیں</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>آپ کی Sleeptrack رپورٹ — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>منسلک ہے {0} کی مدت کی آپ کی نیند کی رپورٹ۔</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>رپورٹ {0} کو بھیج دی گئی۔</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>بھیجنا ناکام رہا۔ رپورٹ ڈاؤن لوڈ کے لیے دستیاب ہے۔</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>تجزیہ شدہ {0} راتوں میں آپ کا اوسط مجموعی اسکور 100 میں سے {1} ہے، اور بہترین نتیجہ {2} ہے۔</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>یہ خلاصہ آپ کے اسکور سے خودکار طور پر بنایا گیا ہے، کسی مصنوعی ذہانت کی سروس کے بغیر۔</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>ادائیگی کی تصدیق نہیں ہوئی۔ کوئی کریڈٹ شامل نہیں کیا گیا۔</value></data>
 </root>

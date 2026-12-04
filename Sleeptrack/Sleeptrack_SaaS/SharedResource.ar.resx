@@ -669,4 +669,14 @@
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>تخطّي إلى المحتوى الرئيسي</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>قيمة `requestToken` التي تحصل عليها عبر `GET /api/antiforgery` في الجلسة نفسها.</value></data>
   <data name="Api.Documentation" xml:space="preserve"><value>سجّل الدخول بحساب عضو على [/login](/login)، ثم عُد إلى Swagger في المتصفّح نفسه. لكتابة البيانات، نفِّذ `GET /api/antiforgery` وانسخ `requestToken` إلى الترويسة التي يحدّدها `headerName`. أدخل أوقات النوم بالتنسيق `HH:mm:ss` والتواريخ بالتنسيق `YYYY-MM-DD`. القوائم مرتّبة من الأحدث إلى الأقدم. استخدم `offset` و`limit` للتنقّل فيها.</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>أفضل ليلة</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>أسوأ ليلة</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>الليالي المحللة</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>تقرير Sleeptrack الخاص بك — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>تجد في المرفقات تقرير نومك للفترة {0}.</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>تم إرسال التقرير إلى {0}.</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>فشل الإرسال. لا يزال التقرير متاحًا للتنزيل.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>على مدى {0} ليلة، متوسط نتيجتك الإجمالية هو {1} من 100، وأفضل نتيجة {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>ملخص أُنشئ تلقائيًا من نتائجك، دون خدمة ذكاء اصطناعي.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>لم يتم تأكيد الدفع. لم تُضف أي أرصدة.</value></data>
 </root>

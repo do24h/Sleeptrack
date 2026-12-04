@@ -12,6 +12,21 @@ public interface ICreditService
     Task<BuyCreditsViewModel> GetMemberPageAsync(string userId, CancellationToken ct = default);
 
     Task<AdminCreditsViewModel> GetAdminPageAsync(int page = 1, CancellationToken ct = default);
+
+    // ---------------- US-44 : cycle de vie d'une commande ----------------
+
+    /// <summary>Crée la commande au statut Pending et fige la devise du moment.</summary>
+    Task<Order> StartPurchaseAsync(string userId, CancellationToken ct = default);
+
+    /// <summary>Lit une commande du membre. Renvoie null si elle ne lui appartient pas.</summary>
+    Task<Order?> GetOrderAsync(string userId, int orderId, CancellationToken ct = default);
+
+    /// <summary>Marque la commande payée et accorde les crédits. Idempotent.</summary>
+    Task<Order?> ConfirmPurchaseAsync(string userId, int orderId, string? sessionId = null,
+        CancellationToken ct = default);
+
+    /// <summary>Marque la commande annulée. Sans effet si elle est déjà payée.</summary>
+    Task<Order?> CancelPurchaseAsync(string userId, int orderId, CancellationToken ct = default);
 }
 
 public class CreditService(AppDbContext db) : ICreditService
@@ -150,6 +165,104 @@ public class CreditService(AppDbContext db) : ICreditService
             Orders = orderRows
         };
     }
+    // ---------------- US-44 : cycle de vie d'une commande ----------------
+    //
+    // Les écrans d'achat lisaient jusqu'ici des objets fabriqués dans PreviewData.
+    // La commande est maintenant une vraie ligne en base, créée avant le paiement
+    // et mise à jour après. L'US-43 n'aura qu'à remplacer l'écran simulé par une
+    // session Stripe : la commande existe déjà, son identifiant circule, et c'est
+    // ConfirmPurchaseAsync qui sera appelée par le retour de Stripe.
+
+    public async Task<Order> StartPurchaseAsync(string userId, CancellationToken ct = default)
+    {
+        // US-42 — la devise est figée ici, au moment de l'achat. Si le membre change
+        // de langue ensuite, sa commande reste dans la devise où il a payé.
+        var devise = Currencies.Current;
+
+        var order = new Order
+        {
+            UserId = userId,
+            Amount = devise.PackPrice,
+            Currency = devise.Code,
+            Status = OrderStatus.Pending,
+            CreditsGranted = 0,
+            // Préfixe « sim_ » : tant que Stripe n'est pas branché, on voit d'un
+            // coup d'œil dans /admin/credits quelles commandes sont simulées.
+            StripeSessionId = $"sim_{Guid.NewGuid():N}",
+            CreatedAt = DateTime.UtcNow
+        };
+
+        db.Orders.Add(order);
+        await db.SaveChangesAsync(ct);
+        return order;
+    }
+
+    public async Task<Order?> GetOrderAsync(string userId, int orderId, CancellationToken ct = default) =>
+        await db.Orders.AsNoTracking()
+            .SingleOrDefaultAsync(order => order.Id == orderId && order.UserId == userId, ct);
+
+    public async Task<Order?> ConfirmPurchaseAsync(string userId, int orderId, string? sessionId = null,
+        CancellationToken ct = default)
+    {
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+
+        // Même verrou que la génération d'un rapport : deux opérations de crédits
+        // du même membre ne peuvent pas s'exécuter en parallèle.
+        await db.LockSleepJournalAsync(userId, ct);
+
+        var order = await db.Orders
+            .SingleOrDefaultAsync(item => item.Id == orderId && item.UserId == userId, ct);
+        if (order is null) return null;
+
+        // Idempotence. Seule une commande en attente accorde des crédits : un
+        // double clic, un rechargement de la page de retour ou, demain, un second
+        // webhook Stripe retombent ici et ressortent sans rien ajouter.
+        if (order.Status != OrderStatus.Pending)
+        {
+            await transaction.CommitAsync(ct);
+            return order;
+        }
+
+        var balance = await GetBalanceAsync(userId, ct);
+
+        order.Status = OrderStatus.Paid;
+        order.CreditsGranted = SleeptrackRules.CreditPackSize;
+        if (!string.IsNullOrWhiteSpace(sessionId)) order.StripeSessionId = sessionId;
+        await db.SaveChangesAsync(ct);
+
+        db.CreditTransactions.Add(new CreditTransaction
+        {
+            UserId = userId,
+            Type = CreditTransactionType.Purchase,
+            Amount = order.CreditsGranted,
+            Balance = balance + order.CreditsGranted,
+            ReferenceId = order.Id,
+            CreatedAt = DateTime.UtcNow
+        });
+        await db.SaveChangesAsync(ct);
+
+        await transaction.CommitAsync(ct);
+        return order;
+    }
+
+    public async Task<Order?> CancelPurchaseAsync(string userId, int orderId, CancellationToken ct = default)
+    {
+        var order = await db.Orders
+            .SingleOrDefaultAsync(item => item.Id == orderId && item.UserId == userId, ct);
+        if (order is null) return null;
+
+        // Une commande déjà payée ne s'annule pas ici : le remboursement n'est pas
+        // au programme, et réécrire le statut ferait disparaître de l'historique des
+        // crédits qui ont bel et bien été accordés.
+        if (order.Status == OrderStatus.Pending)
+        {
+            order.Status = OrderStatus.Canceled;
+            await db.SaveChangesAsync(ct);
+        }
+
+        return order;
+    }
+
     private static string? Reference(CreditTransactionType type, int? referenceId) =>
         referenceId is null
             ? null

@@ -19,6 +19,14 @@ public class ReportData
     public DateOnly WorstDate { get; set; }
     public double TrendDelta { get; set; }
     public List<ScorePoint> Points { get; set; } = new();
+
+    /// <summary>
+    /// US-63 — résumé narratif. Il est rangé ici, dans le JSON déjà sérialisé des
+    /// scores, plutôt que dans une nouvelle colonne : ajouter une propriété à une
+    /// classe sérialisée est rétrocompatible (les anciens rapports la relisent à
+    /// null) et évite une migration de base pour un simple champ de texte.
+    /// </summary>
+    public string? AiSummary { get; set; }
 }
 
 public static class ReportJson

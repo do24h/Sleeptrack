@@ -11,6 +11,23 @@ using Sleeptrack_SaaS.Hubs;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Services;
 
+// US-39 — QuestPDF lève une exception au premier rendu si la licence n'est pas
+// déclarée. Community est gratuite pour un projet de cette taille.
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
+// Depuis QuestPDF 2026.9.0, trois défauts ont changé : les polices du système ne
+// sont plus utilisées, et une police ou un glyphe manquant arrête la génération au
+// lieu d'être remplacé en silence. On rétablit l'ancien comportement, parce que le
+// PDF doit sortir en neuf langues et qu'on s'appuie sur les polices de Windows.
+//
+// La bibliothèque recommande plutôt d'embarquer ses propres fichiers de police dans
+// le projet : le rendu est alors identique sur toutes les machines. C'est la bonne
+// solution à terme, mais elle suppose de choisir et de livrer des polices couvrant
+// l'arabe, le japonais, le chinois et le devanagari.
+QuestPDF.Settings.UseSystemFonts = true;
+QuestPDF.Settings.ThrowOnMissingFontFamilies = false;
+QuestPDF.Settings.ThrowOnMissingTextGlyphs = false;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews()
@@ -78,6 +95,31 @@ builder.Services.AddScoped<ScoreUpdatePublisher>();
 builder.Services.AddSignalR();
 builder.Services.AddScoped<ICreditService, CreditService>();
 builder.Services.AddScoped<IReportService, ReportService>();
+
+// US-39 / US-40 — génération du PDF et envoi par courriel.
+// Même règle que pour les courriels de compte : sans SMTP configuré, on écrit dans
+// le journal en développement plutôt que d'échouer.
+// US-43 — paiement. Une seule implémentation : sans clé configurée, EstConfigure est
+// faux et le contrôleur retombe de lui-même sur l'écran simulé.
+builder.Services.AddScoped<IPaymentService, StripePaymentService>();
+
+// US-63 — résumé narratif. Avec une clé, on appelle le service externe ; sans clé, un
+// repli local compose la phrase à partir des scores, en l'annonçant explicitement.
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IAiSummaryService>(services =>
+    string.IsNullOrWhiteSpace(builder.Configuration["Ai:ApiKey"])
+        ? new LocalAiSummaryService(services.GetRequiredService<IStringLocalizer<SharedResource>>())
+        : new HttpAiSummaryService(
+            services.GetRequiredService<IHttpClientFactory>(),
+            services.GetRequiredService<IConfiguration>(),
+            services.GetRequiredService<ILogger<HttpAiSummaryService>>()));
+
+builder.Services.AddScoped<IReportPdfService, ReportPdfService>();
+builder.Services.AddScoped<IReportMailer>(services =>
+    builder.Environment.IsDevelopment() && !smtpConfigured
+        ? new DevelopmentReportMailer(services.GetRequiredService<ILogger<DevelopmentReportMailer>>())
+        : new SmtpReportMailer(services.GetRequiredService<IConfiguration>(),
+            services.GetRequiredService<ILogger<SmtpReportMailer>>()));
 
 var app = builder.Build();
 
