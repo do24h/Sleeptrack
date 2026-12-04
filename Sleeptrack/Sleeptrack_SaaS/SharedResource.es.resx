@@ -1303,4 +1303,10 @@
   <data name="Advice.Habits" xml:space="preserve"><value>Sus hábitos diurnos pesan sobre sus noches. La cafeína tardía y las pantallas antes de acostarse son los dos puntos donde un pequeño cambio se nota más rápido.</value></data>
   <data name="Advice.TrendUp" xml:space="preserve"><value>Sus puntuaciones subieron {0} puntos en la segunda mitad del período. Lo que hace ahora funciona, siga así.</value></data>
   <data name="Advice.Routine" xml:space="preserve"><value>Sus horas de acostarse y levantarse varían mucho de un día a otro. Mantener la misma hora de despertar, incluso el fin de semana, es la palanca más eficaz sobre la regularidad.</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>Panel interactivo</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>Cargando el panel…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>No se pudo cargar el panel.</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>No se pudo guardar la noche. Inténtalo de nuevo.</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>Guardando la noche…</value></data>
 </root>

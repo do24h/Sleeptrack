@@ -15,7 +15,18 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 public class DashboardController(AppDbContext db, ICurrentUser user, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("tableau-de-bord")]
-    public async Task<IActionResult> Index(int days = 7, CancellationToken ct = default)
+    public async Task<IActionResult> Index(int days = 7, CancellationToken ct = default) =>
+        View(await LoadDashboardAsync(days, ct));
+
+    [HttpGet("tableau-de-bord/react")]
+    public IActionResult Interactive() => View();
+
+    [HttpGet("api/dashboard")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Data(int days = 7, CancellationToken ct = default) =>
+        Ok(await LoadDashboardAsync(days, ct));
+
+    private async Task<MemberDashboardViewModel> LoadDashboardAsync(int days, CancellationToken ct)
     {
         if (days is not (7 or 30 or 90)) days = 7;
         var userId = await user.GetUserIdAsync(ct);
@@ -41,11 +52,11 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IStringLoca
         var scores = db.SleepScores.AsNoTracking().Where(score => score.UserId == userId);
         var last = await scores.MaxAsync(score => (DateTime?)score.Date, ct);
         if (last is null)
-            return View(new MemberDashboardViewModel(
+            return new MemberDashboardViewModel(
                 new SleepTrendsViewModel(days, [], 0, null, null),
                 new MemberDashboardMetrics(null, null, null, null, profile.TargetSleepHours, null, null),
                 recentNights,
-                localizer[recentNights.Count == 0 ? "Dashboard.InsightNoNights" : "Dashboard.InsightNoScores"].Value));
+                localizer[recentNights.Count == 0 ? "Dashboard.InsightNoNights" : "Dashboard.InsightNoScores"].Value);
 
         var first = last.Value.AddDays(1 - days);
         var previousStart = first.AddDays(-days);
@@ -88,7 +99,7 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IStringLoca
         var insight = localizer["Dashboard.InsightScore", latest.TotalScore.ToString("0")].Value;
         if (latest.HabitScore is null)
             insight += " " + localizer["Dashboard.InsightHabitMissing"].Value;
-        return View(new MemberDashboardViewModel(trends, metrics, recentNights, insight));
+        return new MemberDashboardViewModel(trends, metrics, recentNights, insight);
     }
 
     private static double? ReadDeviation(JsonElement routine, string name) =>

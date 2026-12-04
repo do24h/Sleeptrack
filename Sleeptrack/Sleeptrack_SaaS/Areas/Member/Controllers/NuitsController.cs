@@ -83,6 +83,19 @@ public class NuitsController(
         });
     }
 
+    [HttpGet("nuits/nouvelle/react")]
+    public async Task<IActionResult> CreateInteractive(CancellationToken ct)
+    {
+        SetCreateDateBounds(Today(await GetZoneAsync(ct)));
+        return View(new SleepEntryFormViewModel
+        {
+            SleepOnsetMinutes = 0,
+            Awakenings = 0,
+            QualityRating = 7,
+            RefreshmentRating = 7
+        });
+    }
+
     [HttpPost("nuits/nouvelle")]
     [ValidateAntiForgeryToken]
     public Task<IActionResult> Create(SleepEntryFormViewModel form, CancellationToken ct)
