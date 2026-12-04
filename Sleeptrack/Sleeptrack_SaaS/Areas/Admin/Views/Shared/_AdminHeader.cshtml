@@ -1,16 +1,26 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@*
+    Le titre de la page n'est plus ici : chaque vue porte son propre <h1>, sinon il
+    s'affichait deux fois. Un seul <h1> par page, c'est aussi ce qu'exige WCAG.
+*@
 <header class="topline">
-    <h1>@ViewData["Title"]</h1>
-
     <div class="topline__actions">
         <partial name="_LanguageSelector" />
-        <a class="pill gold" href="/admin/credits">10 crédits</a>
-        <span class="pill person">Rose</span>
 
-        <button type="button"
-                class="pill"
-                data-theme-toggle
-                title="Mode clair / sombre">
-            Mode
+        @* Le vrai solde du compte connecté, plus la valeur « 10 crédits » écrite en dur. *@
+        @await Component.InvokeAsync("CreditBalance")
+
+        @* Le nom de la session, plus « Rose » écrit en dur. *@
+        <span class="pill person">@(User.Identity?.Name ?? L["Navigation.AdminArea"].Value)</span>
+
+        <button type="button" class="pill" data-theme-toggle
+                aria-label="@L["Settings.Theme"]" title="@L["Settings.Theme"]">
+            <partial name="_NavIcon" model="@("moon")" />
         </button>
+
+        <form asp-area="Public" asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true">
+            <button class="pill" type="submit">@L["Common.SignOut"]</button>
+        </form>
     </div>
 </header>

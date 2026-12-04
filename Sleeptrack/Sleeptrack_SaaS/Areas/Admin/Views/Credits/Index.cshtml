@@ -8,6 +8,8 @@
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
+<h1>@ViewData["Title"]</h1>
+
 <div class="admin-metrics st-metrics-4">
     <section class="card blue">@L["Admin.Credits.Awarded"]<strong>@DisplayHelpers.Number(Model.CreditsAwarded)</strong></section>
     <section class="card purple">@L["Phase4.Credits"]<strong>@DisplayHelpers.Number(Model.CreditsSpent)</strong></section>

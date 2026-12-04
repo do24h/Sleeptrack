@@ -3,6 +3,17 @@
     var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"])
         ? Context.Request.Cookies["Sleeptrack.Theme"]!
         : "light";
+
+    // US-56 — Articles et Équipement sont servis par la zone Public, donc sans
+    // barre latérale. Un membre connecté y arrive pourtant depuis son menu : on
+    // le lui laisse sur ces deux pages seulement. Le visiteur anonyme et
+    // l'administrateur ne voient aucun changement.
+    var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+    var barreLaterale = User.Identity?.IsAuthenticated == true
+        && User.IsInRole(AppRoles.User)
+        && (controleur == "Articles" || controleur == "Equipment");
+
+    var classeCorps = barreLaterale ? "public st-with-sidebar" : "public";
 }
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 
@@ -13,11 +24,16 @@
         <!-- <partial name="_ThemeInit" /> -->
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site_ajout_account_settings.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
         @await RenderSectionAsync("Styles", required: false)
     </head>
 
-    <body class="public" data-theme="@theme">
+    <body class="@classeCorps" data-theme="@theme">
         <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
+        @if (barreLaterale)
+        {
+            <partial name="_MemberSidebar" />
+        }
         <partial name="_PublicHeader" />
         <main class="container" id="main-content" tabindex="-1"> @RenderBody() </main>
         <partial name="_PublicFooter" />
