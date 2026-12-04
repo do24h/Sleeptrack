@@ -16,16 +16,17 @@ public static class DisplayHelpers
     /// voisinage : sans eux, « 10,00 CAD » s'affiche « CAD 10,00 » en arabe.
     private static string Ltr(string value) => $"⁦{value}⁩";
 
-    /// Les codes de devise (USD, CAD) sont des codes ISO : ils ne se traduisent pas.
-    private static string Amount(decimal amount, string code) =>
-        Ltr($"{amount.ToString("N2", CultureInfo.CurrentCulture)} {code}");
+    /// US-42 — un montant dans sa devise. Le code ISO (CAD, JPY) ne se traduit pas. Le nombre de décimales vient de la devise
+    /// elle-même : le yen s'écrit « 1 500 JPY », pas « 1 500,00 JPY ».
+    /// Sans devise précisée, on prend celle de la langue affichée.
+    public static string Money(decimal amount, string? currency = null)
+    {
+        var devise = Currencies.Find(currency ?? Currencies.Current.Code);
+        return Ltr($"{amount.ToString("N" + devise.Decimals, CultureInfo.CurrentCulture)} {devise.Code}");
+    }
 
-    public static string Price(decimal amount) => Amount(amount, "USD");
-
-    public static string Money(decimal amount) => Price(amount);
-
-    public static string Money(decimal amount, string? currency) =>
-        Amount(amount, string.IsNullOrWhiteSpace(currency) ? "USD" : currency.ToUpperInvariant());
+    /// Le prix du paquet de crédits dans une devise donnée.
+    public static string Money(CurrencyOption currency) => Money(currency.PackPrice, currency.Code);
 
     /// Un entier formaté selon la culture courante, lui aussi isolé en gauche-à-droite.
     public static string Number(long value) => Ltr(value.ToString("N0", CultureInfo.CurrentCulture));

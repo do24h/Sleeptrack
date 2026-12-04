@@ -1,8 +1,7 @@
-﻿using Sleeptrack_SaaS.Models.Entities;
+using Sleeptrack_SaaS.Models.Entities;
 
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
-/// <summary>Données fictives utilisées pour prévisualiser les écrans.</summary>
 
 public static class PreviewData
 {
@@ -102,10 +101,12 @@ public static class PreviewData
     public static BuyCreditsViewModel Buy() => new()
     {
         Balance = 10,
+        Price = Currencies.Current.PackPrice,
+        Currency = Currencies.Current.Code,
         Purchases = new List<PurchaseRow>
         {
-            new(Today.AddDays(-50), 30, 10m, OrderStatus.Paid),
-            new(Today.AddDays(-90), 30, 10m, OrderStatus.Paid)
+            new(Today.AddDays(-50), 30, Currencies.Current.PackPrice, Currencies.Current.Code, OrderStatus.Paid),
+            new(Today.AddDays(-90), 30, Currencies.Current.PackPrice, Currencies.Current.Code, OrderStatus.Paid)
         }
     };
 
@@ -113,8 +114,10 @@ public static class PreviewData
     {
         Id = 7,
         UserId = "preview",
-        Amount = 10m,
-        Currency = "USD",
+        // US-42 — l'écran de paiement est encore simulé (le vrai Stripe arrive en
+        // phase 9) : on y montre au moins la devise et le prix de la langue affichée.
+        Amount = Currencies.Current.PackPrice,
+        Currency = Currencies.Current.Code,
         Status = OrderStatus.Paid,
         CreditsGranted = 30,
         StripeSessionId = "cs_test_a1B2c3D4e5",
@@ -125,8 +128,10 @@ public static class PreviewData
     {
         Id = 7,
         UserId = "preview",
-        Amount = 10m,
-        Currency = "USD",
+        // US-42 — l'écran de paiement est encore simulé (le vrai Stripe arrive en
+        // phase 9) : on y montre au moins la devise et le prix de la langue affichée.
+        Amount = Currencies.Current.PackPrice,
+        Currency = Currencies.Current.Code,
         Status = OrderStatus.Pending,
         CreditsGranted = 0,
         StripeSessionId = "cs_test_a1B2c3D4e5",
@@ -137,8 +142,10 @@ public static class PreviewData
     {
         Id = 7,
         UserId = "preview",
-        Amount = 10m,
-        Currency = "USD",
+        // US-42 — l'écran de paiement est encore simulé (le vrai Stripe arrive en
+        // phase 9) : on y montre au moins la devise et le prix de la langue affichée.
+        Amount = Currencies.Current.PackPrice,
+        Currency = Currencies.Current.Code,
         Status = OrderStatus.Canceled,
         CreditsGranted = 0,
         StripeSessionId = "cs_test_a1B2c3D4e5",
@@ -184,7 +191,9 @@ public static class PreviewData
         CreditsAwarded = 2480 - 420,
         CreditsPurchased = 420,
         CreditsSpent = 120,
-        Revenue = 140m,
+        // US-42 — les revenus sont groupés par devise : les commandes de démonstration
+        // ci-dessous sont en USD, le total l'est donc aussi.
+        Revenue = new List<AdminRevenue> { new("USD", 140m) },
         PaidOrders = 14,
         PendingOrders = 1,
         Transactions = new List<CreditRow>

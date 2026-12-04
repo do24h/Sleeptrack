@@ -12,7 +12,17 @@
     <section class="card blue">@L["Admin.Credits.Awarded"]<strong>@DisplayHelpers.Number(Model.CreditsAwarded)</strong></section>
     <section class="card purple">@L["Phase4.Credits"]<strong>@DisplayHelpers.Number(Model.CreditsSpent)</strong></section>
     <section class="card cyan">@L["Admin.Credits.StripePurchases"]<strong>@Model.PaidOrders</strong></section>
-    <section class="card pink">@L["Admin.Credits.Revenue"]<strong>@DisplayHelpers.Price(Model.Revenue)</strong></section>
+    <section class="card pink">
+        @L["Admin.Credits.Revenue"]
+        @if (Model.Revenue.Count == 0)
+        {
+            <strong>@DisplayHelpers.Money(0m, Currencies.DefaultCode)</strong>
+        }
+        @foreach (var ligne in Model.Revenue)
+        {
+            <strong>@DisplayHelpers.Money(ligne.Amount, ligne.Currency)</strong>
+        }
+    </section>
 </div>
 
 <section class="card" style="margin-bottom:15px">
