@@ -1,0 +1,294 @@
+/* =============================================================================
+   motion.css — US-57 · transitions et animations
+   -----------------------------------------------------------------------------
+   Principe : le mouvement sert à expliquer ce qui vient de changer, puis il
+   s'arrête. Rien ne bouge en continu, rien ne tourne. Toutes les durées sont
+   sous 350 ms et toutes les courbes décélèrent, parce qu'un élément qui freine
+   en arrivant paraît posé alors qu'une vitesse constante paraît mécanique.
+
+   Le bloc prefers-reduced-motion, tout en bas, désactive l'ensemble pour les
+   personnes qui ont demandé moins d'animations dans leur système. C'est une
+   exigence WCAG 2.3.3, pas une politesse.
+   ============================================================================= */
+
+:root {
+    /* Décélération marquée : rapide au départ, lente à l'arrivée. */
+    --st-sortie: cubic-bezier(.2, .7, .2, 1);
+    --st-entree: cubic-bezier(.4, 0, 1, 1);
+}
+
+
+/* -----------------------------------------------------------------------------
+   1. Transition d'une page à l'autre
+   -----------------------------------------------------------------------------
+   L'API View Transitions anime la navigation entre deux documents sans une
+   ligne de JavaScript. Les navigateurs qui ne la connaissent pas ignorent ce
+   bloc et naviguent normalement : il n'y a rien à prévoir en repli.
+   -------------------------------------------------------------------------- */
+@view-transition {
+    navigation: auto;
+}
+
+/* Les deux animations démarrent ensemble : l'ancienne page s'efface et recule
+   d'un cheveu pendant que la nouvelle monte et apparaît. C'est un vrai fondu
+   enchaîné, et non un noir entre les deux. Les durées sont volontairement
+   longues pour l'échelle d'une page entière — en dessous de 400 ms, sur un
+   serveur local où tout arrive instantanément, l'œil ne voit rien passer. */
+::view-transition-old(root) {
+    animation: st-page-sortie 420ms var(--st-sortie) both;
+}
+
+::view-transition-new(root) {
+    animation: st-page-fondu 420ms var(--st-sortie) both;
+}
+
+@keyframes st-page-sortie {
+    to {
+        opacity: 0;
+        transform: scale(.99);
+    }
+}
+
+@keyframes st-page-fondu {
+    from {
+        opacity: 0;
+    }
+}
+
+/* -----------------------------------------------------------------------------
+   1 bis. Le filet de sécurité
+   -----------------------------------------------------------------------------
+   Une transition entre deux documents n'est jouée que si la page suivante est
+   prête assez vite. En Debug, avec les requêtes Entity Framework et la
+   compilation à la première visite, le serveur dépasse souvent ce délai et le
+   navigateur saute la transition — sans erreur, silencieusement. C'est ce qui
+   fait qu'elle ne se voit qu'une fois sur deux.
+
+   Ce bloc anime donc le contenu à chaque chargement, indépendamment. Quand la
+   transition joue, le fondu et cette montée se complètent ; quand elle est
+   sautée, la montée reste et la page ne surgit jamais d'un coup. Dans les deux
+   cas il se passe quelque chose.
+
+   fill-mode « backwards » et non « both » : avec « both », le transform final
+   resterait appliqué en permanence, et un conteneur transformé devient le
+   repère des éléments position: fixed qu'il contient — .st-modal, qui doit
+   couvrir tout l'écran, se retrouverait enfermée dans la zone de contenu.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+
+    #main-content {
+        animation: st-contenu 420ms var(--st-sortie) backwards;
+    }
+}
+
+@keyframes st-contenu {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* La barre de défilement apparaît sur les pages longues et pas sur les courtes :
+   sans ce réglage, la largeur utile change d'une page à l'autre et le contenu
+   saute de quelques pixels au milieu du fondu. */
+html {
+    scrollbar-gutter: stable;
+}
+
+
+/* Nommer un élément le sort du fondu général : il est reconnu comme « le même »
+   d'une page à l'autre et reste donc immobile pendant que le contenu change.
+   C'est ce détail qui fait la différence entre une application et un diaporama.
+   Un nom doit être unique dans la page — chacun de ces blocs n'apparaît qu'une
+   fois par gabarit. On ne décale jamais en X : la mise en page passe en RTL en
+   arabe et en ourdou, et un mouvement latéral y partirait du mauvais côté. */
+.sidebar {
+    view-transition-name: st-sidebar;
+}
+
+.public-header {
+    view-transition-name: st-entete-public;
+}
+
+.topline {
+    view-transition-name: st-entete-admin;
+}
+
+.banner {
+    view-transition-name: st-banniere;
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. Cartes : survol et apparition
+   -------------------------------------------------------------------------- */
+.card,
+.metric {
+    transition:
+        transform 220ms var(--st-sortie),
+        box-shadow 220ms var(--st-sortie);
+}
+
+/* Le soulèvement est réservé aux cartes de tableau de bord. Une carte qui
+   contient un formulaire ne doit pas bouger sous le curseur pendant la saisie. */
+.admin-metrics > .card:hover,
+.admin-charts > .card:hover,
+.admin-bottom > .card:hover,
+.home-trends > .card:hover,
+.metrics > .card:hover,
+.metrics > .metric:hover,
+.dashboard-bottom > .card:hover,
+.dashboard-side > .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(16, 32, 26, .13);
+}
+
+/* Apparition au défilement, pilotée par la position dans la fenêtre plutôt que
+   par une minuterie : une carte déjà visible au chargement est posée d'emblée,
+   une carte plus bas se lève quand on arrive dessus. Le @supports est
+   indispensable — sans lui, un navigateur sans timeline de défilement laisserait
+   les cartes bloquées à opacity: 0. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+
+        .admin-metrics > .card,
+        .admin-charts > .card,
+        .admin-bottom > .card,
+        .home-trends > .card,
+        .metrics > .card,
+        .metrics > .metric,
+        .dashboard-bottom > .card,
+        .dashboard-side > .card {
+            animation: st-carte-entree linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+    }
+}
+
+@keyframes st-carte-entree {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+
+/* -----------------------------------------------------------------------------
+   3. Barre latérale
+   -------------------------------------------------------------------------- */
+.sidebar__nav a {
+    transition:
+        background-color 180ms var(--st-sortie),
+        color 180ms var(--st-sortie);
+}
+
+.sidebar__nav a .st-icon {
+    transition: transform 240ms var(--st-sortie);
+}
+
+.sidebar__nav a:hover .st-icon {
+    transform: translateY(-1px) scale(1.09);
+}
+
+
+/* -----------------------------------------------------------------------------
+   4. Boutons et pastilles
+   -----------------------------------------------------------------------------
+   Un très léger enfoncement au clic : le bouton accuse réception avant même que
+   la page suivante ne réponde.
+   -------------------------------------------------------------------------- */
+.button,
+.pill,
+.periods button,
+.public-header__login,
+.public-header__register {
+    transition:
+        transform 140ms var(--st-sortie),
+        background-color 180ms var(--st-sortie),
+        box-shadow 180ms var(--st-sortie);
+}
+
+.button:active,
+.pill:active,
+.periods button:active {
+    transform: scale(.97);
+}
+
+
+/* -----------------------------------------------------------------------------
+   5. Histogramme « Rapports par semaine »
+   -----------------------------------------------------------------------------
+   Les barres poussent depuis leur base. On anime transform et non height :
+   la hauteur réelle est posée en style inline par la vue, et scaleY la
+   respecte tout en restant sur le compositeur, donc sans recalcul de mise en
+   page à chaque image.
+   -------------------------------------------------------------------------- */
+.bars span {
+    transform-origin: bottom;
+    animation: st-barre 650ms var(--st-sortie) both;
+}
+
+.bars > div:nth-child(1) span { animation-delay: 0ms; }
+.bars > div:nth-child(2) span { animation-delay: 60ms; }
+.bars > div:nth-child(3) span { animation-delay: 120ms; }
+.bars > div:nth-child(4) span { animation-delay: 180ms; }
+.bars > div:nth-child(5) span { animation-delay: 240ms; }
+.bars > div:nth-child(6) span { animation-delay: 300ms; }
+
+@keyframes st-barre {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. Lignes de tableau
+   -------------------------------------------------------------------------- */
+.entries tbody tr {
+    transition: background-color 150ms var(--st-sortie);
+}
+
+.entries tbody tr:hover {
+    background-color: var(--surface-alt, #eef2f0);
+}
+
+
+/* -----------------------------------------------------------------------------
+   6 bis. Listes du tableau de bord membre
+   -------------------------------------------------------------------------- */
+.recent-night-list li,
+.recent-night-list a {
+    transition:
+        background-color 150ms var(--st-sortie),
+        transform 180ms var(--st-sortie);
+}
+
+.recent-night-list a:hover {
+    transform: translateY(-2px);
+}
+
+
+/* -----------------------------------------------------------------------------
+   7. Respect du réglage système
+   -----------------------------------------------------------------------------
+   Quelqu'un qui a coché « réduire les animations » le fait souvent pour une
+   raison médicale : vertiges, migraines, troubles vestibulaires. On coupe tout,
+   y compris la transition de page.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    @view-transition {
+        navigation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
