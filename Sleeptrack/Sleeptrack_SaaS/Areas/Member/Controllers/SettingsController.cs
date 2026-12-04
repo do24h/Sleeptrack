@@ -35,9 +35,13 @@ public class SettingsController : Controller
             .OrderByDescending(x => x.CreatedAt).Select(x => (int?)x.Balance).FirstOrDefaultAsync();
         var model = new ProfileViewModel
         {
-            Email = user.Email ?? "", DateOfBirth = user.DateOfBirth, Timezone = user.Timezone,
-            TargetSleepHours = user.TargetSleepHours, Goal = user.Goal,
-            Role = roles.FirstOrDefault() ?? "Utilisateur", CreatedAt = user.CreatedAt,
+            Email = user.Email ?? "",
+            DateOfBirth = user.DateOfBirth,
+            Timezone = user.Timezone,
+            TargetSleepHours = user.TargetSleepHours,
+            Goal = user.Goal,
+            Role = roles.FirstOrDefault() ?? "Utilisateur",
+            CreatedAt = user.CreatedAt,
             CreditBalance = transactions ?? 0,
             SleepEntriesCount = await _db.SleepEntries.CountAsync(x => x.UserId == user.Id),
             ReportsCount = await _db.Reports.CountAsync(x => x.UserId == user.Id)
@@ -278,7 +282,7 @@ public class SettingsController : Controller
                     return Row(x.DateRangeStart, x.DateRangeEnd, x.CreatedAt, data.DaysCount, data.AvgTotal, data.BestTotal, data.BestDate, data.WorstTotal, data.WorstDate, data.TrendDelta);
                 }).ToList()),
             new(T("Recommandations", "Recommendations", "Recomendaciones"), [T("Début de période", "Period start", "Inicio del período"), T("Fin de période", "Period end", "Fin del período"), T("Recommandation", "Recommendation", "Recomendación")],
-                reports.SelectMany(x => ReportJson.ReadRecommendations(x.RecommendationsJson).Select(r => Row(x.DateRangeStart, x.DateRangeEnd, r))).ToList()),
+                reports.SelectMany(x => ReportJson.ReadRecommendations(x.RecommendationsJson).Select(r => Row(x.DateRangeStart, x.DateRangeEnd, DisplayHelpers.Advice(_localizer, r)))).ToList()),
             new(T("Crédits", "Credits", "Créditos"), [T("Type", "Type", "Tipo"), T("Variation de crédits", "Credit change", "Cambio de créditos"), T("Solde après transaction", "Balance after transaction", "Saldo después de la transacción"), T("Date", "Date", "Fecha")],
                 creditTransactions.Select(x => Row(x.Type, x.Amount, x.Balance, x.CreatedAt)).ToList()),
             new(T("Achats", "Purchases", "Compras"), [T("Montant", "Amount", "Importe"), T("Devise", "Currency", "Moneda"), T("État", "Status", "Estado"), T("Crédits accordés", "Credits granted", "Créditos concedidos"), T("Date", "Date", "Fecha")],

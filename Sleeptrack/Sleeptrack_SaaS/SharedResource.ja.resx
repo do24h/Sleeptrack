@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>検索</value></data>
+  <data name="Common.All" xml:space="preserve"><value>すべて</value></data>
+  <data name="Common.Days" xml:space="preserve"><value>{0}日</value></data>
+  <data name="Common.Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Unit.Min" xml:space="preserve"><value>分</value></data>
+  <data name="Unit.Drinks" xml:space="preserve"><value>杯</value></data>
+  <data name="Entry.Title" xml:space="preserve"><value>入力</value></data>
+  <data name="Entry.TabNights" xml:space="preserve"><value>夜（睡眠）</value></data>
+  <data name="Entry.TabDays" xml:space="preserve"><value>日中（習慣）</value></data>
+  <data name="Habits.PageTitle" xml:space="preserve"><value>入力 · 日中</value></data>
+  <data name="Habits.New" xml:space="preserve"><value>＋ 新しい日</value></data>
+  <data name="Habits.SearchLabel" xml:space="preserve"><value>日を検索</value></data>
+  <data name="Habits.SearchPlaceholder" xml:space="preserve"><value>日付（2026-11-21）またはメモ内の語…</value></data>
+  <data name="Habits.PeriodLabel" xml:space="preserve"><value>期間</value></data>
+  <data name="Habits.Col.Date" xml:space="preserve"><value>日付</value></data>
+  <data name="Habits.Col.Caffeine" xml:space="preserve"><value>最後のカフェイン</value></data>
+  <data name="Habits.Col.Alcohol" xml:space="preserve"><value>アルコール</value></data>
+  <data name="Habits.Col.Screen" xml:space="preserve"><value>就寝前の画面</value></data>
+  <data name="Habits.Col.Exercise" xml:space="preserve"><value>運動</value></data>
+  <data name="Habits.Col.Stress" xml:space="preserve"><value>ストレス</value></data>
+  <data name="Habits.Col.Naps" xml:space="preserve"><value>仮眠</value></data>
+  <data name="Habits.Col.Score" xml:space="preserve"><value>習慣スコア</value></data>
+  <data name="Habits.Empty" xml:space="preserve"><value>まだ入力された日はありません。</value></data>
+  <data name="Habits.EmptyFiltered" xml:space="preserve"><value>この検索に一致する日はありません。</value></data>
+  <data name="Habits.ScorePending" xml:space="preserve"><value>スコア計算エンジンが接続されると習慣スコアが表示されます。</value></data>
+  <data name="Habits.Count" xml:space="preserve"><value>{0}日分を表示</value></data>
+  <data name="Habits.AddTitle" xml:space="preserve"><value>日を追加</value></data>
+  <data name="Habits.Back" xml:space="preserve"><value>日中の一覧に戻る</value></data>
+  <data name="Habits.Field.Date" xml:space="preserve"><value>日付</value></data>
+  <data name="Habits.Field.Caffeine" xml:space="preserve"><value>最後のカフェイン</value></data>
+  <data name="Habits.Field.CaffeineHint" xml:space="preserve"><value>カフェインを摂っていない場合は空欄のままにします。</value></data>
+  <data name="Habits.Field.Alcohol" xml:space="preserve"><value>アルコール（杯）</value></data>
+  <data name="Habits.Field.Screen" xml:space="preserve"><value>就寝前の画面（分）</value></data>
+  <data name="Habits.Field.Exercise" xml:space="preserve"><value>運動（分）</value></data>
+  <data name="Habits.Field.Naps" xml:space="preserve"><value>仮眠（分）</value></data>
+  <data name="Habits.Field.Stress" xml:space="preserve"><value>ストレスの程度</value></data>
+  <data name="Habits.Field.Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="Habits.NotesPlaceholder" xml:space="preserve"><value>忙しい一日…</value></data>
+  <data name="Habits.Saved" xml:space="preserve"><value>この日を保存しました。</value></data>
+  <data name="Habits.Rules.Title" xml:space="preserve"><value>入力のルール</value></data>
+  <data name="Habits.Rules.OnePerDay" xml:space="preserve"><value>1日につき1件の入力。</value></data>
+  <data name="Habits.Rules.Rating" xml:space="preserve"><value>ストレスは1から10までです。</value></data>
+  <data name="Habits.Rules.Positive" xml:space="preserve"><value>時間は分単位で、負の値にはできません。</value></data>
+  <data name="Habits.Rules.NoDiagnosis" xml:space="preserve"><value>Sleeptrackは情報提供と記録を行います。医学的な診断は一切行いません。</value></data>
+  <data name="Habits.EditComingSoon" xml:space="preserve"><value>日の編集はストーリーUS-24で追加されます。</value></data>
+  <data name="Validation.Summary" xml:space="preserve"><value>強調表示された項目を修正してください。</value></data>
+  <data name="Validation.DateRequired" xml:space="preserve"><value>日付は必須です。</value></data>
+  <data name="Validation.DateFuture" xml:space="preserve"><value>日付を未来にすることはできません。</value></data>
+  <data name="Validation.DateTooOld" xml:space="preserve"><value>日付は5年以上前にはできません。</value></data>
+  <data name="Validation.NumberRange" xml:space="preserve"><value>{1}から{2}までの数値を入力してください。</value></data>
+  <data name="Validation.Rating" xml:space="preserve"><value>評価は{1}から{2}までにしてください。</value></data>
+  <data name="Validation.NotesTooLong" xml:space="preserve"><value>メモは{1}文字を超えられません。</value></data>
+  <data name="Validation.DuplicateDate" xml:space="preserve"><value>この日付の記録はすでにあります。新規作成ではなく編集してください。</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>言語</value></data>
+  <data name="Common.Timezone" xml:space="preserve"><value>タイムゾーン</value></data>
+  <data name="Common.Apply" xml:space="preserve"><value>適用</value></data>
+  <data name="Popup.Title" xml:space="preserve"><value>次の点を確認してください</value></data>
+  <data name="Popup.Close" xml:space="preserve"><value>確認しました</value></data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0}クレジット</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>デモデータ</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>現地時刻</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>情報提供のみを目的としており、医学的な診断ではありません。</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>ワイヤーフレーム v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>記事</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>ダッシュボード</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>用品</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>会員エリア</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>設定</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>プロフィール</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>レポートとクレジット</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>入力</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>睡眠記録</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>就寝 23:20 · 起床 06:32</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>睡眠時間</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>目標</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>カフェイン · 画面 · ストレス</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>習慣スコア</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>参考情報</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>直近14日間</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>最近の夜</value></data>
+  <data name="Dashboard.SleepInsight" xml:space="preserve"><value>睡眠の概要</value></data>
+  <data name="Dashboard.InsightSource" xml:space="preserve"><value>睡眠データに基づく自動の概要です。</value></data>
+  <data name="Dashboard.InsightNoNights" xml:space="preserve"><value>数日分の夜を入力すると睡眠の概要が表示されます。</value></data>
+  <data name="Dashboard.InsightNoScores" xml:space="preserve"><value>夜の記録を保存しました。スコアは計算され次第表示されます。</value></data>
+  <data name="Dashboard.InsightScore" xml:space="preserve"><value>最新の睡眠スコアは{0}/100です。夜の記録を続けると変化を追えます。</value></data>
+  <data name="Dashboard.InsightHabitMissing" xml:space="preserve"><value>習慣も入力すると習慣スコアが表示されます。</value></data>
+  <data name="Dashboard.AllNights" xml:space="preserve"><value>すべての夜を表示</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>今夜を入力</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>9月28日（月）</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>9月27日（日）</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>9月26日（土）</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7日</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30日</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90日</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>規則性</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>就寝 15/15 · 起床 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>睡眠時間 34 · 質 26 · 規則性 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>睡眠スコア</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>まとめ</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>規則性が改善しています。就寝前の画面時間を減らすと効果があるかもしれません。</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>夜ごとのスコア、睡眠時間、規則性</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>睡眠スコアの推移</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>推移</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>あなたの睡眠スペースへようこそ。</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>最新のスコアと夜の推移を確認しましょう。</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>プライバシー</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>アカウント作成</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>ログイン</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>無料で始める</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>利用規約</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>9月23日（水）</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>アカウントを作成</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>{0}クレジットを進呈</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>0から100までの睡眠スコアを、</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>あなたの夜と習慣から算出します。</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>よく眠り、</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>理由を知る。</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>仕組み</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>仕組みを見る</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>センサー不要の睡眠記録</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>スコアはリアルタイム更新</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>新しいスコア</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>センサー不要</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>期間を図で表示</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>よく眠る準備はできましたか？</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>あなたの夜と習慣</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>入力する</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>0から100までの明確な結果</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>スコアを得る</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>推移、レポート、アドバイス</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>改善する</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>ホーム</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>7日、30日、90日のグラフ。</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>ページを再読み込みせずにリアルタイムで更新されます。</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>推移を追う</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>睡眠時間 · 質 · 規則性</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>あなたの睡眠スコア</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>メインナビゲーション</value></data>
+  <data name="Nights.Title" xml:space="preserve"><value>夜の記録</value></data>
+  <data name="Nights.Habits" xml:space="preserve"><value>日中（習慣）</value></data>
+  <data name="Nights.Create" xml:space="preserve"><value>新しい夜</value></data>
+  <data name="Nights.Edit" xml:space="preserve"><value>夜を編集</value></data>
+  <data name="Nights.Delete" xml:space="preserve"><value>夜を削除</value></data>
+  <data name="Nights.Details" xml:space="preserve"><value>夜の詳細</value></data>
+  <data name="Nights.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Nights.Back" xml:space="preserve"><value>夜の一覧に戻る</value></data>
+  <data name="Nights.Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Nights.Date" xml:space="preserve"><value>夜の日付</value></data>
+  <data name="Nights.Bedtime" xml:space="preserve"><value>就寝時刻</value></data>
+  <data name="Nights.WakeTime" xml:space="preserve"><value>起床時刻</value></data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>寝つくまでの時間（分）</value></data>
+  <data name="Nights.Awakenings" xml:space="preserve"><value>中途覚醒の回数</value></data>
+  <data name="Nights.QualityRating" xml:space="preserve"><value>睡眠の質</value></data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>休まった感じ</value></data>
+  <data name="Nights.Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="Nights.FilterDate" xml:space="preserve"><value>日付で絞り込む</value></data>
+  <data name="Nights.Filter" xml:space="preserve"><value>絞り込む</value></data>
+  <data name="Nights.Reset" xml:space="preserve"><value>絞り込みを解除</value></data>
+  <data name="Nights.Empty" xml:space="preserve"><value>この条件に一致する夜はありません。</value></data>
+  <data name="Nights.Duration" xml:space="preserve"><value>睡眠時間</value></data>
+  <data name="Nights.Minutes" xml:space="preserve"><value>{0}分</value></data>
+  <data name="Nights.Score" xml:space="preserve"><value>スコア</value></data>
+  <data name="Nights.Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>{0}の夜を削除しますか？</value></data>
+  <data name="Nights.InsufficientData" xml:space="preserve"><value>規則性を評価するにはデータが足りません。</value></data>
+  <data name="Nights.TimeRequired" xml:space="preserve"><value>時刻を入力してください。</value></data>
+  <data name="Nights.RatingRequired" xml:space="preserve"><value>評価を入力してください。</value></data>
+  <data name="Nights.InvalidTime" xml:space="preserve"><value>お使いのタイムゾーンで、分単位の有効な時刻を入力してください。</value></data>
+  <data name="Nights.InvalidDuration" xml:space="preserve"><value>床上時間は1時間から16時間までにしてください。</value></data>
+  <data name="Nights.DuplicateDate" xml:space="preserve"><value>この日付の夜はすでにあります。</value></data>
+  <data name="Nights.InvalidValue" xml:space="preserve"><value>有効な値を入力してください。</value></data>
+  <data name="Nights.RestoreFields" xml:space="preserve"><value>項目をリセット</value></data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>保存すると夜の詳細にスコアが表示されます。</value></data>
+  <data name="Nights.Rules" xml:space="preserve"><value>検証のルール</value></data>
+  <data name="Nights.OnePerDate" xml:space="preserve"><value>1夜につき1件の入力。</value></data>
+  <data name="Nights.Tip" xml:space="preserve"><value>ヒント</value></data>
+  <data name="Nights.TipText" xml:space="preserve"><value>毎朝、時刻を記録すると規則性を追えます。</value></data>
+  <data name="Nights.HistoryTitle" xml:space="preserve"><value>入力 · 夜</value></data>
+  <data name="Nights.SleepTab" xml:space="preserve"><value>夜（睡眠）</value></data>
+  <data name="Nights.Search" xml:space="preserve"><value>日付やメモを検索…</value></data>
+  <data name="Nights.Period" xml:space="preserve"><value>{0}日</value></data>
+  <data name="Nights.Pagination" xml:space="preserve"><value>夜のページ</value></data>
+  <data name="Nights.ShortBed" xml:space="preserve"><value>就寝</value></data>
+  <data name="Nights.ShortWake" xml:space="preserve"><value>起床</value></data>
+  <data name="Nights.ShortDuration" xml:space="preserve"><value>睡眠時間</value></data>
+  <data name="Nights.ShortQuality" xml:space="preserve"><value>質</value></data>
+  <data name="Nights.ShortRest" xml:space="preserve"><value>休息</value></data>
+  <data name="Nights.ShortEdit" xml:space="preserve"><value>編集</value></data>
+  <data name="Nights.ShortDelete" xml:space="preserve"><value>削除</value></data>
+  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0}時間{1:00}分</value></data>
+  <data name="Nights.HistoryHint" xml:space="preserve"><value>1夜につき1件 · 「編集」を選ぶと編集ページが開きます。</value></data>
+  <data name="Nights.Indicators" xml:space="preserve"><value>夜の指標</value></data>
+  <data name="Nights.NoNotes" xml:space="preserve"><value>この夜のメモはありません。</value></data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>就寝時刻を入力してください。</value></data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>起床時刻を入力してください。</value></data>
+  <data name="Nights.Saved" xml:space="preserve"><value>夜の記録を保存しました。</value></data>
+  <data name="Nights.CountSingle" xml:space="preserve"><value>{0}件の夜を表示。</value></data>
+  <data name="Nights.Count" xml:space="preserve"><value>{0}件の夜を表示。</value></data>
+  <data name="Nights.SavedScore" xml:space="preserve"><value>保存されたスコア</value></data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>変更を保存するとスコアが再計算されます。</value></data>
+  <data name="Nights.ServerValidation" xml:space="preserve"><value>値はサーバー側で検証されます。</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>日付（2026-11-21）</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>アカウント作成</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>いくつかの情報で記録をあなたに合わせます。</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>メールアドレス</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>パスワード</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>パスワードの確認</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>生年月日</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>タイムゾーン</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>睡眠目標（時間）</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>個人的な目標</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>例：もっと規則正しく眠る</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>8文字以上で、大文字・数字・記号を含めてください。</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>4時間から12時間の間で選んでください。</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>機微な睡眠データの処理に同意します。</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>Sleeptrackが医学的な助言を行わないことを理解しています。</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>アカウント作成 · 10クレジット進呈</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>すでにアカウントをお持ちですか？</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>受けられる内容</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>10クレジット進呈</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>0から100までの睡眠スコア</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>7日、30日、90日の推移</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>PDFレポートとAIによる要約</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>カードは不要です。</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>データは非公開のままです</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>アカウントはいつでも書き出し、削除できます。</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>パスワードが一致しません。</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>同意が必要です。</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>この内容を理解したことを確認してください。</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>メールアドレスは必須です。</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>有効なメールアドレスを入力してください。</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>パスワードは必須です。</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>パスワードは{1}文字以上にしてください。</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>パスワードを確認してください。</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>生年月日は必須です。</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>生年月日は今日より前にしてください。</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>タイムゾーンは必須です。</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>利用できるタイムゾーンから選んでください。</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>睡眠目標は必須です。</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>睡眠目標は{1}時間から{2}時間の間にしてください。</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>個人的な目標は必須です。</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>個人的な目標は{1}文字を超えられません。</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>ログアウト</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>メールアドレスまたはパスワードが正しくありません。</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>アカウントは一時的にロックされています。しばらくしてからお試しください。</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>パスワードをお忘れですか</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>メールアドレスを入力してください。サイトで入力する確認コードをお送りします。</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>メールアドレス</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>確認コードを送信</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>このアドレスが確認済みのアカウントに対応している場合、再設定リンクを送信しました。</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>ログインに戻る</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>アカウントをお持ちでないですか？</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>アカウント作成</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>新しいパスワード</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>他では使っていないパスワードを選んでください。</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>新しいパスワード</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>パスワードの確認</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>8文字以上で、大文字・数字・記号を含めてください。</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>新しいパスワードを保存</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>パスワードを変更しました。ログインできます。</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>この要求は無効か、有効期限が切れています。新しいコードを請求してください。</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>Sleeptrackのパスワード再設定</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>確認コード</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>このアドレスが確認済みのアカウントに対応している場合、コードを送信しました。10分で期限切れになります。</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>コードが無効か、期限切れか、すでに使用済みです。新しいコードを請求してください。</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>メールを送信できませんでした。メールサービスの設定を確認して、もう一度お試しください。</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>新しいコードを請求</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>二段階認証を有効にする</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>二段階認証は有効です</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>ログイン時に認証アプリのコードが求められます。</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. 認証アプリを設定する</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>アプリでアカウントを追加し、セットアップキーの入力を選び、時刻ベースのコードを選択します。</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>セットアップキー</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>キーをコピー</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>キーをコピーしました。</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>コピーできませんでした。キーを選択して手動でコピーしてください。</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. 6桁のコードを確認する</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>{0}桁目</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>二段階認証を有効にする</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>リカバリーコード</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>各リカバリーコードは一度しか使えません。</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>コードは確認後に表示されます。安全な場所に保管してください。</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>対応アプリ</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator、Microsoft Authenticator、Authy、その他のTOTPアプリ。</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>認証コードが無効です。端末の時刻を確認して、もう一度お試しください。</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>プロフィールに戻る</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>二段階認証を有効にしました。</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>これらのコードを安全な場所に保管してください。再表示されません。</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>完了</value></data>
+  <data name="Habits.EditTitle" xml:space="preserve"><value>日を編集</value></data>
+  <data name="Habits.DeleteTitle" xml:space="preserve"><value>日を削除</value></data>
+  <data name="Habits.Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Habits.DeletePrompt" xml:space="preserve"><value>{0}の習慣の記録を削除しますか？</value></data>
+  <data name="Habits.Updated" xml:space="preserve"><value>習慣の記録を更新しました。</value></data>
+  <data name="Habits.Deleted" xml:space="preserve"><value>習慣の記録を削除しました。</value></data>
+  <data name="Validation.HabitTime" xml:space="preserve"><value>00:00から23:59までの時刻を入力してください。</value></data>
+  <data name="Navigation.AdminArea" xml:space="preserve"><value>管理エリア</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>ホームに戻る</value></data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve"><value>概要</value></data>
+  <data name="Admin.Navigation.Users" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve"><value>レポート</value></data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve"><value>クレジット</value></data>
+  <data name="Account.AccessDenied" xml:space="preserve"><value>アクセスが拒否されました</value></data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve"><value>このページは管理者専用です。</value></data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve"><value>アカウントを作成できませんでした。しばらくしてからお試しください。</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>ログイン</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>おかえりなさい。</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>メールアドレス</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>パスワード</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>ログイン状態を保持する</value></data>
+  <data name="Account.ForgotPassword" xml:space="preserve"><value>パスワードをお忘れですか？</value></data>
+  <data name="Account.SignIn" xml:space="preserve"><value>ログイン</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>アカウントが必要ですか？</value></data>
+  <data name="Account.CreateAccount" xml:space="preserve"><value>アカウントを作成</value></data>
+  <data name="Account.TwoFactorHint" xml:space="preserve"><value>二段階認証が有効な場合、コードの入力が求められます。</value></data>
+  <data name="Account.SleepBetter" xml:space="preserve"><value>日ごとに、よりよい眠りを。</value></data>
+  <data name="Account.SleepScore" xml:space="preserve"><value>あなたの睡眠スコア</value></data>
+  <data name="Account.FreeCredits" xml:space="preserve"><value>登録で10クレジット進呈</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>メールアドレスまたはパスワードが正しくありません。</value></data>
+  <data name="Account.EmailRequired" xml:space="preserve"><value>メールアドレスを入力してください。</value></data>
+  <data name="Account.EmailInvalid" xml:space="preserve"><value>有効なメールアドレスを入力してください。</value></data>
+  <data name="Account.PasswordRequired" xml:space="preserve"><value>パスワードを入力してください。</value></data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>管理 · ダッシュボード</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>登録 · 直近30日間</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>作成されたレポート</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>消費クレジット</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>売上 · 直近30日間</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>最近の活動</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>最近の活動はありません。</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>登録</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>レポート作成</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>クレジット購入</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>期間</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>夜を記録すると推移が表示されます。</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{1}日中{0}日</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>平均スコア：{0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>前の期間との差：{0:+0.0;-0.0;0.0}ポイント</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>グラフのデータを表示</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>睡眠時間（時間）</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>就寝時刻の標準偏差（時間）</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床時刻の標準偏差（時間）</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>睡眠に関する記事</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>記事を見る</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>公開された記事がここに表示されます。</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>記録された夜（30日間）</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>直近30日間で{0}件</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>合計残高：{0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>支払い済みの購入：{0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>登録</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>{0}日間の登録：{1}件</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>週ごとのレポート</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>直近6週間</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>よく読まれた記事（{0}日間）</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>この期間に記録された閲覧はありません。</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>タイトル</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>閲覧数</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>ユニーク読者数</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>アフィリエイトのクリック（{0}日間）</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>この期間に記録されたクリックはありません。</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>記事公開</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>もっと見る</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>表示を減らす</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>よりよい眠りのためのシンプルなアドバイス。</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>タグ</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>絞り込む</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>記事がありません。</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>記事</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>ガイド</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>読む</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>「{0}」を読む</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>パンくずリスト</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>一般的な情報であり、医師の診断に代わるものではありません。</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>メールアドレス</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>役割</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>利用者</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>管理者</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>登録日</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>ユーザーがいません。</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>ユーザーを編集</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>ロックされたアカウント</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>有効なアカウント</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>アカウントをロック</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>アカウントのロックを解除</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>アカウントを削除</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>アカウントとそのデータを完全に削除することを確認します。</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>アカウントの削除を確認してください。</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>有効な役割を選んでください。</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>アカウントを更新できませんでした。</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>この項目は必須です。</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>この項目は{1}文字以内にしてください。</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>有効なHTTPまたはHTTPSのURLを入力してください。</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>画像のURL</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>完全に削除することを確認します。</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>削除を確認してください。</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>記事を作成</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>記事を編集</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>タイトル</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>スラッグ（記事のアドレス）</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>小文字の英字、数字、単語間のハイフンを使ってください。</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>このアドレスはすでに使われています。</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>有効な記事の種類を選んでください。</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>カンマ区切りのタグ</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>要約</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>本文</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>公開済み</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>カテゴリー</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>アフィリエイトリンク経由の購入により手数料を受け取る場合があります。</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>用品がありません。</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>提携先で見る</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>提携先で「{0}」を見る</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>用品を追加</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>用品を編集</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>説明</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>アフィリエイトリンク</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>表示順</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>0以上の表示順を入力してください。</value></data>
+  <data name="Dashboard.LatestSummary" xml:space="preserve"><value>直近の夜のまとめ</value></data>
+  <data name="Dashboard.NoScore" xml:space="preserve"><value>まだスコアがありません。</value></data>
+  <data name="Dashboard.LogFirstNight" xml:space="preserve"><value>最初の夜を入力</value></data>
+  <data name="Dashboard.NoHabitScore" xml:space="preserve"><value>習慣スコアがありません。</value></data>
+  <data name="Dashboard.LogHabits" xml:space="preserve"><value>習慣を入力</value></data>
+  <data name="Dashboard.DurationValue" xml:space="preserve"><value>{0}時間{1:00}分</value></data>
+  <data name="Dashboard.GoalHours" xml:space="preserve"><value>{0}時間</value></data>
+  <data name="Dashboard.DurationProgress" xml:space="preserve"><value>睡眠目標までの進み具合</value></data>
+  <data name="Dashboard.LatestNight" xml:space="preserve"><value>最後に記録された夜</value></data>
+  <data name="Dashboard.RegularityValue" xml:space="preserve"><value>± {0}分</value></data>
+  <data name="Dashboard.RegularityProgress" xml:space="preserve"><value>時刻の規則性</value></data>
+  <data name="Dashboard.RegularityBreakdownValue" xml:space="preserve"><value>就寝 ±{0}分 · 起床 ±{1}分</value></data>
+  <data name="Dashboard.NoRegularity" xml:space="preserve"><value>数日分の夜を入力すると規則性を計算できます。</value></data>
+  <data name="Dashboard.ScoreDate" xml:space="preserve"><value>{0}の夜</value></data>
+  <data name="Dashboard.LastScoreRecorded" xml:space="preserve"><value>最後に記録された夜は{0}です。</value></data>
+  <data name="Dashboard.NoNightYet" xml:space="preserve"><value>最初の夜を入力するとスコアが表示されます。</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Settings.ThemeAuto" xml:space="preserve"><value>自動</value></data>
+  <data name="Settings.Banner" xml:space="preserve"><value>バナー</value></data>
+  <data name="Settings.BannerRose" xml:space="preserve"><value>ローズ</value></data>
+  <data name="Settings.BannerNight" xml:space="preserve"><value>ナイト</value></data>
+  <data name="Settings.BannerDawn" xml:space="preserve"><value>ドーン</value></data>
+  <data name="Settings.Clock" xml:space="preserve"><value>時計</value></data>
+  <data name="Settings.ShowClock" xml:space="preserve"><value>バナーに時刻を表示する</value></data>
+  <data name="Settings.ClockFormat" xml:space="preserve"><value>時刻の表示形式</value></data>
+  <data name="Settings.Clock24" xml:space="preserve"><value>24時間制</value></data>
+  <data name="Settings.Clock12" xml:space="preserve"><value>12時間制</value></data>
+  <data name="Settings.Timezone" xml:space="preserve"><value>タイムゾーン</value></data>
+  <data name="Settings.ZoneToronto" xml:space="preserve"><value>モントリオール / トロント</value></data>
+  <data name="Settings.ZoneHalifax" xml:space="preserve"><value>ハリファックス</value></data>
+  <data name="Settings.ZoneVancouver" xml:space="preserve"><value>バンクーバー</value></data>
+  <data name="Settings.ZoneParis" xml:space="preserve"><value>パリ</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings.Security" xml:space="preserve"><value>セキュリティ</value></data>
+  <data name="Settings.TwoFactorOn" xml:space="preserve"><value>二段階認証は有効です。</value></data>
+  <data name="Settings.TwoFactorOff" xml:space="preserve"><value>二段階認証は無効です。</value></data>
+  <data name="Settings.ManageTwoFactor" xml:space="preserve"><value>二段階認証を管理</value></data>
+  <data name="Settings.EnableTwoFactor" xml:space="preserve"><value>二段階認証を有効にする</value></data>
+  <data name="Settings.ChangePassword" xml:space="preserve"><value>パスワードを変更</value></data>
+  <data name="Settings.Data" xml:space="preserve"><value>マイデータ</value></data>
+  <data name="Settings.SensitiveDataHint" xml:space="preserve"><value>睡眠データは非公開です。コピーをダウンロードできます。</value></data>
+  <data name="Settings.Export" xml:space="preserve"><value>データをダウンロード</value></data>
+  <data name="Settings.ExportFormat" xml:space="preserve"><value>プロフィール、夜、習慣、スコア、レポート、おすすめ、クレジット、購入履歴をまとめた見やすいPDFをダウンロードします。</value></data>
+  <data name="Settings.DeleteTitle" xml:space="preserve"><value>アカウントを削除</value></data>
+  <data name="Settings.DeleteWarning" xml:space="preserve"><value>この操作は取り消せず、アカウントと関連データを削除します。</value></data>
+  <data name="Settings.CurrentPassword" xml:space="preserve"><value>現在のパスワード</value></data>
+  <data name="Settings.DeleteConfirm" xml:space="preserve"><value>アカウントの完全な削除を確認します。</value></data>
+  <data name="Settings.DeleteButton" xml:space="preserve"><value>アカウントを削除</value></data>
+  <data name="Settings.DeleteCheckError" xml:space="preserve"><value>削除を確認し、パスワードを確かめてください。</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>設定を保存しました。</value></data>
+  <data name="Settings.InvalidTimezone" xml:space="preserve"><value>有効なタイムゾーンを選んでください。</value></data>
+  <data name="Settings.InvalidTheme" xml:space="preserve"><value>利用できるテーマを選んでください。</value></data>
+  <data name="Settings.InvalidBanner" xml:space="preserve"><value>利用できるバナーを選んでください。</value></data>
+  <data name="Settings.InvalidClockFormat" xml:space="preserve"><value>12時間制または24時間制を選んでください。</value></data>
+  <data name="Settings.InvalidLanguage" xml:space="preserve"><value>利用できる言語を選んでください。</value></data>
+  <data name="Account.ConfirmTitle" xml:space="preserve"><value>メールアドレスの確認</value></data>
+  <data name="Account.EmailConfirmed" xml:space="preserve"><value>アドレスを確認しました</value></data>
+  <data name="Account.EmailConfirmedBody" xml:space="preserve"><value>メールアドレスを確認しました。ログインできます。</value></data>
+  <data name="Account.CheckEmail" xml:space="preserve"><value>メールを確認してください</value></data>
+  <data name="Account.ConfirmationPreparedFor" xml:space="preserve"><value>確認リンクの宛先はこのアドレスです：</value></data>
+  <data name="Account.EmailDevelopmentInfo" xml:space="preserve"><value>開発環境でSMTPが未設定の場合、リンクはアプリケーションの出力に書き出されます。</value></data>
+  <data name="Account.EmailResentGeneric" xml:space="preserve"><value>アカウントが存在する場合、新しいリンクを送信しました。</value></data>
+  <data name="Account.ConfirmationEmailFailed" xml:space="preserve"><value>メールを送信できませんでした。SMTPの設定を確認して、もう一度お試しください。</value></data>
+  <data name="Account.ResendEmail" xml:space="preserve"><value>メールを再送信</value></data>
+  <data name="Account.ChangeEmail" xml:space="preserve"><value>メールアドレスを変更</value></data>
+  <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>10クレジットは確認後に利用できます。</value></data>
+  <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>ダッシュボードのスコアを更新しました。</value></data>
+  <data name="Reports.Title" xml:space="preserve"><value>レポートとクレジット</value></data>
+  <data name="Reports.Generate" xml:space="preserve"><value>プレミアムレポートを作成</value></data>
+  <data name="Reports.Cost" xml:space="preserve"><value>費用：{0}クレジット · 残高：{1}</value></data>
+  <data name="Reports.GenerateButton" xml:space="preserve"><value>レポートを作成</value></data>
+  <data name="Reports.Balance" xml:space="preserve"><value>クレジット残高</value></data>
+  <data name="Reports.CreditExplain" xml:space="preserve"><value>1クレジット = プレミアムレポート1件 · 定期購入なし</value></data>
+  <data name="Reports.BuyCredits" xml:space="preserve"><value>クレジットを購入</value></data>
+  <data name="Reports.History" xml:space="preserve"><value>レポート履歴</value></data>
+  <data name="Reports.EmptyReports" xml:space="preserve"><value>まだレポートがありません。</value></data>
+  <data name="Reports.ColRange" xml:space="preserve"><value>期間</value></data>
+  <data name="Reports.ColCreated" xml:space="preserve"><value>作成日</value></data>
+  <data name="Reports.ColScore" xml:space="preserve"><value>スコア</value></data>
+  <data name="Reports.View" xml:space="preserve"><value>表示</value></data>
+  <data name="Reports.Transactions" xml:space="preserve"><value>取引履歴</value></data>
+  <data name="Reports.EmptyTransactions" xml:space="preserve"><value>取引がありません。</value></data>
+  <data name="Reports.ColDate" xml:space="preserve"><value>日付</value></data>
+  <data name="Reports.ColType" xml:space="preserve"><value>種類</value></data>
+  <data name="Reports.ColAmount" xml:space="preserve"><value>数量</value></data>
+  <data name="Reports.ColBalance" xml:space="preserve"><value>残高</value></data>
+  <data name="Reports.InsufficientTitle" xml:space="preserve"><value>クレジットが足りません</value></data>
+  <data name="Reports.InsufficientBody" xml:space="preserve"><value>レポートの作成には{0}クレジットが必要です。</value></data>
+  <data name="Reports.InsufficientBalance" xml:space="preserve"><value>現在の残高は{0}です。</value></data>
+  <data name="Reports.BuyPack" xml:space="preserve"><value>{0}クレジットを購入 · {1}</value></data>
+  <data name="Reports.Later" xml:space="preserve"><value>後で</value></data>
+  <data name="Reports.DetailsTitle" xml:space="preserve"><value>{0}のレポート</value></data>
+  <data name="Reports.ReportHeading" xml:space="preserve"><value>レポート · {0} {1}</value></data>
+  <data name="Reports.GeneratedOn" xml:space="preserve"><value>{0}に作成 · {1}クレジット使用</value></data>
+  <data name="Reports.AvgAria" xml:space="preserve"><value>平均スコア{0}（100点満点）</value></data>
+  <data name="Reports.Average" xml:space="preserve"><value>平均</value></data>
+  <data name="Reports.TrendTitle" xml:space="preserve"><value>スコアの推移</value></data>
+  <data name="Reports.TrendAria" xml:space="preserve"><value>期間中の睡眠スコアの推移</value></data>
+  <data name="Reports.TrendCaption" xml:space="preserve"><value>夜ごとの睡眠スコア · 変化：{0}ポイント</value></data>
+  <data name="Reports.Recommendations" xml:space="preserve"><value>おすすめ</value></data>
+  <data name="Reports.AiTitle" xml:space="preserve"><value>AIによる要約</value></data>
+  <data name="Reports.AiBody" xml:space="preserve"><value>AIによる要約はフェーズ9で追加されます。すでに計算されたスコアから生成される文章です。</value></data>
+  <data name="Reports.AiNote" xml:space="preserve"><value>AIがスコアを計算することはありません。スコア計算エンジンは決定論的なままです。</value></data>
+  <data name="Reports.PdfPreview" xml:space="preserve"><value>PDFのプレビュー</value></data>
+  <data name="Reports.DownloadPdf" xml:space="preserve"><value>PDFをダウンロード</value></data>
+  <data name="Reports.SendEmail" xml:space="preserve"><value>メールで送信</value></data>
+  <data name="Reports.SentTo" xml:space="preserve"><value>送信先：{0}</value></data>
+  <data name="Reports.Disclaimer" xml:space="preserve"><value>このレポートは参考情報であり、医学的な助言ではありません。</value></data>
+  <data name="Reports.Start" xml:space="preserve"><value>開始日</value></data>
+  <data name="Reports.End" xml:space="preserve"><value>終了日</value></data>
+  <data name="Credits.Title" xml:space="preserve"><value>クレジットを購入</value></data>
+  <data name="Credits.NoExpiry" xml:space="preserve"><value>クレジットに有効期限はありません。</value></data>
+  <data name="Credits.Recap" xml:space="preserve"><value>内訳</value></data>
+  <data name="Credits.CurrentBalance" xml:space="preserve"><value>現在の残高</value></data>
+  <data name="Credits.Purchased" xml:space="preserve"><value>購入クレジット</value></data>
+  <data name="Credits.NewBalance" xml:space="preserve"><value>新しい残高</value></data>
+  <data name="Credits.Total" xml:space="preserve"><value>合計</value></data>
+  <data name="Credits.PayStripe" xml:space="preserve"><value>Stripeで支払う</value></data>
+  <data name="Credits.SecureNote" xml:space="preserve"><value>Stripeによるセキュアなお支払い。Sleeptrackはカード情報を保存しません。</value></data>
+  <data name="Credits.WhyTitle" xml:space="preserve"><value>なぜクレジット制なのか</value></data>
+  <data name="Credits.Why1" xml:space="preserve"><value>必要なレポートの分だけ支払えます</value></data>
+  <data name="Credits.Why2" xml:space="preserve"><value>登録で{0}クレジット進呈</value></data>
+  <data name="Credits.Why3" xml:space="preserve"><value>すべての取引の履歴が残ります</value></data>
+  <data name="Credits.HistoryTitle" xml:space="preserve"><value>クレジットの履歴</value></data>
+  <data name="Credits.EmptyHistory" xml:space="preserve"><value>まだ取引がありません。</value></data>
+  <data name="Credits.ColOperation" xml:space="preserve"><value>操作</value></data>
+  <data name="Credits.ColCredits" xml:space="preserve"><value>クレジット</value></data>
+  <data name="Credits.PurchasesTitle" xml:space="preserve"><value>購入履歴</value></data>
+  <data name="Credits.EmptyPurchases" xml:space="preserve"><value>まだ購入がありません。</value></data>
+  <data name="Credits.TypeFreeGrant" xml:space="preserve"><value>進呈クレジット</value></data>
+  <data name="Credits.TypePurchase" xml:space="preserve"><value>購入</value></data>
+  <data name="Credits.TypeSpend" xml:space="preserve"><value>消費</value></data>
+  <data name="Credits.StatusPending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Credits.StatusPaid" xml:space="preserve"><value>支払い済み</value></data>
+  <data name="Credits.StatusFailed" xml:space="preserve"><value>失敗</value></data>
+  <data name="Credits.StatusCanceled" xml:space="preserve"><value>キャンセル済み</value></data>
+  <data name="Credits.SuccessTitle" xml:space="preserve"><value>お支払いが完了しました</value></data>
+  <data name="Credits.SuccessBody" xml:space="preserve"><value>{0}クレジットをアカウントに追加しました。</value></data>
+  <data name="Credits.OrderRef" xml:space="preserve"><value>注文番号 {0}</value></data>
+  <data name="Credits.GenerateReport" xml:space="preserve"><value>レポートを作成</value></data>
+  <data name="Credits.BackToCredits" xml:space="preserve"><value>クレジットに戻る</value></data>
+  <data name="Credits.CancelTitle" xml:space="preserve"><value>お支払いをキャンセルしました</value></data>
+  <data name="Credits.CancelBody" xml:space="preserve"><value>請求は発生していません。</value></data>
+  <data name="Credits.CancelBalance" xml:space="preserve"><value>残高は{0}クレジットのままです。</value></data>
+  <data name="Credits.Retry" xml:space="preserve"><value>もう一度支払う</value></data>
+  <data name="Credits.Help" xml:space="preserve"><value>問題がありましたか？プロフィールのページからご連絡ください。</value></data>
+  <data name="Credits.FakeTitle" xml:space="preserve"><value>支払い（シミュレーション）</value></data>
+  <data name="Credits.FakeBody" xml:space="preserve"><value>開発環境でのシミュレーションです。Stripeはフェーズ9で接続されます。</value></data>
+  <data name="Credits.FakePay" xml:space="preserve"><value>支払う（シミュレーション）</value></data>
+  <data name="Admin.Reports.Title" xml:space="preserve"><value>管理 · レポート</value></data>
+  <data name="Admin.Reports.Last30" xml:space="preserve"><value>直近30日間</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>メールアドレスで検索</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Admin.Reports.Empty" xml:space="preserve"><value>レポートが見つかりません。</value></data>
+  <data name="Admin.Reports.ColUser" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Admin.Reports.ColRange" xml:space="preserve"><value>期間</value></data>
+  <data name="Admin.Reports.Download" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="Admin.Reports.Detail" xml:space="preserve"><value>レポートの詳細</value></data>
+  <data name="Admin.Reports.ChooseOne" xml:space="preserve"><value>詳細を見るには一覧からレポートを選んでください。</value></data>
+  <data name="Admin.Reports.DownloadPdf" xml:space="preserve"><value>PDFをダウンロード</value></data>
+  <data name="Admin.Reports.ViewReport" xml:space="preserve"><value>レポートを表示</value></data>
+  <data name="Admin.Credits.Title" xml:space="preserve"><value>管理 · クレジットと注文</value></data>
+  <data name="Admin.Credits.Awarded" xml:space="preserve"><value>付与クレジット</value></data>
+  <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripeでの購入</value></data>
+  <data name="Admin.Credits.Revenue" xml:space="preserve"><value>売上</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>クレジットの取引（CreditTransaction）</value></data>
+  <data name="Admin.Credits.ColReference" xml:space="preserve"><value>参照</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripeの注文（Order）</value></data>
+  <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>状態</value></data>
+  <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>注文がありません。</value></data>
+  <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>読み取り専用：監査のため履歴を保持します。</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>プロフィール</value></data>
+  <data name="Profile.MyInfo" xml:space="preserve"><value>私の情報</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>プロフィールを保存しました。</value></data>
+  <data name="Profile.TargetSleep" xml:space="preserve"><value>睡眠目標（時間）</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>この情報はスコアとレポートをあなたに合わせるために使われます。</value></data>
+  <data name="Profile.CreditUnit" xml:space="preserve"><value>1クレジット = プレミアムレポート1件</value></data>
+  <data name="Profile.MyAccount" xml:space="preserve"><value>マイアカウント</value></data>
+  <data name="Profile.NightsCount" xml:space="preserve"><value>記録された夜</value></data>
+  <data name="Profile.TwoFactorStatus" xml:space="preserve"><value>二段階認証：{0}</value></data>
+  <data name="Profile.Enabled" xml:space="preserve"><value>有効</value></data>
+  <data name="Profile.Disabled" xml:space="preserve"><value>無効</value></data>
+  <data name="Profile.Manage2fa" xml:space="preserve"><value>二段階認証を管理</value></data>
+  <data name="Profile.ResetPassword" xml:space="preserve"><value>パスワードを再設定</value></data>
+  <data name="Profile.SensitiveHint" xml:space="preserve"><value>睡眠データは機微な情報です。</value></data>
+  <data name="Profile.DeleteWarning" xml:space="preserve"><value>この操作は取り消せず、関連するデータを削除します。</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>端末のタイムゾーンを自動的に検出する</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>自動は端末に設定されたタイムゾーンに従います。手動で選ぶにはオフにしてください。</value></data>
+  <data name="Advice.TrendDown" xml:space="preserve"><value>期間の後半でスコアが{0}ポイント下がりました。そのころ習慣で何が変わったか見直してみてください。</value></data>
+  <data name="Advice.Quality" xml:space="preserve"><value>睡眠が途切れています。床上時間が実際に眠った時間を大きく上回っています。ベッドは眠るためだけに使い、長く目が覚めたら一度起きると改善することが多いです。</value></data>
+  <data name="Advice.AllGood" xml:space="preserve"><value>期間を通してスコアは安定していて良好です。直すところはありません。変化を追うために記録を続けましょう。</value></data>
+  <data name="Advice.Duration" xml:space="preserve"><value>睡眠時間が目標から離れがちです。就寝時刻を毎週15分ずつ早めて、目標に近づけてみてください。</value></data>
+  <data name="Advice.FewNights" xml:space="preserve"><value>分析した期間の夜数が少なめです。2週間以上の範囲にすると傾向をより確かに読み取れます。</value></data>
+  <data name="Advice.Habits" xml:space="preserve"><value>日中の習慣が夜に影響しています。遅い時間のカフェインと就寝前の画面は、小さな変化がいちばん早く表れる2つです。</value></data>
+  <data name="Advice.TrendUp" xml:space="preserve"><value>期間の後半でスコアが{0}ポイント上がりました。今のやり方はうまくいっています。この調子で続けましょう。</value></data>
+  <data name="Advice.Routine" xml:space="preserve"><value>就寝と起床の時刻が日によって大きく変わっています。週末も含めて起床時刻を一定に保つことが、規則性に最も効きます。</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>本文へスキップ</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>同じセッションで `GET /api/antiforgery` から取得した `requestToken` の値。</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) でメンバーアカウントにログインし、同じブラウザーで Swagger に戻ってください。データを書き込むには `GET /api/antiforgery` を実行し、`requestToken` を `headerName` が示すヘッダーにコピーします。睡眠時刻は `HH:mm:ss` 形式、日付は `YYYY-MM-DD` 形式で入力してください。一覧は新しい順に並びます。`offset` と `limit` でページを移動できます。</value></data>
+</root>

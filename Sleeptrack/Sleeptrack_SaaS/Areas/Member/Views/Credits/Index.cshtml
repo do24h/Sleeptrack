@@ -3,61 +3,61 @@
 @using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Acheter des crédits";
+    ViewData["Title"] = L["Credits.Title"].Value;
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 <div class="st-two">
     <section class="card">
-        <h2>Acheter des crédits</h2>
+        <h2>@L["Credits.Title"]</h2>
         <div class="st-pack">
             <div class="st-pack__top">
-                <strong>@Model.PackSize crédits</strong>
+                <strong>@L["Common.CreditsCount", Model.PackSize]</strong>
                 <span>@DisplayHelpers.Price(Model.PriceUsd)</span>
             </div>
-            <p>1 crédit = 1 rapport premium · sans abonnement</p>
-            <small>Les crédits n'expirent pas.</small>
+            <p>@L["Reports.CreditExplain"]</p>
+            <small>@L["Credits.NoExpiry"]</small>
         </div>
 
-        <h3 class="st-h">Récapitulatif</h3>
+        <h3 class="st-h">@L["Credits.Recap"]</h3>
         <div class="st-recap">
-            <div class="st-recap__row"><span>Solde actuel</span><b>@Model.Balance crédits</b></div>
-            <div class="st-recap__row"><span>Crédits achetés</span><b>+ @Model.PackSize crédits</b></div>
-            <div class="st-recap__row"><span><b>Nouveau solde</b></span><b>@Model.NewBalance crédits</b></div>
+            <div class="st-recap__row"><span>@L["Credits.CurrentBalance"]</span><b>@L["Common.CreditsCount", Model.Balance]</b></div>
+            <div class="st-recap__row"><span>@L["Credits.Purchased"]</span><b>+ @L["Common.CreditsCount", Model.PackSize]</b></div>
+            <div class="st-recap__row"><span><b>@L["Credits.NewBalance"]</b></span><b>@L["Common.CreditsCount", Model.NewBalance]</b></div>
         </div>
-        <div class="st-total"><span>Total</span><strong>@DisplayHelpers.Money(Model.PriceUsd)</strong></div>
+        <div class="st-total"><span>@L["Credits.Total"]</span><strong>@DisplayHelpers.Money(Model.PriceUsd)</strong></div>
 
         <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
-            <button type="submit" class="button st-pay">Payer avec Stripe</button>
+            <button type="submit" class="button st-pay">@L["Credits.PayStripe"]</button>
         </form>
-        <small>Paiement sécurisé par Stripe. Sleeptrack ne conserve aucune carte.</small>
+        <small>@L["Credits.SecureNote"]</small>
     </section>
 
     <div class="st-stack">
         <section class="card">
-            <h2>Pourquoi des crédits ?</h2>
+            <h2>@L["Credits.WhyTitle"]</h2>
             <ul class="st-checks">
-                <li>Vous payez seulement les rapports voulus</li>
-                <li>@SleeptrackRules.FreeCreditsOnSignup crédits offerts à l'inscription</li>
-                <li>Historique de chaque transaction</li>
+                <li>@L["Credits.Why1"]</li>
+                <li>@L["Credits.Why2", SleeptrackRules.FreeCreditsOnSignup]</li>
+                <li>@L["Credits.Why3"]</li>
             </ul>
         </section>
 
         <section class="card">
-            <h2>Historique de mes crédits</h2>
+            <h2>@L["Credits.HistoryTitle"]</h2>
             @if (Model.Transactions.Count == 0)
             {
-                <p class="muted">Aucune transaction pour l'instant.</p>
+                <p class="muted">@L["Credits.EmptyHistory"]</p>
             }
             else
             {
                 <table class="entries">
                     <thead>
                         <tr>
-                            <th scope="col">Date</th>
-                            <th scope="col">Opération</th>
-                            <th scope="col">Crédits</th>
-                            <th scope="col">Solde</th>
+                            <th scope="col">@L["Reports.ColDate"]</th>
+                            <th scope="col">@L["Credits.ColOperation"]</th>
+                            <th scope="col">@L["Credits.ColCredits"]</th>
+                            <th scope="col">@L["Reports.ColBalance"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -65,14 +65,7 @@
                         {
                             <tr>
                                 <td>@transaction.CreatedAt.ToString("yyyy-MM-dd")</td>
-                                <td>
-                                    @(transaction.Type switch
-                                    {
-                                        CreditTransactionType.FreeGrant => "Crédits offerts",
-                                        CreditTransactionType.Purchase => "Achat",
-                                        _ => "Rapport généré"
-                                    })
-                                </td>
+                                <td>@L[DisplayHelpers.LabelKey(transaction.Type)]</td>
                                 <td class="@(transaction.Amount < 0 ? "st-neg" : "st-pos")">
                                     @(transaction.Amount > 0 ? "+" : "")@transaction.Amount
                                 </td>
@@ -85,19 +78,19 @@
         </section>
 
         <section class="card">
-            <h2>Mes achats</h2>
+            <h2>@L["Credits.PurchasesTitle"]</h2>
             @if (Model.Purchases.Count == 0)
             {
-                <p class="muted">Aucun achat pour l'instant.</p>
+                <p class="muted">@L["Credits.EmptyPurchases"]</p>
             }
             @foreach (var p in Model.Purchases)
             {
                 <div class="st-row">
                     <div>
-                        @p.Date.ToString("yyyy-MM-dd") · @p.Credits crédits
+                        @p.Date.ToString("yyyy-MM-dd") · @L["Common.CreditsCount", p.Credits]
                         <small>@DisplayHelpers.Money(p.AmountUsd)</small>
                     </div>
-                    <span class="@DisplayHelpers.BadgeClass(p.Status)">@DisplayHelpers.Label(p.Status)</span>
+                    <span class="@DisplayHelpers.BadgeClass(p.Status)">@L[DisplayHelpers.LabelKey(p.Status)]</span>
                 </div>
             }
         </section>

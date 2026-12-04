@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models;
@@ -270,32 +271,36 @@ public class ReportService(AppDbContext db, ICreditService credits) : IReportSer
         };
     }
 
+    // US-53/US-54 — on enregistre une CLÉ de ressource, pas la phrase. Le texte est
+    // traduit à l'affichage par DisplayHelpers.Advice(). Les deux conseils qui citent
+    // un nombre le transportent après « | », au format invariant pour rester stable
+    // en base quelle que soit la langue de celui qui a généré le rapport.
     private static List<string> Recommend(ReportData data)
     {
         var advice = new List<string>();
 
         if (data.AvgDuration < 24)
-            advice.Add("Votre durée de sommeil s'écarte souvent de votre objectif. Essayez d'avancer l'heure du coucher de quinze minutes par semaine jusqu'à retrouver la cible.");
+            advice.Add("Advice.Duration");
 
         if (data.AvgRoutine < 20)
-            advice.Add("Vos heures de coucher et de lever varient beaucoup d'un jour à l'autre. Garder le même réveil, même la fin de semaine, est le levier le plus efficace sur la régularité.");
+            advice.Add("Advice.Routine");
 
         if (data.AvgQuality < 20)
-            advice.Add("Votre sommeil est entrecoupé : le temps passé au lit dépasse nettement le temps dormi. Réserver le lit au sommeil et se relever en cas d'éveil prolongé aide souvent.");
+            advice.Add("Advice.Quality");
 
         if (data.AvgHabit > 0 && data.AvgHabit < 70)
-            advice.Add("Vos habitudes de journée pèsent sur vos nuits. La caféine tardive et les écrans avant le coucher sont les deux postes où un petit changement se voit le plus vite.");
+            advice.Add("Advice.Habits");
 
         if (data.TrendDelta <= -5)
-            advice.Add($"Vos scores ont reculé de {Math.Abs(data.TrendDelta):0.#} points sur la seconde moitié de la période. Regardez ce qui a changé dans vos habitudes à ce moment-là.");
+            advice.Add($"Advice.TrendDown|{Math.Abs(data.TrendDelta).ToString("0.#", CultureInfo.InvariantCulture)}");
         else if (data.TrendDelta >= 5)
-            advice.Add($"Vos scores progressent de {data.TrendDelta:0.#} points sur la seconde moitié de la période. Ce que vous faites en ce moment fonctionne, gardez le cap.");
+            advice.Add($"Advice.TrendUp|{data.TrendDelta.ToString("0.#", CultureInfo.InvariantCulture)}");
 
         if (data.DaysCount < 7)
-            advice.Add("La période analysée compte peu de nuits. Une plage d'au moins deux semaines donne une lecture plus fiable des tendances.");
+            advice.Add("Advice.FewNights");
 
         if (advice.Count == 0)
-            advice.Add("Vos scores sont stables et bons sur l'ensemble de la période. Rien à corriger : continuez à saisir vos nuits pour suivre l'évolution.");
+            advice.Add("Advice.AllGood");
 
         return advice;
     }

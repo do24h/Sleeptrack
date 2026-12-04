@@ -3,25 +3,25 @@
 @using Sleeptrack_SaaS.Models.Entities
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = "Paiement (simulation)";
+    ViewData["Title"] = L["Credits.FakeTitle"].Value;
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 <section class="card st-status">
     <div class="st-status__icon st-status__icon--blue" aria-hidden="true">$</div>
-    <h2>Paiement (simulation)</h2>
-    <p class="muted">Simulation en mode développement : Stripe sera branché en phase 9.</p>
+    <h2>@L["Credits.FakeTitle"]</h2>
+    <p class="muted">@L["Credits.FakeBody"]</p>
     <div class="st-status__box">
         <div>
-            <small>Commande #@Model.Id</small>
-            <strong>@SleeptrackRules.CreditPackSize crédits</strong>
+            <small>@L["Credits.OrderRef", Model.Id]</small>
+            <strong>@L["Common.CreditsCount", SleeptrackRules.CreditPackSize]</strong>
         </div>
         <strong>@DisplayHelpers.Money(Model.Amount, Model.Currency)</strong>
     </div>
     <div class="st-actions">
         <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" method="post">
-            <button type="submit" class="button">Payer (simulation)</button>
+            <button type="submit" class="button">@L["Credits.FakePay"]</button>
         </form>
-        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Cancel">Annuler</a>
+        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Cancel">@L["Common.Cancel"]</a>
     </div>
 </section>

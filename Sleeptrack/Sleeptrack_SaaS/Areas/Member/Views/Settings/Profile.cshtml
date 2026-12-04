@@ -1,20 +1,20 @@
 @using Sleeptrack_SaaS.Models.ViewModels
 @model ProfileViewModel
 @{
-    ViewData["Title"] = "Profil";
+    ViewData["Title"] = L["Profile.Title"].Value;
 }
 <div class="form-layout">
     <section class="card entry-form">
-        <h2>Mes informations</h2>
-        @if (TempData["ProfileSaved"] is not null) { <p role="status">Profil enregistré.</p> }
+        <h2>@L["Profile.MyInfo"]</h2>
+        @if (TempData["ProfileSaved"] is not null) { <p role="status">@L["Profile.Saved"]</p> }
         @if (TempData["DeleteError"] is string deleteError) { <p class="text-danger" role="alert">@deleteError</p> }
         <form method="post" asp-area="Member" asp-controller="Settings" asp-action="Profile">
             @Html.AntiForgeryToken()
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-grid">
-                <label class="wide">Courriel<input type="email" value="@Model.Email" readonly /></label>
-                <label>Date de naissance<input asp-for="DateOfBirth" type="date" required /><span asp-validation-for="DateOfBirth" class="text-danger"></span></label>
-                <label>Fuseau horaire
+                <label class="wide">@L["Account.Email"]<input type="email" value="@Model.Email" readonly /></label>
+                <label>@L["Register.DateOfBirth"]<input asp-for="DateOfBirth" type="date" required /><span asp-validation-for="DateOfBirth" class="text-danger"></span></label>
+                <label>@L["Common.Timezone"]
                     <select asp-for="Timezone">
                         @foreach (var zone in Sleeptrack_SaaS.Services.TimeZones.All)
                         {
@@ -22,35 +22,35 @@
                         }
                     </select>
                 </label>
-                <label>Objectif de sommeil (h)<input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required /><span asp-validation-for="TargetSleepHours" class="text-danger"></span></label>
-                <label>But personnel<input asp-for="Goal" type="text" maxlength="200" /><span asp-validation-for="Goal" class="text-danger"></span></label>
+                <label>@L["Profile.TargetSleep"]<input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required /><span asp-validation-for="TargetSleepHours" class="text-danger"></span></label>
+                <label>@L["Register.Goal"]<input asp-for="Goal" type="text" maxlength="200" /><span asp-validation-for="Goal" class="text-danger"></span></label>
             </div>
-            <p class="muted">Ces informations servent à personnaliser vos scores et vos rapports.</p>
-            <div class="form-actions"><button class="button" type="submit">Enregistrer</button><a class="button neutral" href="/settings/profile">Annuler</a></div>
+            <p class="muted">@L["Profile.Hint"]</p>
+            <div class="form-actions"><button class="button" type="submit">@L["Common.Save"]</button><a class="button neutral" href="/settings/profile">@L["Common.Cancel"]</a></div>
         </form>
-        <p><a class="discard" href="/forgot-password">Changer le mot de passe</a></p>
+        <p><a class="discard" href="/forgot-password">@L["Settings.ChangePassword"]</a></p>
     </section>
     <div class="stack">
-        <section class="card blue"><h2>Crédits</h2><strong class="huge">@Model.CreditBalance</strong> crédits<p><small>1 crédit = 1 rapport premium</small></p></section>
-        <section class="card"><h2>Mon compte</h2><dl class="info-list">
-            <div><dt>Rôle</dt><dd>@Model.Role</dd></div><div><dt>Inscription</dt><dd>@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</dd></div>
-            <div><dt>Nuits enregistrées</dt><dd>@Model.SleepEntriesCount</dd></div><div><dt>Rapports générés</dt><dd>@Model.ReportsCount</dd></div>
+        <section class="card blue"><h2>@L["Credits.ColCredits"]</h2><strong class="huge">@Model.CreditBalance</strong><p><small>@L["Profile.CreditUnit"]</small></p></section>
+        <section class="card"><h2>@L["Profile.MyAccount"]</h2><dl class="info-list">
+            <div><dt>@L["Admin.Users.Role"]</dt><dd>@Model.Role</dd></div><div><dt>@L["Admin.Users.Created"]</dt><dd>@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</dd></div>
+            <div><dt>@L["Profile.NightsCount"]</dt><dd>@Model.SleepEntriesCount</dd></div><div><dt>@L["Phase4.Reports"]</dt><dd>@Model.ReportsCount</dd></div>
         </dl></section>
-        <section class="card"><h2>Sécurité</h2>
-            <p class="muted">Double authentification : @(ViewData["TwoFactorEnabled"] is true ? "activée" : "désactivée")</p>
-            <a class="button neutral" href="/settings/2fa">Gérer la double authentification</a>
-            <p><a href="/forgot-password">Réinitialiser le mot de passe</a></p>
+        <section class="card"><h2>@L["Settings.Security"]</h2>
+            <p class="muted">@L["Profile.TwoFactorStatus", (ViewData["TwoFactorEnabled"] is true ? L["Profile.Enabled"] : L["Profile.Disabled"])]</p>
+            <a class="button neutral" href="/settings/2fa">@L["Profile.Manage2fa"]</a>
+            <p><a href="/forgot-password">@L["Profile.ResetPassword"]</a></p>
         </section>
-        <section class="card"><h2>Mes données</h2><p class="muted">Vos données de sommeil sont sensibles.</p>
+        <section class="card"><h2>@L["Settings.Data"]</h2><p class="muted">@L["Profile.SensitiveHint"]</p>
             <a class="button neutral block" href="/settings/export">@L["Settings.Export"]</a>
             <small>@L["Settings.ExportFormat"]</small>
         </section>
-        <section class="card"><h2>Supprimer mon compte</h2><p class="muted">Cette action est définitive et supprime les données associées.</p>
+        <section class="card"><h2>@L["Settings.DeleteTitle"]</h2><p class="muted">@L["Profile.DeleteWarning"]</p>
             <form method="post" action="/settings/delete">
                 @Html.AntiForgeryToken()
-                <label>Mot de passe<input type="password" name="Password" autocomplete="current-password" required /></label>
-                <label class="check"><input type="checkbox" name="Confirm" value="true" required />Je confirme la suppression définitive.</label>
-                <button class="button pink block" type="submit">Supprimer mon compte</button>
+                <label>@L["Account.Password"]<input type="password" name="Password" autocomplete="current-password" required /></label>
+                <label class="check"><input type="checkbox" name="Confirm" value="true" required />@L["Settings.DeleteConfirm"]</label>
+                <button class="button pink block" type="submit">@L["Settings.DeleteButton"]</button>
             </form>
         </section>
     </div>

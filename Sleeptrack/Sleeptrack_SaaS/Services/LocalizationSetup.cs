@@ -8,16 +8,24 @@ namespace Sleeptrack_SaaS.Services;
 /// Deux notions différentes :
 ///   • la LANGUE DE L'INTERFACE : les textes traduits, un fichier .resx par langue.
 ///     Le cahier des charges en demande trois : français, anglais et espagnol.
+///     Nous en ajoutons d'autres pour les communautés montréalaises (arabe, mandarin,
+///     japonais, hindi, ourdou, créole haïtien…).
 ///   • la CULTURE : le format des dates, des heures et des nombres, qui dépend du PAYS.
 ///     Le français du Québec (fr-CA) et celui de France (fr-FR) écrivent les dates et
 ///     les nombres différemment, mais partagent les mêmes textes.
-/// Pour ajouter une langue d'interface (allemand, arabe, portugais…) :
-///   1. ajouter SharedResource.de.resx à côté de SharedResource.cs, avec les mêmes clés ;
-///   2. ajouter "de" et ses variantes dans la liste ci-dessous (ou dans appsettings.json).
+/// Pour ajouter une langue d'interface :
+///   1. ajouter SharedResource.XX.resx à côté de SharedResource.cs, avec les mêmes clés ;
+///   2. ajouter "XX" dans TranslatedLanguages ;
+///   3. ajouter "XX" et ses variantes de pays dans DefaultCultures ;
+///   4. ajouter la culture à proposer dans SelectableCultures.
+/// Aucune vue n'est à modifier : le sélecteur et la page Préférences lisent ces listes.
 
 public static class LocalizationSetup
 {
-    public static readonly string[] TranslatedLanguages = ["fr", "en", "es"];
+    /// Les langues pour lesquelles un SharedResource.XX.resx existe réellement.
+    /// C'est cette liste, et elle seule, qui décide de ce que l'utilisateur peut choisir.
+    public static readonly string[] TranslatedLanguages =
+        ["fr", "en", "es", "ar", "ja", "zh", "hi", "ur", "ht"];
 
     public const string DefaultCulture = "fr-CA";
 
@@ -27,7 +35,22 @@ public static class LocalizationSetup
     [
         "fr", "fr-CA", "fr-FR", "fr-BE", "fr-CH", "fr-MA", "fr-SN",
         "en", "en-CA", "en-US", "en-GB", "en-AU", "en-IE", "en-IN", "en-NZ", "en-ZA",
-        "es", "es-MX", "es-ES", "es-AR", "es-CL", "es-CO", "es-PE", "es-US"
+        "es", "es-MX", "es-ES", "es-AR", "es-CL", "es-CO", "es-PE", "es-US",
+        "ar", "ar-MA", "ar-DZ", "ar-TN", "ar-EG", "ar-SA", "ar-AE", "ar-LB", "ar-SY", "ar-JO",
+        "ja", "ja-JP",
+        "zh", "zh-CN", "zh-Hans", "zh-SG",
+        "hi", "hi-IN",
+        "ur", "ur-PK", "ur-IN",
+        "ht", "ht-HT"
+    ];
+
+    /// La culture proposée dans le sélecteur pour chaque langue traduite. Elle fixe le
+    /// format des dates et des nombres : on garde fr-CA (2026-12-03) et non fr (03/12/2026),
+    /// parce que l'application est québécoise. Une culture dont la langue n'est pas encore
+    /// traduite est simplement ignorée, on peut donc préparer la liste à l'avance.
+    public static readonly string[] SelectableCultures =
+    [
+        "fr-CA", "en-CA", "es-ES", "ar-MA", "ja-JP", "zh-CN", "hi-IN", "ur-PK", "ht-HT"
     ];
 
     ///Nom du cookie de culture, lu par le sélecteur de langue (US-55, Rose)
@@ -63,8 +86,8 @@ public static class LocalizationSetup
                 new AcceptLanguageHeaderRequestCultureProvider()
             ]
         };
-        options.AddSupportedCultures(cultures)  
-               .AddSupportedUICultures(cultures);   
+        options.AddSupportedCultures(cultures)
+               .AddSupportedUICultures(cultures);
 
         return app.UseRequestLocalization(options);
     }
@@ -93,6 +116,11 @@ public static class LocalizationSetup
     public record LanguageOption(string Culture, string NativeName, string Language, bool IsTranslated);
     public static IReadOnlyList<LanguageOption> LanguageOptions { get; } = BuildLanguageOptions();
 
+    /// Ce que le sélecteur de langue et la page Préférences affichent : une entrée par
+    /// langue réellement traduite, dans l'ordre de TranslatedLanguages, avec son nom
+    /// écrit dans cette langue (Français, English, Español, العربية…).
+    public static IReadOnlyList<LanguageOption> SelectableLanguages { get; } = BuildSelectableLanguages();
+
     private static List<LanguageOption> BuildLanguageOptions() =>
         ValidCultures(DefaultCultures)
             .Select(c =>
@@ -104,7 +132,26 @@ public static class LocalizationSetup
                 return new LanguageOption(c, name, language, TranslatedLanguages.Contains(language));
             })
             .OrderBy(o => Array.IndexOf(TranslatedLanguages, o.Language))
-            .ThenBy(o => o.Culture.Length)      
+            .ThenBy(o => o.Culture.Length)
             .ThenBy(o => o.NativeName, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+
+    private static List<LanguageOption> BuildSelectableLanguages() =>
+        ValidCultures(SelectableCultures)
+            .Select(CultureInfo.GetCultureInfo)
+            .Where(info => TranslatedLanguages.Contains(info.TwoLetterISOLanguageName, StringComparer.OrdinalIgnoreCase))
+            .Select(info =>
+            {
+                var language = info.TwoLetterISOLanguageName;
+                // Le nom de la LANGUE, pas celui de la culture : « Français », pas
+                // « Français (Canada) ».
+                var neutral = IsKnownCulture(language) ? CultureInfo.GetCultureInfo(language) : info;
+                var name = neutral.NativeName;
+                if (name.Length > 0) name = char.ToUpper(name[0], neutral) + name[1..];
+                return new LanguageOption(info.Name, name, language, true);
+            })
+            .GroupBy(o => o.Language, StringComparer.OrdinalIgnoreCase)
+            .Select(g => g.First())
+            .OrderBy(o => Array.IndexOf(TranslatedLanguages, o.Language))
             .ToList();
 }

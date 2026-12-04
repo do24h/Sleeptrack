@@ -1,4 +1,5 @@
 using System.Globalization;
+using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Models.Entities;
 
 namespace Sleeptrack_SaaS.Models;
@@ -7,21 +8,30 @@ public static class DisplayHelpers
 {
     private static readonly CultureInfo FrenchCanada = CultureInfo.GetCultureInfo("fr-CA");
 
+    /// Culture française, conservée pour le code qui reste en français (PDF, courriels).
     public static CultureInfo Fr => FrenchCanada;
 
-    public static string Price(decimal amount) => $"{amount.ToString("N2", FrenchCanada)} $ US";
+    /// US-54 — un nombre garde l'ordre gauche-à-droite même au milieu d'un texte arabe.
+    /// U+2066 et U+2069 sont deux caractères invisibles qui isolent le nombre de son
+    /// voisinage : sans eux, « 10,00 CAD » s'affiche « CAD 10,00 » en arabe.
+    private static string Ltr(string value) => $"⁦{value}⁩";
+
+    /// Les codes de devise (USD, CAD) sont des codes ISO : ils ne se traduisent pas.
+    private static string Amount(decimal amount, string code) =>
+        Ltr($"{amount.ToString("N2", CultureInfo.CurrentCulture)} {code}");
+
+    public static string Price(decimal amount) => Amount(amount, "USD");
 
     public static string Money(decimal amount) => Price(amount);
 
-    public static string Money(decimal amount, string? currency) => currency?.ToUpperInvariant() switch
-    {
-        "CAD" => $"{amount.ToString("N2", FrenchCanada)} $ CA",
-        "USD" => Price(amount),
-        _ => $"{amount.ToString("N2", FrenchCanada)} {currency}".TrimEnd()
-    };
+    public static string Money(decimal amount, string? currency) =>
+        Amount(amount, string.IsNullOrWhiteSpace(currency) ? "USD" : currency.ToUpperInvariant());
+
+    /// Un entier formaté selon la culture courante, lui aussi isolé en gauche-à-droite.
+    public static string Number(long value) => Ltr(value.ToString("N0", CultureInfo.CurrentCulture));
 
     public static string Range(DateOnly start, DateOnly end) =>
-        $"{start.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} – {end.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}";
+        Ltr($"{start.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} – {end.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
 
     public static string Range(DateTime start, DateTime end) =>
         Range(DateOnly.FromDateTime(start), DateOnly.FromDateTime(end));
@@ -30,20 +40,42 @@ public static class DisplayHelpers
         ? value ?? string.Empty
         : $"{value[..8]}…{value[^7..]}";
 
-    public static string Label(object? value) => value switch
+    /// US-54 — la clé de ressource qui nomme ce type de transaction. Les vues écrivent
+    /// @L[DisplayHelpers.LabelKey(x)] : le texte vit dans les .resx, plus dans le C#.
+    public static string LabelKey(CreditTransactionType type) => type switch
     {
-        CreditTransactionType.FreeGrant => "Crédits offerts",
-        CreditTransactionType.Purchase => "Achat",
-        CreditTransactionType.Spend => "Dépense",
-        OrderStatus.Pending => "En attente",
-        OrderStatus.Paid => "Payée",
-        OrderStatus.Failed => "Échouée",
-        OrderStatus.Canceled => "Annulée",
-        null => string.Empty,
-        _ => value.ToString() ?? string.Empty
+        CreditTransactionType.FreeGrant => "Credits.TypeFreeGrant",
+        CreditTransactionType.Purchase => "Credits.TypePurchase",
+        _ => "Credits.TypeSpend"
     };
 
-    public static string FrLabel(object? value) => Label(value);
+    /// Idem pour le statut d'une commande Stripe.
+    public static string LabelKey(OrderStatus status) => status switch
+    {
+        OrderStatus.Pending => "Credits.StatusPending",
+        OrderStatus.Paid => "Credits.StatusPaid",
+        OrderStatus.Failed => "Credits.StatusFailed",
+        _ => "Credits.StatusCanceled"
+    };
+
+    /// US-53/US-54 — une recommandation de rapport.
+    /// Les rapports generes avant la traduction ont la phrase francaise enregistree en
+    /// clair dans RecommendationsJson ; ceux generes apres ont une cle de ressource,
+    /// suivie au besoin de « |valeur » pour le nombre de points. Une cle ne contient
+    /// jamais d'espace : c'est ce qui permet de distinguer les deux sans migration.
+    public static string Advice(IStringLocalizer<SharedResource> localizer, string? stored)
+    {
+        if (string.IsNullOrWhiteSpace(stored) || stored.Contains(' ')) return stored ?? string.Empty;
+
+        var parts = stored.Split('|', 2);
+        if (parts.Length == 1) return localizer[parts[0]].Value;
+
+        // Le nombre est stocke en invariant pour rester stable en base, puis remis au
+        // format de la langue affichee : « 11.5 » devient « 11,5 » en francais.
+        return double.TryParse(parts[1], NumberStyles.Any, CultureInfo.InvariantCulture, out var n)
+            ? localizer[parts[0], n.ToString("0.#", CultureInfo.CurrentCulture)].Value
+            : localizer[parts[0], parts[1]].Value;
+    }
 
     public static string BadgeClass(OrderStatus status) => status switch
     {
