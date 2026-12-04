@@ -12,6 +12,9 @@
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site_ajout_account_settings.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/member-theme.css" asp-append-version="true" />
+        @* US-56 — les barres latérales s'affichent sur toutes les pages : leur CSS
+           doit venir du gabarit, pas de chaque vue. *@
+        <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     </head>
 
     <body class="app" data-theme="@theme" data-banner="@banner">

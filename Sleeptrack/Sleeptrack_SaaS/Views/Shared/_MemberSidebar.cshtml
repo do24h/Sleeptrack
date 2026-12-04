@@ -1,0 +1,33 @@
+@using Microsoft.Extensions.Localization
+@* US-56 — ce partiel vivait dans Areas/Member/Views/Shared. Il est remonté dans
+   /Views/Shared pour que la zone Public puisse l'afficher elle aussi : Articles
+   et Équipement sont des pages publiques, et le membre connecté y perdait sa
+   navigation. La zone Member le retrouve ici par repli, sans rien changer. *@
+@{
+    var path = Context.Request.Path.Value ?? "";
+    // US-56 — chemin, clé de traduction, icône.
+    var items = new (string Url, string Cle, string Icone)[]
+    {
+        ("/tableau-de-bord",      "Navigation.Dashboard",   "dashboard"),
+        ("/nuits",                "Navigation.SleepEntries","entry"),
+        ("/reports",              "Navigation.Reports",     "reports"),
+        ("/articles",             "Navigation.Articles",    "articles"),
+        ("/equipment",            "Navigation.Equipment",   "equipment"),
+        ("/settings/profile",     "Navigation.Profile",     "profile"),
+        ("/settings/preferences", "Navigation.Preferences", "settings")
+    };
+}
+<aside class="sidebar">
+    <a class="logo" href="/tableau-de-bord">Sleeptrack</a>
+    <small>@L["Navigation.SleepTracking"]</small>
+    <nav class="sidebar__nav" aria-label="@L["Navigation.MemberArea"]">
+        @foreach (var item in items)
+        {
+            var isActive = path.StartsWith(item.Url) || (item.Url == "/nuits" && path.StartsWith("/jours"));
+            <a class="@(isActive ? "active" : "")" href="@item.Url" aria-current="@(isActive ? "page" : null)">
+                <partial name="_NavIcon" model="@item.Icone" />
+                <span>@L[item.Cle]</span>
+            </a>
+        }
+    </nav>
+</aside>

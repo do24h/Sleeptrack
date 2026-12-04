@@ -1,8 +1,16 @@
 @using Microsoft.Extensions.Localization
 @{
     var path = Context.Request.Path.Value ?? "";
-    var items = new [] {
-        ("/tableau-de-bord", "Navigation.Dashboard"), ("/nuits", "Navigation.SleepEntries"), ("/reports", "Navigation.Reports"), ("/articles", "Navigation.Articles"), ("/equipment", "Navigation.Equipment"), ("/settings/profile", "Navigation.Profile"), ("/settings/preferences", "Navigation.Preferences")
+    // US-56 — chemin, clé de traduction, icône.
+    var items = new (string Url, string Cle, string Icone)[]
+    {
+        ("/tableau-de-bord",      "Navigation.Dashboard",   "dashboard"),
+        ("/nuits",                "Navigation.SleepEntries","entry"),
+        ("/reports",              "Navigation.Reports",     "reports"),
+        ("/articles",             "Navigation.Articles",    "articles"),
+        ("/equipment",            "Navigation.Equipment",   "equipment"),
+        ("/settings/profile",     "Navigation.Profile",     "profile"),
+        ("/settings/preferences", "Navigation.Preferences", "settings")
     };
 }
 <aside class="sidebar">
@@ -11,8 +19,11 @@
     <nav class="sidebar__nav" aria-label="@L["Navigation.MemberArea"]">
         @foreach (var item in items)
         {
-            var isActive = path.StartsWith(item.Item1) || (item.Item1 == "/nuits" && path.StartsWith("/jours"));
-            <a class="@(isActive ? "active" : "")" href="@item.Item1" aria-current="@(isActive ? "page" : null)">@L[item.Item2]</a>
+            var isActive = path.StartsWith(item.Url) || (item.Url == "/nuits" && path.StartsWith("/jours"));
+            <a class="@(isActive ? "active" : "")" href="@item.Url" aria-current="@(isActive ? "page" : null)">
+                <partial name="_NavIcon" model="@item.Icone" />
+                <span>@L[item.Cle]</span>
+            </a>
         }
     </nav>
 </aside>

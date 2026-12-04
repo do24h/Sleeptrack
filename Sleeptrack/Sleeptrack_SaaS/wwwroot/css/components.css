@@ -707,3 +707,86 @@ body.app[data-theme="dark"] .st-error-text { color: #ff8fbc; }
     margin: 0;
     text-align: right;
 }
+
+
+/* ---------------------------------------------------------------------------
+   US-56 — icônes de navigation
+   site.css dessine un point gris de 16 px devant chaque entrée de la barre
+   latérale (.sidebar__nav a::before). L'icône prend exactement sa place et sa
+   taille : on masque le point là où une icône est présente, sans toucher à
+   site.css qui est partagé par toute l'équipe.
+   --------------------------------------------------------------------------- */
+.sidebar__nav a:has(> .st-icon)::before {
+    display: none;
+}
+
+.st-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    /* currentColor reprend la couleur du lien : gris en temps normal, foncé sur
+       l'entrée active. C'est exactement le comportement du point qu'elle remplace,
+       et elle suit donc le thème clair comme le thème sombre. */
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Dans l'en-tête d'administration, l'icône est seule dans son bouton. */
+.topline__actions .pill > .st-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ---------------------------------------------------------------------------
+   US-56 — barre latérale du membre sur les pages publiques
+   Articles et Équipement gardent l'en-tête public (langue, déconnexion) et
+   reçoivent en plus le menu de côté. Les couleurs passent toutes par les
+   variables de thème, donc le clair, le sombre et l'automatique suivent sans
+   qu'on ait à écrire trois jeux de règles.
+   --------------------------------------------------------------------------- */
+body.st-with-sidebar .public-header,
+body.st-with-sidebar > main,
+body.st-with-sidebar .public-footer {
+    margin-left: 230px;
+}
+
+body.st-with-sidebar .sidebar {
+    background-color: var(--surface, #ffffff);
+    border: 0;
+    border-right: 1px solid var(--border, #dce4e1);
+}
+
+body.st-with-sidebar .sidebar .logo {
+    color: var(--text, #1d2825);
+}
+
+body.st-with-sidebar .sidebar__nav a {
+    color: var(--muted, #53615c);
+}
+
+body.st-with-sidebar .sidebar__nav a:hover,
+body.st-with-sidebar .sidebar__nav a.active {
+    background-color: var(--surface-alt, #e3e9e5);
+    color: var(--text, #1d2825);
+}
+
+/* En dessous de 768 px, site.css repasse la barre en bandeau horizontal :
+   le décalage de 230 px n'a plus lieu d'être. */
+@media (max-width: 768px) {
+
+    body.st-with-sidebar .public-header,
+    body.st-with-sidebar > main,
+    body.st-with-sidebar .public-footer {
+        margin-left: 0;
+    }
+
+    body.st-with-sidebar .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--border, #dce4e1);
+    }
+}

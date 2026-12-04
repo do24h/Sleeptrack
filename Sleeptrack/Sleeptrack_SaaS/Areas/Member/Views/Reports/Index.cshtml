@@ -116,7 +116,7 @@
                 @L["Reports.InsufficientBalance", L["Common.CreditsCount", Model.Balance]]
             </p>
             <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">
-                @L["Reports.BuyPack", SleeptrackRules.CreditPackSize, DisplayHelpers.Price(SleeptrackRules.CreditPackPriceUsd)]
+                @L["Reports.BuyPack", SleeptrackRules.CreditPackSize, DisplayHelpers.Money(Currencies.Current)]
             </a>
             <a class="st-modal__link" asp-area="Member" asp-controller="Reports" asp-action="Index">@L["Reports.Later"]</a>
         </div>

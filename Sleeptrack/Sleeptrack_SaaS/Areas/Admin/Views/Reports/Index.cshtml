@@ -19,6 +19,8 @@
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
+<h1>@ViewData["Title"]</h1>
+
 <div class="admin-metrics st-metrics-3">
     <section class="card purple">@L["Phase4.Reports"]<strong>@Model.TotalReports</strong></section>
     <section class="card blue">@L["Admin.Reports.Last30"]<strong>@Model.ReportsLast30Days</strong></section>

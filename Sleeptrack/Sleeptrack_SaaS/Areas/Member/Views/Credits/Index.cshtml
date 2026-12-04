@@ -13,7 +13,7 @@
         <div class="st-pack">
             <div class="st-pack__top">
                 <strong>@L["Common.CreditsCount", Model.PackSize]</strong>
-                <span>@DisplayHelpers.Price(Model.PriceUsd)</span>
+                <span>@DisplayHelpers.Money(Model.Price, Model.Currency)</span>
             </div>
             <p>@L["Reports.CreditExplain"]</p>
             <small>@L["Credits.NoExpiry"]</small>
@@ -25,7 +25,7 @@
             <div class="st-recap__row"><span>@L["Credits.Purchased"]</span><b>+ @L["Common.CreditsCount", Model.PackSize]</b></div>
             <div class="st-recap__row"><span><b>@L["Credits.NewBalance"]</b></span><b>@L["Common.CreditsCount", Model.NewBalance]</b></div>
         </div>
-        <div class="st-total"><span>@L["Credits.Total"]</span><strong>@DisplayHelpers.Money(Model.PriceUsd)</strong></div>
+        <div class="st-total"><span>@L["Credits.Total"]</span><strong>@DisplayHelpers.Money(Model.Price, Model.Currency)</strong></div>
 
         <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
             <button type="submit" class="button st-pay">@L["Credits.PayStripe"]</button>
@@ -88,7 +88,7 @@
                 <div class="st-row">
                     <div>
                         @p.Date.ToString("yyyy-MM-dd") · @L["Common.CreditsCount", p.Credits]
-                        <small>@DisplayHelpers.Money(p.AmountUsd)</small>
+                        <small>@DisplayHelpers.Money(p.Amount, p.Currency)</small>
                     </div>
                     <span class="@DisplayHelpers.BadgeClass(p.Status)">@L[DisplayHelpers.LabelKey(p.Status)]</span>
                 </div>
