@@ -2,12 +2,23 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.ViewModels;
+using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
 [Area("Public")]
-public class EquipmentController(AppDbContext db) : Controller
+public class EquipmentController(AppDbContext db, EquipmentPhotos photos) : Controller
 {
+    [HttpGet("equipment/photos/{fileName}")]
+    public IActionResult Photo(string fileName)
+    {
+        if (photos.Find(fileName) is not { } photo)
+            return NotFound();
+
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return PhysicalFile(photo.Path, photo.ContentType);
+    }
+
     [HttpGet("equipment")]
     public async Task<IActionResult> Index(string? category, CancellationToken ct)
     {

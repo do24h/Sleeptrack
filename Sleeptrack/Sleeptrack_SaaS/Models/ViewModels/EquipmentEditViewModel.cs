@@ -21,6 +21,11 @@ public class EquipmentEditViewModel
     [RegularExpression("[Hh][Tt][Tt][Pp][Ss]?://[^\\s]+", ErrorMessage = "Admin.Content.InvalidUrl")]
     public string? ImageUrl { get; set; }
 
+    public Microsoft.AspNetCore.Http.IFormFile? ImageFile { get; set; }
+
+    [BindNever]
+    public string? CurrentImageUrl { get; set; }
+
     [Required(ErrorMessage = "Admin.Content.Required")]
     [StringLength(1000, ErrorMessage = "Admin.Content.MaxLength")]
     [Url(ErrorMessage = "Admin.Content.InvalidUrl")]

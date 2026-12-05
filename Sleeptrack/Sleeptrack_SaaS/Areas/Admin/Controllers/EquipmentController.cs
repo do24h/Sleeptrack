@@ -5,11 +5,12 @@ using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
+using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
 
 [Area("Admin"), Authorize(Roles = AppRoles.Administrator), AutoValidateAntiforgeryToken]
-public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResource> localizer) : Controller
+public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResource> localizer, EquipmentPhotos photos, ILogger<EquipmentController> logger) : Controller
 {
     [HttpGet("admin/equipment")]
     public async Task<IActionResult> Index(CancellationToken ct) =>
@@ -56,6 +57,7 @@ public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResourc
     private async Task<IActionResult> SaveAsync(Equipment item, EquipmentEditViewModel form, CancellationToken ct)
     {
         form.Id = item.Id == 0 ? null : item.Id;
+        form.CurrentImageUrl = item.ImageUrl;
         if (!Uri.TryCreate(form.AffiliateUrl, UriKind.Absolute, out var partner) || string.IsNullOrEmpty(partner.Host))
             ModelState.AddModelError(nameof(form.AffiliateUrl), localizer["Admin.Content.InvalidUrl"]);
         if (form.ImageUrl is not null &&
@@ -64,16 +66,59 @@ public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResourc
         if (!ModelState.IsValid)
             return View("Form", form);
 
+        string? uploaded = null;
+        if (form.ImageFile is { } file)
+        {
+            try
+            {
+                uploaded = await photos.SaveAsync(file, ct);
+            }
+            catch (IOException)
+            {
+                ModelState.AddModelError(nameof(form.ImageFile), localizer["Admin.Equipment.ImageSaveFailed"]);
+                return View("Form", form);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                ModelState.AddModelError(nameof(form.ImageFile), localizer["Admin.Equipment.ImageSaveFailed"]);
+                return View("Form", form);
+            }
+
+            if (uploaded is null)
+            {
+                ModelState.AddModelError(nameof(form.ImageFile), localizer["Admin.Equipment.ImageInvalid"]);
+                return View("Form", form);
+            }
+        }
+
         item.Name = form.Name.Trim();
         item.Description = form.Description.Trim();
         item.Category = form.Category.Trim();
         item.DisplayOrder = form.DisplayOrder;
-        item.ImageUrl = form.ImageUrl;
+        var previousImage = item.ImageUrl;
+        item.ImageUrl = uploaded ?? form.ImageUrl ?? previousImage;
         item.AffiliateUrl = form.AffiliateUrl;
         if (item.Id == 0)
             db.Equipment.Add(item);
 
-        return await SaveChangesAsync(ct);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+            if (previousImage != item.ImageUrl) photos.TryDelete(previousImage);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            photos.TryDelete(uploaded);
+            return NotFound();
+        }
+        catch (DbUpdateException error)
+        {
+            photos.TryDelete(uploaded);
+            logger.LogError(error, "Impossible d’enregistrer un équipement.");
+            ModelState.AddModelError(string.Empty, localizer["Admin.Equipment.SaveFailed"]);
+            return View("Form", form);
+        }
     }
 
     private async Task<IActionResult> SaveChangesAsync(CancellationToken ct)
@@ -96,7 +141,7 @@ public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResourc
         Description = item.Description,
         Category = item.Category,
         DisplayOrder = item.DisplayOrder,
-        ImageUrl = item.ImageUrl,
+        CurrentImageUrl = item.ImageUrl,
         AffiliateUrl = item.AffiliateUrl
     };
 }

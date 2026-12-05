@@ -1323,4 +1323,9 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>Sur {0} nuits analysées, votre score global moyen est de {1} sur 100, avec un meilleur résultat à {2}.</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>Résumé composé automatiquement à partir de vos scores, sans service d'intelligence artificielle.</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>Le paiement n'a pas été confirmé. Aucun crédit n'a été ajouté.</value></data>
+  <data name="Admin.Equipment.ImageFile" xml:space="preserve"><value>Photo depuis votre ordinateur</value></data>
+  <data name="Admin.Equipment.ImageHint" xml:space="preserve"><value>JPG, PNG ou WebP. 5 Mo maximum.</value></data>
+  <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Choisissez une image JPG, PNG ou WebP de 5 Mo maximum.</value></data>
+  <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>Impossible de stocker la photo. Réessayez.</value></data>
+  <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>Impossible d’enregistrer cet équipement. Réessayez.</value></data>
 </root>
