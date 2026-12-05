@@ -69,9 +69,6 @@ public class ProfileViewModel
     [Required, DataType(DataType.Date)]
     public DateTime DateOfBirth { get; set; }
 
-    [Required, StringLength(64)]
-    public string Timezone { get; set; } = "America/Toronto";
-
     [Range(4, 12)]
     public decimal TargetSleepHours { get; set; } = 8;
 
@@ -79,7 +76,6 @@ public class ProfileViewModel
     public string? Goal { get; set; }
 
     // Lecture seule (carte « Mon compte »)
-    public string Role { get; set; } = "Utilisateur";
     public DateTime CreatedAt { get; set; }
     public int CreditBalance { get; set; }
     public int SleepEntriesCount { get; set; }

@@ -679,4 +679,10 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>分析した {0} 夜で、総合スコアの平均は 100 点中 {1} 点、最高は {2} 点です。</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>この要約はスコアから自動的に作成されたもので、人工知能サービスは使用していません。</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>支払いは確認されませんでした。クレジットは追加されていません。</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>インタラクティブダッシュボード</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>ダッシュボードを読み込み中…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>ダッシュボードを読み込めませんでした。</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>再試行</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>睡眠記録を保存できませんでした。もう一度お試しください。</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>睡眠記録を保存中…</value></data>
 </root>

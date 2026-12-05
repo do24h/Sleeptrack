@@ -1,5 +1,29 @@
 # Sleeptrack-saas-Cirius-Hajji-Reyes-Ahmed
 
+## Démarrage avec Docker
+
+Depuis la racine du dépôt, copie `.env.example` vers `.env`. Renseigne
+`ConnectionStrings__DefaultConnection` avec une base SQL Server accessible depuis
+le conteneur sur laquelle les migrations du projet ont été appliquées. Pour SQL
+Server installé sur ton PC avec Docker Desktop, utilise son port TCP avec
+`host.docker.internal` comme hôte. LocalDB est réservé au lancement Windows.
+
+Pour créer un administrateur, renseigne `Admin__Email` et `Admin__Password`.
+Un compte admin déjà créé conserve son mot de passe. Les paramètres SMTP,
+Stripe et IA sont nécessaires seulement pour leurs fonctionnalités respectives.
+Garde les valeurs réelles dans `.env` ou dans les variables de ton environnement.
+
+```sh
+docker build -t sleeptrack .
+docker run --rm --name sleeptrack --env-file .env -p 127.0.0.1:8080:8080 -v sleeptrack-keys:/app/data/keys -v sleeptrack-photos:/app/data/photos sleeptrack
+```
+
+Ouvre [http://localhost:8080](http://localhost:8080). Pour un déploiement avec
+un proxy HTTPS, configure `ReverseProxy__KnownProxy` avec l’adresse IP du proxy
+vu par le conteneur. Le proxy doit transmettre `X-Forwarded-Proto` et
+`X-Forwarded-For`. Les volumes conservent les clés de session et les photos
+entre les redémarrages. Les PDF sont générés à la demande.
+
 
 
 ## Getting started

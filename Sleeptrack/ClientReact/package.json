@@ -1,0 +1,10 @@
+{
+  "name": "sleeptrack-react",
+  "private": true,
+  "scripts": {
+    "build": "esbuild react-dashboard.jsx react-night-form.jsx --outdir=../Sleeptrack_SaaS/wwwroot/js --charset=utf8 --log-level=warning --banner:js=\"// Généré depuis ClientReact. Exécuter npm run build après une modification.\""
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

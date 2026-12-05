@@ -5,9 +5,6 @@ namespace Sleeptrack_SaaS.Data;
 
 public static class IdentitySeed
 {
-    private const string DevelopmentAdminEmail = "admin@sleeptrack.com";
-    private const string DevelopmentAdminPassword = "Sleeptrack.2026!";
-
     public static async Task RunAsync(IServiceProvider services)
     {
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
@@ -20,15 +17,9 @@ public static class IdentitySeed
         }
 
         var configuration = services.GetRequiredService<IConfiguration>();
-        var environment = services.GetRequiredService<IWebHostEnvironment>();
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("IdentitySeed");
-        var configuredEmail = configuration["Admin:Email"];
-        var configuredPassword = configuration["Admin:Password"];
-
-        // Ces identifiants fixes sont réservés au compte de test en développement.
-        var useDevelopmentAccount = environment.IsDevelopment();
-        var email = useDevelopmentAccount ? DevelopmentAdminEmail : configuredEmail;
-        var password = useDevelopmentAccount ? DevelopmentAdminPassword : configuredPassword;
+        var email = configuration["Admin:Email"];
+        var password = configuration["Admin:Password"];
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
@@ -39,7 +30,6 @@ public static class IdentitySeed
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         var admin = await userManager.FindByEmailAsync(email);
         var accountWasCreated = false;
-        var passwordWasSynchronized = false;
 
         if (admin is null)
         {
@@ -56,14 +46,6 @@ public static class IdentitySeed
             EnsureSucceeded(createResult, "create administrator account");
             accountWasCreated = true;
         }
-        // En développement, resynchroniser le compte de test connu à chaque démarrage.
-        if (!accountWasCreated && useDevelopmentAccount)
-        {
-            var resetToken = await userManager.GeneratePasswordResetTokenAsync(admin);
-            EnsureSucceeded(await userManager.ResetPasswordAsync(admin, resetToken, password), "set development administrator password");
-            passwordWasSynchronized = true;
-        }
-
         if (!admin.EmailConfirmed)
         {
             admin.EmailConfirmed = true;
@@ -75,7 +57,7 @@ public static class IdentitySeed
         {
             // Un compte explicitement désigné par la configuration est promu.
             // À cette seule promotion, aligner son mot de passe avec le secret configuré.
-            if (!accountWasCreated && !passwordWasSynchronized)
+            if (!accountWasCreated)
             {
                 var resetToken = await userManager.GeneratePasswordResetTokenAsync(admin);
                 EnsureSucceeded(await userManager.ResetPasswordAsync(admin, resetToken, password), "set administrator password");
@@ -87,22 +69,6 @@ public static class IdentitySeed
         if (await userManager.IsInRoleAsync(admin, AppRoles.User))
             EnsureSucceeded(await userManager.RemoveFromRoleAsync(admin, AppRoles.User), "remove regular user role from administrator");
 
-        if (useDevelopmentAccount && accountWasCreated)
-        {
-            Console.WriteLine();
-            Console.WriteLine("Compte administrateur Sleeptrack de développement :");
-            Console.WriteLine($"Courriel : {email}");
-            Console.WriteLine($"Mot de passe de développement : {password}");
-            Console.WriteLine();
-        }
-        else if (useDevelopmentAccount)
-        {
-            Console.WriteLine();
-            Console.WriteLine("Compte administrateur Sleeptrack de développement prêt :");
-            Console.WriteLine($"Courriel : {email}");
-            Console.WriteLine($"Mot de passe : {password}");
-            Console.WriteLine();
-        }
     }
 
     private static void EnsureSucceeded(IdentityResult result, string operation)
