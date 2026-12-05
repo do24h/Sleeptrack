@@ -121,6 +121,8 @@ builder.Services.AddScoped<IReportMailer>(services =>
         : new SmtpReportMailer(services.GetRequiredService<IConfiguration>(),
             services.GetRequiredService<ILogger<SmtpReportMailer>>()));
 
+builder.Services.AddSingleton<EquipmentPhotos>();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

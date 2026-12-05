@@ -9,7 +9,7 @@
 <section class="card">
     <a asp-action="Index">@L["Navigation.Equipment"]</a>
     <h1>@ViewData["Title"]</h1>
-    <form method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id">
+    <form method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" enctype="multipart/form-data">
         <div asp-validation-summary="All" role="alert"></div>
         <div class="form-grid">
             <label>
@@ -26,7 +26,15 @@
             </label>
             <label>
                 @L["Admin.Content.Image"]
-                <input asp-for="ImageUrl" type="url" />
+                <input asp-for="ImageUrl" type="url" aria-describedby="equipment-image-url-error" />
+                <span asp-validation-for="ImageUrl" id="equipment-image-url-error" class="text-danger"></span>
+            </label>
+            <label>
+                @L["Admin.Equipment.ImageFile"]
+                <input asp-for="ImageFile" type="file" accept="image/jpeg,image/png,image/webp"
+                       aria-describedby="equipment-photo-hint equipment-photo-error" />
+                <small id="equipment-photo-hint">@L["Admin.Equipment.ImageHint"]</small>
+                <span asp-validation-for="ImageFile" id="equipment-photo-error" class="text-danger"></span>
             </label>
             <label class="wide">
                 @L["Admin.Equipment.AffiliateUrl"]
@@ -37,6 +45,10 @@
                 <textarea asp-for="Description"></textarea>
             </label>
         </div>
+        @if (Model.CurrentImageUrl is { } currentImage)
+        {
+            <img src="@currentImage" alt="@Model.Name" width="160" />
+        }
         <div class="form-actions">
             <button class="button" type="submit">@L["Common.Save"]</button>
             <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>

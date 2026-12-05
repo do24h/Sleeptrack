@@ -1319,4 +1319,9 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>En {0} noches analizadas, su puntuación media global es de {1} sobre 100, con un mejor resultado de {2}.</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>Resumen compuesto automáticamente a partir de sus puntuaciones, sin servicio de inteligencia artificial.</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>El pago no fue confirmado. No se añadieron créditos.</value></data>
+  <data name="Admin.Equipment.ImageFile" xml:space="preserve"><value>Foto desde tu equipo</value></data>
+  <data name="Admin.Equipment.ImageHint" xml:space="preserve"><value>JPG, PNG o WebP. Hasta 5 MB.</value></data>
+  <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Elige una imagen JPG, PNG o WebP de hasta 5 MB.</value></data>
+  <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>No se pudo guardar la foto. Inténtalo de nuevo.</value></data>
+  <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>No se pudo guardar el equipo. Inténtalo de nuevo.</value></data>
 </root>
