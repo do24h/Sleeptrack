@@ -40,7 +40,7 @@
                     <p>@item.Description</p>
                     @if (Uri.TryCreate(item.AffiliateUrl, UriKind.Absolute, out var partner) && partner.Scheme is "https" or "http")
                     {
-                        <a class="equipment-card__partner" href="@partner.AbsoluteUri" rel="sponsored"
+                        <a class="equipment-card__partner" href="@partner.AbsoluteUri" rel="sponsored noopener"
                            aria-label="@L["Equipment.PartnerNamed", item.Name]">@L["Equipment.Partner"]</a>
                     }
                 </div>
