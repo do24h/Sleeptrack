@@ -682,4 +682,10 @@
   <data name="Habits.Details" xml:space="preserve"><value>Detay abitid yo</value></data>
   <data name="Habits.Indicators" xml:space="preserve"><value>Endikatè jounen an</value></data>
   <data name="Habits.NoNotes" xml:space="preserve"><value>Pa gen nòt pou jou sa a.</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>Tablodbò entèaktif</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>Tablodbò a ap chaje…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>Nou pa t kapab chaje tablodbò a.</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>Eseye ankò</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>Nou pa t kapab anrejistre nwit la. Eseye ankò.</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>N ap anrejistre nwit la…</value></data>
 </root>

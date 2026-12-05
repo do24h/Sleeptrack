@@ -682,4 +682,10 @@
   <data name="Habits.Details" xml:space="preserve"><value>आदतों का विवरण</value></data>
   <data name="Habits.Indicators" xml:space="preserve"><value>दिन के संकेतक</value></data>
   <data name="Habits.NoNotes" xml:space="preserve"><value>इस दिन के लिए कोई नोट नहीं है।</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>इंटरैक्टिव डैशबोर्ड</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>डैशबोर्ड लोड हो रहा है…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>डैशबोर्ड लोड नहीं हो सका।</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>फिर से कोशिश करें</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>नींद का रिकॉर्ड सहेजा नहीं जा सका। फिर से कोशिश करें।</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>नींद का रिकॉर्ड सहेजा जा रहा है…</value></data>
 </root>
