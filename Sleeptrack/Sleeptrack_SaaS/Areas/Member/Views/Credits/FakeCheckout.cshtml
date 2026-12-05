@@ -19,9 +19,13 @@
         <strong>@DisplayHelpers.Money(Model.Amount, Model.Currency)</strong>
     </div>
     <div class="st-actions">
-        <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" method="post">
+        @* US-44 — les deux actions portent le numéro de la commande, et l'annulation
+           passe en POST : elle change un statut en base, ce n'est plus un simple lien. *@
+        <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" asp-route-id="@Model.Id" method="post">
             <button type="submit" class="button">@L["Credits.FakePay"]</button>
         </form>
-        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Cancel">@L["Common.Cancel"]</a>
+        <form asp-area="Member" asp-controller="Credits" asp-action="CancelOrder" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="button neutral">@L["Common.Cancel"]</button>
+        </form>
     </div>
 </section>

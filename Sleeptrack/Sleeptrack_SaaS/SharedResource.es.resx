@@ -1309,4 +1309,11 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>Reintentar</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>No se pudo guardar la noche. Inténtalo de nuevo.</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>Guardando la noche…</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>Mejor noche</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>Peor noche</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>Noches analizadas</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>Su informe Sleeptrack — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>Adjunto encontrará su informe de sueño para {0}.</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>El informe se envió a {0}.</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>El envío falló. El informe sigue disponible para descargar.</value></data>
 </root>

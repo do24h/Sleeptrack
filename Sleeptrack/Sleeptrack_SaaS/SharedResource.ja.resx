@@ -669,4 +669,11 @@
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>本文へスキップ</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>同じセッションで `GET /api/antiforgery` から取得した `requestToken` の値。</value></data>
   <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) でメンバーアカウントにログインし、同じブラウザーで Swagger に戻ってください。データを書き込むには `GET /api/antiforgery` を実行し、`requestToken` を `headerName` が示すヘッダーにコピーします。睡眠時刻は `HH:mm:ss` 形式、日付は `YYYY-MM-DD` 形式で入力してください。一覧は新しい順に並びます。`offset` と `limit` でページを移動できます。</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>最も良い夜</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>最も悪い夜</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>分析した夜数</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>Sleeptrack レポート — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>期間 {0} の睡眠レポートを添付します。</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>レポートを {0} に送信しました。</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>送信に失敗しました。レポートはダウンロードできます。</value></data>
 </root>

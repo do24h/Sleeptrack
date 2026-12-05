@@ -669,4 +669,11 @@
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>跳转到主要内容</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>在同一会话中通过 `GET /api/antiforgery` 获取的 `requestToken` 值。</value></data>
   <data name="Api.Documentation" xml:space="preserve"><value>请在 [/login](/login) 使用会员账户登录，然后在同一浏览器中返回 Swagger。要写入数据，请执行 `GET /api/antiforgery`，并把 `requestToken` 复制到 `headerName` 指定的请求头中。睡眠时间请使用 `HH:mm:ss` 格式，日期请使用 `YYYY-MM-DD` 格式。列表按从新到旧排序。使用 `offset` 和 `limit` 浏览。</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>最佳睡眠</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>最差睡眠</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>已分析夜数</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>您的 Sleeptrack 报告 — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>随附您 {0} 期间的睡眠报告。</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>报告已发送至 {0}。</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>发送失败。报告仍可下载。</value></data>
 </root>

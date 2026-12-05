@@ -669,4 +669,11 @@
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Ale nan kontni prensipal la</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>Valè `requestToken` ou jwenn ak `GET /api/antiforgery` nan menm sesyon an.</value></data>
   <data name="Api.Documentation" xml:space="preserve"><value>Konekte ak yon kont manm sou [/login](/login), epi retounen nan Swagger nan menm navigatè a. Pou ekri done, egzekite `GET /api/antiforgery` epi kopye `requestToken` nan antèt `headerName` endike a. Antre lè dòmi yo nan fòma `HH:mm:ss` ak dat yo nan fòma `AAAA-MM-JJ`. Lis yo klase depi pi resan an rive nan pi ansyen an. Sèvi ak `offset` ak `limit` pou pakouri yo.</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>Pi bon nwit</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>Pi move nwit</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>Nwit analize</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>Rapò Sleeptrack ou a — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>Ou jwenn rapò dòmi ou pou peryòd {0} la anrejistre.</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>Rapò a voye bay {0}.</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>Voye a echwe. Rapò a toujou disponib pou telechaje.</value></data>
 </root>

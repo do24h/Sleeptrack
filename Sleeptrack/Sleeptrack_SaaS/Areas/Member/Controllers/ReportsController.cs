@@ -1,12 +1,18 @@
+using System.Net;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Models.ViewModels;
 using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 [Area("Member"), Authorize(Roles = AppRoles.User)]
-public class ReportsController(IReportService reports) : Controller
+public class ReportsController(
+    IReportService reports,
+    IReportPdfService pdf,
+    IReportMailer mailer,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -52,11 +58,40 @@ public class ReportsController(IReportService reports) : Controller
         return model is null ? NotFound() : View(model);
     }
 
-    // PDF et envoi par courriel : US-39 et US-40, phase 9.
+    // ---------------- US-39 : téléchargement du PDF ----------------
+    //
+    // GetDetailsAsync filtre sur l'utilisateur : un membre qui devine le numéro d'un
+    // rapport voisin obtient un 404, pas le sommeil de quelqu'un d'autre.
     [HttpGet("reports/{id:int}/pdf")]
-    public IActionResult Download(int id) =>
-        Content("Le PDF sera disponible après le branchement de QuestPDF (phase 9).");
+    public async Task<IActionResult> Download(int id, CancellationToken ct)
+    {
+        var model = await reports.GetDetailsAsync(UserId, id, ct);
+        if (model is null) return NotFound();
 
+        return File(pdf.Render(model), "application/pdf", pdf.FileName(model));
+    }
+
+    // ---------------- US-40 : envoi par courriel ----------------
     [HttpPost("reports/{id:int}/email")]
-    public IActionResult Email(int id) => RedirectToAction(nameof(Details), new { id });
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Email(int id, CancellationToken ct)
+    {
+        var model = await reports.GetDetailsAsync(UserId, id, ct);
+        if (model is null) return NotFound();
+
+        var destinataire = string.IsNullOrWhiteSpace(model.UserEmail) ? model.Email : model.UserEmail;
+
+        var sujet = localizer["Reports.EmailSubject", model.RangeLabel].Value;
+        var corps = $"<p>{WebUtility.HtmlEncode(localizer["Reports.EmailBody", model.RangeLabel].Value)}</p>"
+                  + $"<p style=\"color:#53615c;font-size:12px\">{WebUtility.HtmlEncode(localizer["Reports.Disclaimer"].Value)}</p>";
+
+        var envoye = await mailer.SendReportAsync(
+            destinataire, sujet, corps, pdf.Render(model), pdf.FileName(model), ct);
+
+        TempData["ReportNotice"] = envoye
+            ? localizer["Reports.EmailSent", destinataire].Value
+            : localizer["Reports.EmailFailed"].Value;
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
 }

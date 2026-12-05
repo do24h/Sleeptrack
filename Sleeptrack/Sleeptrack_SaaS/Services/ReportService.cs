@@ -19,6 +19,11 @@ public interface IReportService
 
     Task<ReportDetailsViewModel?> GetDetailsAsync(string userId, int id, CancellationToken ct = default);
 
+    /// <summary>
+    /// Détail d'un rapport SANS filtre d'appartenance. Réservé à l'administration.
+    /// </summary>
+    Task<ReportDetailsViewModel?> GetAnyDetailsAsync(int id, CancellationToken ct = default);
+
     Task<AdminReportsViewModel> GetAdminAsync(string? q, int? id, int page = 1, CancellationToken ct = default);
 }
 
@@ -135,10 +140,30 @@ public class ReportService(AppDbContext db, ICreditService credits) : IReportSer
         var report = await db.Reports.AsNoTracking()
             .SingleOrDefaultAsync(item => item.Id == id && item.UserId == userId, ct);
 
-        if (report is null) return null;
+        return report is null ? null : await BuildDetailsAsync(report, ct);
+    }
 
+    // US-39 — l'administration télécharge le PDF de n'importe quel rapport, donc sans
+    // le filtre sur le propriétaire. Méthode distincte plutôt qu'un paramètre
+    // « ignorer l'appartenance » sur GetDetailsAsync : une option pareille finit
+    // toujours par être passée par erreur depuis un contrôleur membre, et le filtre
+    // est la seule chose qui empêche un membre de lire le sommeil d'un autre.
+    public async Task<ReportDetailsViewModel?> GetAnyDetailsAsync(int id,
+        CancellationToken ct = default)
+    {
+        var report = await db.Reports.AsNoTracking()
+            .SingleOrDefaultAsync(item => item.Id == id, ct);
+
+        return report is null ? null : await BuildDetailsAsync(report, ct);
+    }
+
+    private async Task<ReportDetailsViewModel> BuildDetailsAsync(Report report,
+        CancellationToken ct)
+    {
+        // Le courriel vient du propriétaire du rapport, pas de l'appelant : côté membre
+        // c'est la même personne, côté administration c'est celle qu'il faut afficher.
         var email = await db.Users.AsNoTracking()
-            .Where(user => user.Id == userId)
+            .Where(user => user.Id == report.UserId)
             .Select(user => user.Email)
             .SingleOrDefaultAsync(ct) ?? string.Empty;
 

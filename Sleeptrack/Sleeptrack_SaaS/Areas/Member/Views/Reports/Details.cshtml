@@ -14,6 +14,13 @@
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
+@* US-40 — confirmation ou échec de l'envoi par courriel. role="status" pour que les
+   lecteurs d'écran l'annoncent sans voler le focus. *@
+@if (TempData["ReportNotice"] is string notice)
+{
+    <p class="st-flash" role="status">@notice</p>
+}
+
 <div class="st-two">
     <div class="st-stack">
         <section class="card">
@@ -67,11 +74,20 @@
     </div>
 
     <div class="st-stack">
-        <section class="card cyan">
-            <h2>@L["Reports.AiTitle"]</h2>
-            <p>@L["Reports.AiBody"]</p>
-            <small>@L["Reports.AiNote"]</small>
-        </section>
+        @* US-63 — la carte ne s'affiche que lorsqu'un résumé existe. Elle annonçait
+           jusqu'ici une fonctionnalité « à venir en phase 9 », ce qui n'a plus de sens
+           maintenant qu'on y est. Le jour où la génération est branchée, il suffit de
+           remplir AiSummary : la carte revient seule, avec le vrai texte.
+           Reports.AiNote reste affichée — c'est elle qui porte le critère
+           d'acceptation : l'IA reçoit les scores, elle ne les calcule jamais. *@
+        @if (!string.IsNullOrWhiteSpace(Model.AiSummary))
+        {
+            <section class="card cyan">
+                <h2>@L["Reports.AiTitle"]</h2>
+                <p>@Model.AiSummary</p>
+                <small>@L["Reports.AiNote"]</small>
+            </section>
+        }
 
         <section class="card">
             <h2>@L["Reports.PdfPreview"]</h2>

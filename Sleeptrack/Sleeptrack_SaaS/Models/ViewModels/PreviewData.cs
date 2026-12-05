@@ -2,9 +2,11 @@ using Sleeptrack_SaaS.Models.Entities;
 
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
-
 public static class PreviewData
 {
+    // US-44 — PaidOrder, PendingOrder et CanceledOrder ont été retirées : les écrans
+    // d'achat lisent désormais de vraies lignes Order en base, via ICreditService.
+
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
     public static ReportsIndexViewModel ReportsIndex(bool insufficient = false)
@@ -108,48 +110,6 @@ public static class PreviewData
             new(Today.AddDays(-50), 30, Currencies.Current.PackPrice, Currencies.Current.Code, OrderStatus.Paid),
             new(Today.AddDays(-90), 30, Currencies.Current.PackPrice, Currencies.Current.Code, OrderStatus.Paid)
         }
-    };
-
-    public static Order PaidOrder() => new()
-    {
-        Id = 7,
-        UserId = "preview",
-        // US-42 — l'écran de paiement est encore simulé (le vrai Stripe arrive en
-        // phase 9) : on y montre au moins la devise et le prix de la langue affichée.
-        Amount = Currencies.Current.PackPrice,
-        Currency = Currencies.Current.Code,
-        Status = OrderStatus.Paid,
-        CreditsGranted = 30,
-        StripeSessionId = "cs_test_a1B2c3D4e5",
-        CreatedAt = DateTime.UtcNow
-    };
-
-    public static Order PendingOrder() => new()
-    {
-        Id = 7,
-        UserId = "preview",
-        // US-42 — l'écran de paiement est encore simulé (le vrai Stripe arrive en
-        // phase 9) : on y montre au moins la devise et le prix de la langue affichée.
-        Amount = Currencies.Current.PackPrice,
-        Currency = Currencies.Current.Code,
-        Status = OrderStatus.Pending,
-        CreditsGranted = 0,
-        StripeSessionId = "cs_test_a1B2c3D4e5",
-        CreatedAt = DateTime.UtcNow
-    };
-
-    public static Order CanceledOrder() => new()
-    {
-        Id = 7,
-        UserId = "preview",
-        // US-42 — l'écran de paiement est encore simulé (le vrai Stripe arrive en
-        // phase 9) : on y montre au moins la devise et le prix de la langue affichée.
-        Amount = Currencies.Current.PackPrice,
-        Currency = Currencies.Current.Code,
-        Status = OrderStatus.Canceled,
-        CreditsGranted = 0,
-        StripeSessionId = "cs_test_a1B2c3D4e5",
-        CreatedAt = DateTime.UtcNow
     };
 
     public static AdminReportsViewModel AdminReports(int? selectedId = null)
