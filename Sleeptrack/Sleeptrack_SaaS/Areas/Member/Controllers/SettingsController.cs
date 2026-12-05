@@ -1,5 +1,4 @@
 using System.Text.Encodings.Web;
-using System.Text.Json;
 using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -30,23 +29,19 @@ public class SettingsController : Controller
     {
         var user = await _users.GetUserAsync(User);
         if (user is null) return Challenge();
-        var roles = await _users.GetRolesAsync(user);
         var transactions = await _db.CreditTransactions.Where(x => x.UserId == user.Id)
             .OrderByDescending(x => x.CreatedAt).Select(x => (int?)x.Balance).FirstOrDefaultAsync();
         var model = new ProfileViewModel
         {
             Email = user.Email ?? "",
             DateOfBirth = user.DateOfBirth,
-            Timezone = user.Timezone,
             TargetSleepHours = user.TargetSleepHours,
             Goal = user.Goal,
-            Role = roles.FirstOrDefault() ?? "Utilisateur",
             CreatedAt = user.CreatedAt,
             CreditBalance = transactions ?? 0,
             SleepEntriesCount = await _db.SleepEntries.CountAsync(x => x.UserId == user.Id),
             ReportsCount = await _db.Reports.CountAsync(x => x.UserId == user.Id)
         };
-        ViewData["TwoFactorEnabled"] = user.TwoFactorEnabled;
         return View(model);
     }
 
@@ -56,18 +51,14 @@ public class SettingsController : Controller
         var user = await _users.GetUserAsync(User);
         if (user is null) return Challenge();
         ModelState.Remove(nameof(model.Email));
-        ModelState.Remove(nameof(model.Role));
         ModelState.Remove(nameof(model.CreatedAt));
         ModelState.Remove(nameof(model.CreditBalance));
         ModelState.Remove(nameof(model.SleepEntriesCount));
         ModelState.Remove(nameof(model.ReportsCount));
         if (model.DateOfBirth.Date >= DateTime.UtcNow.Date)
             ModelState.AddModelError(nameof(model.DateOfBirth), "La date de naissance doit être dans le passé.");
-        if (!TimeZones.IsValid(model.Timezone))
-            ModelState.AddModelError(nameof(model.Timezone), "Le fuseau horaire sélectionné est invalide.");
         if (!ModelState.IsValid) return await ProfileWithErrors(model, user);
         user.DateOfBirth = model.DateOfBirth.Date;
-        user.Timezone = model.Timezone;
         user.TargetSleepHours = model.TargetSleepHours;
         user.Goal = model.Goal?.Trim();
         var result = await _users.UpdateAsync(user);
@@ -76,24 +67,18 @@ public class SettingsController : Controller
             foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
             return await ProfileWithErrors(model, user);
         }
-        // The banner clock reads this preference cookie, so keep it in sync when
-        // the timezone is changed from the profile page as well.
-        SavePreferenceCookie("Sleeptrack.Timezone", model.Timezone);
-        SavePreferenceCookie("Sleeptrack.TimezoneMode", "manual");
         TempData["ProfileSaved"] = true;
         return RedirectToAction(nameof(Profile));
     }
 
     private async Task<IActionResult> ProfileWithErrors(ProfileViewModel model, ApplicationUser user)
     {
-        var roles = await _users.GetRolesAsync(user);
-        model.Email = user.Email ?? ""; model.Role = roles.FirstOrDefault() ?? "Utilisateur";
+        model.Email = user.Email ?? "";
         model.CreatedAt = user.CreatedAt;
         model.CreditBalance = await _db.CreditTransactions.Where(x => x.UserId == user.Id)
             .OrderByDescending(x => x.CreatedAt).Select(x => (int?)x.Balance).FirstOrDefaultAsync() ?? 0;
         model.SleepEntriesCount = await _db.SleepEntries.CountAsync(x => x.UserId == user.Id);
         model.ReportsCount = await _db.Reports.CountAsync(x => x.UserId == user.Id);
-        ViewData["TwoFactorEnabled"] = user.TwoFactorEnabled;
         return View("Profile", model);
     }
 
@@ -251,7 +236,6 @@ public class SettingsController : Controller
         var nights = await _db.SleepEntries.AsNoTracking().Where(x => x.UserId == id).OrderBy(x => x.Date).ToListAsync();
         var habits = await _db.HabitEntries.AsNoTracking().Where(x => x.UserId == id).OrderBy(x => x.Date).ToListAsync();
         var scores = await _db.SleepScores.AsNoTracking().Where(x => x.UserId == id).OrderBy(x => x.Date).ToListAsync();
-        var reports = await _db.Reports.AsNoTracking().Where(x => x.UserId == id).OrderBy(x => x.DateRangeStart).ToListAsync();
         var creditTransactions = await _db.CreditTransactions.AsNoTracking().Where(x => x.UserId == id).OrderBy(x => x.CreatedAt).ToListAsync();
         var purchases = await _db.Orders.AsNoTracking().Where(x => x.UserId == id).OrderBy(x => x.CreatedAt).ToListAsync();
 
@@ -275,38 +259,36 @@ public class SettingsController : Controller
                 habits.Select(x => Row(x.Date, x.CaffeineLastTime, x.AlcoholDrinks, x.ScreenMinutesBeforeBed, x.ExerciseMinutes, x.StressLevel, x.NapMinutes, x.Notes)).ToList()),
             new(T("Scores", "Scores", "Puntuaciones"), [T("Date", "Date", "Fecha"), T("Score durée", "Duration score", "Puntuación de duración"), T("Score qualité", "Quality score", "Puntuación de calidad"), T("Score régularité", "Routine score", "Puntuación de regularidad"), T("Score sommeil total", "Total sleep score", "Puntuación total de sueño"), T("Score habitudes", "Habit score", "Puntuación de hábitos")],
                 scores.Select(x => Row(x.Date, x.DurationScore, x.QualityScore, x.RoutineScore, x.TotalScore, x.HabitScore)).ToList()),
-            new(T("Rapports", "Reports", "Informes"), [T("Début de période", "Period start", "Inicio del período"), T("Fin de période", "Period end", "Fin del período"), T("Créé le", "Created", "Creado el"), T("Nombre de jours", "Number of days", "Número de días"), T("Score moyen", "Average score", "Puntuación media"), T("Meilleur score", "Best score", "Mejor puntuación"), T("Date du meilleur score", "Best score date", "Fecha de mejor puntuación"), T("Score le plus bas", "Lowest score", "Puntuación más baja"), T("Date du score le plus bas", "Lowest score date", "Fecha de puntuación más baja"), T("Évolution", "Trend", "Tendencia")],
-                reports.Select(x =>
+            new(T("Historique des crédits", "Credit history", "Historial de créditos"), [T("Opération", "Operation", "Operación"), T("Variation de crédits", "Credit change", "Cambio de créditos"), T("Solde après transaction", "Balance after transaction", "Saldo después de la transacción"), T("Date", "Date", "Fecha")],
+                creditTransactions.Select(x => Row(x.Type switch
                 {
-                    var data = ReportJson.ReadData(x.ScoresJson);
-                    return Row(x.DateRangeStart, x.DateRangeEnd, x.CreatedAt, data.DaysCount, data.AvgTotal, data.BestTotal, data.BestDate, data.WorstTotal, data.WorstDate, data.TrendDelta);
-                }).ToList()),
-            new(T("Recommandations", "Recommendations", "Recomendaciones"), [T("Début de période", "Period start", "Inicio del período"), T("Fin de période", "Period end", "Fin del período"), T("Recommandation", "Recommendation", "Recomendación")],
-                reports.SelectMany(x => ReportJson.ReadRecommendations(x.RecommendationsJson).Select(r => Row(x.DateRangeStart, x.DateRangeEnd, DisplayHelpers.Advice(_localizer, r)))).ToList()),
-            new(T("Crédits", "Credits", "Créditos"), [T("Type", "Type", "Tipo"), T("Variation de crédits", "Credit change", "Cambio de créditos"), T("Solde après transaction", "Balance after transaction", "Saldo después de la transacción"), T("Date", "Date", "Fecha")],
-                creditTransactions.Select(x => Row(x.Type, x.Amount, x.Balance, x.CreatedAt)).ToList()),
+                    CreditTransactionType.FreeGrant => T("Crédits offerts", "Free credits", "Créditos gratuitos"),
+                    CreditTransactionType.Purchase => T("Achat de crédits", "Credit purchase", "Compra de créditos"),
+                    _ => T("Rapport premium", "Premium report", "Informe premium")
+                }, x.Amount, x.Balance, x.CreatedAt)).ToList()),
             new(T("Achats", "Purchases", "Compras"), [T("Montant", "Amount", "Importe"), T("Devise", "Currency", "Moneda"), T("État", "Status", "Estado"), T("Crédits accordés", "Credits granted", "Créditos concedidos"), T("Date", "Date", "Fecha")],
                 purchases.Select(x => Row(x.Amount, x.Currency, x.Status, x.CreditsGranted, x.CreatedAt)).ToList())
         };
+        sheets = sheets.Select(sheet => sheet with
+        {
+            EmptyMessage = T("Aucune donnée enregistrée.", "No data recorded.", "No hay datos registrados.")
+        }).ToList();
 
-        var averageScore = scores.Count == 0 ? T("Aucune donnée", "No data", "Sin datos") : scores.Average(x => x.TotalScore).ToString("0.0", CultureInfo.CurrentCulture) + "/100";
         var overview = new AccountDataPdfOverview(
-            T("Vos données de sommeil", "Your sleep data", "Tus datos de sueño"),
-            T("Un aperçu clair de vos informations Sleeptrack", "A clear overview of your Sleeptrack information", "Un resumen claro de tu información de Sleeptrack"),
-            T("Ce document rassemble les informations associées à votre compte, classées par section.", "This document gathers the information associated with your account, organized by section.", "Este documento reúne la información asociada a tu cuenta, organizada por sección."),
+            T("Copie de vos données Sleeptrack", "Copy of your Sleeptrack data", "Copia de tus datos de Sleeptrack"),
+            T("Export de vos données personnelles", "Personal data export", "Exportación de tus datos personales"),
+            T("Ce PDF contient vos données enregistrées dans Sleeptrack. Il ne génère pas de rapport premium et ne débite aucun crédit.", "This PDF contains the data you recorded in Sleeptrack. It does not generate a premium report or use credits.", "Este PDF contiene los datos que registraste en Sleeptrack. No genera un informe premium ni consume créditos."),
             T("Document créé le", "Document created", "Documento creado el"),
             T("Nuits enregistrées", "Nights logged", "Noches registradas"),
-            T("Score moyen", "Average score", "Puntuación media"),
             T("Jours d’habitudes", "Habit days", "Días de hábitos"),
-            T("Rapports", "Reports", "Informes"),
-            T("Dans ce document", "In this document", "En este documento"),
-            T("Vos données sont personnelles. Conservez ce document dans un endroit sûr. Les scores sont informatifs et ne constituent pas un diagnostic médical.", "Your data is personal. Keep this document somewhere safe. Scores are informational and are not a medical diagnosis.", "Tus datos son personales. Guarda este documento en un lugar seguro. Las puntuaciones son informativas y no constituyen un diagnóstico médico."),
-            T("Export personnel Sleeptrack - Données confidentielles", "Personal Sleeptrack export - Confidential data", "Exportación personal de Sleeptrack - Datos confidenciales"),
+            T("Scores enregistrés", "Recorded scores", "Puntuaciones registradas"),
+            T("Données incluses", "Included data", "Datos incluidos"),
+            T("Cet export est gratuit et ne débite aucun crédit. L’historique des crédits liste des opérations antérieures. Conservez ce document en lieu sûr. Les scores ne constituent pas un diagnostic médical.", "This export is free and does not use credits. Credit history lists past transactions. Keep this document somewhere safe. Scores are not a medical diagnosis.", "Esta exportación es gratuita y no consume créditos. El historial de créditos muestra operaciones anteriores. Guarda este documento en un lugar seguro. Las puntuaciones no son un diagnóstico médico."),
+            T("Copie personnelle Sleeptrack - Données confidentielles", "Personal Sleeptrack data copy - Confidential", "Copia personal de datos Sleeptrack - Confidencial"),
             T("Page", "Page", "Página"),
             nights.Count.ToString(CultureInfo.CurrentCulture),
-            averageScore,
             habits.Count.ToString(CultureInfo.CurrentCulture),
-            reports.Count.ToString(CultureInfo.CurrentCulture),
+            scores.Count.ToString(CultureInfo.CurrentCulture),
             DateTime.Now);
         var pdf = AccountDataPdfExporter.Generate(overview, sheets);
         return File(pdf, "application/pdf", $"sleeptrack-data-{DateTime.UtcNow:yyyyMMdd}.pdf");

@@ -1144,8 +1144,8 @@
   <data name="Settings.ChangePassword" xml:space="preserve"><value>Cambiar contraseña</value></data>
   <data name="Settings.Data" xml:space="preserve"><value>Mis datos</value></data>
   <data name="Settings.SensitiveDataHint" xml:space="preserve"><value>Tus datos de sueño son privados. Puedes descargar una copia.</value></data>
-  <data name="Settings.Export" xml:space="preserve"><value>Descargar mis datos</value></data>
-  <data name="Settings.ExportFormat" xml:space="preserve"><value>Descarga un PDF claro con tu perfil, noches, hábitos, puntuaciones, informes, recomendaciones, créditos y compras.</value></data>
+  <data name="Settings.Export" xml:space="preserve"><value>Descargar una copia de mis datos (PDF gratuito)</value></data>
+  <data name="Settings.ExportFormat" xml:space="preserve"><value>Copia PDF de tu perfil, noches, hábitos, puntuaciones registradas, historial de créditos y compras. Esta exportación no genera un informe premium ni consume créditos.</value></data>
   <data name="Settings.DeleteTitle" xml:space="preserve"><value>Eliminar mi cuenta</value></data>
   <data name="Settings.DeleteWarning" xml:space="preserve"><value>Esta acción es permanente y elimina tu cuenta y los datos asociados.</value></data>
   <data name="Settings.CurrentPassword" xml:space="preserve"><value>Contraseña actual</value></data>
