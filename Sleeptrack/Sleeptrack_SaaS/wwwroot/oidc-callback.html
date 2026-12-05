@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101914">
+    <title>Sleeptrack — Connexion</title>
+    <style>
+        :root { color-scheme: light dark; font-family: Inter, "Segoe UI", sans-serif; }
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px;
+            color: #f6f8f7; background: #0c1511;
+        }
+        main {
+            width: min(100%, 440px); padding: 40px 32px; text-align: center;
+            border: 1px solid #2b3c34; border-radius: 24px; background: #17211c;
+            box-shadow: 0 24px 70px #0005;
+        }
+        .mark {
+            width: 64px; height: 64px; margin: 0 auto 22px; display: grid; place-items: center;
+            border-radius: 20px; color: white; background: #405be8; font-size: 32px;
+        }
+        h1 { margin: 0 0 12px; font-size: 1.65rem; }
+        p { color: #bdc9c3; line-height: 1.55; }
+        .spinner {
+            width: 22px; height: 22px; margin: 24px auto 0; border: 3px solid #52635a;
+            border-top-color: #8297ff; border-radius: 50%; animation: spin .8s linear infinite;
+        }
+        .error { display: none; }
+        .error a {
+            display: inline-flex; margin-top: 16px; padding: 12px 20px; border-radius: 999px;
+            color: white; background: #405be8; font-weight: 700; text-decoration: none;
+        }
+        .error a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        body.failed .spinner, body.failed #progress { display: none; }
+        body.failed .error { display: block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="mark" aria-hidden="true">☾</div>
+        <h1>Connexion sécurisée</h1>
+        <p id="progress" role="status" aria-live="polite">Nous finalisons votre connexion à Sleeptrack…</p>
+        <div class="spinner" aria-hidden="true"></div>
+        <section class="error" role="alert">
+            <p>La connexion n’a pas pu être terminée. Vérifiez votre connexion Internet, puis réessayez.</p>
+            <a href="/login">Retourner à la connexion</a>
+        </section>
+    </main>
+    <script>
+        (() => {
+            let finished = false;
+            const showFailure = () => {
+                if (finished) return;
+                document.body.classList.add("failed");
+            };
+            const timeout = window.setTimeout(showFailure, 12000);
+            const oidcScript = document.createElement("script");
+            oidcScript.src = "https://cdn.jsdelivr.net/npm/oidc-client-ts@3.5.0/dist/browser/oidc-client-ts.min.js";
+            oidcScript.onload = async () => {
+                try {
+                    const { getUserManager, safeReturnUrl } = await import("/js/sleeptrack-oidc.js");
+                    const user = await getUserManager().signinCallback();
+                    finished = true;
+                    window.clearTimeout(timeout);
+                    window.location.replace(safeReturnUrl(user?.state?.returnUrl));
+                } catch (error) {
+                    console.error("Sleeptrack OIDC callback failed:", error);
+                    showFailure();
+                }
+            };
+            oidcScript.onerror = () => {
+                console.error("Sleeptrack OIDC browser library failed to load.");
+                showFailure();
+            };
+            document.head.append(oidcScript);
+        })();
+    </script>
+</body>
+</html>

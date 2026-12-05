@@ -14,7 +14,7 @@ public class ReportsController(
     IReportMailer mailer,
     IStringLocalizer<SharedResource> localizer) : Controller
 {
-    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+    private string UserId => User.GetSleeptrackUserId()!;
 
     // Écran 17 — US-41 : historique des rapports.
     [HttpGet("reports")]

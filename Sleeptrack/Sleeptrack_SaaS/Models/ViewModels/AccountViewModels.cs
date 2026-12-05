@@ -75,11 +75,9 @@ public class ProfileViewModel
     [StringLength(200)]
     public string? Goal { get; set; }
 
-    // Lecture seule (carte « Mon compte »)
+    // Valeur d'information, affichée en lecture seule dans le profil.
     public DateTime CreatedAt { get; set; }
     public int CreditBalance { get; set; }
-    public int SleepEntriesCount { get; set; }
-    public int ReportsCount { get; set; }
 }
 
 /// <summary>

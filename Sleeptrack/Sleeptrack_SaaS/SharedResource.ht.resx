@@ -439,6 +439,7 @@
   <data name="Admin.Content.MaxLength" xml:space="preserve"><value>Chan sa a pa ka depase {1} karaktè.</value></data>
   <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>Antre yon adrès HTTP oswa HTTPS valab.</value></data>
   <data name="Admin.Content.Image" xml:space="preserve"><value>Adrès imaj la</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>Antre yon URL oswa chwazi yon fichye. Si ou bay toude, foto ki sou òdinatè w lan ap itilize.</value></data>
   <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>Mwen konfime efasman definitif la.</value></data>
   <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>Konfime efasman an.</value></data>
   <data name="Admin.Content.Delete" xml:space="preserve"><value>Efase</value></data>
@@ -668,7 +669,7 @@
   <data name="Advice.Routine" xml:space="preserve"><value>Lè kouche ak lè leve ou varye anpil yon jou apre lòt. Kenbe menm lè leve a, menm nan wikenn, se sa ki pi efikas sou regilarite a.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Ale nan kontni prensipal la</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>Valè `requestToken` ou jwenn ak `GET /api/antiforgery` nan menm sesyon an.</value></data>
-  <data name="Api.Documentation" xml:space="preserve"><value>Konekte ak yon kont manm sou [/login](/login), epi retounen nan Swagger nan menm navigatè a. Pou ekri done, egzekite `GET /api/antiforgery` epi kopye `requestToken` nan antèt `headerName` endike a. Antre lè dòmi yo nan fòma `HH:mm:ss` ak dat yo nan fòma `AAAA-MM-JJ`. Lis yo klase depi pi resan an rive nan pi ansyen an. Sèvi ak `offset` ak `limit` pou pakouri yo.</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Nan Swagger, klike «Authorize» epi konekte ak yon kont manm. API a sèvi ak Authorization Code ansanm ak PKCE. Pou ekri done, egzekite `GET /api/antiforgery` epi kopye `requestToken` nan antèt `headerName` endike a. Antre lè dòmi yo nan fòma `HH:mm:ss` ak dat yo nan fòma `AAAA-MM-JJ`. Lis yo klase depi pi resan an rive nan pi ansyen an. Sèvi ak `offset` ak `limit` pou pakouri yo.</value></data>
   <data name="Reports.PdfBest" xml:space="preserve"><value>Pi bon nwit</value></data>
   <data name="Reports.PdfWorst" xml:space="preserve"><value>Pi move nwit</value></data>
   <data name="Reports.PdfNights" xml:space="preserve"><value>Nwit analize</value></data>

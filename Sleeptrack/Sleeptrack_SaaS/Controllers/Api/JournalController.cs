@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,7 @@ using Sleeptrack_SaaS.Services;
 namespace Sleeptrack_SaaS.Controllers.Api;
 
 [ApiController]
-[Authorize(Roles = AppRoles.User)]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = AppRoles.User)]
 [Route("api")]
 [AutoValidateAntiforgeryToken]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
@@ -24,7 +25,7 @@ namespace Sleeptrack_SaaS.Controllers.Api;
 public sealed class JournalController(AppDbContext db, SleepJournalService sleep, IHabitService habits,
     IUserClock clock, IStringLocalizer<SharedResource> localizer) : ControllerBase
 {
-    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+    private string UserId => User.GetSleeptrackUserId()!;
 
     private IQueryable<SleepEntry> Nights => db.SleepEntries.AsNoTracking().Where(entry => entry.UserId == UserId);
     private IQueryable<HabitEntry> Habits => db.HabitEntries.AsNoTracking().Where(entry => entry.UserId == UserId);

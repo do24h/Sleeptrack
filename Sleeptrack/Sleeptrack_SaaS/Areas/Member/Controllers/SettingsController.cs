@@ -38,9 +38,7 @@ public class SettingsController : Controller
             TargetSleepHours = user.TargetSleepHours,
             Goal = user.Goal,
             CreatedAt = user.CreatedAt,
-            CreditBalance = transactions ?? 0,
-            SleepEntriesCount = await _db.SleepEntries.CountAsync(x => x.UserId == user.Id),
-            ReportsCount = await _db.Reports.CountAsync(x => x.UserId == user.Id)
+            CreditBalance = transactions ?? 0
         };
         return View(model);
     }
@@ -53,8 +51,6 @@ public class SettingsController : Controller
         ModelState.Remove(nameof(model.Email));
         ModelState.Remove(nameof(model.CreatedAt));
         ModelState.Remove(nameof(model.CreditBalance));
-        ModelState.Remove(nameof(model.SleepEntriesCount));
-        ModelState.Remove(nameof(model.ReportsCount));
         if (model.DateOfBirth.Date >= DateTime.UtcNow.Date)
             ModelState.AddModelError(nameof(model.DateOfBirth), "La date de naissance doit être dans le passé.");
         if (!ModelState.IsValid) return await ProfileWithErrors(model, user);
@@ -77,8 +73,6 @@ public class SettingsController : Controller
         model.CreatedAt = user.CreatedAt;
         model.CreditBalance = await _db.CreditTransactions.Where(x => x.UserId == user.Id)
             .OrderByDescending(x => x.CreatedAt).Select(x => (int?)x.Balance).FirstOrDefaultAsync() ?? 0;
-        model.SleepEntriesCount = await _db.SleepEntries.CountAsync(x => x.UserId == user.Id);
-        model.ReportsCount = await _db.Reports.CountAsync(x => x.UserId == user.Id);
         return View("Profile", model);
     }
 

@@ -38,6 +38,7 @@
         <partial name="_PublicHeader" />
         <main class="container" id="main-content" tabindex="-1"> @RenderBody() </main>
         <partial name="_PublicFooter" />
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
         <script src="~/js/site.js" asp-append-version="true"></script>
         @await RenderSectionAsync("Scripts", required: false)
     </body>

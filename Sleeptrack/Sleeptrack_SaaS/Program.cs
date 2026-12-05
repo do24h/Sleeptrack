@@ -1,4 +1,7 @@
 using System.Net;
+using Duende.IdentityModel;
+using Duende.IdentityServer.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -13,6 +16,7 @@ using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Hubs;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Services;
+using Sleeptrack_SaaS.Security;
 
 // US-39 — QuestPDF lève une exception au premier rendu si la licence n'est pas
 // déclarée. Community est gratuite pour un projet de cette taille.
@@ -32,6 +36,14 @@ QuestPDF.Settings.ThrowOnMissingFontFamilies = false;
 QuestPDF.Settings.ThrowOnMissingTextGlyphs = false;
 
 var builder = WebApplication.CreateBuilder(args);
+var identityAuthority = builder.Configuration["IdentityServer:Authority"];
+if (string.IsNullOrWhiteSpace(identityAuthority))
+{
+    identityAuthority = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("IntegrationTests")
+        ? "https://localhost:7036"
+        : throw new InvalidOperationException("Configure IdentityServer:Authority with the public HTTPS origin.");
+}
+identityAuthority = new Uri(identityAuthority, UriKind.Absolute).GetLeftPart(UriPartial.Authority).TrimEnd('/');
 
 builder.Services.AddControllersWithViews()
     .AddSleeptrackMvcLocalization();
@@ -46,15 +58,22 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo { Title = "SleepTrack API", Version = "v1" });
     options.DocInclusionPredicate((_, action) => action.RelativePath?.StartsWith("api/") == true);
-    options.AddSecurityDefinition("identity", new OpenApiSecurityScheme
+    options.AddSecurityDefinition("oauth2", new OpenApiSecurityScheme
     {
-        Type = SecuritySchemeType.ApiKey,
-        In = ParameterLocation.Cookie,
-        Name = ".AspNetCore.Identity.Application"
+        Type = SecuritySchemeType.OAuth2,
+        Flows = new OpenApiOAuthFlows
+        {
+            AuthorizationCode = new OpenApiOAuthFlow
+            {
+                AuthorizationUrl = new Uri($"{identityAuthority}/connect/authorize"),
+                TokenUrl = new Uri($"{identityAuthority}/connect/token"),
+                Scopes = new Dictionary<string, string> { [IdentityServerConfiguration.ApiScope] = "Sleeptrack API" }
+            }
+        }
     });
     options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
-        [new OpenApiSecuritySchemeReference("identity", document)] = []
+        [new OpenApiSecuritySchemeReference("oauth2", document)] = [IdentityServerConfiguration.ApiScope]
     });
     options.OperationFilter<AntiforgeryHeaderFilter>();
 });
@@ -65,6 +84,32 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.AddIdentityServer(options => options.UserInteraction.LoginUrl = "/login")
+    .AddInMemoryIdentityResources(IdentityServerConfiguration.IdentityResources)
+    .AddInMemoryApiScopes(IdentityServerConfiguration.ApiScopes)
+    .AddInMemoryApiResources(IdentityServerConfiguration.ApiResources)
+    .AddInMemoryClients(IdentityServerConfiguration.GetClients(identityAuthority))
+    .AddAspNetIdentity<ApplicationUser>();
+
+builder.Services.AddAuthentication()
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+    {
+        options.Authority = identityAuthority;
+        options.Audience = IdentityServerConfiguration.ApiResource;
+        options.RequireHttpsMetadata = true;
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                if (!string.IsNullOrEmpty(accessToken)
+                    && context.HttpContext.Request.Path.StartsWithSegments("/hubs/dashboard"))
+                    context.Token = accessToken;
+                return Task.CompletedTask;
+            }
+        };
+    });
 var smtpConfigured = !string.IsNullOrWhiteSpace(builder.Configuration["Email:SmtpHost"])
     && !string.IsNullOrWhiteSpace(builder.Configuration["Email:From"]);
 builder.Services.AddScoped<IAccountEmailSender>(services =>
@@ -74,6 +119,7 @@ builder.Services.AddScoped<IAccountEmailSender>(services =>
 builder.Services.Configure<IdentityOptions>(options =>
 {
     options.SignIn.RequireConfirmedEmail = true;
+    options.ClaimsIdentity.RoleClaimType = JwtClaimTypes.Role;
     options.Lockout.AllowedForNewUsers = true;
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
@@ -137,7 +183,9 @@ if (!string.IsNullOrWhiteSpace(knownProxy))
 {
     var forwardedHeaders = new ForwardedHeadersOptions
     {
-        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor
+            | ForwardedHeaders.XForwardedProto
+            | ForwardedHeaders.XForwardedHost
     };
     forwardedHeaders.KnownProxies.Add(IPAddress.Parse(knownProxy));
     app.UseForwardedHeaders(forwardedHeaders);
@@ -160,12 +208,18 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger
         var localizer = request.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
         document.Info.Description = localizer["Api.Documentation"];
     }));
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("./v1/swagger.json", "SleepTrack API v1"));
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("./v1/swagger.json", "SleepTrack API v1");
+        options.OAuthClientId(IdentityServerConfiguration.SwaggerClientId);
+        options.OAuthUsePkce();
+        options.OAuthScopes(IdentityServerConfiguration.ApiScope);
+    });
 }
 
 app.UseRouting();
 
-app.UseAuthentication();
+app.UseIdentityServer();
 app.UseAuthorization();
 
 app.MapStaticAssets();

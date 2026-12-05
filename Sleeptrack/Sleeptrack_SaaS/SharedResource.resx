@@ -1176,7 +1176,8 @@
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Les scores du tableau de bord ont été mis à jour.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Aller au contenu principal</value></data>
   <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Rechercher les rapports par courriel</value></data>
-  <data name="Api.Documentation" xml:space="preserve"><value>Connectez-vous avec un compte membre sur [/login](/login), puis revenez sur Swagger dans le même navigateur. Pour écrire des données, exécutez `GET /api/antiforgery` et copiez `requestToken` dans l’en-tête indiqué par `headerName`. Saisissez les heures de sommeil au format `HH:mm:ss` et les dates au format `AAAA-MM-JJ`. Les listes sont triées de la plus récente à la plus ancienne. Utilisez `offset` et `limit` pour les parcourir.</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Dans Swagger, cliquez sur « Authorize » et connectez-vous avec un compte membre. L’accès aux API utilise Authorization Code avec PKCE. Pour les écritures, exécutez `GET /api/antiforgery` et copiez `requestToken` dans l’en-tête indiqué par `headerName`. Saisissez les heures de sommeil au format `HH:mm:ss` et les dates au format `AAAA-MM-JJ`. Les listes sont triées de la plus récente à la plus ancienne. Utilisez `offset` et `limit` pour les parcourir.</value></data>
+  <data name="Api.AuthFailed" xml:space="preserve"><value>Impossible de sécuriser la connexion à l’API. Rechargez la page et reconnectez-vous.</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>Valeur de `requestToken` obtenue avec `GET /api/antiforgery` dans la même session.</value></data>
 <data name="Common.WireframeVersion" xml:space="preserve">
     <value>Maquette v1 – Sleeptrack</value>
@@ -1325,6 +1326,7 @@
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>Le paiement n'a pas été confirmé. Aucun crédit n'a été ajouté.</value></data>
   <data name="Admin.Equipment.ImageFile" xml:space="preserve"><value>Photo depuis votre ordinateur</value></data>
   <data name="Admin.Equipment.ImageHint" xml:space="preserve"><value>JPG, PNG ou WebP. 5 Mo maximum.</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>Ajoutez une URL ou choisissez un fichier. Si vous fournissez les deux, la photo choisie sur votre ordinateur sera utilisée.</value></data>
   <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Choisissez une image JPG, PNG ou WebP de 5 Mo maximum.</value></data>
   <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>Impossible de stocker la photo. Réessayez.</value></data>
   <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>Impossible d’enregistrer cet équipement. Réessayez.</value></data>

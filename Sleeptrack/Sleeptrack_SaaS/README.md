@@ -72,7 +72,22 @@ Sauvegardez aussi dans Git les deux scripts générés dans Sleeptrack_SaaS/wwwr
 - `Models/Entities` : entités persistées
 - `Models/ViewModels` : modèles transmis aux vues, dont les données de prévisualisation
 - `Views` et `wwwroot` : vues partagées, styles, scripts et ressources statiques
-- `Controllers/Api`, `Hubs`, `Services` : emplacements prévus pour les phases suivantes
+- `Controllers/Api`, `Hubs`, `Services` : API, temps réel et logique métier
+
+## API et authentification par jeton
+
+Les pages MVC gardent la connexion ASP.NET Identity existante. L’API et les appels
+du tableau de bord React utilisent des jetons JWT émis par Duende IdentityServer,
+avec Authorization Code + PKCE. Le client React est public et ne contient aucun
+secret. Swagger propose le même flux avec le bouton « Authorize ».
+
+En développement, l’autorité est `https://localhost:7036` dans
+`appsettings.Development.json`. Pour un autre environnement, définissez la variable
+`IdentityServer__Authority` avec l’origine HTTPS publique de l’application. Les
+clients, scopes et ressources sont configurés dans `Security/IdentityServerConfiguration.cs`;
+les comptes restent dans la base Identity existante. Duende est utilisé ici pour le
+développement et les essais; une licence et un stockage durable des clés de signature
+sont nécessaires avant une mise en production.
 
 ## État à connaître
 

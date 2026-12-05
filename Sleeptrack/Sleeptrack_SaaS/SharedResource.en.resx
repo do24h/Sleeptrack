@@ -1172,7 +1172,8 @@
   <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>Dashboard scores have been updated.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>Skip to main content</value></data>
   <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Search reports by email</value></data>
-  <data name="Api.Documentation" xml:space="preserve"><value>Sign in with a member account at [/login](/login), then return to Swagger in the same browser. To write data, run `GET /api/antiforgery` and copy `requestToken` into the header named by `headerName`. Enter sleep times as `HH:mm:ss` and dates as `YYYY-MM-DD`. Lists are sorted newest first. Use `offset` and `limit` to page through them.</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>In Swagger, click “Authorize” and sign in with a member account. API access uses Authorization Code with PKCE. For write requests, run `GET /api/antiforgery` and copy `requestToken` into the header named by `headerName`. Enter sleep times as `HH:mm:ss` and dates as `YYYY-MM-DD`. Lists are sorted newest first. Use `offset` and `limit` to page through them.</value></data>
+  <data name="Api.AuthFailed" xml:space="preserve"><value>Could not establish a secure API session. Reload the page and sign in again.</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>The `requestToken` value returned by `GET /api/antiforgery` in the same session.</value></data>
 <data name="Common.WireframeVersion" xml:space="preserve">
     <value>Wireframe v1 – Sleeptrack</value>
@@ -1321,6 +1322,7 @@
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>The payment was not confirmed. No credits were added.</value></data>
   <data name="Admin.Equipment.ImageFile" xml:space="preserve"><value>Photo from your computer</value></data>
   <data name="Admin.Equipment.ImageHint" xml:space="preserve"><value>JPG, PNG or WebP. Up to 5 MB.</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>Enter a URL or choose a file. If you provide both, the photo from your computer will be used.</value></data>
   <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Choose a JPG, PNG or WebP image of up to 5 MB.</value></data>
   <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>Could not store the photo. Try again.</value></data>
   <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>Could not save the equipment. Try again.</value></data>
