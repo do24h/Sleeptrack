@@ -115,26 +115,39 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
         }
     }
 
-    public async Task<HabitEntryFormViewModel?> FindAsync(string userId, int id, CancellationToken ct = default) =>
-        await db.HabitEntries.AsNoTracking()
-            .Where(h => h.Id == id && h.UserId == userId)
-            .Select(h => new HabitEntryFormViewModel
+    public async Task<HabitEntryFormViewModel?> FindAsync(string userId, int id, CancellationToken ct = default)
+    {
+        var result = await db.HabitEntries.AsNoTracking()
+            .Where(habit => habit.Id == id && habit.UserId == userId)
+            .Select(habit => new
             {
-                Id = h.Id,
-                Date = h.Date,
-                CaffeineLastTime = h.CaffeineLastTime,
-                AlcoholDrinks = h.AlcoholDrinks,
-                ScreenMinutesBeforeBed = h.ScreenMinutesBeforeBed,
-                ExerciseMinutes = h.ExerciseMinutes,
-                StressLevel = h.StressLevel,
-                NapMinutes = h.NapMinutes,
-                Notes = h.Notes,
-                HabitScore = db.SleepScores
-                    .Where(s => s.UserId == h.UserId && s.Date == h.Date)
-                    .Select(s => s.HabitScore)
+                Entry = habit,
+                Bedtime = db.SleepEntries
+                    .Where(night => night.UserId == habit.UserId && night.Date == habit.Date)
+                    .Select(night => (DateTime?)night.Bedtime)
                     .FirstOrDefault()
             })
             .FirstOrDefaultAsync(ct);
+        if (result is null)
+            return null;
+
+        var entry = result.Entry;
+        var zone = await clock.GetTimeZoneAsync(ct);
+        return new HabitEntryFormViewModel
+        {
+            Id = entry.Id,
+            Date = entry.Date,
+            CaffeineLastTime = entry.CaffeineLastTime,
+            AlcoholDrinks = entry.AlcoholDrinks,
+            ScreenMinutesBeforeBed = entry.ScreenMinutesBeforeBed,
+            ExerciseMinutes = entry.ExerciseMinutes,
+            StressLevel = entry.StressLevel,
+            NapMinutes = entry.NapMinutes,
+            Notes = entry.Notes,
+            HabitScore = HabitScoring.Calculate(entry, result.Bedtime, zone)
+        };
+    }
+
 
     // US-24 - Modification
     public async Task<HabitSaveStatus> UpdateAsync(string userId, int id,

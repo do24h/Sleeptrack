@@ -637,7 +637,7 @@
     <value>Les valeurs sont vérifiées côté serveur.</value>
   </data>
   <data name="Nights.SearchHint" xml:space="preserve">
-    <value>Une date (2026-11-21)</value>
+    <value>Une date (2026-11-21) ou un mot des notes…</value>
   </data>
   <data name="Register.Title" xml:space="preserve">
     <value>Inscription</value>
@@ -1328,4 +1328,7 @@
   <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Choisissez une image JPG, PNG ou WebP de 5 Mo maximum.</value></data>
   <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>Impossible de stocker la photo. Réessayez.</value></data>
   <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>Impossible d’enregistrer cet équipement. Réessayez.</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>Détail des habitudes</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>Indicateurs de la journée</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>Aucune note pour cette journée.</value></data>
 </root>

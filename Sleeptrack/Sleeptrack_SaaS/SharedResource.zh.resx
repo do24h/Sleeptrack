@@ -245,7 +245,7 @@
   <data name="Nights.SavedScore" xml:space="preserve"><value>已保存的评分</value></data>
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>保存修改后会重新计算评分。</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>数值在服务器端校验。</value></data>
-  <data name="Nights.SearchHint" xml:space="preserve"><value>日期（2026-11-21）</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>日期（2026-11-21）或备注中的关键词…</value></data>
   <data name="Register.Title" xml:space="preserve"><value>创建账户</value></data>
   <data name="Register.Intro" xml:space="preserve"><value>填写一些信息，让追踪更贴合你。</value></data>
   <data name="Register.Email" xml:space="preserve"><value>电子邮箱</value></data>
@@ -679,4 +679,7 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>在分析的 {0} 个夜晚中，您的综合平均分为 {1}（满分 100），最高为 {2}。</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>本摘要根据您的分数自动生成，未使用人工智能服务。</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>付款未确认。未添加积分。</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>习惯详情</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>当天指标</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>当天没有备注。</value></data>
 </root>
