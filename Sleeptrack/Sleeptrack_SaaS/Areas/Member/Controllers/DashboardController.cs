@@ -15,16 +15,46 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 public class DashboardController(AppDbContext db, ICurrentUser user, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("tableau-de-bord")]
-    public async Task<IActionResult> Index(int days = 7, CancellationToken ct = default) =>
-        View(await LoadDashboardAsync(days, ct));
+    public IActionResult Index() => View();
 
     [HttpGet("tableau-de-bord/react")]
-    public IActionResult Interactive() => View();
+    public IActionResult Interactive(int? days) => RedirectToAction(nameof(Index), new { days });
+
 
     [HttpGet("api/dashboard")]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public async Task<IActionResult> Data(int days = 7, CancellationToken ct = default) =>
-        Ok(await LoadDashboardAsync(days, ct));
+    public async Task<IActionResult> Data(int days = 7, CancellationToken ct = default)
+    {
+        var dashboard = await LoadDashboardAsync(days, ct);
+        var metrics = dashboard.Metrics;
+        var trends = dashboard.Trends;
+        return Ok(new
+        {
+            dashboard.Metrics,
+            dashboard.Trends,
+            dashboard.RecentNights,
+            dashboard.SleepInsight,
+            Display = new
+            {
+                Duration = metrics.MinutesAsleep is int minutes
+                    ? localizer["Dashboard.DurationValue", minutes / 60, minutes % 60].Value : null,
+                Goal = localizer["Dashboard.GoalHours", metrics.TargetSleepHours].Value,
+                ScoreDate = metrics.LatestDate is DateTime date
+                    ? localizer["Dashboard.ScoreDate", date.ToString("d")].Value : null,
+                Regularity = metrics.AverageRegularityMinutes is double deviation
+                    ? localizer["Dashboard.RegularityValue", Math.Round(deviation)].Value : null,
+                RegularityBreakdown = localizer["Dashboard.RegularityBreakdownValue",
+                    FormatDeviation(metrics.BedtimeDeviationMinutes), FormatDeviation(metrics.WakeDeviationMinutes)].Value,
+                Coverage = localizer["Phase4.Coverage", trends.AvailableDays, trends.Days].Value,
+                Average = trends.AverageScore is decimal average ? localizer["Phase4.Average", average].Value : null,
+                Comparison = trends.AverageScore is decimal current && trends.PreviousAverage is decimal previous
+                    ? localizer["Phase4.Comparison", current - previous].Value : null
+            }
+        });
+    }
+
+    private static string FormatDeviation(double? value) =>
+        value is double deviation ? Math.Round(deviation).ToString("0") : "—";
 
     private async Task<MemberDashboardViewModel> LoadDashboardAsync(int days, CancellationToken ct)
     {
