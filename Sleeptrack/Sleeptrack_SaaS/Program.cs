@@ -1,4 +1,7 @@
+using System.Net;
 using Microsoft.AspNetCore.Cors.Infrastructure;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +37,10 @@ builder.Services.AddControllersWithViews()
     .AddSleeptrackMvcLocalization();
 builder.Services.AddSleeptrackLocalization();
 builder.Services.AddHttpContextAccessor();
+
+var keysPath = builder.Configuration["DataProtection:KeysPath"];
+if (!string.IsNullOrWhiteSpace(keysPath))
+    builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(keysPath));
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -124,6 +131,17 @@ builder.Services.AddScoped<IReportMailer>(services =>
 builder.Services.AddSingleton<EquipmentPhotos>();
 
 var app = builder.Build();
+
+var knownProxy = app.Configuration["ReverseProxy:KnownProxy"];
+if (!string.IsNullOrWhiteSpace(knownProxy))
+{
+    var forwardedHeaders = new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+    };
+    forwardedHeaders.KnownProxies.Add(IPAddress.Parse(knownProxy));
+    app.UseForwardedHeaders(forwardedHeaders);
+}
 
 if (!app.Environment.IsDevelopment())
 {

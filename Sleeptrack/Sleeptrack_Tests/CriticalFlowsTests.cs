@@ -2,11 +2,13 @@ using System.Globalization;
 using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Sleeptrack_SaaS;
 using Sleeptrack_SaaS.Areas.Public.Controllers;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
@@ -172,6 +174,72 @@ public sealed class CriticalFlowsTests : IDisposable
 
         using var foreign = await _client.GetAsync($"/jours/{other.Id}");
         Assert.Equal(HttpStatusCode.NotFound, foreign.StatusCode);
+    }
+
+    [Fact]
+    public async Task Lectures_articles_publics_distinguent_les_navigateurs_et_alimentent_la_liste_admin()
+    {
+        await using var db = _database.CreateContext();
+        var article = new Article { Title = "Article public", Slug = "article-public", PublishedAt = DateTime.UtcNow.AddDays(-1) };
+        var other = new Article { Title = "Autre article", Slug = "autre-article", PublishedAt = article.PublishedAt };
+        db.Articles.AddRange(article, other, new Article { Title = "Brouillon", Slug = "brouillon" });
+        await db.SaveChangesAsync();
+
+        using var visitor = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+            AllowAutoRedirect = false
+        });
+        await _client.GetStringAsync("/articles/article-public");
+        await _client.GetStringAsync("/articles/article-public");
+        await visitor.GetStringAsync("/articles/article-public");
+        await _client.GetStringAsync("/articles/autre-article");
+
+        using var draft = await _client.GetAsync("/articles/brouillon");
+        using var missing = await _client.GetAsync("/articles/introuvable");
+        Assert.Equal(HttpStatusCode.NotFound, draft.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+
+        var reads = await db.ArticleViews.OrderBy(read => read.Id).ToListAsync();
+        Assert.Equal(4, reads.Count);
+        var articleReads = reads.Where(read => read.ArticleId == article.Id).ToList();
+        Assert.Equal(3, articleReads.Count);
+        Assert.Equal(articleReads[0].VisitorHash, articleReads[1].VisitorHash);
+        Assert.NotEqual(articleReads[0].VisitorHash, articleReads[2].VisitorHash);
+        var otherRead = Assert.Single(reads, read => read.ArticleId == other.Id);
+        Assert.NotEqual(articleReads[0].VisitorHash, otherRead.VisitorHash);
+
+        await RegisterAsync();
+        await ConfirmAsync();
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            var user = await users.FindByEmailAsync(Email);
+            Assert.True((await users.AddToRoleAsync(Assert.IsType<ApplicationUser>(user), AppRoles.Administrator)).Succeeded);
+        }
+        using var login = await LoginAsync();
+        AssertRedirect(login, "/admin");
+        var admin = await _client.GetStringAsync("/admin/articles");
+        Assert.Matches(@"<td>Article public</td>\s*<td>[^<]+</td>\s*<td>[^<]+</td>\s*<td>3</td>\s*<td>2</td>", admin);
+    }
+
+    [Fact]
+    public async Task Routes_principales_chargent_React_et_redirigent_les_anciens_liens()
+    {
+        await SignInNewMemberAsync();
+
+        var dashboard = await _client.GetStringAsync("/tableau-de-bord?days=30");
+        Assert.Contains("react-dashboard.js", dashboard);
+        Assert.DoesNotContain("dashboard-live.js", dashboard);
+        using var oldDashboard = await _client.GetAsync("/tableau-de-bord/react?days=30");
+        AssertRedirect(oldDashboard, "/tableau-de-bord");
+        Assert.Contains("days=30", oldDashboard.Headers.Location!.OriginalString);
+
+        var night = await _client.GetStringAsync("/nuits/nouvelle");
+        Assert.Contains("react-night-form.js", night);
+        Assert.Contains("__RequestVerificationToken", night);
+        using var oldNight = await _client.GetAsync("/nuits/nouvelle/react");
+        AssertRedirect(oldNight, "/nuits/nouvelle");
     }
 
     private async Task RegisterAsync()

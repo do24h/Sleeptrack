@@ -1,0 +1,17 @@
+*
+!Sleeptrack/
+Sleeptrack/*
+!Sleeptrack/Sleeptrack_SaaS/
+!Sleeptrack/Sleeptrack_SaaS/**
+**/bin/
+**/obj/
+**/node_modules/
+**/.equipment-photos/
+**/App_Data/
+**/.env*
+**/secrets*.json
+**/appsettings.*.json
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key

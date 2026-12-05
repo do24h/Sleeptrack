@@ -1817,6 +1817,35 @@ progress::-webkit-progress-value {
     gap: 15px
 }
 
+/* Le profil est un formulaire de préférences, pas une page de saisie pleine hauteur. */
+.profile-layout {
+    align-items: start;
+    gap: 20px;
+}
+
+.profile-layout .profile-form {
+    min-height: 0;
+    padding: 28px;
+}
+
+.profile-form h2 {
+    margin: 0 0 24px;
+}
+
+.profile-form .form-actions {
+    margin-top: 20px;
+    padding: 14px 0 0;
+}
+
+.profile-stack {
+    align-self: start;
+    gap: 20px;
+}
+
+.profile-stack .card {
+    padding: 24px;
+}
+
 .entry-form {
     min-height: 780px;
     display: flex;

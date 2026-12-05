@@ -1,7 +1,9 @@
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - when: never
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "push"'
 
 stages:
   - build
@@ -10,5 +12,6 @@ build-dotnet:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet restore Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj
-    - dotnet build Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj --configuration Release --no-restore
+    - dotnet restore Sleeptrack/Sleeptrack.slnx
+    - dotnet build Sleeptrack/Sleeptrack.slnx --configuration Release --no-restore
+    - dotnet test Sleeptrack/Sleeptrack.slnx --configuration Release --no-build --no-restore

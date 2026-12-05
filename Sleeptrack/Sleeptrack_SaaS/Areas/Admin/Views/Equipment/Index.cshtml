@@ -1,4 +1,4 @@
-@model IReadOnlyList<Sleeptrack_SaaS.Models.Entities.Equipment>
+@model IReadOnlyList<Sleeptrack_SaaS.Models.ViewModels.AdminEquipmentListItem>
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> L
 @{
@@ -20,6 +20,7 @@
                         <th scope="col">@L["Admin.Equipment.Name"]</th>
                         <th scope="col">@L["Equipment.Category"]</th>
                         <th scope="col">@L["Admin.Equipment.Order"]</th>
+                        <th scope="col">@L["Phase4.AffiliateClicks", 30]</th>
                         <th scope="col">@L["Common.Actions"]</th>
                     </tr>
                 </thead>
@@ -30,6 +31,7 @@
                             <td>@item.Name</td>
                             <td>@item.Category</td>
                             <td>@item.DisplayOrder</td>
+                            <td>@item.Clicks</td>
                             <td><a asp-action="Edit" asp-route-id="@item.Id">@L["Common.Edit"]</a></td>
                         </tr>
                     }
