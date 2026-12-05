@@ -1320,4 +1320,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>Vous trouverez en pièce jointe votre rapport de sommeil pour la période {0}.</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>Le rapport a été envoyé à {0}.</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>L'envoi a échoué. Le rapport reste disponible en téléchargement.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>Sur {0} nuits analysées, votre score global moyen est de {1} sur 100, avec un meilleur résultat à {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>Résumé composé automatiquement à partir de vos scores, sans service d'intelligence artificielle.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>Le paiement n'a pas été confirmé. Aucun crédit n'a été ajouté.</value></data>
 </root>

@@ -1316,4 +1316,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>Attached is your sleep report for {0}.</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>The report was sent to {0}.</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>Sending failed. The report is still available for download.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>Over {0} nights analysed, your average overall score is {1} out of 100, with a best result of {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>Summary composed automatically from your scores, without an artificial intelligence service.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>The payment was not confirmed. No credits were added.</value></data>
 </root>

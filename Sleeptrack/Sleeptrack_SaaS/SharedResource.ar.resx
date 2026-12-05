@@ -676,4 +676,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>تجد في المرفقات تقرير نومك للفترة {0}.</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>تم إرسال التقرير إلى {0}.</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>فشل الإرسال. لا يزال التقرير متاحًا للتنزيل.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>على مدى {0} ليلة، متوسط نتيجتك الإجمالية هو {1} من 100، وأفضل نتيجة {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>ملخص أُنشئ تلقائيًا من نتائجك، دون خدمة ذكاء اصطناعي.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>لم يتم تأكيد الدفع. لم تُضف أي أرصدة.</value></data>
 </root>

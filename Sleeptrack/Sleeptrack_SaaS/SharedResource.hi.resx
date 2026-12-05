@@ -676,4 +676,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>संलग्न है {0} अवधि की आपकी नींद रिपोर्ट।</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>रिपोर्ट {0} को भेज दी गई।</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>भेजना विफल रहा। रिपोर्ट डाउनलोड के लिए उपलब्ध है।</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>विश्लेषित {0} रातों में आपका औसत कुल स्कोर 100 में से {1} है, और सर्वोत्तम परिणाम {2} है।</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>यह सारांश आपके स्कोर से स्वतः बनाया गया है, किसी कृत्रिम बुद्धिमत्ता सेवा के बिना।</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>भुगतान की पुष्टि नहीं हुई। कोई क्रेडिट नहीं जोड़ा गया।</value></data>
 </root>

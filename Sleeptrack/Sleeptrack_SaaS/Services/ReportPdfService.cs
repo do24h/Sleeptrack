@@ -97,6 +97,13 @@ public sealed class ReportPdfService(IStringLocalizer<SharedResource> localizer)
                             data.DaysCount.ToString(culture), "#53615c");
                     });
 
+                    // --- Résumé narratif (US-63), s'il existe ---
+                    if (!string.IsNullOrWhiteSpace(model.AiSummary))
+                    {
+                        corps.Item().Background("#eef7fa").Padding(10)
+                            .Text(model.AiSummary).FontSize(10).LineHeight(1.35f);
+                    }
+
                     // --- Recommandations ---
                     if (model.Recommendations.Count > 0)
                     {

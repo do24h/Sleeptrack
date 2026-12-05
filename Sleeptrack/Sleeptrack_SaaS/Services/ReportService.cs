@@ -27,7 +27,7 @@ public interface IReportService
     Task<AdminReportsViewModel> GetAdminAsync(string? q, int? id, int page = 1, CancellationToken ct = default);
 }
 
-public class ReportService(AppDbContext db, ICreditService credits) : IReportService
+public class ReportService(AppDbContext db, ICreditService credits, IAiSummaryService ai) : IReportService
 {
     public const int PageSize = 20;
 
@@ -105,6 +105,12 @@ public class ReportService(AppDbContext db, ICreditService credits) : IReportSer
 
         var data = Summarize(scores);
 
+        // US-63 — l'IA reçoit les scores DÉJÀ calculés : Summarize a fini son travail
+        // avant cet appel, et rien de ce que renvoie le service ne revient dans les
+        // chiffres. Si le service échoue ou n'est pas configuré, SummarizeAsync rend
+        // null et le rapport sort sans résumé — le crédit a été débité, il doit sortir.
+        data.AiSummary = await ai.SummarizeAsync(data, ct);
+
         var report = new Report
         {
             UserId = userId,
@@ -179,6 +185,7 @@ public class ReportService(AppDbContext db, ICreditService credits) : IReportSer
                 DateOnly.FromDateTime(report.DateRangeStart),
                 DateOnly.FromDateTime(report.DateRangeEnd)),
             Recommendations = ReportJson.ReadRecommendations(report.RecommendationsJson),
+            AiSummary = data.AiSummary,
             Id = report.Id,
             Start = report.DateRangeStart,
             End = report.DateRangeEnd,

@@ -676,4 +676,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>Ou jwenn rapò dòmi ou pou peryòd {0} la anrejistre.</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>Rapò a voye bay {0}.</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>Voye a echwe. Rapò a toujou disponib pou telechaje.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>Sou {0} nwit ki analize, nòt mwayèn global ou se {1} sou 100, ak pi bon rezilta a nan {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>Rezime sa a fèt otomatikman apati nòt ou yo, san sèvis entèlijans atifisyèl.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>Peman an pa konfime. Pa gen kredi ki ajoute.</value></data>
 </root>

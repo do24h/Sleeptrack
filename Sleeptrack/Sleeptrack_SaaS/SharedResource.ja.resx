@@ -676,4 +676,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>期間 {0} の睡眠レポートを添付します。</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>レポートを {0} に送信しました。</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>送信に失敗しました。レポートはダウンロードできます。</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>分析した {0} 夜で、総合スコアの平均は 100 点中 {1} 点、最高は {2} 点です。</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>この要約はスコアから自動的に作成されたもので、人工知能サービスは使用していません。</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>支払いは確認されませんでした。クレジットは追加されていません。</value></data>
 </root>

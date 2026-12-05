@@ -1316,4 +1316,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>Adjunto encontrará su informe de sueño para {0}.</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>El informe se envió a {0}.</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>El envío falló. El informe sigue disponible para descargar.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>En {0} noches analizadas, su puntuación media global es de {1} sobre 100, con un mejor resultado de {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>Resumen compuesto automáticamente a partir de sus puntuaciones, sin servicio de inteligencia artificial.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>El pago no fue confirmado. No se añadieron créditos.</value></data>
 </root>

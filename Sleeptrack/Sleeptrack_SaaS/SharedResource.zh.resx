@@ -676,4 +676,7 @@
   <data name="Reports.EmailBody" xml:space="preserve"><value>随附您 {0} 期间的睡眠报告。</value></data>
   <data name="Reports.EmailSent" xml:space="preserve"><value>报告已发送至 {0}。</value></data>
   <data name="Reports.EmailFailed" xml:space="preserve"><value>发送失败。报告仍可下载。</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>在分析的 {0} 个夜晚中，您的综合平均分为 {1}（满分 100），最高为 {2}。</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>本摘要根据您的分数自动生成，未使用人工智能服务。</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>付款未确认。未添加积分。</value></data>
 </root>

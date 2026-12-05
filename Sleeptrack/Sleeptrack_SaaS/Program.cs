@@ -99,6 +99,21 @@ builder.Services.AddScoped<IReportService, ReportService>();
 // US-39 / US-40 — génération du PDF et envoi par courriel.
 // Même règle que pour les courriels de compte : sans SMTP configuré, on écrit dans
 // le journal en développement plutôt que d'échouer.
+// US-43 — paiement. Une seule implémentation : sans clé configurée, EstConfigure est
+// faux et le contrôleur retombe de lui-même sur l'écran simulé.
+builder.Services.AddScoped<IPaymentService, StripePaymentService>();
+
+// US-63 — résumé narratif. Avec une clé, on appelle le service externe ; sans clé, un
+// repli local compose la phrase à partir des scores, en l'annonçant explicitement.
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IAiSummaryService>(services =>
+    string.IsNullOrWhiteSpace(builder.Configuration["Ai:ApiKey"])
+        ? new LocalAiSummaryService(services.GetRequiredService<IStringLocalizer<SharedResource>>())
+        : new HttpAiSummaryService(
+            services.GetRequiredService<IHttpClientFactory>(),
+            services.GetRequiredService<IConfiguration>(),
+            services.GetRequiredService<ILogger<HttpAiSummaryService>>()));
+
 builder.Services.AddScoped<IReportPdfService, ReportPdfService>();
 builder.Services.AddScoped<IReportMailer>(services =>
     builder.Environment.IsDevelopment() && !smtpConfigured
