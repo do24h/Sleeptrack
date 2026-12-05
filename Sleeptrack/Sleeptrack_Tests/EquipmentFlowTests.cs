@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Sleeptrack_SaaS.Areas.Public.Controllers;
 using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
 using Xunit;
 
 namespace Sleeptrack.Tests;
@@ -57,10 +58,11 @@ public sealed class EquipmentFlowTests
             Assert.Equal("/admin", signedIn.Headers.Location?.OriginalString);
 
             const string create = "/admin/equipment/new";
-            using var withoutPhoto = await SaveAsync(client, create, "Masque");
+            using var withoutPhoto = await SaveAsync(client, create, "Masque", displayOrder: 20);
             Assert.Equal(HttpStatusCode.Redirect, withoutPhoto.StatusCode);
 
-            using var remotePhoto = await SaveAsync(client, create, "Lampe", imageUrl: "https://example.test/lampe.png");
+            using var remotePhoto = await SaveAsync(client, create, "Lampe",
+                imageUrl: "https://example.test/lampe.png", displayOrder: 10);
             Assert.Equal(HttpStatusCode.Redirect, remotePhoto.StatusCode);
 
             using var invalid = await SaveAsync(client, create, "Invalide", "faux fichier d’image"u8.ToArray());
@@ -74,6 +76,36 @@ public sealed class EquipmentFlowTests
             await using var db = database.CreateContext();
             var items = await db.Equipment.OrderBy(item => item.Id).ToListAsync();
             Assert.Equal(3, items.Count);
+            using var visitor = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                BaseAddress = new Uri("https://localhost"),
+                AllowAutoRedirect = false
+            });
+            var catalog = await visitor.GetStringAsync("/equipment");
+            var productNames = Regex.Matches(catalog, @"<h2>(Masque|Lampe|Bouchons)</h2>")
+                .Select(match => match.Groups[1].Value).ToArray();
+            Assert.Equal(new[] { "Bouchons", "Lampe", "Masque" }, productNames);
+            var partnerPath = $"/equipment/{items[0].Id}/partner";
+            Assert.Contains($"href=\"{partnerPath}\"", catalog);
+            Assert.Contains("rel=\"sponsored noopener\"", catalog);
+
+            db.EquipmentClicks.Add(new EquipmentClick
+            {
+                EquipmentId = items[0].Id,
+                ClickedAt = DateTime.UtcNow.AddDays(-31)
+            });
+            await db.SaveChangesAsync();
+            using var click = await visitor.GetAsync(partnerPath);
+            Assert.Equal(HttpStatusCode.Redirect, click.StatusCode);
+            Assert.Equal("https://example.test/produit", click.Headers.Location?.AbsoluteUri);
+            Assert.True(click.Headers.CacheControl?.NoStore);
+            using var missing = await visitor.GetAsync("/equipment/2147483647/partner");
+            Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+            Assert.Equal(2, await db.EquipmentClicks.CountAsync());
+            Assert.All(await db.EquipmentClicks.ToListAsync(), click => Assert.Equal(items[0].Id, click.EquipmentId));
+            var adminCatalog = await client.GetStringAsync("/admin/equipment");
+            Assert.Matches(@"<td>Masque</td>\s*<td>Sommeil</td>\s*<td>20</td>\s*<td>1</td>", adminCatalog);
+            Assert.Matches(@"<td>Lampe</td>\s*<td>Sommeil</td>\s*<td>10</td>\s*<td>0</td>", adminCatalog);
             Assert.Null(items[0].ImageUrl);
             Assert.Equal("https://example.test/lampe.png", items[1].ImageUrl);
             var equipment = items[2];
@@ -110,7 +142,7 @@ public sealed class EquipmentFlowTests
     }
 
     private static async Task<HttpResponseMessage> SaveAsync(HttpClient client, string url, string name,
-        byte[]? photo = null, string? imageUrl = null)
+        byte[]? photo = null, string? imageUrl = null, int displayOrder = 0)
     {
         using var form = new MultipartFormDataContent();
         form.Add(new StringContent(await TokenAsync(client, url)), "__RequestVerificationToken");
@@ -118,7 +150,7 @@ public sealed class EquipmentFlowTests
         form.Add(new StringContent("Description de test"), "Description");
         form.Add(new StringContent("Sommeil"), "Category");
         form.Add(new StringContent("https://example.test/produit"), "AffiliateUrl");
-        form.Add(new StringContent("0"), "DisplayOrder");
+        form.Add(new StringContent(displayOrder.ToString(System.Globalization.CultureInfo.InvariantCulture)), "DisplayOrder");
         if (imageUrl is not null)
             form.Add(new StringContent(imageUrl), "ImageUrl");
         if (photo is not null)

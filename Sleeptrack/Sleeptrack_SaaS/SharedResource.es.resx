@@ -1324,4 +1324,5 @@
   <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Elige una imagen JPG, PNG o WebP de hasta 5 MB.</value></data>
   <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>No se pudo guardar la foto. Inténtalo de nuevo.</value></data>
   <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>No se pudo guardar el equipo. Inténtalo de nuevo.</value></data>
+  <data name="Admin.Articles.ReadersHint" xml:space="preserve"><value>Totales desde el inicio del seguimiento. Los lectores únicos se estiman mediante la cookie del navegador.</value></data>
 </root>

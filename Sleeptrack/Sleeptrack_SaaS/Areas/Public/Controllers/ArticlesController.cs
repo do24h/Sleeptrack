@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Data;
@@ -9,6 +11,8 @@ namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 [Area("Public")]
 public class ArticlesController(AppDbContext db) : Controller
 {
+    private const string ReaderCookie = "Sleeptrack.ArticleReader";
+
     private IQueryable<Article> PublishedArticles =>
         db.Articles.AsNoTracking().Where(article => article.PublishedAt <= DateTime.UtcNow);
 
@@ -57,9 +61,33 @@ public class ArticlesController(AppDbContext db) : Controller
     }
 
     [HttpGet("articles/{slug}")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Details(string slug, CancellationToken ct)
     {
         var article = await PublishedArticles.SingleOrDefaultAsync(item => item.Slug == slug, ct);
-        return article is null ? NotFound() : View(article);
+        if (article is null)
+            return NotFound();
+
+        if (!Guid.TryParseExact(Request.Cookies[ReaderCookie], "N", out var reader))
+        {
+            reader = Guid.NewGuid();
+            Response.Cookies.Append(ReaderCookie, reader.ToString("N"), new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Path = Request.PathBase.Add("/articles").Value,
+                MaxAge = TimeSpan.FromDays(30)
+            });
+        }
+
+        var articleReader = Encoding.UTF8.GetBytes($"{article.Id}:{reader:N}");
+        db.ArticleViews.Add(new ArticleView
+        {
+            ArticleId = article.Id,
+            VisitorHash = Convert.ToHexString(SHA256.HashData(articleReader))
+        });
+        await db.SaveChangesAsync(ct);
+        return View(article);
     }
 }

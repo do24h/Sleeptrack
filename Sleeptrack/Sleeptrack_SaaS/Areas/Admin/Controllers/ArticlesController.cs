@@ -16,14 +16,10 @@ public class ArticlesController(AppDbContext db, IStringLocalizer<SharedResource
     [HttpGet("admin/articles")]
     public async Task<IActionResult> Index(CancellationToken ct) =>
         View(await db.Articles.AsNoTracking().OrderBy(article => article.Title).ThenBy(article => article.Id)
-            .Select(article => new Article
-            {
-                Id = article.Id,
-                Title = article.Title,
-                Slug = article.Slug,
-                Type = article.Type,
-                PublishedAt = article.PublishedAt
-            }).ToListAsync(ct));
+            .Select(article => new AdminArticleListItem(article.Id, article.Title, article.Type, article.PublishedAt,
+                db.ArticleViews.Count(view => view.ArticleId == article.Id),
+                db.ArticleViews.Where(view => view.ArticleId == article.Id)
+                    .Select(view => view.VisitorHash).Distinct().Count())).ToListAsync(ct));
 
     [HttpGet("admin/articles/new")]
     public IActionResult Create() => View("Form", new ArticleEditViewModel());
