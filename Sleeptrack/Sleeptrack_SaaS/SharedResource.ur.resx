@@ -679,4 +679,10 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>تجزیہ شدہ {0} راتوں میں آپ کا اوسط مجموعی اسکور 100 میں سے {1} ہے، اور بہترین نتیجہ {2} ہے۔</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>یہ خلاصہ آپ کے اسکور سے خودکار طور پر بنایا گیا ہے، کسی مصنوعی ذہانت کی سروس کے بغیر۔</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>ادائیگی کی تصدیق نہیں ہوئی۔ کوئی کریڈٹ شامل نہیں کیا گیا۔</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>انٹرایکٹو ڈیش بورڈ</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>ڈیش بورڈ لوڈ ہو رہا ہے…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>ڈیش بورڈ لوڈ نہیں ہو سکا۔</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>دوبارہ کوشش کریں</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ ہو رہا ہے…</value></data>
 </root>

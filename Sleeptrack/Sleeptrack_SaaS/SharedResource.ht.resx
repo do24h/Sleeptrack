@@ -679,4 +679,10 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>Sou {0} nwit ki analize, nòt mwayèn global ou se {1} sou 100, ak pi bon rezilta a nan {2}.</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>Rezime sa a fèt otomatikman apati nòt ou yo, san sèvis entèlijans atifisyèl.</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>Peman an pa konfime. Pa gen kredi ki ajoute.</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>Tablodbò entèaktif</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>Tablodbò a ap chaje…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>Nou pa t kapab chaje tablodbò a.</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>Eseye ankò</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>Nou pa t kapab anrejistre nwit la. Eseye ankò.</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>N ap anrejistre nwit la…</value></data>
 </root>
