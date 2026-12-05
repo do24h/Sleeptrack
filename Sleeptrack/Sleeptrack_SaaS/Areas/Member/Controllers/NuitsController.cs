@@ -73,7 +73,7 @@ public class NuitsController(
         SetCreateDateBounds(today);
         var yesterday = today.AddDays(-1);
         var alreadyRecorded = await Nights.AnyAsync(entry => entry.Date == yesterday, ct);
-        return View(new SleepEntryFormViewModel
+        return View("CreateInteractive", new SleepEntryFormViewModel
         {
             Date = alreadyRecorded ? null : yesterday,
             SleepOnsetMinutes = 0,
@@ -84,17 +84,7 @@ public class NuitsController(
     }
 
     [HttpGet("nuits/nouvelle/react")]
-    public async Task<IActionResult> CreateInteractive(CancellationToken ct)
-    {
-        SetCreateDateBounds(Today(await GetZoneAsync(ct)));
-        return View(new SleepEntryFormViewModel
-        {
-            SleepOnsetMinutes = 0,
-            Awakenings = 0,
-            QualityRating = 7,
-            RefreshmentRating = 7
-        });
-    }
+    public IActionResult CreateInteractive() => RedirectToAction(nameof(Create));
 
     [HttpPost("nuits/nouvelle")]
     [ValidateAntiForgeryToken]

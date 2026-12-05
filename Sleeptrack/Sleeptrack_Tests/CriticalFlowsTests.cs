@@ -136,6 +136,26 @@ public sealed class CriticalFlowsTests : IDisposable
         Assert.False(await db.CreditTransactions.AnyAsync(entry => entry.UserId == user.Id));
     }
 
+    [Fact]
+    public async Task Routes_principales_chargent_React_et_redirigent_les_anciens_liens()
+    {
+        await SignInNewMemberAsync();
+
+        var dashboard = await _client.GetStringAsync("/tableau-de-bord?days=30");
+        Assert.Contains("react-dashboard.js", dashboard);
+        Assert.DoesNotContain("dashboard-live.js", dashboard);
+        using var oldDashboard = await _client.GetAsync("/tableau-de-bord/react?days=30");
+        AssertRedirect(oldDashboard, "/tableau-de-bord");
+        Assert.Contains("days=30", oldDashboard.Headers.Location!.OriginalString);
+
+        var night = await _client.GetStringAsync("/nuits/nouvelle");
+        Assert.Contains("react-night-form.js", night);
+        Assert.Contains("__RequestVerificationToken", night);
+        using var oldNight = await _client.GetAsync("/nuits/nouvelle/react");
+        AssertRedirect(oldNight, "/nuits/nouvelle");
+    }
+
+
     private async Task RegisterAsync()
     {
         using var response = await PostFormAsync("/register", "/register", new()
