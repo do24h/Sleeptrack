@@ -51,6 +51,18 @@ utilisé par le projet :
 dotnet tool install --global dotnet-ef --version 10.0.15
 ```
 
+## Modifier les composants React
+
+Les sources JSX du tableau de bord et de la saisie des nuits se trouvent dans le dossier Sleeptrack/ClientReact. Depuis la racine du dépôt, avec Node.js et npm installés :
+
+```bash
+cd Sleeptrack/ClientReact
+npm ci
+npm run build
+```
+
+Sauvegardez aussi dans Git les deux scripts générés dans Sleeptrack_SaaS/wwwroot/js. Les vues Razor chargent ces scripts et le lancement habituel de .NET peut utiliser directement les fichiers générés.
+
 ## Organisation
 
 - `Areas/Public` : pages publiques et compte utilisateur
