@@ -245,7 +245,7 @@
   <data name="Nights.SavedScore" xml:space="preserve"><value>सहेजा गया स्कोर</value></data>
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>बदलाव सहेजने पर स्कोर दोबारा गिना जाता है।</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>मान सर्वर पर जाँचे जाते हैं।</value></data>
-  <data name="Nights.SearchHint" xml:space="preserve"><value>तारीख (2026-11-21)</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>तारीख (2026-11-21) या नोट्स का कोई शब्द…</value></data>
   <data name="Register.Title" xml:space="preserve"><value>खाता बनाएँ</value></data>
   <data name="Register.Intro" xml:space="preserve"><value>कुछ जानकारी ताकि ट्रैकिंग आपके अनुसार हो।</value></data>
   <data name="Register.Email" xml:space="preserve"><value>ईमेल</value></data>
@@ -679,6 +679,9 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>विश्लेषित {0} रातों में आपका औसत कुल स्कोर 100 में से {1} है, और सर्वोत्तम परिणाम {2} है।</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>यह सारांश आपके स्कोर से स्वतः बनाया गया है, किसी कृत्रिम बुद्धिमत्ता सेवा के बिना।</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>भुगतान की पुष्टि नहीं हुई। कोई क्रेडिट नहीं जोड़ा गया।</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>आदतों का विवरण</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>दिन के संकेतक</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>इस दिन के लिए कोई नोट नहीं है।</value></data>
   <data name="Dashboard.React.Open" xml:space="preserve"><value>इंटरैक्टिव डैशबोर्ड</value></data>
   <data name="Dashboard.React.Loading" xml:space="preserve"><value>डैशबोर्ड लोड हो रहा है…</value></data>
   <data name="Dashboard.React.Failed" xml:space="preserve"><value>डैशबोर्ड लोड नहीं हो सका।</value></data>

@@ -71,7 +71,7 @@
                 @foreach (var h in Model.Items)
                 {
                     <tr>
-                        <td><strong>@h.Date.ToString("ddd d MMM yyyy", CultureInfo.CurrentCulture)</strong></td>
+                        <td><strong><a data-habit-details asp-action="Details" asp-route-id="@h.Id">@h.Date.ToString("ddd d MMM yyyy", CultureInfo.CurrentCulture)</a></strong></td>
                         <td>@(h.CaffeineLastTime is null ? "—" : h.CaffeineLastTime.Value.ToString("hh\\:mm"))</td>
                         <td>@h.AlcoholDrinks</td>
                         <td>@h.ScreenMinutesBeforeBed @min</td>

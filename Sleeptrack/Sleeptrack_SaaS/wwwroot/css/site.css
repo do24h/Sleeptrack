@@ -4627,6 +4627,10 @@ body.app .content {
     border-top: 3px solid #bdd0fb;
 }
 
+.night-detail-grid .habit-detail-notes {
+    grid-column: 1 / -1;
+}
+
 .night-detail-note-text {
     margin: 0;
     white-space: pre-wrap;

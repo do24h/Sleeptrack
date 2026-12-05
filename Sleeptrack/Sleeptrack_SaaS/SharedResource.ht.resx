@@ -245,7 +245,7 @@
   <data name="Nights.SavedScore" xml:space="preserve"><value>Nòt anrejistre</value></data>
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>Nòt la rekalkile lè ou anrejistre chanjman yo.</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>Valè yo verifye sou sèvè a.</value></data>
-  <data name="Nights.SearchHint" xml:space="preserve"><value>Yon dat (2026-11-21)</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>Yon dat (2026-11-21) oswa yon mo nan nòt yo…</value></data>
   <data name="Register.Title" xml:space="preserve"><value>Kreye yon kont</value></data>
   <data name="Register.Intro" xml:space="preserve"><value>Kèk enfòmasyon pou pèsonalize swivi ou.</value></data>
   <data name="Register.Email" xml:space="preserve"><value>Imèl</value></data>
@@ -679,6 +679,9 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>Sou {0} nwit ki analize, nòt mwayèn global ou se {1} sou 100, ak pi bon rezilta a nan {2}.</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>Rezime sa a fèt otomatikman apati nòt ou yo, san sèvis entèlijans atifisyèl.</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>Peman an pa konfime. Pa gen kredi ki ajoute.</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>Detay abitid yo</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>Endikatè jounen an</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>Pa gen nòt pou jou sa a.</value></data>
   <data name="Dashboard.React.Open" xml:space="preserve"><value>Tablodbò entèaktif</value></data>
   <data name="Dashboard.React.Loading" xml:space="preserve"><value>Tablodbò a ap chaje…</value></data>
   <data name="Dashboard.React.Failed" xml:space="preserve"><value>Nou pa t kapab chaje tablodbò a.</value></data>

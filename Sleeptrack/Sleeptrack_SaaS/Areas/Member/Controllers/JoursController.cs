@@ -24,6 +24,14 @@ public class JoursController(
         return View(await habits.GetHistoryAsync(userId, search, days, page, today, ct));
     }
 
+    [HttpGet("jours/{id:int}")]
+    public async Task<IActionResult> Details(int id, CancellationToken ct)
+    {
+        var userId = await currentUser.GetUserIdAsync(ct);
+        var habit = await habits.FindAsync(userId, id, ct);
+        return habit is null ? NotFound() : View(habit);
+    }
+
     [HttpGet("jours/nouvelle")]
     public async Task<IActionResult> Create(CancellationToken ct = default)
     {

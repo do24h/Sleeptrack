@@ -55,7 +55,7 @@ updateClock();
 setInterval(updateClock, 30000);
 document.querySelector('.clock[data-clock-format]')?.addEventListener('settingschange', updateClock);
 
-document.querySelectorAll('[data-night-details]').forEach(link => {
+document.querySelectorAll('[data-night-details], [data-habit-details]').forEach(link => {
     const row = link.closest('tr');
     row.classList.add('night-detail-row');
     row.addEventListener('click', event => {

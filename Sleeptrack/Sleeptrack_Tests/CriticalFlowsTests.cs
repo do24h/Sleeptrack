@@ -139,6 +139,44 @@ public sealed class CriticalFlowsTests : IDisposable
     }
 
     [Fact]
+    public async Task Detail_habitudes_affiche_la_journee_du_membre_uniquement()
+    {
+        await SignInNewMemberAsync();
+        await using var db = _database.CreateContext();
+        var user = await db.Users.SingleAsync(user => user.Email == Email);
+        var own = new HabitEntry
+        {
+            UserId = user.Id,
+            Date = DateTime.UtcNow.Date.AddDays(-2),
+            CaffeineLastTime = TimeSpan.FromHours(10),
+            ExerciseMinutes = 30,
+            StressLevel = 4,
+            Notes = "Marche après le travail"
+        };
+        var other = new HabitEntry
+        {
+            UserId = TestDatabase.UserId,
+            Date = own.Date,
+            StressLevel = 5,
+            Notes = "Note d’un autre membre"
+        };
+        db.HabitEntries.AddRange(own, other);
+        await db.SaveChangesAsync();
+
+        var index = await _client.GetStringAsync("/jours?days=0");
+        Assert.Contains($"/jours/{own.Id}", index);
+
+        var page = WebUtility.HtmlDecode(await _client.GetStringAsync($"/jours/{own.Id}"));
+        Assert.Contains(own.Notes, page);
+        Assert.Contains($"/jours/{own.Id}/modifier", page);
+        Assert.Contains($"/jours/{own.Id}/supprimer", page);
+        Assert.Contains("night-detail-scale", page);
+
+        using var foreign = await _client.GetAsync($"/jours/{other.Id}");
+        Assert.Equal(HttpStatusCode.NotFound, foreign.StatusCode);
+    }
+
+    [Fact]
     public async Task Lectures_articles_publics_distinguent_les_navigateurs_et_alimentent_la_liste_admin()
     {
         await using var db = _database.CreateContext();

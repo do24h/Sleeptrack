@@ -245,7 +245,7 @@
   <data name="Nights.SavedScore" xml:space="preserve"><value>保存されたスコア</value></data>
   <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>変更を保存するとスコアが再計算されます。</value></data>
   <data name="Nights.ServerValidation" xml:space="preserve"><value>値はサーバー側で検証されます。</value></data>
-  <data name="Nights.SearchHint" xml:space="preserve"><value>日付（2026-11-21）</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>日付（2026-11-21）またはメモに含まれる単語…</value></data>
   <data name="Register.Title" xml:space="preserve"><value>アカウント作成</value></data>
   <data name="Register.Intro" xml:space="preserve"><value>いくつかの情報で記録をあなたに合わせます。</value></data>
   <data name="Register.Email" xml:space="preserve"><value>メールアドレス</value></data>
@@ -679,6 +679,9 @@
   <data name="Ai.LocalSummary" xml:space="preserve"><value>分析した {0} 夜で、総合スコアの平均は 100 点中 {1} 点、最高は {2} 点です。</value></data>
   <data name="Ai.LocalNote" xml:space="preserve"><value>この要約はスコアから自動的に作成されたもので、人工知能サービスは使用していません。</value></data>
   <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>支払いは確認されませんでした。クレジットは追加されていません。</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>習慣の詳細</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>その日の指標</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>この日のメモはありません。</value></data>
   <data name="Dashboard.React.Open" xml:space="preserve"><value>インタラクティブダッシュボード</value></data>
   <data name="Dashboard.React.Loading" xml:space="preserve"><value>ダッシュボードを読み込み中…</value></data>
   <data name="Dashboard.React.Failed" xml:space="preserve"><value>ダッシュボードを読み込めませんでした。</value></data>
