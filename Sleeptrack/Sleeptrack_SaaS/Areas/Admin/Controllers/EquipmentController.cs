@@ -13,8 +13,17 @@ namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
 public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResource> localizer, EquipmentPhotos photos, ILogger<EquipmentController> logger) : Controller
 {
     [HttpGet("admin/equipment")]
-    public async Task<IActionResult> Index(CancellationToken ct) =>
-        View(await db.Equipment.AsNoTracking().OrderBy(item => item.DisplayOrder).ThenBy(item => item.Id).ToListAsync(ct));
+    public async Task<IActionResult> Index(CancellationToken ct)
+    {
+        var now = DateTime.UtcNow;
+        var start = now.AddDays(-30);
+        var items = await db.Equipment.AsNoTracking().OrderBy(item => item.DisplayOrder).ThenBy(item => item.Id)
+            .Select(item => new AdminEquipmentListItem(item.Id, item.Name, item.Category, item.DisplayOrder,
+                db.EquipmentClicks.Count(click => click.EquipmentId == item.Id &&
+                    click.ClickedAt >= start && click.ClickedAt <= now)))
+            .ToListAsync(ct);
+        return View(items);
+    }
 
     [HttpGet("admin/equipment/new")]
     public IActionResult Create() => View("Form", new EquipmentEditViewModel());

@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Sleeptrack_SaaS.Areas.Public.Controllers;
 using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
 using Xunit;
 
 namespace Sleeptrack.Tests;
@@ -84,7 +85,27 @@ public sealed class EquipmentFlowTests
             var productNames = Regex.Matches(catalog, @"<h2>(Masque|Lampe|Bouchons)</h2>")
                 .Select(match => match.Groups[1].Value).ToArray();
             Assert.Equal(new[] { "Bouchons", "Lampe", "Masque" }, productNames);
-            Assert.Contains("href=\"https://example.test/produit\" rel=\"sponsored noopener\"", catalog);
+            var partnerPath = $"/equipment/{items[0].Id}/partner";
+            Assert.Contains($"href=\"{partnerPath}\"", catalog);
+            Assert.Contains("rel=\"sponsored noopener\"", catalog);
+
+            db.EquipmentClicks.Add(new EquipmentClick
+            {
+                EquipmentId = items[0].Id,
+                ClickedAt = DateTime.UtcNow.AddDays(-31)
+            });
+            await db.SaveChangesAsync();
+            using var click = await visitor.GetAsync(partnerPath);
+            Assert.Equal(HttpStatusCode.Redirect, click.StatusCode);
+            Assert.Equal("https://example.test/produit", click.Headers.Location?.AbsoluteUri);
+            Assert.True(click.Headers.CacheControl?.NoStore);
+            using var missing = await visitor.GetAsync("/equipment/2147483647/partner");
+            Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+            Assert.Equal(2, await db.EquipmentClicks.CountAsync());
+            Assert.All(await db.EquipmentClicks.ToListAsync(), click => Assert.Equal(items[0].Id, click.EquipmentId));
+            var adminCatalog = await client.GetStringAsync("/admin/equipment");
+            Assert.Matches(@"<td>Masque</td>\s*<td>Sommeil</td>\s*<td>20</td>\s*<td>1</td>", adminCatalog);
+            Assert.Matches(@"<td>Lampe</td>\s*<td>Sommeil</td>\s*<td>10</td>\s*<td>0</td>", adminCatalog);
             Assert.Null(items[0].ImageUrl);
             Assert.Equal("https://example.test/lampe.png", items[1].ImageUrl);
             var equipment = items[2];

@@ -38,9 +38,9 @@
                     <h2>@item.Name</h2>
                     <p>@item.Category</p>
                     <p>@item.Description</p>
-                    @if (Uri.TryCreate(item.AffiliateUrl, UriKind.Absolute, out var partner) && partner.Scheme is "https" or "http")
+                    @if (item.GetAffiliateUri() is not null)
                     {
-                        <a class="equipment-card__partner" href="@partner.AbsoluteUri" rel="sponsored noopener"
+                        <a class="equipment-card__partner" asp-action="Partner" asp-route-id="@item.Id" rel="sponsored noopener"
                            aria-label="@L["Equipment.PartnerNamed", item.Name]">@L["Equipment.Partner"]</a>
                     }
                 </div>
