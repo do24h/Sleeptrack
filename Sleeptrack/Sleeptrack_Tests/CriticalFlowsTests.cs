@@ -2,11 +2,13 @@ using System.Globalization;
 using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Sleeptrack_SaaS;
 using Sleeptrack_SaaS.Areas.Public.Controllers;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
@@ -134,6 +136,53 @@ public sealed class CriticalFlowsTests : IDisposable
         Assert.Contains("insufficient=true", report.Headers.Location!.OriginalString, StringComparison.OrdinalIgnoreCase);
         Assert.False(await db.Reports.AnyAsync(entry => entry.UserId == user.Id));
         Assert.False(await db.CreditTransactions.AnyAsync(entry => entry.UserId == user.Id));
+    }
+
+    [Fact]
+    public async Task Lectures_articles_publics_distinguent_les_navigateurs_et_alimentent_la_liste_admin()
+    {
+        await using var db = _database.CreateContext();
+        var article = new Article { Title = "Article public", Slug = "article-public", PublishedAt = DateTime.UtcNow.AddDays(-1) };
+        var other = new Article { Title = "Autre article", Slug = "autre-article", PublishedAt = article.PublishedAt };
+        db.Articles.AddRange(article, other, new Article { Title = "Brouillon", Slug = "brouillon" });
+        await db.SaveChangesAsync();
+
+        using var visitor = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+            AllowAutoRedirect = false
+        });
+        await _client.GetStringAsync("/articles/article-public");
+        await _client.GetStringAsync("/articles/article-public");
+        await visitor.GetStringAsync("/articles/article-public");
+        await _client.GetStringAsync("/articles/autre-article");
+
+        using var draft = await _client.GetAsync("/articles/brouillon");
+        using var missing = await _client.GetAsync("/articles/introuvable");
+        Assert.Equal(HttpStatusCode.NotFound, draft.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+
+        var reads = await db.ArticleViews.OrderBy(read => read.Id).ToListAsync();
+        Assert.Equal(4, reads.Count);
+        var articleReads = reads.Where(read => read.ArticleId == article.Id).ToList();
+        Assert.Equal(3, articleReads.Count);
+        Assert.Equal(articleReads[0].VisitorHash, articleReads[1].VisitorHash);
+        Assert.NotEqual(articleReads[0].VisitorHash, articleReads[2].VisitorHash);
+        var otherRead = Assert.Single(reads, read => read.ArticleId == other.Id);
+        Assert.NotEqual(articleReads[0].VisitorHash, otherRead.VisitorHash);
+
+        await RegisterAsync();
+        await ConfirmAsync();
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            var user = await users.FindByEmailAsync(Email);
+            Assert.True((await users.AddToRoleAsync(Assert.IsType<ApplicationUser>(user), AppRoles.Administrator)).Succeeded);
+        }
+        using var login = await LoginAsync();
+        AssertRedirect(login, "/admin");
+        var admin = await _client.GetStringAsync("/admin/articles");
+        Assert.Matches(@"<td>Article public</td>\s*<td>[^<]+</td>\s*<td>[^<]+</td>\s*<td>3</td>\s*<td>2</td>", admin);
     }
 
     private async Task RegisterAsync()

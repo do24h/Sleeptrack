@@ -1328,4 +1328,5 @@
   <data name="Admin.Equipment.ImageInvalid" xml:space="preserve"><value>Choisissez une image JPG, PNG ou WebP de 5 Mo maximum.</value></data>
   <data name="Admin.Equipment.ImageSaveFailed" xml:space="preserve"><value>Impossible de stocker la photo. Réessayez.</value></data>
   <data name="Admin.Equipment.SaveFailed" xml:space="preserve"><value>Impossible d’enregistrer cet équipement. Réessayez.</value></data>
+  <data name="Admin.Articles.ReadersHint" xml:space="preserve"><value>Totaux depuis la mise en service du compteur. Le nombre de lecteurs uniques est estimé à partir du cookie du navigateur.</value></data>
 </root>
