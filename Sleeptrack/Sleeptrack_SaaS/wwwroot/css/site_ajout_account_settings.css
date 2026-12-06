@@ -94,6 +94,7 @@
 .register-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .register-grid .span-2 { grid-column: 1 / -1; }
 .register-grid .register-field-label { color: var(--text, #222); font-weight: 600; }
+.auth-split .text-danger,
 .register-layout .text-danger { color: #b42318; }
 .register-layout .field-validation-error { display: block; margin-top: 4px; }
 .register-side { display: flex; flex-direction: column; gap: 16px; }
