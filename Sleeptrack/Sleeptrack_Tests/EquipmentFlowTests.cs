@@ -104,8 +104,8 @@ public sealed class EquipmentFlowTests
             Assert.Equal(2, await db.EquipmentClicks.CountAsync());
             Assert.All(await db.EquipmentClicks.ToListAsync(), click => Assert.Equal(items[0].Id, click.EquipmentId));
             var adminCatalog = await client.GetStringAsync("/admin/equipment");
-            Assert.Matches(@"<td>Masque</td>\s*<td>Sommeil</td>\s*<td>20</td>\s*<td>1</td>", adminCatalog);
-            Assert.Matches(@"<td>Lampe</td>\s*<td>Sommeil</td>\s*<td>10</td>\s*<td>0</td>", adminCatalog);
+            Assert.Matches(@"<td><a[^>]*>Masque</a></td>\s*<td>Sommeil</td>\s*<td>20</td>\s*<td>1</td>", adminCatalog);
+            Assert.Matches(@"<td><a[^>]*>Lampe</a></td>\s*<td>Sommeil</td>\s*<td>10</td>\s*<td>0</td>", adminCatalog);
             Assert.Null(items[0].ImageUrl);
             Assert.Equal("https://example.test/lampe.png", items[1].ImageUrl);
             var equipment = items[2];
