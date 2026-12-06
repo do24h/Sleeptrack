@@ -790,3 +790,84 @@ body.st-with-sidebar .sidebar__nav a.active {
         border-bottom: 1px solid var(--border, #dce4e1);
     }
 }
+
+
+/* ---------------------------------------------------------------------------
+   Correction — messages de validation en rouge
+   -----------------------------------------------------------------------------
+   Deux problèmes, pas un seul.
+
+   1. Le résumé de validation n'avait aucune couleur : site.css ne définit
+      .text-danger que pour les thèmes sombre et automatique, jamais en clair.
+      Il sortait donc en rgb(24, 36, 34), c'est-à-dire noir.
+
+   2. Les messages par champ étaient colorés — mais en rgb(162, 29, 77), un
+      bordeaux très foncé. À côté du texte noir de la page, l'œil ne le lit pas
+      comme une alerte : c'est l'effet « gris » qu'on observe à l'écran.
+
+   On passe à un rouge franc et on l'épaissit : un message d'erreur doit se
+   distinguer avant même d'être lu. Contraste mesuré : 5.62:1 sur fond blanc,
+   au-dessus des 4.5:1 exigés par WCAG AA.
+
+   En thème sombre on garde #ff8fbc, la teinte déjà employée par site.css. Ce
+   n'est pas un renoncement : site.css l'impose avec !important sur .text-danger,
+   et lui opposer un second !important ne ferait que déplacer le conflit. Une
+   seule couleur par thème vaut mieux que deux qui se disputent. Son contraste
+   y est de 7.94:1.
+   --------------------------------------------------------------------------- */
+:root {
+    --st-error: #c62828;
+}
+
+body.app[data-theme="dark"],
+body.public[data-theme="dark"] {
+    --st-error: #ff8fbc;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    body.app[data-theme="auto"],
+    body.public[data-theme="auto"] {
+        --st-error: #ff8fbc;
+    }
+}
+
+.text-danger,
+.field-validation-error,
+.validation-summary-errors,
+.st-error-text,
+.entry-form .field-validation-error {
+    color: var(--st-error);
+    font-weight: 600;
+}
+
+.field-validation-error,
+.validation-summary-errors,
+.st-error-text {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+}
+
+.validation-summary-errors ul {
+    margin: 0;
+    padding-inline-start: 18px;
+}
+
+/* La bordure double le signal : qui distingue mal le rouge voit quand même quel
+   champ est en cause. Le !important est ici à sa place — l'état « champ refusé »
+   doit l'emporter sur la couleur de bordure du thème, dont les sélecteurs sont
+   bien plus spécifiques (body.app[data-theme="dark"] .content input:not(…)). */
+input.input-validation-error,
+select.input-validation-error,
+textarea.input-validation-error {
+    border-color: var(--st-error) !important;
+    border-width: 2px !important;
+}
+
+/* Un conteneur vide ne doit pas réserver d'espace sous le champ. */
+.text-danger:empty,
+.field-validation-error:empty,
+.st-error-text:empty {
+    display: none;
+}

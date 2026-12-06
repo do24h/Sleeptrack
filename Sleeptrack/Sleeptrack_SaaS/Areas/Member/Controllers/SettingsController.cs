@@ -88,9 +88,11 @@ public class SettingsController : Controller
         var user = await _users.GetUserAsync(User);
         if (user is null) return Challenge();
         ViewData["TwoFactorEnabled"] = user.TwoFactorEnabled;
-        var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        if (!LocalizationSetup.TranslatedLanguages.Contains(language, StringComparer.OrdinalIgnoreCase))
-            language = LocalizationSetup.DefaultUiCulture;
+        // On raisonne en CULTURE et non plus en langue : « en-CA » et « en-US » sont
+        // deux choix distincts, et c'est la culture qui décide de la devise.
+        var language = CultureInfo.CurrentUICulture.Name;
+        if (!LocalizationSetup.SelectableCultures.Contains(language, StringComparer.OrdinalIgnoreCase))
+            language = LocalizationSetup.DefaultCulture;
         return View(new PreferencesViewModel
         {
             Theme = ValidCookie("Sleeptrack.Theme", ["light", "dark", "auto"], "light"),
@@ -99,7 +101,9 @@ public class SettingsController : Controller
             ClockFormat = ValidCookie("Sleeptrack.ClockFormat", ["12", "24"], "24"),
             Timezone = user.Timezone,
             UseDeviceTimezone = Request.Cookies["Sleeptrack.TimezoneMode"] == "device",
-            Language = language
+            Language = language,
+            // US-42 — « auto » tant que rien n'a été choisi : la devise suit la langue.
+            Currency = Currencies.ChosenCode
         });
     }
 
@@ -111,6 +115,17 @@ public class SettingsController : Controller
 
         if (!TimeZones.IsValid(model.Timezone))
             ModelState.AddModelError(nameof(model.Timezone), _localizer["Settings.InvalidTimezone"]);
+
+        // Correction — la langue était validée par une expression régulière figée sur
+        // fr|en|es. On interroge maintenant la liste des cultures réellement proposées,
+        // qui grandit avec le projet.
+        if (!LocalizationSetup.SelectableCultures.Contains(model.Language, StringComparer.OrdinalIgnoreCase))
+            ModelState.AddModelError(nameof(model.Language), _localizer["Settings.InvalidLanguage"]);
+
+        // US-42 — « auto » signifie « suivre la langue » ; sinon le code doit figurer
+        // au catalogue des devises.
+        if (model.Currency != Currencies.FollowLanguage && !Currencies.IsSelectable(model.Currency))
+            ModelState.AddModelError(nameof(model.Currency), _localizer["Settings.InvalidCurrency"]);
         if (!ModelState.IsValid)
         {
             ViewData["TwoFactorEnabled"] = user.TwoFactorEnabled;
@@ -135,6 +150,13 @@ public class SettingsController : Controller
         SavePreferenceCookie("Sleeptrack.TimezoneMode", model.UseDeviceTimezone ? "device" : "manual");
         Response.Cookies.Append(LocalizationSetup.CultureCookieName,
             LocalizationSetup.CookieValue(model.Language), PreferenceCookieOptions());
+
+        // « auto » n'est pas un code de devise : on efface le cookie plutôt que d'y
+        // écrire une valeur que Currencies devrait ensuite apprendre à ignorer.
+        if (model.Currency == Currencies.FollowLanguage)
+            Response.Cookies.Delete(Currencies.CookieName);
+        else
+            SavePreferenceCookie(Currencies.CookieName, model.Currency.ToUpperInvariant());
         TempData["PreferencesSaved"] = true;
         return RedirectToAction(nameof(Preferences));
     }

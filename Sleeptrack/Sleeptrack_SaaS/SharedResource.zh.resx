@@ -689,4 +689,15 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>重试</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>无法保存睡眠记录。请重试。</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>正在保存睡眠记录…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>货币</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>跟随语言</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>价格和金额以此货币显示。</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>未知货币。</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>此字段为必填项。</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>请输入有效的电子邮件地址。</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>请输入有效的数字。</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>请输入有效的日期。</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>请输入不超过 {0} 个字符。</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>请输入大于或等于 {0} 的值。</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>请输入小于或等于 {0} 的值。</value></data>
 </root>

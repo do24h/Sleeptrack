@@ -50,7 +50,7 @@ public static class LocalizationSetup
     /// traduite est simplement ignorée, on peut donc préparer la liste à l'avance.
     public static readonly string[] SelectableCultures =
     [
-        "fr-CA", "en-CA", "es-ES", "ar-MA", "ja-JP", "zh-CN", "hi-IN", "ur-PK", "ht-HT"
+        "fr-CA", "en-CA", "en-US", "es-ES", "ar-MA", "ja-JP", "zh-CN", "hi-IN", "ur-PK", "ht-HT"
     ];
 
     ///Nom du cookie de culture, lu par le sélecteur de langue (US-55, Rose)
@@ -143,15 +143,28 @@ public static class LocalizationSetup
             .Select(info =>
             {
                 var language = info.TwoLetterISOLanguageName;
-                // Le nom de la LANGUE, pas celui de la culture : « Français », pas
-                // « Français (Canada) ».
-                var neutral = IsKnownCulture(language) ? CultureInfo.GetCultureInfo(language) : info;
-                var name = neutral.NativeName;
-                if (name.Length > 0) name = char.ToUpper(name[0], neutral) + name[1..];
+
+                // Le nom de la LANGUE quand elle n'a qu'une culture proposée
+                // (« Français »), celui de la CULTURE quand elle en a plusieurs
+                // (« English (Canada) » et « English (United States) »), sans quoi
+                // les deux entrées anglaises seraient impossibles à distinguer.
+                var plusieurs = ValidCultures(SelectableCultures)
+                    .Count(c => string.Equals(CultureInfo.GetCultureInfo(c).TwoLetterISOLanguageName,
+                                              language, StringComparison.OrdinalIgnoreCase)) > 1;
+
+                var source = plusieurs || !IsKnownCulture(language)
+                    ? info
+                    : CultureInfo.GetCultureInfo(language);
+                var name = source.NativeName;
+                if (name.Length > 0) name = char.ToUpper(name[0], source) + name[1..];
                 return new LanguageOption(info.Name, name, language, true);
             })
-            .GroupBy(o => o.Language, StringComparer.OrdinalIgnoreCase)
-            .Select(g => g.First())
+            // On ne réduit plus à une entrée par langue. L'anglais en a deux —
+            // en-CA et en-US — parce qu'elles ne diffèrent pas seulement par le
+            // format des dates : la devise suit la culture, donc « English (Canada) »
+            // affiche des dollars canadiens et « English (United States) » des
+            // dollars américains. Voir Currencies.ByCulture.
             .OrderBy(o => Array.IndexOf(TranslatedLanguages, o.Language))
+            .ThenBy(o => o.Culture, StringComparer.OrdinalIgnoreCase)
             .ToList();
 }

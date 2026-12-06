@@ -8,7 +8,7 @@
     var savedScore = ViewData["NightEditScore"] as Sleeptrack_SaaS.Models.Entities.SleepScore;
 }
 <div class="form-layout">
-    <form class="card entry-form" asp-action="@action" asp-route-id="@id" method="post" data-night-form>
+    <form class="card entry-form" asp-action="@action" asp-route-id="@id" method="post" novalidate data-night-form>
         <a asp-action="Index">← @L["Nights.Back"]</a>
         <h2>@ViewData["Title"]</h2>
         <div asp-validation-summary="ModelOnly" class="st-error-text" role="alert"></div>

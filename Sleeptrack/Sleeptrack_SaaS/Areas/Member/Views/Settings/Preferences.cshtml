@@ -18,7 +18,11 @@
 <div class="form-layout">
     <section class="card entry-form" aria-labelledby="preferences-title">
         <h2 id="preferences-title">@L["Settings.Appearance"]</h2>
-        <form id="preferences-form" method="post" asp-area="Member" asp-controller="Settings" asp-action="Preferences">
+        @* Correction — novalidate : sans lui, le navigateur affiche d'abord SA propre
+           bulle (« Entrez un chiffre valide »), qui n'est ni rouge, ni stylable, ni
+           traduite dans nos neuf langues. En la désactivant, c'est la validation
+           d'ASP.NET qui s'affiche : dans nos spans, en rouge, et traduite. *@
+        <form id="preferences-form" method="post" novalidate asp-area="Member" asp-controller="Settings" asp-action="Preferences">
             @Html.AntiForgeryToken()
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
@@ -78,13 +82,34 @@
                     @foreach (var option in LocalizationSetup.SelectableLanguages)
                     {
                         <label>
-                            <input asp-for="Language" type="radio" value="@option.Language" />
+                            @* La valeur est la CULTURE, pas la langue : « en-CA » et
+                               « en-US » sont deux choix distincts, qui ne diffèrent que
+                               par le format des dates et la devise. *@
+                            <input asp-for="Language" type="radio" value="@option.Culture" />
                             <span lang="@option.Language">@option.NativeName</span>
                         </label>
                     }
                 </div>
                 <span asp-validation-for="Language" class="text-danger"></span>
             </fieldset>
+
+            <h2 class="section-title">@L["Settings.Currency"]</h2>
+            @* US-42 — la devise suivait la langue, sans moyen d'en changer seule : il
+               fallait passer toute l'application en anglais pour voir des dollars US.
+               « Suivre la langue » reste le choix par défaut, donc rien ne change pour
+               qui n'y touche pas. Les codes ISO ne se traduisent pas. *@
+            <div class="timezone-field">
+                <label asp-for="Currency">@L["Settings.Currency"]</label>
+                <select asp-for="Currency" class="timezone-select">
+                    <option value="@Sleeptrack_SaaS.Models.Currencies.FollowLanguage">@L["Settings.CurrencyAuto"]</option>
+                    @foreach (var devise in Sleeptrack_SaaS.Models.Currencies.Selectable)
+                    {
+                        <option value="@devise.Code">@devise.Code</option>
+                    }
+                </select>
+                <span asp-validation-for="Currency" class="st-error-text"></span>
+                <p class="timezone-hint">@L["Settings.CurrencyHint"]</p>
+            </div>
 
             <div class="form-actions">
                 <button class="button" type="submit">@L["Common.Save"]</button>
@@ -124,5 +149,9 @@
 </div>
 
 @section Scripts {
+    @* Correction — voir le novalidate du formulaire : la validation côté client
+       remplace la bulle du navigateur par nos messages rouges et traduits. *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
     <script src="~/js/preferences-preview.js" asp-append-version="true"></script>
 }

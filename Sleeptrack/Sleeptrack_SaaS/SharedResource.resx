@@ -1361,4 +1361,15 @@
   <data name="Habits.Indicators" xml:space="preserve"><value>Indicateurs de la journée</value></data>
   <data name="Habits.NoNotes" xml:space="preserve"><value>Aucune note pour cette journée.</value></data>
   <data name="Admin.Articles.ReadersHint" xml:space="preserve"><value>Totaux depuis la mise en service du compteur. Le nombre de lecteurs uniques est estimé à partir du cookie du navigateur.</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>Devise</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>Suivre la langue</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>Les prix et les montants s'affichent dans cette devise.</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>Devise inconnue.</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>Ce champ est obligatoire.</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>Entrez une adresse courriel valide.</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>Entrez un nombre valide.</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>Entrez une date valide.</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>Entrez au plus {0} caractères.</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>Entrez une valeur supérieure ou égale à {0}.</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>Entrez une valeur inférieure ou égale à {0}.</value></data>
 </root>

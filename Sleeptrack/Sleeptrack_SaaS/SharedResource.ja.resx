@@ -689,4 +689,15 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>再試行</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>睡眠記録を保存できませんでした。もう一度お試しください。</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>睡眠記録を保存中…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>通貨</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>言語に合わせる</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>価格と金額はこの通貨で表示されます。</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>不明な通貨です。</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>この項目は必須です。</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>有効なメールアドレスを入力してください。</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>有効な数値を入力してください。</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>有効な日付を入力してください。</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>{0} 文字以内で入力してください。</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>{0} 以上の値を入力してください。</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>{0} 以下の値を入力してください。</value></data>
 </root>

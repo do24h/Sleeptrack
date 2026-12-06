@@ -69,13 +69,16 @@ public class ProfileViewModel
     [StringLength(100)]
     public string? Name { get; set; }
 
-    [Required, DataType(DataType.Date)]
+    // Correction — sans ErrorMessage, ASP.NET produit son message par défaut, en
+    // anglais, quelle que soit la langue de l'interface. Les clés existaient déjà
+    // dans les .resx : il manquait seulement de les désigner.
+    [Required(ErrorMessage = "Validation.DateOfBirthRequired"), DataType(DataType.Date)]
     public DateTime DateOfBirth { get; set; }
 
-    [Range(4, 12)]
+    [Range(4, 12, ErrorMessage = "Validation.TargetSleepHoursRange")]
     public decimal TargetSleepHours { get; set; } = 8;
 
-    [StringLength(200)]
+    [StringLength(200, ErrorMessage = "Validation.GoalMaxLength")]
     public string? Goal { get; set; }
 
     // Valeur d'information, affichée en lecture seule dans le profil.
@@ -101,12 +104,25 @@ public class PreferencesViewModel
     [Display(Name = "Settings.ClockFormat"), RegularExpression("^(12|24)$", ErrorMessage = "Settings.InvalidClockFormat")]
     public string ClockFormat { get; set; } = "24";
 
-    [Display(Name = "Settings.Timezone"), Required, StringLength(64)]
+    [Display(Name = "Settings.Timezone")]
+    [Required(ErrorMessage = "Validation.TimezoneRequired"), StringLength(64)]
     public string Timezone { get; set; } = "America/Toronto";
 
     [Display(Name = "Settings.TimezoneAuto")]
     public bool UseDeviceTimezone { get; set; }
 
-    [Display(Name = "Settings.Language"), RegularExpression("^(fr|en|es)$", ErrorMessage = "Settings.InvalidLanguage")]
-    public string Language { get; set; } = "fr";
+    // Correction — l'expression régulière n'acceptait que fr, en et es : choisir
+    // l'arabe, le japonais ou n'importe quelle autre des neuf langues était rejeté.
+    // La liste des langues traduites est dans LocalizationSetup et change avec le
+    // projet ; une annotation ne peut pas l'interroger, donc la validation se fait
+    // dans le contrôleur, comme celle du fuseau horaire juste au-dessus.
+    /// Porte une CULTURE (« fr-CA », « en-US »), pas un code de langue : deux cultures
+    /// d'une même langue peuvent différer par le format des dates et par la devise.
+    /// Le nom de la propriété est conservé, il est lu par la vue et le cookie.
+    [Display(Name = "Settings.Language")]
+    public string Language { get; set; } = "fr-CA";
+
+    /// US-42 — code ISO de la devise, ou « auto » pour qu'elle suive la langue.
+    [Display(Name = "Settings.Currency")]
+    public string Currency { get; set; } = Currencies.FollowLanguage;
 }

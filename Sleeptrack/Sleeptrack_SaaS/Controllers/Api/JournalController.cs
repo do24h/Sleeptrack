@@ -194,8 +194,13 @@ public sealed class JournalController(AppDbContext db, SleepJournalService sleep
     private ObjectResult Duplicate(string resource) =>
         Problem(statusCode: StatusCodes.Status409Conflict, detail: localizer[resource]);
 
+    // Les quatre champs chiffrés du formulaire sont nullables depuis la correction,
+    // pour que [Required] puisse se déclencher sur un champ vide. Le DTO, lui, expose
+    // des int : ce code ne s'exécute qu'une fois la validation passée, donc les
+    // valeurs sont là.
     private static HabitEntryDto HabitDto(int id, HabitEntryFormViewModel form) =>
-        new(id, form.Date.Date, form.CaffeineLastTime, form.AlcoholDrinks, form.ScreenMinutesBeforeBed,
-            form.ExerciseMinutes, form.StressLevel, form.NapMinutes,
+        new(id, form.Date.Date, form.CaffeineLastTime, form.AlcoholDrinks ?? 0,
+            form.ScreenMinutesBeforeBed ?? 0, form.ExerciseMinutes ?? 0, form.StressLevel,
+            form.NapMinutes ?? 0,
             string.IsNullOrWhiteSpace(form.Notes) ? null : form.Notes.Trim());
 }
