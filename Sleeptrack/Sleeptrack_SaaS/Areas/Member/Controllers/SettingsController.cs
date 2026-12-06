@@ -34,6 +34,7 @@ public class SettingsController : Controller
         var model = new ProfileViewModel
         {
             Email = user.Email ?? "",
+            Name = Request.Cookies["Sleeptrack.DisplayName"],
             DateOfBirth = user.DateOfBirth,
             TargetSleepHours = user.TargetSleepHours,
             Goal = user.Goal,
@@ -63,6 +64,11 @@ public class SettingsController : Controller
             foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
             return await ProfileWithErrors(model, user);
         }
+        var displayName = model.Name?.Trim();
+        if (string.IsNullOrWhiteSpace(displayName))
+            Response.Cookies.Delete("Sleeptrack.DisplayName", PreferenceCookieOptions());
+        else
+            SavePreferenceCookie("Sleeptrack.DisplayName", displayName);
         TempData["ProfileSaved"] = true;
         return RedirectToAction(nameof(Profile));
     }
@@ -148,7 +154,8 @@ public class SettingsController : Controller
         IsEssential = true,
         HttpOnly = true,
         Secure = Request.IsHttps,
-        SameSite = SameSiteMode.Lax
+        SameSite = SameSiteMode.Lax,
+        Path = "/"
     };
 
     [HttpPost("settings/timezone/device"), ValidateAntiForgeryToken]

@@ -64,10 +64,17 @@ public class UserEditViewModel
 {
     public string Id { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+    public DateTime DateOfBirth { get; set; }
+    public string Timezone { get; set; } = string.Empty;
+    public decimal TargetSleepHours { get; set; }
+    public string? Goal { get; set; }
+    public DateTime CreatedAt { get; set; }
 
     public string Role { get; set; } = AppRoles.User;
     public int CreditBalance { get; set; }
     public bool IsLocked { get; set; }
     public bool CanManage { get; set; }
     public bool ConfirmDelete { get; set; }
+    public DateTime? DeletionScheduledAtUtc { get; set; }
+    public int DeletionDaysRemaining { get; set; }
 }

@@ -5,11 +5,12 @@ using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
+using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
 [Area("Public")]
-public class ArticlesController(AppDbContext db) : Controller
+public class ArticlesController(AppDbContext db, ArticlePhotos photos) : Controller
 {
     private const string ReaderCookie = "Sleeptrack.ArticleReader";
 
@@ -58,6 +59,13 @@ public class ArticlesController(AppDbContext db) : Controller
                     CoverImageUrl = article.CoverImageUrl
                 }).ToListAsync(ct)
         });
+    }
+
+    [HttpGet("articles/photos/{fileName}")]
+    public IActionResult Photo(string fileName)
+    {
+        var photo = photos.Find(fileName);
+        return photo is null ? NotFound() : PhysicalFile(photo.Value.Path, photo.Value.ContentType);
     }
 
     [HttpGet("articles/{slug}")]

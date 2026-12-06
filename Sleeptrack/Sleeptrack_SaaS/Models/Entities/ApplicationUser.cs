@@ -9,6 +9,8 @@ public class ApplicationUser : IdentityUser
     public decimal TargetSleepHours { get; set; } = 8;
     public string? Goal { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? DeletionScheduledAtUtc { get; set; }
+    public bool DeletionWasLocked { get; set; }
     public DateTime? SensitiveDataConsentAt { get; set; }
     public DateTime? MedicalDisclaimerAcknowledgedAt { get; set; }
     public string? PasswordResetCodeHash { get; set; }

@@ -12,6 +12,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-grid">
                 <label class="wide">@L["Account.Email"]<input type="email" value="@Model.Email" readonly /></label>
+                <label class="wide">@L["Profile.Name"]<input asp-for="Name" maxlength="100" autocomplete="name" /></label>
                 <label class="profile-joined">@L["Admin.Users.Created"]<input type="text" value="@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")" readonly aria-readonly="true" /></label>
                 <label>@L["Register.DateOfBirth"]<input asp-for="DateOfBirth" type="date" required /><span asp-validation-for="DateOfBirth" class="text-danger"></span></label>
                 <label>@L["Profile.TargetSleep"]<input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required /><span asp-validation-for="TargetSleepHours" class="text-danger"></span></label>

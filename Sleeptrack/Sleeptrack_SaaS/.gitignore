@@ -1,2 +1,3 @@
 # Duende IdentityServer creates local signing keys for development.
 /keys/
+/.article-photos/

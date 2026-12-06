@@ -116,6 +116,7 @@ builder.Services.AddScoped<IAccountEmailSender>(services =>
     builder.Environment.IsDevelopment() && !smtpConfigured
         ? new DevelopmentAccountEmailSender(services.GetRequiredService<ILogger<DevelopmentAccountEmailSender>>())
         : new SmtpAccountEmailSender(services.GetRequiredService<IConfiguration>()));
+builder.Services.AddHostedService<ScheduledAccountDeletionService>();
 builder.Services.Configure<IdentityOptions>(options =>
 {
     options.SignIn.RequireConfirmedEmail = true;
@@ -175,6 +176,7 @@ builder.Services.AddScoped<IReportMailer>(services =>
             services.GetRequiredService<ILogger<SmtpReportMailer>>()));
 
 builder.Services.AddSingleton<EquipmentPhotos>();
+builder.Services.AddSingleton<ArticlePhotos>();
 
 var app = builder.Build();
 

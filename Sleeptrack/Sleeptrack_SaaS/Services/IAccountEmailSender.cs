@@ -4,6 +4,7 @@ public interface IAccountEmailSender
 {
     Task SendAsync(string email, string subject, string link);
     Task SendCodeAsync(string email, string subject, string code);
+    Task SendNoticeAsync(string email, string subject, string htmlBody);
 }
 
 /// <summary>Development-only mail sink: links are written to the application log.</summary>
@@ -19,6 +20,12 @@ public sealed class DevelopmentAccountEmailSender(ILogger<DevelopmentAccountEmai
     public Task SendCodeAsync(string email, string subject, string code)
     {
         logger.LogInformation("Development email for {Email}: {Subject}. Verification code: {Code}", email, subject, code);
+        return Task.CompletedTask;
+    }
+
+    public Task SendNoticeAsync(string email, string subject, string htmlBody)
+    {
+        logger.LogInformation("Development email for {Email}: {Subject}. Body: {Body}", email, subject, htmlBody);
         return Task.CompletedTask;
     }
 }
@@ -38,6 +45,8 @@ public sealed class SmtpAccountEmailSender(IConfiguration configuration) : IAcco
         await SendHtmlAsync(email, subject,
             $"<p>Votre code de vérification Sleeptrack est :</p><p style=\"font-size:28px;font-weight:bold;letter-spacing:6px\">{safeCode}</p><p>Ce code expire dans 10 minutes et ne peut être utilisé qu’une fois.</p>");
     }
+
+    public Task SendNoticeAsync(string email, string subject, string htmlBody) => SendHtmlAsync(email, subject, htmlBody);
 
     private async Task SendHtmlAsync(string email, string subject, string body)
     {

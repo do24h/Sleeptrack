@@ -44,10 +44,13 @@
             <article class="article-card">
                 @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
                 {
-                    <img class="article-card__cover" src="@article.CoverImageUrl" alt="" loading="lazy" />
+                    <div class="article-card__cover-frame">
+                        <img class="article-card__cover" data-cover-image src="@article.CoverImageUrl" alt="" loading="lazy" />
+                        <span class="article-card__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
+                    </div>
                 }
                 <div class="article-card__body">
-                    <h2>@article.Title</h2>
+                    <h2><a asp-action="Details" asp-route-slug="@article.Slug">@article.Title</a></h2>
                     <p>@article.Summary</p>
                     <span class="article-card__tag">@L[$"Articles.Type.{article.Type}"]</span>
                     <a asp-action="Details" asp-route-slug="@article.Slug" aria-label="@L["Articles.ReadNamed", article.Title]">

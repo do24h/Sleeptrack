@@ -29,9 +29,24 @@ public class ArticleEditViewModel
     public string Body { get; set; } = string.Empty;
 
     [StringLength(500, ErrorMessage = "Admin.Content.MaxLength")]
-    [Url(ErrorMessage = "Admin.Content.InvalidUrl")]
-    [RegularExpression("(?i)https?://[^\\s]+", ErrorMessage = "Admin.Content.InvalidUrl")]
     public string? CoverImageUrl { get; set; }
+
+    public Microsoft.AspNetCore.Http.IFormFile? CoverImageFile { get; set; }
+
+    [BindNever]
+    public string? CurrentCoverImageUrl { get; set; }
+
+    [BindNever]
+    public DateTime? PublishedAt { get; set; }
+
+    [BindNever]
+    public string? AuthorEmail { get; set; }
+
+    [BindNever]
+    public int ViewsLast30Days { get; set; }
+
+    [BindNever]
+    public int UniqueReadersLast30Days { get; set; }
 
     [StringLength(200, ErrorMessage = "Admin.Content.MaxLength")]
     public string? Tags { get; set; }

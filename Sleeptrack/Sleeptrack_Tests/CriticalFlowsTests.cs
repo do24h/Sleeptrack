@@ -220,7 +220,7 @@ public sealed class CriticalFlowsTests : IDisposable
         using var login = await LoginAsync();
         AssertRedirect(login, "/admin");
         var admin = await _client.GetStringAsync("/admin/articles");
-        Assert.Matches(@"<td>Article public</td>\s*<td>[^<]+</td>\s*<td>[^<]+</td>\s*<td>3</td>\s*<td>2</td>", admin);
+        Assert.Matches(@"<td><a[^>]*>Article public</a></td>\s*<td>[^<]+</td>\s*<td>[^<]+</td>\s*<td>3</td>\s*<td>2</td>", admin);
     }
 
     [Fact]
@@ -329,5 +329,7 @@ public sealed class CriticalFlowsTests : IDisposable
         }
 
         public Task SendCodeAsync(string email, string subject, string code) => Task.CompletedTask;
+
+        public Task SendNoticeAsync(string email, string subject, string htmlBody) => Task.CompletedTask;
     }
 }

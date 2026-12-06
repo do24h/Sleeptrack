@@ -5,6 +5,8 @@
     var timezone = Sleeptrack_SaaS.Services.TimeZones.IsValid(Context.Request.Cookies["Sleeptrack.Timezone"])
         ? Context.Request.Cookies["Sleeptrack.Timezone"] : "";
     var timezoneMode = Context.Request.Cookies["Sleeptrack.TimezoneMode"] == "device" ? "device" : "manual";
+    var displayName = string.IsNullOrWhiteSpace(Context.Request.Cookies["Sleeptrack.DisplayName"])
+        ? User.Identity?.Name : Context.Request.Cookies["Sleeptrack.DisplayName"];
 }
 <header class="banner">
     <div class="clock" aria-label="@L["Common.LocalTime"]" data-clock-format="@clockFormat" data-timezone="@timezone" data-timezone-mode="@timezoneMode" hidden="@(!showClock)">
@@ -13,7 +15,7 @@
     </div>
     <partial name="_LanguageSelector" />
     @await Component.InvokeAsync("CreditBalance")
-    <a class="pill person" href="/settings/profile">@(User.Identity?.Name ?? L["Navigation.Profile"].Value)</a>
+    <a class="pill person" href="/settings/profile">@(displayName ?? L["Navigation.Profile"].Value)</a>
     <a class="gear" href="/settings/preferences" aria-label="@L["Navigation.Preferences"]">⚙</a>
     <form asp-area="Public" asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true">
         <button class="pill" type="submit">@L["Common.SignOut"]</button>

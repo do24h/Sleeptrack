@@ -13,11 +13,26 @@ namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
 public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResource> localizer, EquipmentPhotos photos, ILogger<EquipmentController> logger) : Controller
 {
     [HttpGet("admin/equipment")]
-    public async Task<IActionResult> Index(CancellationToken ct)
+    public async Task<IActionResult> Index(string? q, string? category, CancellationToken ct)
     {
         var now = DateTime.UtcNow;
         var start = now.AddDays(-30);
-        var items = await db.Equipment.AsNoTracking().OrderBy(item => item.DisplayOrder).ThenBy(item => item.Id)
+        q = string.IsNullOrWhiteSpace(q) ? null : q.Trim();
+        category = string.IsNullOrWhiteSpace(category) ? null : category.Trim();
+        if ((q?.Length ?? 0) > 100 || (category?.Length ?? 0) > 60)
+            return BadRequest();
+
+        var equipment = db.Equipment.AsNoTracking();
+        var categories = await equipment.Select(item => item.Category).Distinct().OrderBy(value => value).ToListAsync(ct);
+        if (category is not null)
+            equipment = equipment.Where(item => item.Category == category);
+        if (q is not null)
+            equipment = equipment.Where(item => item.Name.Contains(q) || item.Description.Contains(q) || item.Category.Contains(q));
+
+        ViewData["FilterQ"] = q;
+        ViewData["FilterCategory"] = category;
+        ViewData["Categories"] = categories;
+        var items = await equipment.OrderBy(item => item.DisplayOrder).ThenBy(item => item.Id)
             .Select(item => new AdminEquipmentListItem(item.Id, item.Name, item.Category, item.DisplayOrder,
                 db.EquipmentClicks.Count(click => click.EquipmentId == item.Id &&
                     click.ClickedAt >= start && click.ClickedAt <= now)))
@@ -67,6 +82,8 @@ public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResourc
     {
         form.Id = item.Id == 0 ? null : item.Id;
         form.CurrentImageUrl = item.ImageUrl;
+        if (form.ImageFile is not null)
+            ModelState.Remove(nameof(form.ImageUrl));
         if (!Uri.TryCreate(form.AffiliateUrl, UriKind.Absolute, out var partner) || string.IsNullOrEmpty(partner.Host))
             ModelState.AddModelError(nameof(form.AffiliateUrl), localizer["Admin.Content.InvalidUrl"]);
         var imageUrl = form.ImageUrl?.Trim();

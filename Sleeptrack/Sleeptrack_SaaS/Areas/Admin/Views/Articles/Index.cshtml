@@ -1,14 +1,40 @@
 @model IReadOnlyList<Sleeptrack_SaaS.Models.ViewModels.AdminArticleListItem>
 @using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.Entities
 @inject IStringLocalizer<SharedResource> L
 @{
     ViewData["Title"] = L["Navigation.Articles"].Value;
     var now = DateTime.UtcNow;
+    var query = ViewData["FilterQ"] as string;
+    var selectedType = ViewData["FilterType"] as string;
 }
 
-<section class="card">
-    <h1>@ViewData["Title"]</h1>
-    <a class="button" asp-action="Create">@L["Admin.Articles.Create"]</a>
+<section class="card admin-content-list">
+    <div class="admin-content-list__heading">
+        <h1>@ViewData["Title"]</h1>
+    </div>
+    <div class="admin-list-toolbar">
+        <form class="admin-list-toolbar__search" method="get" asp-action="Index" role="search">
+            <label class="sr-only" for="article-search">@L["Common.Search"]</label>
+            <input id="article-search" type="search" name="q" value="@query" placeholder="@L["Common.Search"]…" />
+            @if (selectedType is not null)
+            {
+                <input type="hidden" name="type" value="@selectedType" />
+            }
+            <button type="submit" aria-label="@L["Common.Search"]">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            </button>
+        </form>
+        <nav class="admin-list-toolbar__filters" aria-label="@L["Articles.Type"]">
+            <a class="admin-list-toolbar__chip @(selectedType is null ? "is-active" : null)" asp-action="Index" asp-route-q="@query">@L["Common.All"]</a>
+            @foreach (var type in Enum.GetValues<ArticleType>())
+            {
+                <a class="admin-list-toolbar__chip @(selectedType == type.ToString() ? "is-active" : null)"
+                   asp-action="Index" asp-route-q="@query" asp-route-type="@type">@L[$"Articles.Type.{type}"]</a>
+            }
+        </nav>
+        <a class="button" asp-action="Create">@L["Admin.Articles.Create"]</a>
+    </div>
     @if (Model.Count == 0)
     {
         <p>@L["Articles.Empty"]</p>
@@ -32,7 +58,7 @@
                     @foreach (var article in Model)
                     {
                         <tr>
-                            <td>@article.Title</td>
+                            <td><a class="admin-content-list__item-link" asp-action="Edit" asp-route-id="@article.Id">@article.Title</a></td>
                             <td>@L[$"Articles.Type.{article.Type}"]</td>
                             <td>@L[article.PublishedAt <= now ? "Admin.Articles.Published" : "Admin.Articles.Draft"]</td>
                             <td>@article.Reads</td>

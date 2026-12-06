@@ -66,6 +66,9 @@ public class ProfileViewModel
 {
     public string Email { get; set; } = string.Empty;
 
+    [StringLength(100)]
+    public string? Name { get; set; }
+
     [Required, DataType(DataType.Date)]
     public DateTime DateOfBirth { get; set; }
 
