@@ -163,6 +163,12 @@ namespace Sleeptrack_SaaS.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("DeletionScheduledAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("DeletionWasLocked")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");

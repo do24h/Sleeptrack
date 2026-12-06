@@ -1066,6 +1066,17 @@
   <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>Confirma la eliminación de la cuenta.</value></data>
   <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>Selecciona un rol válido.</value></data>
   <data name="Admin.Users.SaveError" xml:space="preserve"><value>No se pudo actualizar la cuenta.</value></data>
+  <data name="Profile.Name" xml:space="preserve"><value>Nombre (opcional)</value></data>
+  <data name="Admin.Users.PersonalInformation" xml:space="preserve"><value>Información de la cuenta</value></data>
+  <data name="Admin.Users.NameTooLong" xml:space="preserve"><value>El nombre no puede superar los 100 caracteres.</value></data>
+  <data name="Admin.Users.DeletionPending" xml:space="preserve"><value>Eliminación programada</value></data>
+  <data name="Admin.Users.DeletionCountdown" xml:space="preserve"><value>La cuenta se eliminará en {0} día(s), el {1}. El acceso permanecerá bloqueado durante este plazo.</value></data>
+  <data name="Admin.Users.DeletionGracePeriod" xml:space="preserve"><value>La cuenta se bloqueará de inmediato y se eliminará en {0} días. Se enviará un aviso por correo.</value></data>
+  <data name="Admin.Users.ScheduleDeletion" xml:space="preserve"><value>Programar eliminación</value></data>
+  <data name="Admin.Users.CancelDeletion" xml:space="preserve"><value>Cancelar eliminación</value></data>
+  <data name="Admin.Users.DeletionEmailSent" xml:space="preserve"><value>La eliminación está programada y se envió el correo de aviso.</value></data>
+  <data name="Admin.Users.DeletionEmailFailed" xml:space="preserve"><value>La eliminación está programada, pero no se pudo enviar el correo. Avise al usuario directamente.</value></data>
+  <data name="Admin.Users.DeletionAlreadyScheduled" xml:space="preserve"><value>Ya hay una eliminación programada para esta cuenta.</value></data>
   <data name="Admin.Content.Required" xml:space="preserve"><value>Este campo es obligatorio.</value></data>
   <data name="Admin.Content.MaxLength" xml:space="preserve"><value>Este campo no debe superar los {1} caracteres.</value></data>
   <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>Introduce una URL HTTP o HTTPS válida.</value></data>
@@ -1079,6 +1090,22 @@
   <data name="Admin.Articles.Slug" xml:space="preserve"><value>Slug (dirección del artículo)</value></data>
   <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>Usa letras minúsculas, números y guiones entre palabras.</value></data>
   <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>Esta dirección ya está en uso.</value></data>
+  <data name="Admin.Articles.ImageFile" xml:space="preserve"><value>Foto desde tu equipo</value></data>
+  <data name="Admin.Articles.ImageSourceHint" xml:space="preserve"><value>Introduce una URL o elige un archivo. Si proporcionas ambos, se usará la foto de tu ordenador.</value></data>
+  <data name="Admin.Articles.ImageHint" xml:space="preserve"><value>JPG, PNG o WebP. Hasta 5 MB.</value></data>
+  <data name="Admin.Articles.ImageInvalid" xml:space="preserve"><value>Elige una imagen JPG, PNG o WebP de hasta 5 MB.</value></data>
+  <data name="Admin.Articles.ImageSaveFailed" xml:space="preserve"><value>No se pudo guardar la foto. Inténtalo de nuevo.</value></data>
+  <data name="Admin.Articles.SaveFailed" xml:space="preserve"><value>No se pudo guardar el artículo. Inténtalo de nuevo.</value></data>
+  <data name="Admin.Content.ImagePreview" xml:space="preserve"><value>Vista previa de la imagen</value></data>
+  <data name="Admin.Content.ImageUnavailable" xml:space="preserve"><value>No se pudo cargar la imagen.</value></data>
+  <data name="Admin.Articles.CoverImageUrl" xml:space="preserve"><value>Imagen de portada (URL)</value></data>
+  <data name="Admin.Articles.PublicationDate" xml:space="preserve"><value>Fecha de publicación</value></data>
+  <data name="Admin.Articles.Author" xml:space="preserve"><value>Autor</value></data>
+  <data name="Admin.Articles.PublicUrl" xml:space="preserve"><value>Visible en</value></data>
+  <data name="Admin.Articles.Stats30Days" xml:space="preserve"><value>Estadísticas de lectura (30 días)</value></data>
+  <data name="Admin.Articles.Views" xml:space="preserve"><value>lecturas</value></data>
+  <data name="Admin.Articles.UniqueReaders" xml:space="preserve"><value>lectores únicos</value></data>
+  <data name="Articles.ImageUnavailable" xml:space="preserve"><value>Imagen no disponible</value></data>
   <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>Selecciona un tipo de artículo válido.</value></data>
   <data name="Admin.Articles.Tags" xml:space="preserve"><value>Etiquetas separadas por comas</value></data>
   <data name="Admin.Articles.Summary" xml:space="preserve"><value>Resumen</value></data>

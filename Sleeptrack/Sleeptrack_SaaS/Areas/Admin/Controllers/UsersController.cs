@@ -13,8 +13,11 @@ namespace Sleeptrack_SaaS.Areas.Admin.Controllers;
 
 [Area("Admin"), Authorize(Roles = AppRoles.Administrator), AutoValidateAntiforgeryToken]
 public class UsersController(AppDbContext db, UserManager<ApplicationUser> users,
-    ICreditService credits, IStringLocalizer<SharedResource> localizer) : Controller
+    ICreditService credits, IAccountEmailSender emailSender, IStringLocalizer<SharedResource> localizer,
+    ILogger<UsersController> logger) : Controller
 {
+    private const int DeletionGracePeriodDays = 30;
+
     [HttpGet("admin/users")]
     public async Task<IActionResult> Index(string? search, CancellationToken ct)
     {
@@ -50,18 +53,17 @@ public class UsersController(AppDbContext db, UserManager<ApplicationUser> users
     }
 
     [HttpPost("admin/users/{id}/edit")]
-    public async Task<IActionResult> Edit([FromRoute] string id, [FromForm] string? role, CancellationToken ct)
+    public async Task<IActionResult> Edit([FromRoute] string id, UserEditViewModel model, CancellationToken ct)
     {
         return await ModifyAsync(id, async user =>
         {
-            if (role is not (AppRoles.User or AppRoles.Administrator))
+            if (model.Role is not (AppRoles.User or AppRoles.Administrator))
             {
                 ModelState.AddModelError(nameof(UserEditViewModel.Role), localizer["Admin.Users.InvalidRole"]);
                 return false;
             }
-
-            var opposite = role == AppRoles.User ? AppRoles.Administrator : AppRoles.User;
-            if (!await users.IsInRoleAsync(user, role) && !Check(await users.AddToRoleAsync(user, role)))
+            var opposite = model.Role == AppRoles.User ? AppRoles.Administrator : AppRoles.User;
+            if (!await users.IsInRoleAsync(user, model.Role) && !Check(await users.AddToRoleAsync(user, model.Role)))
                 return false;
             if (await users.IsInRoleAsync(user, opposite) && !Check(await users.RemoveFromRoleAsync(user, opposite)))
                 return false;
@@ -85,15 +87,71 @@ public class UsersController(AppDbContext db, UserManager<ApplicationUser> users
         }, ct);
 
     [HttpPost("admin/users/{id}/delete")]
-    public Task<IActionResult> Delete([FromRoute] string id, [FromForm] bool confirmDelete, CancellationToken ct) =>
+    public async Task<IActionResult> Delete([FromRoute] string id, [FromForm] bool confirmDelete, CancellationToken ct)
+    {
+        if (!confirmDelete)
+        {
+            ModelState.AddModelError(nameof(UserEditViewModel.ConfirmDelete), localizer["Admin.Users.ConfirmRequired"]);
+            var invalid = await users.FindByIdAsync(id);
+            return invalid is null ? NotFound() : View("Edit", await BuildEditModelAsync(invalid, ct));
+        }
+
+        var scheduledAt = DateTime.UtcNow.AddDays(DeletionGracePeriodDays);
+        var result = await ModifyAsync(id, async user =>
+        {
+            if (user.DeletionScheduledAtUtc.HasValue)
+            {
+                ModelState.AddModelError(string.Empty, localizer["Admin.Users.DeletionAlreadyScheduled"]);
+                return false;
+            }
+
+            user.DeletionWasLocked = await users.IsLockedOutAsync(user);
+            user.DeletionScheduledAtUtc = scheduledAt;
+            if (!user.LockoutEnabled && !Check(await users.SetLockoutEnabledAsync(user, true)))
+                return false;
+
+            return Check(await users.SetLockoutEndDateAsync(user, DateTimeOffset.MaxValue))
+                && Check(await users.UpdateSecurityStampAsync(user));
+        }, ct);
+
+        if (result is RedirectToActionResult)
+        {
+            var target = await users.FindByIdAsync(id);
+            if (target?.Email is not null)
+            {
+                try
+                {
+                    await emailSender.SendNoticeAsync(target.Email, "Sleeptrack account deletion scheduled",
+                        $"<p>Your Sleeptrack account is scheduled for permanent deletion in {DeletionGracePeriodDays} days, on {scheduledAt:yyyy-MM-dd} UTC.</p><p>Votre compte Sleeptrack sera supprimé définitivement dans {DeletionGracePeriodDays} jours, le {scheduledAt:yyyy-MM-dd} UTC.</p>");
+                    TempData["DeletionNoticeSent"] = true;
+                }
+                catch (Exception error)
+                {
+                    logger.LogError(error, "Could not email account deletion notice to {UserId}.", id);
+                    TempData["DeletionNoticeFailed"] = true;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    [HttpPost("admin/users/{id}/cancel-deletion")]
+    public Task<IActionResult> CancelDeletion([FromRoute] string id, CancellationToken ct) =>
         ModifyAsync(id, async user =>
         {
-            if (confirmDelete)
-                return Check(await users.DeleteAsync(user));
+            if (!user.DeletionScheduledAtUtc.HasValue)
+                return false;
 
-            ModelState.AddModelError(nameof(UserEditViewModel.ConfirmDelete), localizer["Admin.Users.ConfirmRequired"]);
-            return false;
-        }, ct, redirectToList: true);
+            var wasLocked = user.DeletionWasLocked;
+            user.DeletionScheduledAtUtc = null;
+            user.DeletionWasLocked = false;
+            if (!wasLocked && user.LockoutEnabled &&
+                !Check(await users.SetLockoutEndDateAsync(user, null)))
+                return false;
+
+            return Check(await users.UpdateSecurityStampAsync(user));
+        }, ct);
 
     private async Task<IActionResult> ModifyAsync(string id, Func<ApplicationUser, Task<bool>> apply,
         CancellationToken ct, bool redirectToList = false)
@@ -133,10 +191,18 @@ public class UsersController(AppDbContext db, UserManager<ApplicationUser> users
         {
             Id = user.Id,
             Email = user.Email ?? user.UserName ?? user.Id,
+            DateOfBirth = user.DateOfBirth,
+            Timezone = user.Timezone,
+            TargetSleepHours = user.TargetSleepHours,
+            Goal = user.Goal,
+            CreatedAt = user.CreatedAt,
             Role = await users.IsInRoleAsync(user, AppRoles.Administrator) ? AppRoles.Administrator : AppRoles.User,
             IsLocked = await users.IsLockedOutAsync(user),
             CreditBalance = await credits.GetBalanceAsync(user.Id, ct),
-            CanManage = user.Id != users.GetUserId(User)
+            CanManage = user.Id != users.GetUserId(User),
+            DeletionScheduledAtUtc = user.DeletionScheduledAtUtc,
+            DeletionDaysRemaining = user.DeletionScheduledAtUtc is { } deletionAt
+                ? Math.Max(0, (int)Math.Ceiling((deletionAt - DateTime.UtcNow).TotalDays)) : 0
         };
 
     private bool Check(IdentityResult result)
