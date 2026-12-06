@@ -1,106 +1,152 @@
-# Sleeptrack SaaS
+# Sleeptrack
 
-Application web de suivi du sommeil développée avec ASP.NET Core MVC et Razor.
-Le cahier des charges prévoit une évolution par phases vers SignalR, une API REST,
-React, l’authentification par jetons, puis les fonctions avancées et la livraison.
+SaaS de suivi du sommeil : saisie manuelle des nuits et des habitudes, Score de
+Sommeil (0-100), tableau de bord en temps réel, rapports premium en PDF envoyés
+par courriel, et achat de crédits par carte.
 
-## Prérequis
+Projet de session — **420-G63-RO Applications Web 3**, Cégep de Rosemont, A-2026.
 
-- .NET SDK 10
-- Visual Studio ou un éditeur compatible avec ASP.NET Core
+| Rôle | Personne |
+| ---- | -------- |
+| Équipe | Cirius Rose Alexandra · Hajji Doha · Reyes Amphy · Ahmed Yumnah |
+| Dépôt | `git.dti.crosemont.quebec/2368820/sleeptrack-saas-cirius-hajji-reyes-ahmed` |
+| Branche d'intégration | `MainTemp` |
 
-## Démarrer en local
+La conception complète est dans [`documentation/`](documentation/) :
 
-Depuis la racine du dépôt, qui contient `Sleeptrack.slnx` :
+- [`analyse_des_besoins.md`](documentation/analyse_des_besoins.md) — besoins, acteurs, règles métier ;
+- [`Architecture.md`](documentation/Architecture.md) — architecture technique et état réel de la livraison ;
+- [`Conception_Metier.md`](documentation/Conception_Metier.md) — scoring, crédits, rapports, données personnelles ;
+- [`Demonstration.md`](documentation/Demonstration.md) — script de la démonstration finale ;
+- `maquette/` et `diagramme/` — maquettes Figma et diagrammes.
+
+---
+
+## Pile technique
+
+| Couche | Technologie |
+| ------ | ----------- |
+| Plateforme | .NET 10 · ASP.NET Core MVC (zones Public / Member / Admin) |
+| Vues | Razor, CSS maison, Chart.js |
+| Temps réel | SignalR (`/hubs/dashboard`) |
+| Données | SQL Server via Entity Framework Core 10 (migrations) |
+| Authentification | ASP.NET Core Identity (cookie) + Duende IdentityServer 8 (JWT pour l'API) |
+| API | Contrôleurs sous `/api`, documentés par Swagger (Swashbuckle) |
+| PDF | QuestPDF 2026.9 |
+| Courriel | MailKit 5 |
+| Paiement | Stripe.net 53 (Checkout) |
+| Tests | xUnit (`Sleeptrack_Tests`) |
+
+---
+
+## Lancer le projet sur Windows
+
+1. Ouvrir `Sleeptrack/Sleeptrack.slnx` dans **Visual Studio 2026**.
+2. Appliquer les migrations. Dans la console du gestionnaire de paquets :
+
+   ```powershell
+   dotnet ef database update --project Sleeptrack\Sleeptrack_SaaS\Sleeptrack_SaaS.csproj
+   ```
+
+   La chaîne de connexion de développement pointe sur LocalDB
+   (`appsettings.Development.json`), donc rien à installer de plus.
+3. Démarrer le profil **https** (`Ctrl+F5`) : l'application écoute sur
+   <https://localhost:7036>.
+
+> Les vues Razor sont **compilées à la génération** dans ce projet : après une
+> modification d'un `.cshtml`, faire `Ctrl+Shift+B` avant de recharger la page.
+
+### Compte administrateur
+
+Le premier démarrage crée un administrateur si `Admin__Email` et
+`Admin__Password` sont définis dans l'environnement. Un compte déjà créé garde
+son mot de passe.
+
+### Secrets
+
+**Aucune clé ne va dans `appsettings.json` ni dans le dépôt.** En développement,
+on passe par les secrets utilisateur :
 
 ```powershell
-dotnet run --project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj
+dotnet user-secrets set "Stripe:SecretKey" "sk_test_..." --project Sleeptrack\Sleeptrack_SaaS\Sleeptrack_SaaS.csproj
 ```
 
-Les profils de développement sont définis dans
-`Sleeptrack/Sleeptrack_SaaS/Properties/launchSettings.json`.
+Clés reconnues : `Stripe:SecretKey`, `Email:Smtp*`, `Ai:ApiKey`, `Ai:Endpoint`,
+`Ai:Model`, `Admin:Email`, `Admin:Password`. Chacune est facultative : sans clé
+Stripe, l'achat retombe sur un écran simulé ; sans SMTP en développement, le
+courriel est écrit dans le journal ; sans clé d'IA, le résumé du rapport est
+composé localement à partir des scores et annoncé comme tel.
 
-## Créer la base de données et appliquer les migrations
-
-L'application n'applique pas automatiquement les migrations au démarrage. Une
-base vide doit être créée à partir des migrations EF Core avant la première
-utilisation. Sous Windows avec SQL Server LocalDB, configurez une base locale
-avec les secrets .NET (depuis le dossier `Sleeptrack/Sleeptrack_SaaS`) :
+### Tests
 
 ```powershell
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=(localdb)\MSSQLLocalDB;Database=SleeptrackDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+dotnet test Sleeptrack\Sleeptrack.slnx
 ```
 
-Depuis la racine du dépôt, appliquez ensuite toutes les migrations :
+Le pipeline GitLab (`.gitlab-ci.yml`) exécute `restore`, `build` et `test` à
+chaque poussée et à chaque demande de fusion.
 
-```powershell
-dotnet ef database update --project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj --startup-project Sleeptrack/Sleeptrack_SaaS/Sleeptrack_SaaS.csproj --context AppDbContext
+---
+
+## Lancer le projet avec Docker
+
+Depuis la racine du dépôt, copier `.env.example` vers `.env` et renseigner
+`ConnectionStrings__DefaultConnection` avec une base SQL Server accessible depuis
+le conteneur, sur laquelle les migrations ont déjà été appliquées. Pour un SQL
+Server installé sur le poste avec Docker Desktop, utiliser son port TCP avec
+`host.docker.internal` comme hôte. LocalDB ne fonctionne qu'au lancement Windows.
+
+```sh
+docker build -t sleeptrack .
+docker run --rm --name sleeptrack --env-file .env -p 127.0.0.1:8080:8080 \
+  -v sleeptrack-keys:/app/data/keys -v sleeptrack-photos:/app/data/photos sleeptrack
 ```
 
-Pour vérifier le parcours sur une base neuve, remplacez temporairement
-`SleeptrackDb` par un nom de base qui n'existe pas encore, appliquez la même
-commande, puis démarrez l'application avec cette chaîne de connexion. EF Core
-doit créer le schéma et enregistrer les migrations appliquées dans
-`__EFMigrationsHistory`. La commande `dotnet ef database update` peut être
-relancée sans recréer les migrations déjà appliquées.
+L'application répond sur <http://localhost:8080>. Pour un déploiement derrière un
+proxy HTTPS, renseigner `ReverseProxy__KnownProxy` avec l'adresse IP du proxy vue
+par le conteneur ; le proxy doit transmettre `X-Forwarded-Proto` et
+`X-Forwarded-For`. Les deux volumes conservent les clés de session et les photos
+entre les redémarrages. Les PDF de rapports sont générés à la demande et ne sont
+pas stockés.
 
-Si `dotnet ef` n'est pas disponible, installez l'outil correspondant au SDK
-utilisé par le projet :
+---
 
-```powershell
-dotnet tool install --global dotnet-ef --version 10.0.15
+## Organisation du code
+
+```
+Sleeptrack/
+├── Sleeptrack.slnx
+├── Sleeptrack_SaaS/
+│   ├── Areas/
+│   │   ├── Public/        # accueil, compte, articles, équipement, 2FA
+│   │   ├── Member/        # nuits, jours, tableau de bord, rapports, crédits, paramètres
+│   │   └── Admin/         # utilisateurs, articles, équipement, crédits, rapports
+│   ├── Controllers/Api/   # API REST (journal) + filtre anti-CSRF d'en-tête
+│   ├── Components/        # view components
+│   ├── Data/              # AppDbContext, seed
+│   ├── Hubs/              # DashboardHub (SignalR)
+│   ├── Identity/          # configuration Duende IdentityServer
+│   ├── Migrations/        # migrations EF Core
+│   ├── Models/            # entités, ViewModels, règles (SleeptrackRules, Currencies)
+│   ├── Security/
+│   ├── Services/          # scoring, crédits, rapports, PDF, courriel, paiement, IA
+│   ├── Views/Shared/      # layouts et partials communs aux trois zones
+│   ├── SharedResource.*.resx   # 9 fichiers de traduction
+│   └── wwwroot/           # css, js, images
+├── Sleeptrack_Tests/      # xUnit
+└── ClientReact/           # composants React du tableau de bord et du formulaire de nuit
 ```
 
-## Modifier les composants React
+Les fichiers `.resx` sont à la racine du projet, pas dans `Resources/`, et sont
+lus par `IStringLocalizer<SharedResource>`.
 
-Les sources JSX du tableau de bord et de la saisie des nuits se trouvent dans le dossier Sleeptrack/ClientReact. Depuis la racine du dépôt, avec Node.js et npm installés :
+---
 
-```bash
-cd Sleeptrack/ClientReact
-npm ci
-npm run build
-```
+## Travailler sur le projet
 
-Sauvegardez aussi dans Git les deux scripts générés dans Sleeptrack_SaaS/wwwroot/js. Les vues Razor chargent ces scripts et le lancement habituel de .NET peut utiliser directement les fichiers générés.
-
-## Organisation
-
-- `Areas/Public` : pages publiques et compte utilisateur
-- `Areas/Member` : pages de l’espace membre
-- `Areas/Admin` : pages d’administration
-- `Data` : contexte de données et initialisation des rôles
-- `Models/Entities` : entités persistées
-- `Models/ViewModels` : modèles transmis aux vues, dont les données de prévisualisation
-- `Views` et `wwwroot` : vues partagées, styles, scripts et ressources statiques
-- `Controllers/Api`, `Hubs`, `Services` : API, temps réel et logique métier
-
-## API et authentification par jeton
-
-Les pages MVC gardent la connexion ASP.NET Identity existante. L’API et les appels
-du tableau de bord React utilisent des jetons JWT émis par Duende IdentityServer,
-avec Authorization Code + PKCE. Le client React est public et ne contient aucun
-secret. Swagger propose le même flux avec le bouton « Authorize ».
-
-En développement, l’autorité est `https://localhost:7036` dans
-`appsettings.Development.json`. Pour un autre environnement, définissez la variable
-`IdentityServer__Authority` avec l’origine HTTPS publique de l’application. Les
-clients, scopes et ressources sont configurés dans `Security/IdentityServerConfiguration.cs`;
-les comptes restent dans la base Identity existante. Duende est utilisé ici pour le
-développement et les essais; une licence et un stockage durable des clés de signature
-sont nécessaires avant une mise en production.
-
-## État à connaître
-
-Les écrans de crédits contiennent encore un parcours de paiement simulé et plusieurs
-pages utilisent `PreviewData`. La configuration effective du fournisseur de base de
-données et des services Identity doit être finalisée avant d’utiliser les parcours
-qui dépendent de la persistance et de l’authentification.
-
-Ne placez aucun mot de passe, clé d’API ou secret de déploiement dans les fichiers
-`appsettings*.json` suivis par Git. Utilisez les secrets .NET en développement et
-les variables sécurisées de l’environnement de déploiement.
-
-## Fichiers de référence
-
-Le README général de l’équipe et les documents du projet se trouvent à la racine du
-dépôt et dans le dossier `documentation`.
+- Une branche par story : `feature/<sujet>`, fusionnée dans `MainTemp` par
+  demande de fusion relue par une coéquipière.
+- Tout texte affiché passe par les `.resx` — aucun libellé écrit en dur dans une
+  vue.
+- Toute action qui modifie des données est protégée par le jeton anti-CSRF et
+  filtre sur l'utilisateur connecté.
