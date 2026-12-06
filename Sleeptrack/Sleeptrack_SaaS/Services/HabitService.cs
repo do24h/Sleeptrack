@@ -89,11 +89,14 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
             UserId = userId,
             Date = date,
             CaffeineLastTime = form.CaffeineLastTime,
-            AlcoholDrinks = form.AlcoholDrinks,
-            ScreenMinutesBeforeBed = form.ScreenMinutesBeforeBed,
-            ExerciseMinutes = form.ExerciseMinutes,
+            // Les quatre champs sont nullables côté formulaire pour que [Required]
+            // puisse se déclencher sur un champ vide. En base ils restent des int :
+            // une fois la validation passée, ils ont forcément une valeur.
+            AlcoholDrinks = form.AlcoholDrinks ?? 0,
+            ScreenMinutesBeforeBed = form.ScreenMinutesBeforeBed ?? 0,
+            ExerciseMinutes = form.ExerciseMinutes ?? 0,
             StressLevel = form.StressLevel,
-            NapMinutes = form.NapMinutes,
+            NapMinutes = form.NapMinutes ?? 0,
             Notes = string.IsNullOrWhiteSpace(form.Notes) ? null : form.Notes.Trim()
         };
 
@@ -170,11 +173,11 @@ public class HabitService(AppDbContext db, IUserClock clock, IScoreService score
         var previousDate = entry.Date;
         entry.Date = date;
         entry.CaffeineLastTime = form.CaffeineLastTime;
-        entry.AlcoholDrinks = form.AlcoholDrinks;
-        entry.ScreenMinutesBeforeBed = form.ScreenMinutesBeforeBed;
-        entry.ExerciseMinutes = form.ExerciseMinutes;
+        entry.AlcoholDrinks = form.AlcoholDrinks ?? 0;
+        entry.ScreenMinutesBeforeBed = form.ScreenMinutesBeforeBed ?? 0;
+        entry.ExerciseMinutes = form.ExerciseMinutes ?? 0;
         entry.StressLevel = form.StressLevel;
-        entry.NapMinutes = form.NapMinutes;
+        entry.NapMinutes = form.NapMinutes ?? 0;
         entry.Notes = string.IsNullOrWhiteSpace(form.Notes)
             ? null : form.Notes.Trim();
 

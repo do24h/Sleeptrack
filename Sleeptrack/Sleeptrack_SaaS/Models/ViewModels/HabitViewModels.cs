@@ -23,20 +23,35 @@ public class HabitEntryFormViewModel
     [DisplayFormat(DataFormatString = "{0:hh\\:mm}", ApplyFormatInEditMode = true)]
     public TimeSpan? CaffeineLastTime { get; set; }
 
+
+    // Correction — ces quatre champs étaient des int NON nullables valant 0 par défaut.
+    // Conséquence : le formulaire s'ouvrait avec « 0 » déjà inscrit, [Required] ne
+    // pouvait jamais se déclencher (0 n'est pas null), et une journée se créait sans
+    // que personne n'ait rien saisi.
+    //
+    // En int?, le champ s'ouvre VIDE et [Required] fait son travail : « Ce champ est
+    // obligatoire. », en rouge, dans la langue de l'interface. Le service convertit en
+    // 0 au moment d'écrire en base, donc l'entité et le calcul du score ne changent pas.
+    //
+    // StressLevel reste un int : c'est une glissière, elle a toujours une valeur.
+    [Required(ErrorMessage = "Validation.Required")]
     [Range(0, 20, ErrorMessage = "Validation.NumberRange")]
-    public int AlcoholDrinks { get; set; }
+    public int? AlcoholDrinks { get; set; }
 
+    [Required(ErrorMessage = "Validation.Required")]
     [Range(0, 600, ErrorMessage = "Validation.NumberRange")]
-    public int ScreenMinutesBeforeBed { get; set; }
+    public int? ScreenMinutesBeforeBed { get; set; }
 
+    [Required(ErrorMessage = "Validation.Required")]
     [Range(0, 480, ErrorMessage = "Validation.NumberRange")]
-    public int ExerciseMinutes { get; set; }
+    public int? ExerciseMinutes { get; set; }
 
     [Range(1, 10, ErrorMessage = "Validation.Rating")]
     public int StressLevel { get; set; } = 5;
 
+    [Required(ErrorMessage = "Validation.Required")]
     [Range(0, 480, ErrorMessage = "Validation.NumberRange")]
-    public int NapMinutes { get; set; }
+    public int? NapMinutes { get; set; }
 
     [StringLength(1000, ErrorMessage = "Validation.NotesTooLong")]
     public string? Notes { get; set; }

@@ -1,16 +1,14 @@
+@using System.Linq
 @using Microsoft.AspNetCore.Localization
 @using Microsoft.Extensions.Localization
 @using Sleeptrack_SaaS.Services
 @inject IStringLocalizer<SharedResource> L
 @*
-    US-55 — sélecteur de langue visible dans les en-têtes.
-    La liste vient de LocalizationSetup.SelectableLanguages : ajouter une langue
-    traduite la fait apparaître ici sans toucher à cette vue.
+ 
 *@
 @{
     var current = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name
                   ?? LocalizationSetup.DefaultCulture;
-    var currentLanguage = current.Split('-')[0];
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
     var languages = LocalizationSetup.SelectableLanguages;
 }
@@ -20,8 +18,15 @@
             aria-label="@L["Common.Language"]" onchange="this.form.submit()">
         @foreach (var option in languages)
         {
-            <option value="@option.Culture" selected="@(string.Equals(option.Language, currentLanguage, StringComparison.OrdinalIgnoreCase))">
-                @option.Language.ToUpperInvariant()
+        
+            var plusieurs = languages.Count(autre =>
+                string.Equals(autre.Language, option.Language, StringComparison.OrdinalIgnoreCase)) > 1;
+            var etiquette = (plusieurs ? option.Culture : option.Language).ToUpperInvariant();
+
+            <option value="@option.Culture"
+                    selected="@(string.Equals(option.Culture, current, StringComparison.OrdinalIgnoreCase))"
+                    title="@option.NativeName">
+                @etiquette
             </option>
         }
     </select>

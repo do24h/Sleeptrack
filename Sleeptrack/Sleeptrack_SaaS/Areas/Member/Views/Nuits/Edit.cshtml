@@ -3,3 +3,15 @@
 @model SleepEntryFormViewModel
 @{ ViewData["Title"] = L["Nights.Edit"]; }
 <partial name="Form" model="Model" />
+
+@* Correction — Modifier une nuit ne chargeait ni la validation jQuery ni le popup,
+   alors que Créer une nuit et Modifier une journée les avaient. La saisie était donc
+   vérifiée à la création mais pas à la modification : il fallait envoyer le
+   formulaire pour voir l'erreur, et elle s'affichait sans le popup.
+   Même bloc que Nuits/Create et Jours/Edit, pour que les quatre écrans de saisie se
+   comportent pareil. *@
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationPopup" />
+}

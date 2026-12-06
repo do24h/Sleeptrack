@@ -17,10 +17,12 @@
             <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <label asp-for="Email">
+                <span class="auth-field-label">@L["Account.Email"]</span>
                 <input asp-for="Email" type="email" autocomplete="email" placeholder="rose@example.com" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </label>
             <label asp-for="Password">
+                <span class="auth-field-label">@L["Account.Password"]</span>
                 <input asp-for="Password" type="password" autocomplete="current-password" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </label>

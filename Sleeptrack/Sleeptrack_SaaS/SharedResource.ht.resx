@@ -689,6 +689,17 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>Eseye ankò</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>Nou pa t kapab anrejistre nwit la. Eseye ankò.</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>N ap anrejistre nwit la…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>Lajan</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>Swiv lang lan</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>Pri ak montan yo parèt nan lajan sa a.</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>Lajan enkoni.</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>Chan sa a obligatwa.</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>Antre yon adrès imel valid.</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>Antre yon nimewo valid.</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>Antre yon dat valid.</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>Antre pa plis pase {0} karaktè.</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>Antre yon valè ki pi gran oswa egal ak {0}.</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>Antre yon valè ki pi piti oswa egal ak {0}.</value></data>
   <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>Tit la obligatwa.</value></data>
   <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>Idantifyan lyen an obligatwa.</value></data>
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>Rezime a obligatwa.</value></data>

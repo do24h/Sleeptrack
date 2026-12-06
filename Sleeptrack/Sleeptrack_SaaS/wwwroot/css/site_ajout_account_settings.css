@@ -80,6 +80,7 @@
 .auth-form { padding: 20px 20px 20px 24px; }
 .auth-promo { display: flex; flex-direction: column; justify-content: center; border-radius: 28px; padding: 36px; }
 .auth-promo h2 { font-size: 30px; line-height: 1.25; }
+.auth-field-label { display: block; color: var(--text, #182422); font-size: 14px; font-weight: 600; }
 
 /* Inscription : formulaire + colonne d'information */
 .register-layout {
@@ -96,7 +97,9 @@
 .register-grid .register-field-label { color: var(--text, #222); font-weight: 600; }
 .auth-split .text-danger,
 .register-layout .text-danger { color: #b42318; }
+.auth-split .field-validation-error,
 .register-layout .field-validation-error { display: block; margin-top: 4px; }
+.auth-split .validation-summary-errors ul { list-style: none; padding-left: 0; }
 .register-side { display: flex; flex-direction: column; gap: 16px; }
 
 .authenticator-key {
