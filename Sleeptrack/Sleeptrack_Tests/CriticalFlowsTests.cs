@@ -329,5 +329,7 @@ public sealed class CriticalFlowsTests : IDisposable
         }
 
         public Task SendCodeAsync(string email, string subject, string code) => Task.CompletedTask;
+
+        public Task SendNoticeAsync(string email, string subject, string htmlBody) => Task.CompletedTask;
     }
 }
