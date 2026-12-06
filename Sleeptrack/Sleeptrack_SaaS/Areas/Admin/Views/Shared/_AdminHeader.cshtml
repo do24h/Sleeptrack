@@ -8,13 +8,9 @@
     <div class="topline__actions">
         <partial name="_LanguageSelector" />
 
-        @* Le vrai solde du compte connecté, plus la valeur « 10 crédits » écrite en dur. *@
-        @await Component.InvokeAsync("CreditBalance")
-
-        @* Le nom de la session, plus « Rose » écrit en dur. *@
         <span class="pill person">@(User.Identity?.Name ?? L["Navigation.AdminArea"].Value)</span>
 
-        <button type="button" class="pill" data-theme-toggle
+        <button type="button" class="pill" data-theme-toggle data-theme-save-url="/preferences/theme"
                 aria-label="@L["Settings.Theme"]" title="@L["Settings.Theme"]">
             <partial name="_NavIcon" model="@("moon")" />
         </button>

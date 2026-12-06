@@ -12,13 +12,36 @@ document.querySelectorAll('.delete-row').forEach(button => button.addEventListen
 }));
 
 document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
         const currentTheme = document.body.dataset.theme ?? 'light';
         const systemIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const currentIsDark = currentTheme === 'dark' || (currentTheme === 'auto' && systemIsDark);
         const nextTheme = currentIsDark ? 'light' : 'dark';
         document.body.dataset.theme = nextTheme;
-        document.cookie = `Sleeptrack.Theme=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
+
+        const token = document.querySelector('#theme-preference-antiforgery input[name="__RequestVerificationToken"]')?.value;
+        const url = button.dataset.themeSaveUrl;
+        if (!url || !token) return;
+
+        button.disabled = true;
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                credentials: 'same-origin',
+                keepalive: true,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    'RequestVerificationToken': token
+                },
+                body: new URLSearchParams({ theme: nextTheme })
+            });
+            if (!response.ok) throw new Error(`Theme preference request failed: ${response.status}`);
+        } catch (error) {
+            document.body.dataset.theme = currentTheme;
+            console.error('Could not save the theme preference.', error);
+        } finally {
+            button.disabled = false;
+        }
     });
 });
 

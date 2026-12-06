@@ -20,6 +20,7 @@
     </head>
 
     <body class="app admin-app" data-theme="@theme">
+        <form id="theme-preference-antiforgery" hidden>@Html.AntiForgeryToken()</form>
         <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
         <partial name="_AdminSidebar" />
         <div class="main">
