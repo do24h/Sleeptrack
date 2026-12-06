@@ -689,4 +689,9 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>تعذّر حفظ الليلة. حاول مرة أخرى.</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>جارٍ حفظ الليلة…</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>العنوان مطلوب.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>معرّف رابط المقال مطلوب.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>الملخص مطلوب.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>المحتوى مطلوب.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>صورة الغلاف مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
 </root>

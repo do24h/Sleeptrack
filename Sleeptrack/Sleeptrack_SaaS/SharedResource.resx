@@ -1361,4 +1361,9 @@
   <data name="Habits.Indicators" xml:space="preserve"><value>Indicateurs de la journée</value></data>
   <data name="Habits.NoNotes" xml:space="preserve"><value>Aucune note pour cette journée.</value></data>
   <data name="Admin.Articles.ReadersHint" xml:space="preserve"><value>Totaux depuis la mise en service du compteur. Le nombre de lecteurs uniques est estimé à partir du cookie du navigateur.</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>Le titre est obligatoire.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>Le slug est obligatoire.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>Le résumé est obligatoire.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>Le contenu est obligatoire.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>Une image de couverture est obligatoire. Ajoutez une URL ou choisissez un fichier.</value></data>
 </root>

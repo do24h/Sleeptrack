@@ -689,4 +689,9 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>再試行</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>睡眠記録を保存できませんでした。もう一度お試しください。</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>睡眠記録を保存中…</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>タイトルは必須です。</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>スラッグは必須です。</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>概要は必須です。</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>本文は必須です。</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>カバー画像は必須です。URLを入力するか、ファイルを選択してください。</value></data>
 </root>

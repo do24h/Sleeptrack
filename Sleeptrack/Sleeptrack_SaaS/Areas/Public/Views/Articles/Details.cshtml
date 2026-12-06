@@ -13,13 +13,13 @@
         <span aria-current="page">@Model.Title</span>
     </nav>
 
-    @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
-    {
-        <div class="article-detail__cover-frame">
+    <div class="article-detail__cover-frame">
+        @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+        {
             <img class="article-detail__cover" data-cover-image src="@Model.CoverImageUrl" alt="@Model.Title" />
             <span class="article-detail__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
-        </div>
-    }
+        }
+    </div>
 
     <h1>@Model.Title</h1>
     <p class="article-detail__info">

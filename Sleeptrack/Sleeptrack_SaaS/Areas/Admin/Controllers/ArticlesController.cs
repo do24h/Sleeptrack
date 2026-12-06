@@ -100,8 +100,13 @@ public class ArticlesController(AppDbContext db, IStringLocalizer<SharedResource
         await PopulateDisplayDetailsAsync(article, form, ct);
         if (form.CoverImageFile is not null)
             ModelState.Remove(nameof(form.CoverImageUrl));
-        var coverImageUrl = form.CoverImageUrl?.Trim();
+        var coverImageUrl = string.IsNullOrWhiteSpace(form.CoverImageUrl)
+            ? article.CoverImageUrl
+            : form.CoverImageUrl.Trim();
+        if (form.CoverImageFile is null && string.IsNullOrWhiteSpace(coverImageUrl))
+            ModelState.AddModelError(nameof(form.CoverImageUrl), localizer["Admin.Articles.ImageRequired"]);
         if (form.CoverImageFile is null && !string.IsNullOrWhiteSpace(coverImageUrl) &&
+            coverImageUrl != article.CoverImageUrl &&
             (!Uri.TryCreate(coverImageUrl, UriKind.Absolute, out var image) ||
              string.IsNullOrEmpty(image.Host) || image.Scheme is not ("http" or "https")))
             ModelState.AddModelError(nameof(form.CoverImageUrl), localizer["Admin.Content.InvalidUrl"]);
@@ -142,7 +147,7 @@ public class ArticlesController(AppDbContext db, IStringLocalizer<SharedResource
         article.Summary = form.Summary.Trim();
         article.Body = form.Body.Trim();
         var previousCover = article.CoverImageUrl;
-        article.CoverImageUrl = uploaded ?? (string.IsNullOrWhiteSpace(coverImageUrl) ? null : coverImageUrl);
+        article.CoverImageUrl = uploaded ?? coverImageUrl;
         article.Tags = form.Tags is null ? null : string.Join(",", form.Tags.Split(',', StringSplitOptions.TrimEntries |
             StringSplitOptions.RemoveEmptyEntries).Distinct(StringComparer.OrdinalIgnoreCase));
         article.PublishedAt = form.IsPublished ? article.PublishedAt ?? DateTime.UtcNow : null;

@@ -1357,4 +1357,9 @@
   <data name="Habits.Indicators" xml:space="preserve"><value>Daily indicators</value></data>
   <data name="Habits.NoNotes" xml:space="preserve"><value>No notes for this day.</value></data>
   <data name="Admin.Articles.ReadersHint" xml:space="preserve"><value>Totals since tracking began. Unique readers are estimated using the browser cookie.</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>The title is required.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>The slug is required.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>The summary is required.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>The content is required.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>A cover image is required. Enter a URL or choose a file.</value></data>
 </root>

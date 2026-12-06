@@ -689,4 +689,9 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>دوبارہ کوشش کریں</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ ہو رہا ہے…</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>عنوان لازمی ہے۔</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>سلگ لازمی ہے۔</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>خلاصہ لازمی ہے۔</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>مواد لازمی ہے۔</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>سرورق کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
 </root>

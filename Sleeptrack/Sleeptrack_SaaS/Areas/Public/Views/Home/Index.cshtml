@@ -84,20 +84,31 @@
     </section>
 </section>
 <section aria-labelledby="home-articles">
-    <h2 id="home-articles">@L["Phase4.Articles"]</h2>
-    <div class="steps">
-        @if (Model.Count == 0)
-        {
-            <p>@L["Phase4.NoArticles"]</p>
-        }
-        @foreach (var article in Model)
-        {
-            <article class="card">
-                <h3>@article.Title</h3>
-                <p>@article.Summary</p>
-            </article>
-        }
-    </div>
+    <h2 id="home-articles">@L["Navigation.Articles"]</h2>
+    @if (Model.Count == 0)
+    {
+        <p>@L["Phase4.NoArticles"]</p>
+    }
+    else
+    {
+        <div class="articles-grid home-article-grid">
+            @foreach (var article in Model)
+            {
+                <article>
+                    <a class="home-article-preview" asp-controller="Articles" asp-action="Details" asp-route-slug="@article.Slug">
+                        @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
+                        {
+                            <img src="@article.CoverImageUrl" alt="" loading="lazy" data-cover-image />
+                        }
+                        <div>
+                            <h3>@article.Title</h3>
+                            <p>@article.Summary</p>
+                        </div>
+                    </a>
+                </article>
+            }
+        </div>
+    }
     <a class="button neutral" asp-controller="Articles" asp-action="Index">@L["Phase4.SeeArticles"]</a>
 </section>
 <section class="home-cta">
