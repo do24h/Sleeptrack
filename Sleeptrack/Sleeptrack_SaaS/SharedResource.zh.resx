@@ -700,4 +700,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>请输入不超过 {0} 个字符。</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>请输入大于或等于 {0} 的值。</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>请输入小于或等于 {0} 的值。</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>标题为必填项。</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>文章网址标识为必填项。</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>摘要为必填项。</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>正文为必填项。</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>封面图片为必填项。请输入网址或选择文件。</value></data>
 </root>

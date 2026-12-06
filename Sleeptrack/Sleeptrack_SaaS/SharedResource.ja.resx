@@ -700,4 +700,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>{0} 文字以内で入力してください。</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>{0} 以上の値を入力してください。</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>{0} 以下の値を入力してください。</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>タイトルは必須です。</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>スラッグは必須です。</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>概要は必須です。</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>本文は必須です。</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>カバー画像は必須です。URLを入力するか、ファイルを選択してください。</value></data>
 </root>

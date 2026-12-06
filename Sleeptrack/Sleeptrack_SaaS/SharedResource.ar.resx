@@ -700,4 +700,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>أدخل {0} حرفًا على الأكثر.</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>أدخل قيمة أكبر من أو تساوي {0}.</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>أدخل قيمة أصغر من أو تساوي {0}.</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>العنوان مطلوب.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>معرّف رابط المقال مطلوب.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>الملخص مطلوب.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>المحتوى مطلوب.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>صورة الغلاف مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
 </root>

@@ -42,13 +42,13 @@
         @foreach (var article in Model.Articles)
         {
             <article class="article-card">
-                @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
-                {
-                    <div class="article-card__cover-frame">
+                <div class="article-card__cover-frame">
+                    @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
+                    {
                         <img class="article-card__cover" data-cover-image src="@article.CoverImageUrl" alt="" loading="lazy" />
                         <span class="article-card__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
-                    </div>
-                }
+                    }
+                </div>
                 <div class="article-card__body">
                     <h2><a asp-action="Details" asp-route-slug="@article.Slug">@article.Title</a></h2>
                     <p>@article.Summary</p>

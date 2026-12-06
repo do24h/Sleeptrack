@@ -1368,4 +1368,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>Introduzca como máximo {0} caracteres.</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>Introduzca un valor mayor o igual que {0}.</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>Introduzca un valor menor o igual que {0}.</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>El título es obligatorio.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>El slug es obligatorio.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>El resumen es obligatorio.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>El contenido es obligatorio.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>La imagen de portada es obligatoria. Introduce una URL o elige un archivo.</value></data>
 </root>

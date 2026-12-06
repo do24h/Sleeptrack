@@ -9,11 +9,11 @@ public class ArticleEditViewModel
     [BindNever]
     public int? Id { get; set; }
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Articles.TitleRequired")]
     [StringLength(200, ErrorMessage = "Admin.Content.MaxLength")]
     public string Title { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Articles.SlugRequired")]
     [StringLength(160, ErrorMessage = "Admin.Content.MaxLength")]
     [RegularExpression("[a-z0-9]+(-[a-z0-9]+)*", ErrorMessage = "Admin.Articles.InvalidSlug")]
     public string Slug { get; set; } = string.Empty;
@@ -21,11 +21,11 @@ public class ArticleEditViewModel
     [EnumDataType(typeof(ArticleType), ErrorMessage = "Admin.Articles.InvalidType")]
     public ArticleType Type { get; set; }
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Articles.SummaryRequired")]
     [StringLength(500, ErrorMessage = "Admin.Content.MaxLength")]
     public string Summary { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Articles.BodyRequired")]
     public string Body { get; set; } = string.Empty;
 
     [StringLength(500, ErrorMessage = "Admin.Content.MaxLength")]

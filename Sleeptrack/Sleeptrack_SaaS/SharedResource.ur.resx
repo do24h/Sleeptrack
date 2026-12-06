@@ -700,4 +700,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>زیادہ سے زیادہ {0} حروف درج کریں۔</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>{0} یا اس سے بڑی قدر درج کریں۔</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>{0} یا اس سے چھوٹی قدر درج کریں۔</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>عنوان لازمی ہے۔</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>سلگ لازمی ہے۔</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>خلاصہ لازمی ہے۔</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>مواد لازمی ہے۔</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>سرورق کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
 </root>

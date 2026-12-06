@@ -700,4 +700,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>अधिकतम {0} अक्षर दर्ज करें।</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>{0} या उससे बड़ा मान दर्ज करें।</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>{0} या उससे छोटा मान दर्ज करें।</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>शीर्षक आवश्यक है।</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>स्लग आवश्यक है।</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>सारांश आवश्यक है।</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>सामग्री आवश्यक है।</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>कवर छवि आवश्यक है। URL दर्ज करें या फ़ाइल चुनें।</value></data>
 </root>

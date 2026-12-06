@@ -11,39 +11,53 @@
     <a asp-action="Index">@L["Navigation.Articles"]</a>
     <h1>@ViewData["Title"]</h1>
     <form id="admin-article-form" class="admin-content-form__editor" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" enctype="multipart/form-data">
-        <div asp-validation-summary="All" role="alert"></div>
+        @if (ViewData.ModelState.TryGetValue(string.Empty, out var generalState) && generalState.Errors.Count > 0)
+        {
+            <ul class="st-error-text" role="alert">
+                @foreach (var error in generalState.Errors)
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        }
         <div class="admin-article-form__layout">
             <div class="admin-article-form__fields">
             <label class="wide">
                 @L["Admin.Articles.Title"]
-                <input asp-for="Title" />
+                <input asp-for="Title" aria-describedby="article-title-error" aria-required="true" />
+                <span asp-validation-for="Title" id="article-title-error" class="st-error-text"></span>
             </label>
             <label class="wide">
                 @L["Admin.Articles.Slug"]
-                <input asp-for="Slug" />
+                <input asp-for="Slug" aria-describedby="article-slug-error" aria-required="true" />
+                <span asp-validation-for="Slug" id="article-slug-error" class="st-error-text"></span>
             </label>
             <div class="admin-article-form__pair">
                 <label>
                     @L["Articles.Type"]
-                    <select asp-for="Type">
+                    <select asp-for="Type" aria-describedby="article-type-error">
                         @foreach (var type in Enum.GetValues<ArticleType>())
                         {
                             <option value="@type">@L[$"Articles.Type.{type}"]</option>
                         }
                     </select>
+                    <span asp-validation-for="Type" id="article-type-error" class="st-error-text"></span>
                 </label>
                 <label>
                     @L["Admin.Articles.Tags"]
-                    <input asp-for="Tags" />
+                    <input asp-for="Tags" aria-describedby="article-tags-error" />
+                    <span asp-validation-for="Tags" id="article-tags-error" class="st-error-text"></span>
                 </label>
             </div>
             <label class="wide">
                 @L["Admin.Articles.Summary"]
-                <textarea asp-for="Summary"></textarea>
+                <textarea asp-for="Summary" aria-describedby="article-summary-error" aria-required="true"></textarea>
+                <span asp-validation-for="Summary" id="article-summary-error" class="st-error-text"></span>
             </label>
             <label class="wide">
                 @L["Admin.Articles.Body"]
-                <textarea asp-for="Body"></textarea>
+                <textarea asp-for="Body" aria-describedby="article-body-error" aria-required="true"></textarea>
+                <span asp-validation-for="Body" id="article-body-error" class="st-error-text"></span>
             </label>
             </div>
             <aside class="admin-article-form__aside" aria-label="@L["Admin.Content.ImagePreview"]">
@@ -53,14 +67,14 @@
                         <input asp-for="CoverImageUrl" type="text" inputmode="url" autocomplete="url"
                                aria-describedby="article-image-source-hint article-image-url-error" />
                         <small id="article-image-source-hint">@L["Admin.Articles.ImageSourceHint"]</small>
-                        <span asp-validation-for="CoverImageUrl" id="article-image-url-error" class="text-danger"></span>
+                        <span asp-validation-for="CoverImageUrl" id="article-image-url-error" class="st-error-text"></span>
                     </label>
                     <label>
                         @L["Admin.Articles.ImageFile"]
                         <input asp-for="CoverImageFile" type="file" accept="image/jpeg,image/png,image/webp"
                                aria-describedby="article-image-file-hint article-image-file-error" />
                         <small id="article-image-file-hint">@L["Admin.Articles.ImageHint"]</small>
-                        <span asp-validation-for="CoverImageFile" id="article-image-file-error" class="text-danger"></span>
+                        <span asp-validation-for="CoverImageFile" id="article-image-file-error" class="st-error-text"></span>
                     </label>
                 </div>
                 <div class="admin-content-form__image-preview" data-image-preview data-url-input="CoverImageUrl"
@@ -109,5 +123,19 @@
 </section>
 
 @section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        jQuery(function ($) {
+            $("#admin-article-form").on("input", "[aria-required='true']", function () {
+                const message = document.getElementById(this.getAttribute("aria-describedby"));
+                if (this.classList.contains("input-validation-error") && $(this).valid() && message) {
+                    message.textContent = "";
+                    message.classList.remove("field-validation-error");
+                    message.classList.add("field-validation-valid");
+                }
+            });
+        });
+    </script>
     <script src="~/js/admin-content-image-preview.js" asp-append-version="true"></script>
 }

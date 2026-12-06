@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
@@ -13,9 +14,17 @@ public class HomeController(AppDbContext db) : Controller
     {
         var now = DateTime.UtcNow;
         var articles = await db.Articles.AsNoTracking()
-            .Where(article => article.PublishedAt != null && article.PublishedAt <= now)
+            .Where(article => article.PublishedAt <= now)
             .OrderByDescending(article => article.PublishedAt).ThenByDescending(article => article.Id)
-            .Take(3).ToListAsync(ct);
+            .Take(3)
+            .Select(article => new Article
+            {
+                Title = article.Title,
+                Slug = article.Slug,
+                Summary = article.Summary,
+                CoverImageUrl = article.CoverImageUrl
+            })
+            .ToListAsync(ct);
         return View(articles);
     }
 

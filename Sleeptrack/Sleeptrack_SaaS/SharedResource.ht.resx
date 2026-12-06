@@ -700,4 +700,9 @@
   <data name="Validation.Js.MaxLength" xml:space="preserve"><value>Antre pa plis pase {0} karaktè.</value></data>
   <data name="Validation.Js.Min" xml:space="preserve"><value>Antre yon valè ki pi gran oswa egal ak {0}.</value></data>
   <data name="Validation.Js.Max" xml:space="preserve"><value>Antre yon valè ki pi piti oswa egal ak {0}.</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>Tit la obligatwa.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>Idantifyan lyen an obligatwa.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>Rezime a obligatwa.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>Kontni an obligatwa.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>Yon imaj kouvèti obligatwa. Antre yon URL oswa chwazi yon fichye.</value></data>
 </root>
