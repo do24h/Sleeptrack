@@ -15,7 +15,10 @@
 
     @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
     {
-        <img class="article-detail__cover" src="@Model.CoverImageUrl" alt="@Model.Title" />
+        <div class="article-detail__cover-frame">
+            <img class="article-detail__cover" data-cover-image src="@Model.CoverImageUrl" alt="@Model.Title" />
+            <span class="article-detail__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
+        </div>
     }
 
     <h1>@Model.Title</h1>

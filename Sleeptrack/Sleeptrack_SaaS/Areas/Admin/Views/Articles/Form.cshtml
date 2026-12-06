@@ -7,37 +7,36 @@
     ViewData["Title"] = L[editing ? "Admin.Articles.Edit" : "Admin.Articles.Create"].Value;
 }
 
-<section class="card">
+<section class="card admin-content-form">
     <a asp-action="Index">@L["Navigation.Articles"]</a>
     <h1>@ViewData["Title"]</h1>
-    <form method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id">
+    <form id="admin-article-form" class="admin-content-form__editor" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" enctype="multipart/form-data">
         <div asp-validation-summary="All" role="alert"></div>
-        <div class="form-grid">
-            <label>
+        <div class="admin-article-form__layout">
+            <div class="admin-article-form__fields">
+            <label class="wide">
                 @L["Admin.Articles.Title"]
                 <input asp-for="Title" />
             </label>
-            <label>
+            <label class="wide">
                 @L["Admin.Articles.Slug"]
                 <input asp-for="Slug" />
             </label>
-            <label>
-                @L["Articles.Type"]
-                <select asp-for="Type">
-                    @foreach (var type in Enum.GetValues<ArticleType>())
-                    {
-                        <option value="@type">@L[$"Articles.Type.{type}"]</option>
-                    }
-                </select>
-            </label>
-            <label>
-                @L["Admin.Content.Image"]
-                <input asp-for="CoverImageUrl" type="url" />
-            </label>
-            <label class="wide">
-                @L["Admin.Articles.Tags"]
-                <input asp-for="Tags" />
-            </label>
+            <div class="admin-article-form__pair">
+                <label>
+                    @L["Articles.Type"]
+                    <select asp-for="Type">
+                        @foreach (var type in Enum.GetValues<ArticleType>())
+                        {
+                            <option value="@type">@L[$"Articles.Type.{type}"]</option>
+                        }
+                    </select>
+                </label>
+                <label>
+                    @L["Admin.Articles.Tags"]
+                    <input asp-for="Tags" />
+                </label>
+            </div>
             <label class="wide">
                 @L["Admin.Articles.Summary"]
                 <textarea asp-for="Summary"></textarea>
@@ -46,18 +45,69 @@
                 @L["Admin.Articles.Body"]
                 <textarea asp-for="Body"></textarea>
             </label>
-        </div>
-        <label class="check"><input asp-for="IsPublished" /> @L["Admin.Articles.Published"]</label>
-        <div class="form-actions">
-            <button class="button" type="submit">@L["Common.Save"]</button>
-            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
+            </div>
+            <aside class="admin-article-form__aside" aria-label="@L["Admin.Content.ImagePreview"]">
+                <div class="admin-content-form__image-sources">
+                    <label>
+                        @L["Admin.Articles.CoverImageUrl"]
+                        <input asp-for="CoverImageUrl" type="text" inputmode="url" autocomplete="url"
+                               aria-describedby="article-image-source-hint article-image-url-error" />
+                        <small id="article-image-source-hint">@L["Admin.Articles.ImageSourceHint"]</small>
+                        <span asp-validation-for="CoverImageUrl" id="article-image-url-error" class="text-danger"></span>
+                    </label>
+                    <label>
+                        @L["Admin.Articles.ImageFile"]
+                        <input asp-for="CoverImageFile" type="file" accept="image/jpeg,image/png,image/webp"
+                               aria-describedby="article-image-file-hint article-image-file-error" />
+                        <small id="article-image-file-hint">@L["Admin.Articles.ImageHint"]</small>
+                        <span asp-validation-for="CoverImageFile" id="article-image-file-error" class="text-danger"></span>
+                    </label>
+                </div>
+                <div class="admin-content-form__image-preview" data-image-preview data-url-input="CoverImageUrl"
+                     data-file-input="CoverImageFile" data-initial-url="@Model.CurrentCoverImageUrl">
+                    <img data-image-preview-img alt="@Model.Title" hidden />
+                    <span data-image-preview-placeholder>@L["Admin.Content.ImagePreview"]</span>
+                    <span data-image-preview-error hidden>@L["Admin.Content.ImageUnavailable"]</span>
+                </div>
+                <label class="check admin-article-form__published">
+                    <input asp-for="IsPublished" /> @L["Admin.Articles.Published"]
+                </label>
+                <div class="admin-article-form__meta">
+                    <div><span>@L["Admin.Articles.PublicationDate"]</span><strong>@(Model.PublishedAt?.ToString("yyyy-MM-dd") ?? "—")</strong></div>
+                    <div><span>@L["Admin.Articles.Status"]</span><strong>@L[Model.PublishedAt.HasValue ? "Admin.Articles.Published" : "Admin.Articles.Draft"]</strong></div>
+                </div>
+                <p class="admin-article-form__info">@L["Admin.Articles.Author"] : <strong>@(Model.AuthorEmail ?? "—")</strong></p>
+                @if (editing)
+                {
+                    <p class="admin-article-form__info">
+                        @L["Admin.Articles.PublicUrl"] : <a href="/articles/@Model.Slug">/articles/@Model.Slug</a>
+                    </p>
+                    <section class="admin-article-form__stats" aria-labelledby="article-stats-title">
+                        <h2 id="article-stats-title">@L["Admin.Articles.Stats30Days"]</h2>
+                        <div>
+                            <p><strong>@Model.ViewsLast30Days.ToString("N0")</strong><span>@L["Admin.Articles.Views"]</span></p>
+                            <p><strong>@Model.UniqueReadersLast30Days.ToString("N0")</strong><span>@L["Admin.Articles.UniqueReaders"]</span></p>
+                        </div>
+                    </section>
+                }
+            </aside>
         </div>
     </form>
-    @if (editing)
-    {
-        <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
-            <label class="check"><input asp-for="ConfirmDelete" required /> @L["Admin.Content.ConfirmDelete"]</label>
-            <button class="button pink" type="submit">@L["Admin.Content.Delete"]</button>
-        </form>
-    }
+    <div class="admin-content-form__footer">
+        <div class="form-actions">
+            <button class="button" type="submit" form="admin-article-form">@L["Common.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
+        </div>
+        @if (editing)
+        {
+            <form class="admin-content-form__delete" method="post" asp-action="Delete" asp-route-id="@Model.Id">
+                <label class="check"><input asp-for="ConfirmDelete" required /> @L["Admin.Content.ConfirmDelete"]</label>
+                <button class="button pink" type="submit">@L["Admin.Content.Delete"]</button>
+            </form>
+        }
+    </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/admin-content-image-preview.js" asp-append-version="true"></script>
+}
