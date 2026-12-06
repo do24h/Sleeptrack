@@ -439,6 +439,7 @@
   <data name="Admin.Content.MaxLength" xml:space="preserve"><value>इस फ़ील्ड में {1} अक्षरों से अधिक नहीं हो सकते।</value></data>
   <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>मान्य HTTP या HTTPS पता दर्ज करें।</value></data>
   <data name="Admin.Content.Image" xml:space="preserve"><value>छवि का पता</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>URL दर्ज करें या फ़ाइल चुनें। दोनों देने पर आपके कंप्यूटर की फ़ोटो इस्तेमाल होगी।</value></data>
   <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>मैं स्थायी रूप से हटाने की पुष्टि करता/करती हूँ।</value></data>
   <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>हटाने की पुष्टि करें।</value></data>
   <data name="Admin.Content.Delete" xml:space="preserve"><value>हटाएँ</value></data>
@@ -668,7 +669,7 @@
   <data name="Advice.Routine" xml:space="preserve"><value>आपके सोने और जागने के समय दिन-ब-दिन बहुत बदलते हैं। सप्ताहांत सहित एक ही समय पर जागना नियमितता के लिए सबसे असरदार तरीका है।</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>मुख्य सामग्री पर जाएँ</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>उसी सत्र में `GET /api/antiforgery` से प्राप्त `requestToken` का मान।</value></data>
-  <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) पर सदस्य खाते से लॉग इन करें, फिर उसी ब्राउज़र में Swagger पर लौटें। डेटा लिखने के लिए `GET /api/antiforgery` चलाएँ और `requestToken` को `headerName` में बताए गए हेडर में कॉपी करें। नींद के समय `HH:mm:ss` प्रारूप में और तारीखें `YYYY-MM-DD` प्रारूप में दर्ज करें। सूचियाँ नई से पुरानी के क्रम में हैं। उन्हें देखने के लिए `offset` और `limit` का उपयोग करें।</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Swagger में «Authorize» चुनें और सदस्य खाते से लॉग इन करें। API के लिए Authorization Code और PKCE का उपयोग होता है। डेटा लिखने के लिए `GET /api/antiforgery` चलाएँ और `requestToken` को `headerName` में बताए गए हेडर में कॉपी करें। नींद के समय `HH:mm:ss` प्रारूप में और तारीखें `YYYY-MM-DD` प्रारूप में दर्ज करें। सूचियाँ नई से पुरानी के क्रम में हैं। उन्हें देखने के लिए `offset` और `limit` का उपयोग करें।</value></data>
   <data name="Reports.PdfBest" xml:space="preserve"><value>सर्वश्रेष्ठ रात</value></data>
   <data name="Reports.PdfWorst" xml:space="preserve"><value>सबसे खराब रात</value></data>
   <data name="Reports.PdfNights" xml:space="preserve"><value>विश्लेषित रातें</value></data>

@@ -1832,6 +1832,13 @@ progress::-webkit-progress-value {
     margin: 0 0 24px;
 }
 
+.profile-form .profile-joined input[readonly] {
+    color: var(--muted, #74817b);
+    background: var(--surface-alt, #e8eeeb);
+    border-color: var(--border, #d1dbd5);
+    cursor: default;
+}
+
 .profile-form .form-actions {
     margin-top: 20px;
     padding: 14px 0 0;
@@ -3968,6 +3975,52 @@ body.app .content {
     }
 }
 /* Page Admin · Équipement */
+.admin-equipment-form__editor {
+    margin: 0;
+}
+
+.admin-equipment-form__editor .form-actions {
+    gap: 12px;
+    margin-top: 24px;
+    padding: 0;
+}
+
+.admin-equipment-form__danger {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border: 1px solid var(--border, #dfe6e2);
+    border-left: 4px solid #c84d8e;
+    border-radius: 16px;
+    background: var(--surface-alt, #edf1ee);
+}
+
+.admin-equipment-form__danger-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+}
+
+.admin-equipment-form__danger .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 560px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.admin-equipment-form__danger .check input {
+    flex: 0 0 auto;
+    margin-top: .2em;
+}
+
+.admin-equipment-form__danger .button {
+    flex: 0 0 auto;
+    min-width: 150px;
+}
+
 .admin-equipment-page {
     width: 100%;
 }

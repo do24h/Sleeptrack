@@ -17,7 +17,7 @@ public class NuitsController(
     IStringLocalizer<SharedResource> localizer,
     SleepJournalService journal) : Controller
 {
-    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+    private string UserId => User.GetSleeptrackUserId()!;
 
     private IQueryable<SleepEntry> Nights => db.SleepEntries.Where(entry => entry.UserId == UserId);
     private IQueryable<SleepScore> Scores => db.SleepScores.Where(score => score.UserId == UserId);
@@ -163,7 +163,9 @@ public class NuitsController(
 
     private async Task<TimeZoneInfo> GetZoneAsync(CancellationToken ct)
     {
-        var zoneId = await db.Users.Where(user => user.Id == UserId).Select(user => user.Timezone).SingleAsync(ct);
+        var zoneId = await db.Users.Where(user => user.Id == UserId)
+            .Select(user => user.Timezone)
+            .FirstOrDefaultAsync(ct);
         return TimeZones.Find(zoneId) ?? TimeZoneInfo.Utc;
     }
 

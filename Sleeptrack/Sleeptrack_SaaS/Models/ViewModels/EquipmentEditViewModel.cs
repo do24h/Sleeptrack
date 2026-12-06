@@ -17,8 +17,6 @@ public class EquipmentEditViewModel
     public string Description { get; set; } = string.Empty;
 
     [StringLength(500, ErrorMessage = "Admin.Content.MaxLength")]
-    [Url(ErrorMessage = "Admin.Content.InvalidUrl")]
-    [RegularExpression("[Hh][Tt][Tt][Pp][Ss]?://[^\\s]+", ErrorMessage = "Admin.Content.InvalidUrl")]
     public string? ImageUrl { get; set; }
 
     public Microsoft.AspNetCore.Http.IFormFile? ImageFile { get; set; }

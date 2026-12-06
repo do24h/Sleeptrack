@@ -439,6 +439,7 @@
   <data name="Admin.Content.MaxLength" xml:space="preserve"><value>لا يجب أن يتجاوز هذا الحقل {1} حرفًا.</value></data>
   <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>أدخل عنوان HTTP أو HTTPS صالحًا.</value></data>
   <data name="Admin.Content.Image" xml:space="preserve"><value>عنوان الصورة</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>أدخل رابطًا أو اختر ملفًا. إذا قدمت الاثنين، فسيتم استخدام الصورة من جهازك.</value></data>
   <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>أؤكّد الحذف النهائي.</value></data>
   <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>أكِّد الحذف.</value></data>
   <data name="Admin.Content.Delete" xml:space="preserve"><value>حذف</value></data>
@@ -668,7 +669,7 @@
   <data name="Advice.Routine" xml:space="preserve"><value>مواعيد نومك واستيقاظك تتغيّر كثيرًا من يوم إلى آخر. الحفاظ على موعد استيقاظ واحد، حتى في عطلة نهاية الأسبوع، هو أقوى عامل في الانتظام.</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>تخطّي إلى المحتوى الرئيسي</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>قيمة `requestToken` التي تحصل عليها عبر `GET /api/antiforgery` في الجلسة نفسها.</value></data>
-  <data name="Api.Documentation" xml:space="preserve"><value>سجّل الدخول بحساب عضو على [/login](/login)، ثم عُد إلى Swagger في المتصفّح نفسه. لكتابة البيانات، نفِّذ `GET /api/antiforgery` وانسخ `requestToken` إلى الترويسة التي يحدّدها `headerName`. أدخل أوقات النوم بالتنسيق `HH:mm:ss` والتواريخ بالتنسيق `YYYY-MM-DD`. القوائم مرتّبة من الأحدث إلى الأقدم. استخدم `offset` و`limit` للتنقّل فيها.</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>في Swagger، اضغط «Authorize» وسجّل الدخول بحساب عضو. يستخدم الوصول إلى API تدفق Authorization Code مع PKCE. لكتابة البيانات، نفّذ `GET /api/antiforgery` وانسخ `requestToken` إلى الترويسة التي يحدّدها `headerName`. أدخل أوقات النوم بالتنسيق `HH:mm:ss` والتواريخ بالتنسيق `YYYY-MM-DD`. القوائم مرتّبة من الأحدث إلى الأقدم. استخدم `offset` و`limit` للتنقّل فيها.</value></data>
   <data name="Reports.PdfBest" xml:space="preserve"><value>أفضل ليلة</value></data>
   <data name="Reports.PdfWorst" xml:space="preserve"><value>أسوأ ليلة</value></data>
   <data name="Reports.PdfNights" xml:space="preserve"><value>الليالي المحللة</value></data>

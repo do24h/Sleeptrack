@@ -8,7 +8,8 @@
         "Nights.Save", "Nights.Back", "Nights.DuplicateDate", "Nights.React.Failed", "Nights.React.Sending"
     };
 }
-<div id="react-night-form"
+<div id="react-night-form" data-api-auth data-react-script="@Url.Content("~/js/react-night-form.js")"
+     data-auth-error="@L["Api.AuthFailed"]"
      data-token-url="@Url.Content("~/api/antiforgery")"
      data-save-url="@Url.Content("~/api/sleep")"
      data-list-url="@Url.Action("Index", new { days = 0 })"
@@ -27,5 +28,6 @@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/react@@18.3.1/umd/react.production.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/react-dom@@18.3.1/umd/react-dom.production.min.js"></script>
-    <script src="~/js/react-night-form.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/oidc-client-ts@@3.5.0/dist/browser/oidc-client-ts.min.js"></script>
+    <script type="module" src="~/js/api-auth-bootstrap.js" asp-append-version="true"></script>
 }

@@ -69,8 +69,10 @@ public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResourc
         form.CurrentImageUrl = item.ImageUrl;
         if (!Uri.TryCreate(form.AffiliateUrl, UriKind.Absolute, out var partner) || string.IsNullOrEmpty(partner.Host))
             ModelState.AddModelError(nameof(form.AffiliateUrl), localizer["Admin.Content.InvalidUrl"]);
-        if (form.ImageUrl is not null &&
-            (!Uri.TryCreate(form.ImageUrl, UriKind.Absolute, out var image) || string.IsNullOrEmpty(image.Host)))
+        var imageUrl = form.ImageUrl?.Trim();
+        if (form.ImageFile is null && !string.IsNullOrWhiteSpace(imageUrl) &&
+            (!Uri.TryCreate(imageUrl, UriKind.Absolute, out var image) ||
+             string.IsNullOrEmpty(image.Host) || image.Scheme is not ("http" or "https")))
             ModelState.AddModelError(nameof(form.ImageUrl), localizer["Admin.Content.InvalidUrl"]);
         if (!ModelState.IsValid)
             return View("Form", form);
@@ -105,7 +107,7 @@ public class EquipmentController(AppDbContext db, IStringLocalizer<SharedResourc
         item.Category = form.Category.Trim();
         item.DisplayOrder = form.DisplayOrder;
         var previousImage = item.ImageUrl;
-        item.ImageUrl = uploaded ?? form.ImageUrl ?? previousImage;
+        item.ImageUrl = uploaded ?? (string.IsNullOrWhiteSpace(imageUrl) ? previousImage : imageUrl);
         item.AffiliateUrl = form.AffiliateUrl;
         if (item.Id == 0)
             db.Equipment.Add(item);

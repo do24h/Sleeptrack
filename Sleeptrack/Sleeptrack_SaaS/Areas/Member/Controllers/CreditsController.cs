@@ -11,7 +11,7 @@ namespace Sleeptrack_SaaS.Areas.Member.Controllers;
 public class CreditsController(ICreditService credits, IPaymentService payments,
     IStringLocalizer<SharedResource> L) : Controller
 {
-    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+    private string UserId => User.GetSleeptrackUserId()!;
 
     // Écran 19 — US-42 : solde et historique réels.
     [HttpGet("credits")]

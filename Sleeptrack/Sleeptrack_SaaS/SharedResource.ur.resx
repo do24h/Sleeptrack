@@ -439,6 +439,7 @@
   <data name="Admin.Content.MaxLength" xml:space="preserve"><value>اس خانے میں {1} حروف سے زیادہ نہیں ہو سکتے۔</value></data>
   <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>درست HTTP یا HTTPS پتہ درج کریں۔</value></data>
   <data name="Admin.Content.Image" xml:space="preserve"><value>تصویر کا پتہ</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>URL درج کریں یا فائل منتخب کریں۔ اگر دونوں دیں تو آپ کے کمپیوٹر کی تصویر استعمال ہوگی۔</value></data>
   <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>میں مستقل حذف کرنے کی تصدیق کرتا/کرتی ہوں۔</value></data>
   <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>حذف کرنے کی تصدیق کریں۔</value></data>
   <data name="Admin.Content.Delete" xml:space="preserve"><value>حذف کریں</value></data>
@@ -668,7 +669,7 @@
   <data name="Advice.Routine" xml:space="preserve"><value>آپ کے سونے اور جاگنے کے اوقات دن بہ دن بہت بدلتے ہیں۔ ہفتے کے آخر سمیت ایک ہی وقت پر جاگنا باقاعدگی کے لیے سب سے مؤثر طریقہ ہے۔</value></data>
   <data name="Accessibility.SkipToContent" xml:space="preserve"><value>مرکزی مواد پر جائیں</value></data>
   <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>اسی سیشن میں `GET /api/antiforgery` سے حاصل کردہ `requestToken` کی قدر۔</value></data>
-  <data name="Api.Documentation" xml:space="preserve"><value>[/login](/login) پر ممبر اکاؤنٹ سے لاگ اِن کریں، پھر اسی براؤزر میں Swagger پر واپس آئیں۔ ڈیٹا لکھنے کے لیے `GET /api/antiforgery` چلائیں اور `requestToken` کو `headerName` میں بتائی گئی ہیڈر میں کاپی کریں۔ نیند کے اوقات `HH:mm:ss` فارمیٹ میں اور تاریخیں `YYYY-MM-DD` فارمیٹ میں درج کریں۔ فہرستیں نئی سے پرانی ترتیب میں ہیں۔ اُنہیں دیکھنے کے لیے `offset` اور `limit` استعمال کریں۔</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Swagger میں «Authorize» منتخب کریں اور ممبر اکاؤنٹ سے لاگ اِن کریں۔ API رسائی کے لیے Authorization Code اور PKCE استعمال ہوتے ہیں۔ ڈیٹا لکھنے کے لیے `GET /api/antiforgery` چلائیں اور `requestToken` کو `headerName` میں بتائی گئی ہیڈر میں کاپی کریں۔ نیند کے اوقات `HH:mm:ss` فارمیٹ میں اور تاریخیں `YYYY-MM-DD` فارمیٹ میں درج کریں۔ فہرستیں نئی سے پرانی ترتیب میں ہیں۔ اُنہیں دیکھنے کے لیے `offset` اور `limit` استعمال کریں۔</value></data>
   <data name="Reports.PdfBest" xml:space="preserve"><value>بہترین رات</value></data>
   <data name="Reports.PdfWorst" xml:space="preserve"><value>بدترین رات</value></data>
   <data name="Reports.PdfNights" xml:space="preserve"><value>تجزیہ شدہ راتیں</value></data>

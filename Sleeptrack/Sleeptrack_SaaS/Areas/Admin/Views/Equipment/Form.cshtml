@@ -9,7 +9,7 @@
 <section class="card">
     <a asp-action="Index">@L["Navigation.Equipment"]</a>
     <h1>@ViewData["Title"]</h1>
-    <form method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" enctype="multipart/form-data">
+    <form class="admin-equipment-form__editor" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" enctype="multipart/form-data">
         <div asp-validation-summary="All" role="alert"></div>
         <div class="form-grid">
             <label>
@@ -26,7 +26,9 @@
             </label>
             <label>
                 @L["Admin.Content.Image"]
-                <input asp-for="ImageUrl" type="url" aria-describedby="equipment-image-url-error" />
+                <input asp-for="ImageUrl" type="text" inputmode="url" autocomplete="url"
+                       aria-describedby="equipment-image-source-hint equipment-image-url-error" />
+                <small id="equipment-image-source-hint">@L["Admin.Equipment.ImageSourceHint"]</small>
                 <span asp-validation-for="ImageUrl" id="equipment-image-url-error" class="text-danger"></span>
             </label>
             <label>
@@ -56,9 +58,11 @@
     </form>
     @if (editing)
     {
-        <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
-            <label class="check"><input asp-for="ConfirmDelete" required /> @L["Admin.Content.ConfirmDelete"]</label>
-            <button class="button pink" type="submit">@L["Admin.Content.Delete"]</button>
+        <form class="admin-equipment-form__danger" method="post" asp-action="Delete" asp-route-id="@Model.Id">
+            <div class="admin-equipment-form__danger-actions">
+                <label class="check"><input asp-for="ConfirmDelete" required /> @L["Admin.Content.ConfirmDelete"]</label>
+                <button class="button pink" type="submit">@L["Admin.Content.Delete"]</button>
+            </div>
         </form>
     }
 </section>
