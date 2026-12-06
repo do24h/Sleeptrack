@@ -15,57 +15,58 @@
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="register-grid">
                 <label asp-for="Email" class="span-2">
-                    @L["Register.Email"]
+                    <span class="register-field-label">@L["Register.Email"]</span>
                     <input asp-for="Email" type="email" autocomplete="email" placeholder="rose@example.com" />
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </label>
                 <label asp-for="Password">
-                    @L["Register.Password"]
+                    <span class="register-field-label">@L["Register.Password"]</span>
                     <input asp-for="Password" type="password" autocomplete="new-password" />
                     <small class="muted">@L["Register.PasswordHint"]</small>
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </label>
                 <label asp-for="ConfirmPassword">
-                    @L["Register.ConfirmPassword"]
+                    <span class="register-field-label">@L["Register.ConfirmPassword"]</span>
                     <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
                     <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                 </label>
                 <label asp-for="DateOfBirth">
-                    @L["Register.DateOfBirth"]
-                    <input asp-for="DateOfBirth" type="date" max="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />
-                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                    <span class="register-field-label">@L["Register.DateOfBirth"]</span>
+                    <input asp-for="DateOfBirth" aria-describedby="DateOfBirth-error" type="date" max="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="DateOfBirth" id="DateOfBirth-error" class="text-danger"></span>
                 </label>
                 <label asp-for="Timezone">
-                    @L["Register.Timezone"]
-                    <select asp-for="Timezone">
+                    <span class="register-field-label">@L["Register.Timezone"]</span>
+                    <select asp-for="Timezone" aria-describedby="Timezone-error">
+                        <option value="">@L["Validation.TimezoneInvalid"]</option>
                     @foreach (var zone in Sleeptrack_SaaS.Services.TimeZones.All)
                     {
                         <option value="@zone.Id">@zone.Label</option>
                     }
                     </select>
-                    <span asp-validation-for="Timezone" class="text-danger"></span>
+                    <span asp-validation-for="Timezone" id="Timezone-error" class="text-danger"></span>
                 </label>
                 <label asp-for="TargetSleepHours">
-                    @L["Register.TargetSleepHours"]
-                    <input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" />
+                    <span class="register-field-label">@L["Register.TargetSleepHours"]</span>
+                    <input asp-for="TargetSleepHours" aria-describedby="TargetSleepHours-error" type="number" min="4" max="12" step="0.5" />
                     <small class="muted">@L["Register.SleepGoalHint"]</small>
-                    <span asp-validation-for="TargetSleepHours" class="text-danger"></span>
+                    <span asp-validation-for="TargetSleepHours" id="TargetSleepHours-error" class="text-danger"></span>
                 </label>
                 <label asp-for="Goal">
-                    @L["Register.Goal"]
+                    <span class="register-field-label">@L["Register.Goal"]</span>
                     <input asp-for="Goal" type="text" maxlength="200" placeholder="@L["Register.GoalPlaceholder"]" />
                     <span asp-validation-for="Goal" class="text-danger"></span>
                 </label>
             </div>
             <label class="check">
-                <input asp-for="ConsentData" />
+                <input asp-for="ConsentData" aria-describedby="ConsentData-error" data-consent-required="@L["Register.ConsentRequired"]" />
                 @L["Register.ConsentText"]
-                <span asp-validation-for="ConsentData" class="text-danger"></span>
+                <span asp-validation-for="ConsentData" id="ConsentData-error" class="text-danger"></span>
             </label>
             <label class="check">
-                <input asp-for="AcknowledgeNotMedical" />
+                <input asp-for="AcknowledgeNotMedical" aria-describedby="AcknowledgeNotMedical-error" data-consent-required="@L["Register.MedicalNoticeRequired"]" />
                 @L["Register.MedicalNoticeText"]
-                <span asp-validation-for="AcknowledgeNotMedical" class="text-danger"></span>
+                <span asp-validation-for="AcknowledgeNotMedical" id="AcknowledgeNotMedical-error" class="text-danger"></span>
             </label>
             <button class="button auth-submit" type="submit">@L["Register.Submit"]</button>
         </form>
@@ -91,4 +92,14 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        jQuery(function ($) {
+            $(".register-layout input[data-consent-required]").each(function () {
+                $(this).rules("add", {
+                    required: true,
+                    messages: { required: this.dataset.consentRequired }
+                });
+            });
+        });
+    </script>
 }
