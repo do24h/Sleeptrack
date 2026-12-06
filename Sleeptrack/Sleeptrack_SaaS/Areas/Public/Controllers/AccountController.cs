@@ -80,21 +80,31 @@ public class AccountController : Controller
     }
 
     [HttpGet("register")]
-    public IActionResult Register() => View(new RegisterViewModel());
+    public IActionResult Register() => View(new RegisterViewModel
+    {
+        Timezone = "America/Toronto",
+        TargetSleepHours = 8
+    });
 
     [HttpPost("register")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
+        if (!model.ConsentData)
+            ModelState.AddModelError(nameof(model.ConsentData), _localizer["Register.ConsentRequired"]);
+
+        if (!model.AcknowledgeNotMedical)
+            ModelState.AddModelError(nameof(model.AcknowledgeNotMedical), _localizer["Register.MedicalNoticeRequired"]);
+
         if (!ModelState.IsValid) return View(model);
 
         var user = new ApplicationUser
         {
             UserName = model.Email,
             Email = model.Email,
-            DateOfBirth = model.DateOfBirth,
+            DateOfBirth = model.DateOfBirth!.Value,
             Timezone = model.Timezone,
-            TargetSleepHours = model.TargetSleepHours,
+            TargetSleepHours = model.TargetSleepHours!.Value,
             Goal = model.Goal,
             SensitiveDataConsentAt = DateTime.UtcNow,
             MedicalDisclaimerAcknowledgedAt = DateTime.UtcNow
@@ -246,7 +256,25 @@ public class AccountController : Controller
             TempData["PasswordReset"] = true;
             return RedirectToAction(nameof(Login));
         }
-        foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+        foreach (var error in result.Errors)
+            {
+                var field = error.Code switch
+                {
+                    nameof(IdentityErrorDescriber.InvalidEmail) or
+                    nameof(IdentityErrorDescriber.InvalidUserName) or
+                    nameof(IdentityErrorDescriber.DuplicateEmail) or
+                    nameof(IdentityErrorDescriber.DuplicateUserName) => nameof(model.Email),
+                    nameof(IdentityErrorDescriber.PasswordTooShort) or
+                    nameof(IdentityErrorDescriber.PasswordRequiresNonAlphanumeric) or
+                    nameof(IdentityErrorDescriber.PasswordRequiresDigit) or
+                    nameof(IdentityErrorDescriber.PasswordRequiresLower) or
+                    nameof(IdentityErrorDescriber.PasswordRequiresUpper) or
+                    nameof(IdentityErrorDescriber.PasswordRequiresUniqueChars) => nameof(model.Password),
+                    _ => string.Empty
+                };
+
+                ModelState.AddModelError(field, error.Description);
+            }
         return View(model);
     }
 
