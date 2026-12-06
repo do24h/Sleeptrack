@@ -1405,12 +1405,19 @@ body.public[data-theme="dark"] .home-cta {
     min-width: 124px
 }
 
-.person:before {
-    content: '';
-    background: #89ac66;
+.person__avatar {
+    display: inline-flex;
+    flex: 0 0 26px;
     width: 26px;
     height: 26px;
-    border-radius: 50%
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.person__avatar svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .clock {
@@ -1448,7 +1455,7 @@ body.public[data-theme="dark"] .home-cta {
     margin: 0
 }
 
-.moon {
+.pagehead__cloud {
     display: inline-flex;
     flex: 0 0 64px;
     width: 64px;
@@ -1458,7 +1465,7 @@ body.public[data-theme="dark"] .home-cta {
     color: #89938e;
 }
 
-.moon svg {
+.pagehead__cloud svg {
     display: block;
     width: 64px;
     height: 60px;
@@ -2425,13 +2432,13 @@ progress::-webkit-progress-value {
         font-size: 24px
     }
 
-    .moon {
+    .pagehead__cloud {
         flex-basis: 48px;
         width: 48px;
         height: 46px;
     }
 
-    .moon svg {
+    .pagehead__cloud svg {
         width: 48px;
         height: 46px;
     }
