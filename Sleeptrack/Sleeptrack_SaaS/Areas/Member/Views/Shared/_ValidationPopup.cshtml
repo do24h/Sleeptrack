@@ -45,8 +45,10 @@
             });
         }
 
+        document.addEventListener("sleeptrack:validation-errors", show);
+
         dialog.addEventListener("close", function () {
-            var first = document.querySelector(".input-validation-error");
+            var first = document.querySelector('.input-validation-error, #react-night-form [aria-invalid="true"]');
             if (first) first.focus();
         });
     })();
