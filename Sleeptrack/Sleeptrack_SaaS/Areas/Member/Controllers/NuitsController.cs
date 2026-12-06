@@ -71,11 +71,9 @@ public class NuitsController(
         var zone = await GetZoneAsync(ct);
         var today = Today(zone);
         SetCreateDateBounds(today);
-        var yesterday = today.AddDays(-1);
-        var alreadyRecorded = await Nights.AnyAsync(entry => entry.Date == yesterday, ct);
         return View("CreateInteractive", new SleepEntryFormViewModel
         {
-            Date = alreadyRecorded ? null : yesterday,
+            Date = today,
             SleepOnsetMinutes = 0,
             Awakenings = 0,
             QualityRating = 7,

@@ -12,6 +12,9 @@
             name: input.name,
             type: input.tagName === 'TEXTAREA' ? 'textarea' : input.type,
             initialValue: input.value,
+            requiredMessage: input.getAttribute('data-val-required'),
+            rangeMessage: input.getAttribute('data-val-range'),
+            lengthMessage: input.getAttribute('data-val-length'),
             label: label.firstChild.textContent.trim(),
             constraints: Object.fromEntries(['required', 'min', 'max', 'step', 'maxlength', 'rows']
                 .filter(attribute => input.hasAttribute(attribute))
@@ -28,14 +31,47 @@
         const [saving, setSaving] = useState(false);
         const form = useRef(null);
         const pending = useRef(false);
+        const showValidation = useRef(false);
 
         useEffect(() => {
-            form.current.querySelector('[aria-invalid="true"]')?.focus();
+            if (!showValidation.current) return;
+            showValidation.current = false;
+            const firstInvalid = form.current.querySelector('[aria-invalid="true"]');
+            if (!firstInvalid) return;
+            form.current.dispatchEvent(new Event('sleeptrack:validation-errors', { bubbles: true }));
+            if (!document.getElementById('stPopup')?.open) firstInvalid.focus();
         }, [errors]);
 
         async function submit(event) {
             event.preventDefault();
             if (pending.current) return;
+            const fieldErrors = {};
+            for (const { name, type, requiredMessage, rangeMessage, lengthMessage } of fields) {
+                const input = form.current.elements.namedItem(name);
+                if (!input.validity.valid) {
+                    const validity = input.validity;
+                    let error = labels['Validation.Summary'];
+                    if (validity.valueMissing && requiredMessage) {
+                        error = requiredMessage;
+                    } else if (type === 'date' && (validity.rangeUnderflow || validity.rangeOverflow)) {
+                        error = labels[validity.rangeUnderflow ? 'Validation.DateTooOld' : 'Validation.DateFuture'];
+                    } else if (type === 'time') {
+                        error = labels['Validation.HabitTime'];
+                    } else if ((validity.rangeUnderflow || validity.rangeOverflow) && rangeMessage) {
+                        error = rangeMessage;
+                    } else if (validity.tooLong && lengthMessage) {
+                        error = lengthMessage;
+                    }
+                    fieldErrors[name] = [error];
+                }
+            }
+            if (Object.keys(fieldErrors).length) {
+                setMessage('');
+                showValidation.current = true;
+                setErrors(fieldErrors);
+                return;
+            }
+
             pending.current = true;
             setSaving(true);
             setErrors({});
@@ -64,6 +100,7 @@
                     return;
                 }
                 if (result.status === 409) {
+                    showValidation.current = true;
                     setErrors({ Date: [labels['Nights.DuplicateDate']] });
                 } else if (result.status === 400 && result.headers.get('content-type')?.includes('json')) {
                     const problem = await result.json();
@@ -74,6 +111,7 @@
                         if (field) mapped[field.name] = messages;
                     }
                     if (!Object.keys(mapped).length) throw new Error();
+                    showValidation.current = true;
                     setErrors(mapped);
                 } else {
                     throw new Error();
@@ -86,7 +124,7 @@
         }
 
         return (
-            <form ref={form} className="card entry-form" onSubmit={submit} aria-busy={saving}>
+            <form ref={form} className="card entry-form" noValidate onSubmit={submit} aria-busy={saving}>
                 {message && <p role="alert">{message}</p>}
                 <div className="form-grid">
                     {fields.map(({ name, type, label, constraints }) => {
@@ -95,10 +133,19 @@
                         const className = range ? 'wide range-label' : type === 'textarea' ? 'wide' : undefined;
                         const props = {
                             ...constraints, id, name, value: values[name],
+                            className: errors[name] ? 'input-validation-error' : undefined,
                             'aria-invalid': Boolean(errors[name]), 'aria-describedby': id + '-error',
                             onChange: event => {
                                 const value = event.target.value;
                                 setValues(previous => ({ ...previous, [name]: value }));
+                                if (event.target.validity.valid) {
+                                    setErrors(previous => {
+                                        if (!previous[name]) return previous;
+                                        const next = { ...previous };
+                                        delete next[name];
+                                        return next;
+                                    });
+                                }
                             }
                         };
                         return (
