@@ -46,7 +46,7 @@ body.app[data-theme="dark"] .pagehead {
     background: var(--background);
     color: var(--text);
 }
-body.app[data-theme="dark"] .moon { color: #c6c2f2; }
+body.app[data-theme="dark"] .pagehead__cloud { color: #c6c2f2; }
 
 /* The banner is an independent user choice: Rose stays pink, even in dark mode. */
 body.app[data-banner="rose"] .banner,
@@ -289,7 +289,7 @@ body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; text-d
     body.app[data-theme="auto"] .main,
     body.app[data-theme="auto"] .content,
     body.app[data-theme="auto"] .pagehead { background: var(--background); color: var(--text); }
-    body.app[data-theme="auto"] .moon { color: #c6c2f2; }
+    body.app[data-theme="auto"] .pagehead__cloud { color: #c6c2f2; }
     body.app[data-theme="auto"][data-banner="rose"] .banner {
         background-color: #fad4dd;
         background-image: repeating-linear-gradient(92deg, transparent 0 15px, #efb7c455 16px 18px, transparent 19px 29px), repeating-linear-gradient(88deg, transparent 0 36px, #e8a2b33b 37px 39px, transparent 40px 53px);
