@@ -705,4 +705,9 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>概要は必須です。</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>本文は必須です。</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>カバー画像は必須です。URLを入力するか、ファイルを選択してください。</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>名前は必須です。</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>説明は必須です。</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>カテゴリーは必須です。</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>アフィリエイトリンクは必須です。</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>機器の写真は必須です。URLを入力するか、ファイルを選択してください。</value></data>
 </root>

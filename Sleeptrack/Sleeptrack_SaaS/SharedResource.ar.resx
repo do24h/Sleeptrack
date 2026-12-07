@@ -705,4 +705,9 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>الملخص مطلوب.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>المحتوى مطلوب.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>صورة الغلاف مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>الاسم مطلوب.</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>الوصف مطلوب.</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>الفئة مطلوبة.</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>رابط التسويق بالعمولة مطلوب.</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>صورة المعدّات مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
 </root>

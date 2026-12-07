@@ -705,4 +705,9 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>Rezime a obligatwa.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>Kontni an obligatwa.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>Yon imaj kouvèti obligatwa. Antre yon URL oswa chwazi yon fichye.</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>Non an obligatwa.</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>Deskripsyon an obligatwa.</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>Kategori a obligatwa.</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>Lyen afilye a obligatwa.</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>Foto ekipman an obligatwa. Antre yon URL oswa chwazi yon fichye.</value></data>
 </root>
