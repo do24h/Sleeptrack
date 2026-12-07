@@ -1,2 +1,52 @@
-﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+@using System.Text.Json
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+@*
+    Correction — jQuery Validation traduit en neuf langues.
+
+    La bibliothèque lit les attributs HTML (required, min, max, maxlength, type)
+    et applique ses propres règles, avec ses messages intégrés… en anglais. Nos
+    traductions, elles, n'arrivent que par les attributs data-val-* générés
+    depuis les annotations du modèle. Un champ qui porte les deux voyait donc
+    s'afficher « Please enter a value less than or equal to 20 » au lieu de
+    « Entrez un nombre entre 0 et 20 ».
+
+    On remplace ici les messages par défaut par ceux des .resx. C'est le seul
+    endroit à toucher : tous les formulaires du projet chargent ce partiel, y
+    compris ceux de l'espace public et de l'administration.
+
+    jQuery.validator.format transforme {0} en la valeur de la règle.
+*@
+@{
+    var messagesValidation = JsonSerializer.Serialize(new
+    {
+        required = L["Validation.Required"].Value,
+        email = L["Validation.Js.Email"].Value,
+        number = L["Validation.Js.Number"].Value,
+        date = L["Validation.Js.Date"].Value,
+        maxlength = L["Validation.Js.MaxLength"].Value,
+        min = L["Validation.Js.Min"].Value,
+        max = L["Validation.Js.Max"].Value
+    });
+}
+<script>
+    (function () {
+        if (!window.jQuery || !jQuery.validator) return;
+
+        var m = @Html.Raw(messagesValidation);
+        var f = jQuery.validator.format;
+
+        jQuery.extend(jQuery.validator.messages, {
+            required: m.required,
+            email: m.email,
+            number: m.number,
+            date: m.date,
+            maxlength: f(m.maxlength),
+            min: f(m.min),
+            max: f(m.max)
+        });
+    })();
+</script>

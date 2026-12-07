@@ -689,4 +689,15 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>دوبارہ کوشش کریں</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ ہو رہا ہے…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>کرنسی</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>زبان کے مطابق</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>قیمتیں اور رقوم اسی کرنسی میں دکھائی جاتی ہیں۔</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>نامعلوم کرنسی۔</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>یہ خانہ لازمی ہے۔</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>درست ای میل پتہ درج کریں۔</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>درست نمبر درج کریں۔</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>درست تاریخ درج کریں۔</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>زیادہ سے زیادہ {0} حروف درج کریں۔</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>{0} یا اس سے بڑی قدر درج کریں۔</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>{0} یا اس سے چھوٹی قدر درج کریں۔</value></data>
 </root>

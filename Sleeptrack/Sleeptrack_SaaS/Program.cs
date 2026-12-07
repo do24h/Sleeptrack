@@ -203,6 +203,8 @@ app.UseHttpsRedirection();
 
 app.UseSleeptrackLocalization();
 
+app.UseSleeptrackCurrency();
+
 if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
 {
     app.UseSwagger(options => options.PreSerializeFilters.Add((document, request) =>

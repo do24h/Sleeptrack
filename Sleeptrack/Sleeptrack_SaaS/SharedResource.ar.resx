@@ -689,4 +689,15 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>تعذّر حفظ الليلة. حاول مرة أخرى.</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>جارٍ حفظ الليلة…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>العملة</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>حسب اللغة</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>تُعرض الأسعار والمبالغ بهذه العملة.</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>عملة غير معروفة.</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>هذا الحقل مطلوب.</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صالحًا.</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>أدخل رقمًا صالحًا.</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>أدخل تاريخًا صالحًا.</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>أدخل {0} حرفًا على الأكثر.</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>أدخل قيمة أكبر من أو تساوي {0}.</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>أدخل قيمة أصغر من أو تساوي {0}.</value></data>
 </root>

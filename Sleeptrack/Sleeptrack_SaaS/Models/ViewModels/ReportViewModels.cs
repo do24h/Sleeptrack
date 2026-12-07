@@ -6,10 +6,10 @@ namespace Sleeptrack_SaaS.Models.ViewModels;
 
 public class ReportRequestViewModel : IValidatableObject
 {
-    [Required, DataType(DataType.Date)]
+    [Required(ErrorMessage = "Validation.DateRequired"), DataType(DataType.Date)]
     public DateTime Start { get; set; } = DateTime.Today.AddDays(-29);
 
-    [Required, DataType(DataType.Date)]
+    [Required(ErrorMessage = "Validation.DateRequired"), DataType(DataType.Date)]
     public DateTime End { get; set; } = DateTime.Today;
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

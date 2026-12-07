@@ -689,4 +689,15 @@
   <data name="Dashboard.React.Retry" xml:space="preserve"><value>फिर से कोशिश करें</value></data>
   <data name="Nights.React.Failed" xml:space="preserve"><value>नींद का रिकॉर्ड सहेजा नहीं जा सका। फिर से कोशिश करें।</value></data>
   <data name="Nights.React.Sending" xml:space="preserve"><value>नींद का रिकॉर्ड सहेजा जा रहा है…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>मुद्रा</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>भाषा के अनुसार</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>कीमतें और राशियाँ इसी मुद्रा में दिखाई जाती हैं।</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>अज्ञात मुद्रा।</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>यह फ़ील्ड आवश्यक है।</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>मान्य ईमेल पता दर्ज करें।</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>मान्य संख्या दर्ज करें।</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>मान्य तिथि दर्ज करें।</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>अधिकतम {0} अक्षर दर्ज करें।</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>{0} या उससे बड़ा मान दर्ज करें।</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>{0} या उससे छोटा मान दर्ज करें।</value></data>
 </root>
