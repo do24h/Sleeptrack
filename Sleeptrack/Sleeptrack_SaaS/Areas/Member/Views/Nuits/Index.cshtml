@@ -54,7 +54,14 @@
                     <tr>
                         @foreach (var column in new[] { "Date", "ShortBed", "ShortWake", "ShortDuration", "ShortQuality", "ShortRest", "Score", "Actions" })
                         {
-                            <th scope="col">@L["Nights." + column]</th>
+                            @if (column == "Actions")
+                            {
+                                <th scope="col" aria-label="@L["Common.Actions"]"></th>
+                            }
+                            else
+                            {
+                                <th scope="col">@L["Nights." + column]</th>
+                            }
                         }
                     </tr>
                 </thead>
@@ -71,7 +78,6 @@
                             <td><span class="badge">@(night.Score?.ToString("0") ?? "—")</span></td>
                             <td class="row-actions">
                                 <a asp-action="Edit" asp-route-id="@night.Entry.Id">@L["Nights.ShortEdit"]</a>
-                                <a class="nights-delete" asp-action="Delete" asp-route-id="@night.Entry.Id" aria-label="@L["Nights.Delete"]">@L["Nights.ShortDelete"]</a>
                             </td>
                         </tr>
                     }
