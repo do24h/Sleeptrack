@@ -427,6 +427,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>ユーザーがいません。</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>ユーザーを編集</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>ロックされたアカウント</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>ユーザーを作成</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>管理者を作成</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>一般ユーザーを作成する場合は通常の登録フォームへ進み、本人にプロフィールと同意を入力してもらい、初回10クレジットを付与します。</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>管理者アカウントを作成しました。サインイン前にメール確認が必要です。</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>アカウントは作成されましたが、確認メールを送信できませんでした。</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>このメールアドレスはすでに使用されています。</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>Sleeptrack 管理者アカウントを確認してください</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>有効なアカウント</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>アカウントをロック</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>アカウントのロックを解除</value></data>
@@ -705,4 +712,5 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>概要は必須です。</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>本文は必須です。</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>カバー画像は必須です。URLを入力するか、ファイルを選択してください。</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>お気に入り: {0}</value></data>
 </root>

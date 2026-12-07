@@ -1,0 +1,63 @@
+@model Sleeptrack_SaaS.Models.ViewModels.AdminUserCreateViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@{
+    var isAdministrator = Model.Role == AppRoles.Administrator;
+    ViewData["Title"] = L["Admin.Users.Create"].Value;
+}
+
+<section class="card admin-content-form">
+    <a asp-action="Index">← @L["Admin.Navigation.Users"]</a>
+    <h1>@ViewData["Title"]</h1>
+
+    <form id="admin-user-create-form" class="admin-content-form__editor" method="post" asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="admin-user-detail__validation" role="alert"></div>
+
+        <div class="admin-user-create__fields">
+            <label class="wide" for="Role">
+                @L["Admin.Users.Role"]
+                <select asp-for="Role" id="Role" data-user-role-select>
+                    <option value="User">@L["Admin.Users.Role.User"]</option>
+                    <option value="Administrator">@L["Admin.Users.Role.Administrator"]</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </label>
+
+            <p class="wide admin-user-create__hint" data-member-registration-hint hidden>
+                @L["Admin.Users.MemberRegistrationHint"]
+            </p>
+
+            <div class="wide admin-user-create__fields" data-administrator-fields @(isAdministrator ? null : "hidden")>
+                <label>
+                    @L["Admin.Users.Email"]
+                    <input asp-for="Email" type="email" autocomplete="email" required="@(isAdministrator ? "required" : null)" disabled="@(!isAdministrator ? "disabled" : null)" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </label>
+                <label>
+                    @L["Register.Password"]
+                    <input asp-for="Password" type="password" autocomplete="new-password" required="@(isAdministrator ? "required" : null)" disabled="@(!isAdministrator ? "disabled" : null)" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </label>
+                <label class="wide">
+                    @L["Register.ConfirmPassword"]
+                    <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" required="@(isAdministrator ? "required" : null)" disabled="@(!isAdministrator ? "disabled" : null)" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button class="button" type="submit"
+                    data-member-label="@L["Register.Submit"]"
+                    data-administrator-label="@L["Admin.Users.CreateAdministrator"]">
+                @(isAdministrator ? L["Admin.Users.CreateAdministrator"] : L["Register.Submit"])
+            </button>
+            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <script src="~/js/admin-user-create.js" asp-append-version="true"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

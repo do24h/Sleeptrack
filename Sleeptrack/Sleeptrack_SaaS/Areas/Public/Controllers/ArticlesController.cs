@@ -18,11 +18,12 @@ public class ArticlesController(AppDbContext db, ArticlePhotos photos) : Control
         db.Articles.AsNoTracking().Where(article => article.PublishedAt <= DateTime.UtcNow);
 
     [HttpGet("articles")]
-    public async Task<IActionResult> Index(ArticleType? type, string? tag, CancellationToken ct)
+    public async Task<IActionResult> Index(string? q, ArticleType? type, string? tag, CancellationToken ct)
     {
-        if (!ModelState.IsValid || (tag?.Length ?? 0) > 200)
+        if (!ModelState.IsValid || (q?.Length ?? 0) > 200 || (tag?.Length ?? 0) > 200)
             return BadRequest();
 
+        q = string.IsNullOrWhiteSpace(q) ? null : q.Trim();
         tag = string.IsNullOrWhiteSpace(tag) ? null : tag.Trim();
 
         var articles = PublishedArticles;
@@ -31,6 +32,10 @@ public class ArticlesController(AppDbContext db, ArticlePhotos photos) : Control
 
         if (type.HasValue)
             articles = articles.Where(article => article.Type == type.Value);
+
+        if (q is not null)
+            articles = articles.Where(article => article.Title.Contains(q) || article.Summary.Contains(q) ||
+                (article.Tags != null && article.Tags.Contains(q)));
 
         if (tag is not null)
         {
@@ -44,6 +49,7 @@ public class ArticlesController(AppDbContext db, ArticlePhotos photos) : Control
 
         return View(new ArticleCatalogViewModel
         {
+            Search = q,
             Type = type,
             Tag = tag,
             Tags = rawTags.SelectMany(value => value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
@@ -51,6 +57,7 @@ public class ArticlesController(AppDbContext db, ArticlePhotos photos) : Control
             Articles = await articles.OrderByDescending(article => article.PublishedAt).ThenBy(article => article.Id)
                 .Select(article => new Article
                 {
+                    Id = article.Id,
                     Title = article.Title,
                     Slug = article.Slug,
                     Type = article.Type,

@@ -1058,6 +1058,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>No users found.</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>Edit a user</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>Account locked</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>Create user</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>Create administrator</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>To create a member, continue to the standard registration form so they can provide their profile and consent and receive their 10 initial credits.</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>Administrator account created. They must confirm their email before signing in.</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>The account was created, but its confirmation email could not be sent.</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>An account already uses this email address.</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>Confirm your Sleeptrack administrator account</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>Active account</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>Lock account</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>Unlock account</value></data>
@@ -1373,4 +1380,5 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>The summary is required.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>The content is required.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>A cover image is required. Enter a URL or choose a file.</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>Favorite: {0}</value></data>
 </root>

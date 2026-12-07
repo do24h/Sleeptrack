@@ -427,6 +427,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>没有用户。</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>编辑用户</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>账户已锁定</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>创建用户</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>创建管理员</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>如需创建普通用户，请继续前往标准注册表单，由用户填写个人资料并同意相关条款，随后获得初始10个积分。</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>管理员账户已创建。登录前需要确认电子邮件。</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>账户已创建，但确认邮件发送失败。</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>此电子邮件地址已被账户使用。</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>确认您的 Sleeptrack 管理员账户</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>账户正常</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>锁定账户</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>解锁账户</value></data>
@@ -705,4 +712,5 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>摘要为必填项。</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>正文为必填项。</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>封面图片为必填项。请输入网址或选择文件。</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>收藏：{0}</value></data>
 </root>

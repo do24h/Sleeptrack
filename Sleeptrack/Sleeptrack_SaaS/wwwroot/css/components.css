@@ -750,9 +750,15 @@ body.app[data-theme="dark"] .st-error-text { color: #ff8fbc; }
    qu'on ait à écrire trois jeux de règles.
    --------------------------------------------------------------------------- */
 body.st-with-sidebar .public-header,
+body.st-with-sidebar .banner,
 body.st-with-sidebar > main,
 body.st-with-sidebar .public-footer {
     margin-left: 230px;
+}
+
+body.st-with-sidebar > main.container {
+    width: calc(100% - 230px);
+    min-width: 0;
 }
 
 body.st-with-sidebar .sidebar {
@@ -775,19 +781,37 @@ body.st-with-sidebar .sidebar__nav a.active {
     color: var(--text, #1d2825);
 }
 
-/* En dessous de 768 px, site.css repasse la barre en bandeau horizontal :
+/* En dessous de 800 px, site.css repasse la barre en bandeau horizontal :
    le décalage de 230 px n'a plus lieu d'être. */
-@media (max-width: 768px) {
+@media (max-width: 800px) {
 
     body.st-with-sidebar .public-header,
+    body.st-with-sidebar .banner,
     body.st-with-sidebar > main,
     body.st-with-sidebar .public-footer {
         margin-left: 0;
     }
 
+    body.st-with-sidebar > main.container {
+        width: 100%;
+    }
+
     body.st-with-sidebar .sidebar {
         border-right: 0;
         border-bottom: 1px solid var(--border, #dce4e1);
+    }
+}
+
+@media (min-width: 801px) and (max-width: 1200px) {
+    body.st-with-sidebar .public-header,
+    body.st-with-sidebar .banner,
+    body.st-with-sidebar > main,
+    body.st-with-sidebar .public-footer {
+        margin-left: 200px;
+    }
+
+    body.st-with-sidebar > main.container {
+        width: calc(100% - 200px);
     }
 }
 

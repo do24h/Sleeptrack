@@ -19,13 +19,30 @@ public class UsersController(AppDbContext db, UserManager<ApplicationUser> users
     private const int DeletionGracePeriodDays = 30;
 
     [HttpGet("admin/users")]
-    public async Task<IActionResult> Index(string? search, CancellationToken ct)
+    public async Task<IActionResult> Index(string? search, string? filter, CancellationToken ct)
     {
         var accounts = db.Users.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(search))
             accounts = accounts.Where(user => user.Email != null && user.Email.Contains(search.Trim()));
 
         var now = DateTimeOffset.UtcNow;
+        var selectedFilter = filter?.Trim().ToLowerInvariant();
+        if (selectedFilter is not ("user" or "administrator" or "blocked"))
+            selectedFilter = "all";
+
+        var administratorIds = db.UserRoles
+            .Join(db.Roles, membership => membership.RoleId, role => role.Id,
+                (membership, role) => new { membership.UserId, role.Name })
+            .Where(membership => membership.Name == AppRoles.Administrator)
+            .Select(membership => membership.UserId);
+
+        if (selectedFilter == "administrator")
+            accounts = accounts.Where(user => administratorIds.Contains(user.Id));
+        else if (selectedFilter == "user")
+            accounts = accounts.Where(user => !administratorIds.Contains(user.Id));
+        else if (selectedFilter == "blocked")
+            accounts = accounts.Where(user => user.LockoutEnabled && user.LockoutEnd > now);
+
         var rows = await accounts.OrderBy(user => user.Email).ThenBy(user => user.Id)
             .Select(user => new UserListItemViewModel
             {
@@ -42,7 +59,83 @@ public class UsersController(AppDbContext db, UserManager<ApplicationUser> users
                     .Select(transaction => transaction.Balance).FirstOrDefault()
             }).ToListAsync(ct);
 
-        return View(new UserListViewModel { Search = search, Users = rows });
+        return View(new UserListViewModel { Search = search, Filter = selectedFilter, Users = rows });
+    }
+
+    [HttpGet("admin/users/create")]
+    public IActionResult Create() => View(new AdminUserCreateViewModel());
+
+    [HttpPost("admin/users/create")]
+    public async Task<IActionResult> Create(AdminUserCreateViewModel model, CancellationToken ct)
+    {
+        // Member accounts must use the normal registration flow so the member can
+        // provide their own profile data and consent.
+        if (model.Role == AppRoles.User)
+            return RedirectToAction("Register", "Account", new { area = "Public" });
+
+        if (model.Role != AppRoles.Administrator)
+            ModelState.AddModelError(nameof(model.Role), localizer["Admin.Users.InvalidRole"]);
+
+        if (!ModelState.IsValid)
+            return View(model);
+
+        if (await users.FindByEmailAsync(model.Email) is not null)
+        {
+            ModelState.AddModelError(nameof(model.Email), localizer["Admin.Users.EmailExists"]);
+            return View(model);
+        }
+
+        var account = new ApplicationUser
+        {
+            UserName = model.Email,
+            Email = model.Email,
+            DateOfBirth = new DateTime(2000, 1, 1),
+            Timezone = TimeZones.Default,
+            TargetSleepHours = 8,
+            Goal = null
+        };
+
+        await using (var transaction = await db.Database.BeginTransactionAsync(ct))
+        {
+            var createResult = await users.CreateAsync(account, model.Password);
+            if (!createResult.Succeeded)
+            {
+                foreach (var error in createResult.Errors)
+                    ModelState.AddModelError(string.Empty, error.Description);
+                return View(model);
+            }
+
+            var roleResult = await users.AddToRoleAsync(account, AppRoles.Administrator);
+            if (!roleResult.Succeeded)
+            {
+                foreach (var error in roleResult.Errors)
+                    ModelState.AddModelError(string.Empty, error.Description);
+                return View(model);
+            }
+
+            await transaction.CommitAsync(ct);
+        }
+
+        try
+        {
+            var code = await users.GenerateEmailConfirmationTokenAsync(account);
+            var confirmationLink = Url.Action("ConfirmEmail", "Account", new
+            {
+                area = "Public", userId = account.Id, code, email = account.Email
+            }, Request.Scheme);
+            if (confirmationLink is not null)
+                await emailSender.SendAsync(account.Email!, localizer["Account.ConfirmationSubject"], confirmationLink);
+            else
+                throw new InvalidOperationException("Could not generate the account confirmation link.");
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Could not send an administrator confirmation email to {UserId}.", account.Id);
+            TempData["UserCreateEmailFailed"] = true;
+        }
+
+        TempData["UserCreated"] = true;
+        return RedirectToAction(nameof(Index));
     }
 
     [HttpGet("admin/users/{id}/edit")]
