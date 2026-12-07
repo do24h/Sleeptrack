@@ -8,11 +8,11 @@ public class EquipmentEditViewModel
     [BindNever]
     public int? Id { get; set; }
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Equipment.NameRequired")]
     [StringLength(150, ErrorMessage = "Admin.Content.MaxLength")]
     public string Name { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Equipment.DescriptionRequired")]
     [StringLength(1000, ErrorMessage = "Admin.Content.MaxLength")]
     public string Description { get; set; } = string.Empty;
 
@@ -24,13 +24,13 @@ public class EquipmentEditViewModel
     [BindNever]
     public string? CurrentImageUrl { get; set; }
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Equipment.AffiliateUrlRequired")]
     [StringLength(1000, ErrorMessage = "Admin.Content.MaxLength")]
     [Url(ErrorMessage = "Admin.Content.InvalidUrl")]
     [RegularExpression("[Hh][Tt][Tt][Pp][Ss]?://[^\\s]+", ErrorMessage = "Admin.Content.InvalidUrl")]
     public string AffiliateUrl { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Admin.Content.Required")]
+    [Required(ErrorMessage = "Admin.Equipment.CategoryRequired")]
     [StringLength(60, ErrorMessage = "Admin.Content.MaxLength")]
     public string Category { get; set; } = string.Empty;
 

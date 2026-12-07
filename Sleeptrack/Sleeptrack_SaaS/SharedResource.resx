@@ -1385,4 +1385,9 @@
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>Le contenu est obligatoire.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>Une image de couverture est obligatoire. Ajoutez une URL ou choisissez un fichier.</value></data>
   <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>Favori : {0}</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>Le nom est obligatoire.</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>La description est obligatoire.</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>La catégorie est obligatoire.</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>Le lien affilié est obligatoire.</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>La photo de l’équipement est obligatoire. Ajoutez une URL ou choisissez un fichier.</value></data>
 </root>

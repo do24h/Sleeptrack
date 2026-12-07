@@ -1381,4 +1381,9 @@
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>The content is required.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>A cover image is required. Enter a URL or choose a file.</value></data>
   <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>Favorite: {0}</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>The name is required.</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>The description is required.</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>The category is required.</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>The affiliate link is required.</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>An equipment photo is required. Enter a URL or choose a file.</value></data>
 </root>

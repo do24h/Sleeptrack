@@ -713,4 +713,9 @@
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>正文为必填项。</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>封面图片为必填项。请输入网址或选择文件。</value></data>
   <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>收藏：{0}</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>名称为必填项。</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>描述为必填项。</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>类别为必填项。</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>联盟链接为必填项。</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>设备照片为必填项。请输入网址或选择文件。</value></data>
 </root>
