@@ -24,16 +24,7 @@ public class HabitEntryFormViewModel
     public TimeSpan? CaffeineLastTime { get; set; }
 
 
-    // Correction — ces quatre champs étaient des int NON nullables valant 0 par défaut.
-    // Conséquence : le formulaire s'ouvrait avec « 0 » déjà inscrit, [Required] ne
-    // pouvait jamais se déclencher (0 n'est pas null), et une journée se créait sans
-    // que personne n'ait rien saisi.
-    //
-    // En int?, le champ s'ouvre VIDE et [Required] fait son travail : « Ce champ est
-    // obligatoire. », en rouge, dans la langue de l'interface. Le service convertit en
-    // 0 au moment d'écrire en base, donc l'entité et le calcul du score ne changent pas.
-    //
-    // StressLevel reste un int : c'est une glissière, elle a toujours une valeur.
+    // Les champs nullables permettent de distinguer une absence de saisie de zéro.
     [Required(ErrorMessage = "Validation.Required")]
     [Range(0, 20, ErrorMessage = "Validation.NumberRange")]
     public int? AlcoholDrinks { get; set; }

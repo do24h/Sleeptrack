@@ -28,7 +28,7 @@ public sealed record AccountDataPdfOverview(
     string ScoresValue,
     DateTime GeneratedAt);
 
-/// <summary>Creates a portrait, paginated, branded PDF copy of a member's account data.</summary>
+// Creates a portrait, paginated, branded PDF copy of a member's account data.
 public static class AccountDataPdfExporter
 {
     private static readonly string[] Fonts = ["Segoe UI", "Nirmala UI", "Yu Gothic UI", "Microsoft YaHei", "Lato"];

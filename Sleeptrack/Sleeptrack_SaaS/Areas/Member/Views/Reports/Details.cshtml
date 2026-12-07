@@ -2,7 +2,7 @@
 @using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = L["Reports.DetailsTitle", Model.RangeLabel].Value;   // Maquette 3_rapport_detail
+    ViewData["Title"] = L["Reports.DetailsTitle", Model.RangeLabel].Value;
     var d = Model.Data;
     // US-54 — on garde la clé de ressource, pas le texte : la jauge se traduit avec la page.
     var meters = new (string Key, double Value, int Max, string Css)[]
@@ -74,12 +74,6 @@
     </div>
 
     <div class="st-stack">
-        @* US-63 — la carte ne s'affiche que lorsqu'un résumé existe. Elle annonçait
-           jusqu'ici une fonctionnalité « à venir en phase 9 », ce qui n'a plus de sens
-           maintenant qu'on y est. Le jour où la génération est branchée, il suffit de
-           remplir AiSummary : la carte revient seule, avec le vrai texte.
-           Reports.AiNote reste affichée — c'est elle qui porte le critère
-           d'acceptation : l'IA reçoit les scores, elle ne les calcule jamais. *@
         @if (!string.IsNullOrWhiteSpace(Model.AiSummary))
         {
             <section class="card cyan">

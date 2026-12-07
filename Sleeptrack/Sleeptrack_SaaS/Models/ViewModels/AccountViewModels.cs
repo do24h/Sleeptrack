@@ -13,7 +13,7 @@ public class ResetPasswordViewModel
     [Required, EmailAddress]
     public string Email { get; set; } = string.Empty;
 
-    /// <summary>Code de vérification à usage unique reçu par courriel.</summary>
+    // Code de vérification à usage unique reçu par courriel.
     [Required, StringLength(6, MinimumLength = 6), RegularExpression(@"^\d{6}$")]
     public string Code { get; set; } = string.Empty;
 
@@ -24,7 +24,7 @@ public class ResetPasswordViewModel
     public string ConfirmPassword { get; set; } = string.Empty;
 }
 
-/// <summary>Code à 6 chiffres demandé à la connexion (2FA).</summary>
+// Code à 6 chiffres demandé à la connexion (2FA).
 public class VerifyTwoFactorViewModel : IValidatableObject
 {
     public string Code { get; set; } = string.Empty;
@@ -41,7 +41,7 @@ public class VerifyTwoFactorViewModel : IValidatableObject
     }
 }
 
-/// <summary>Activation de la 2FA (page Settings/TwoFactor).</summary>
+// Activation de la 2FA (page Settings/TwoFactor).
 public class EnableTwoFactorViewModel
 {
     public bool IsEnabled { get; set; }
@@ -69,9 +69,6 @@ public class ProfileViewModel
     [StringLength(100)]
     public string? Name { get; set; }
 
-    // Correction — sans ErrorMessage, ASP.NET produit son message par défaut, en
-    // anglais, quelle que soit la langue de l'interface. Les clés existaient déjà
-    // dans les .resx : il manquait seulement de les désigner.
     [Required(ErrorMessage = "Validation.DateOfBirthRequired"), DataType(DataType.Date)]
     public DateTime DateOfBirth { get; set; }
 
@@ -86,10 +83,8 @@ public class ProfileViewModel
     public int CreditBalance { get; set; }
 }
 
-/// <summary>
-/// Préférences d'affichage. Le cahier n'a pas de colonne pour elles : on peut les garder
-/// dans un cookie, ou ajouter ces champs à ApplicationUser (extension).
-/// </summary>
+// Préférences d'affichage. Le cahier n'a pas de colonne pour elles : on peut les garder
+// dans un cookie, ou ajouter ces champs à ApplicationUser (extension).
 public class PreferencesViewModel
 {
     [Display(Name = "Settings.Theme"), RegularExpression("^(light|dark|auto)$", ErrorMessage = "Settings.InvalidTheme")]
@@ -111,18 +106,11 @@ public class PreferencesViewModel
     [Display(Name = "Settings.TimezoneAuto")]
     public bool UseDeviceTimezone { get; set; }
 
-    // Correction — l'expression régulière n'acceptait que fr, en et es : choisir
-    // l'arabe, le japonais ou n'importe quelle autre des neuf langues était rejeté.
-    // La liste des langues traduites est dans LocalizationSetup et change avec le
-    // projet ; une annotation ne peut pas l'interroger, donc la validation se fait
-    // dans le contrôleur, comme celle du fuseau horaire juste au-dessus.
-    /// Porte une CULTURE (« fr-CA », « en-US »), pas un code de langue : deux cultures
-    /// d'une même langue peuvent différer par le format des dates et par la devise.
-    /// Le nom de la propriété est conservé, il est lu par la vue et le cookie.
+    // Le contrôleur valide la langue selon les cultures proposées.
     [Display(Name = "Settings.Language")]
     public string Language { get; set; } = "fr-CA";
 
-    /// US-42 — code ISO de la devise, ou « auto » pour qu'elle suive la langue.
+    // US-42 — code ISO de la devise, ou « auto » pour qu'elle suive la langue.
     [Display(Name = "Settings.Currency")]
     public string Currency { get; set; } = Currencies.FollowLanguage;
 }

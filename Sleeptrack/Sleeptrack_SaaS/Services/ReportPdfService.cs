@@ -10,34 +10,17 @@ namespace Sleeptrack_SaaS.Services;
 
 public interface IReportPdfService
 {
-    /// <summary>Rend le rapport en PDF. Rien n'est écrit sur disque.</summary>
+    // Rend le rapport en PDF. Rien n'est écrit sur disque.
     byte[] Render(ReportDetailsViewModel model);
 
-    /// <summary>Nom de fichier proposé au téléchargement et en pièce jointe.</summary>
+    // Nom de fichier proposé au téléchargement et en pièce jointe.
     string FileName(ReportDetailsViewModel model);
 }
 
-/// <summary>
-/// US-39 — génération du PDF d'un rapport avec QuestPDF.
-///
-/// Le PDF est produit à la demande et n'est jamais stocké : la colonne Report.PdfPath
-/// reste donc vide. C'est volontaire. Un fichier sur disque demanderait un dossier
-/// inscriptible, une purge, et une invalidation si le rapport change ; ici le contenu
-/// vient toujours de ScoresJson, qui est la source de vérité. Le coût est négligeable
-/// (quelques dizaines de millisecondes) et il n'y a rien à nettoyer.
-/// </summary>
+// Génère le PDF à la demande à partir des données du rapport.
 public sealed class ReportPdfService(IStringLocalizer<SharedResource> localizer) : IReportPdfService
 {
-    // Chaîne de replis : QuestPDF essaie les polices dans l'ordre, caractère par
-    // caractère, et passe à la suivante quand la précédente ne sait pas dessiner un
-    // glyphe. Les quatre premières sont livrées avec Windows et couvrent à elles
-    // seules les neuf langues de l'application ; Lato est embarquée dans QuestPDF et
-    // sert de filet, elle est donc toujours disponible.
-    //
-    //   Segoe UI          latin, arabe, ourdou
-    //   Nirmala UI        devanagari (hindi)
-    //   Yu Gothic UI      japonais
-    //   Microsoft YaHei   chinois simplifié
+    // Les polices de secours couvrent les glyphes absents de la police principale.
     private static readonly string[] Polices =
         ["Segoe UI", "Nirmala UI", "Yu Gothic UI", "Microsoft YaHei", "Lato"];
 
@@ -56,10 +39,6 @@ public sealed class ReportPdfService(IStringLocalizer<SharedResource> localizer)
                 page.Size(PageSizes.A4);
                 page.Margin(36);
                 page.DefaultTextStyle(style => style.FontSize(10).FontFamily(Polices).FontColor("#1d2825"));
-
-                // Pour l'arabe et l'ourdou, QuestPDF sait inverser le sens de la mise en
-                // page. Décommenter la ligne suivante après avoir vérifié le rendu :
-                // if (CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft) page.ContentFromRightToLeft();
 
                 page.Header().Column(entete =>
                 {

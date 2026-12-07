@@ -7,18 +7,12 @@ namespace Sleeptrack_SaaS.Services;
 
 public interface IReportMailer
 {
-    /// <summary>Envoie le rapport en pièce jointe. Renvoie false si l'envoi a échoué.</summary>
+    // Envoie le rapport en pièce jointe. Renvoie false si l'envoi a échoué.
     Task<bool> SendReportAsync(string email, string subject, string htmlBody,
         byte[] pdf, string fileName, CancellationToken ct = default);
 }
 
-/// <summary>
-/// US-40 — envoi du rapport par courriel, via MailKit et SMTP.
-///
-/// Un service distinct de IAccountEmailSender : celui-là envoie des liens et des codes
-/// de connexion, celui-ci une pièce jointe. Les mélanger aurait obligé à ajouter un
-/// paramètre « pièce jointe » à toutes les méthodes de compte, qui n'en ont pas besoin.
-/// </summary>
+// Envoie le PDF du rapport en pièce jointe via SMTP.
 public sealed class SmtpReportMailer(IConfiguration configuration, ILogger<SmtpReportMailer> logger)
     : IReportMailer
 {
@@ -81,7 +75,7 @@ public sealed class SmtpReportMailer(IConfiguration configuration, ILogger<SmtpR
     }
 }
 
-/// <summary>Repli de développement : le courriel est écrit dans le journal, rien n'est envoyé.</summary>
+// Repli de développement : le courriel est écrit dans le journal, rien n'est envoyé.
 public sealed class DevelopmentReportMailer(ILogger<DevelopmentReportMailer> logger) : IReportMailer
 {
     public Task<bool> SendReportAsync(string email, string subject, string htmlBody,

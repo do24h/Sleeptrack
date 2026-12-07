@@ -58,8 +58,8 @@ public class AdminCreditsViewModel
     public int CreditsAwarded { get; set; }
     public int CreditsPurchased { get; set; }
     public int CreditsSpent { get; set; }
-    /// US-42 — on ne peut pas additionner des yens et des euros : les revenus sont
-    /// groupés par devise, comme le tableau de bord le fait déjà.
+    // US-42 — on ne peut pas additionner des yens et des euros : les revenus sont
+    // groupés par devise, comme le tableau de bord le fait déjà.
     public List<AdminRevenue> Revenue { get; set; } = new();
     public int PaidOrders { get; set; }
     public int PendingOrders { get; set; }

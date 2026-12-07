@@ -8,25 +8,12 @@ namespace Sleeptrack_SaaS.Services;
 
 public interface IAiSummaryService
 {
-    /// <summary>
-    /// Produit un résumé narratif à partir des scores DÉJÀ calculés.
-    /// Renvoie null si aucun résumé n'a pu être produit : le rapport reste valide.
-    /// </summary>
+    // Produit un résumé narratif à partir des scores DÉJÀ calculés.
+    // Renvoie null si aucun résumé n'a pu être produit : le rapport reste valide.
     Task<string?> SummarizeAsync(ReportData data, CancellationToken ct = default);
 }
 
-/// <summary>
-/// US-63 — appel à un service d'IA externe.
-///
-/// Critère d'acceptation : « l'IA reçoit les scores déjà calculés et ne les calcule
-/// jamais ». C'est la raison d'être de ConstruirePrompt : on n'envoie que des nombres
-/// finis, et on demande une reformulation en français courant. Aucune valeur renvoyée
-/// par le modèle n'est réinjectée dans le rapport — seul le texte est conservé.
-///
-/// L'API visée est celle, très répandue, des « chat completions » : un POST JSON avec
-/// une liste de messages. Endpoint, clé et modèle viennent de la configuration, donc
-/// changer de fournisseur ne demande pas de recompiler.
-/// </summary>
+// Envoie les scores calculés au fournisseur configuré pour obtenir un résumé.
 public sealed class HttpAiSummaryService(
     IHttpClientFactory fabrique,
     IConfiguration configuration,
@@ -117,13 +104,7 @@ public sealed class HttpAiSummaryService(
     }
 }
 
-/// <summary>
-/// Repli utilisé tant qu'aucune clé n'est configurée.
-///
-/// Ce service n'appelle AUCUNE intelligence artificielle : il compose une phrase à
-/// partir des scores. Il porte donc une mention explicite, pour qu'un résumé fabriqué
-/// localement ne puisse pas être pris pour un texte produit par un modèle.
-/// </summary>
+// Compose un résumé local si aucune clé API n’est configurée.
 public sealed class LocalAiSummaryService(IStringLocalizer<SharedResource> localizer) : IAiSummaryService
 {
     public Task<string?> SummarizeAsync(ReportData data, CancellationToken ct = default)

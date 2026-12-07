@@ -22,15 +22,7 @@ using Sleeptrack_SaaS.Security;
 // déclarée. Community est gratuite pour un projet de cette taille.
 QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 
-// Depuis QuestPDF 2026.9.0, trois défauts ont changé : les polices du système ne
-// sont plus utilisées, et une police ou un glyphe manquant arrête la génération au
-// lieu d'être remplacé en silence. On rétablit l'ancien comportement, parce que le
-// PDF doit sortir en neuf langues et qu'on s'appuie sur les polices de Windows.
-//
-// La bibliothèque recommande plutôt d'embarquer ses propres fichiers de police dans
-// le projet : le rendu est alors identique sur toutes les machines. C'est la bonne
-// solution à terme, mais elle suppose de choisir et de livrer des polices couvrant
-// l'arabe, le japonais, le chinois et le devanagari.
+// Utilise les polices du système pour les rapports multilingues.
 QuestPDF.Settings.UseSystemFonts = true;
 QuestPDF.Settings.ThrowOnMissingFontFamilies = false;
 QuestPDF.Settings.ThrowOnMissingTextGlyphs = false;
@@ -150,11 +142,7 @@ builder.Services.AddSignalR();
 builder.Services.AddScoped<ICreditService, CreditService>();
 builder.Services.AddScoped<IReportService, ReportService>();
 
-// US-39 / US-40 — génération du PDF et envoi par courriel.
-// Même règle que pour les courriels de compte : sans SMTP configuré, on écrit dans
-// le journal en développement plutôt que d'échouer.
-// US-43 — paiement. Une seule implémentation : sans clé configurée, EstConfigure est
-// faux et le contrôleur retombe de lui-même sur l'écran simulé.
+// En développement, les envois de rapports sont journalisés si SMTP est absent.
 builder.Services.AddScoped<IPaymentService, StripePaymentService>();
 
 // US-63 — résumé narratif. Avec une clé, on appelle le service externe ; sans clé, un

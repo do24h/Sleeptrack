@@ -15,17 +15,17 @@ public interface ICreditService
 
     // ---------------- US-44 : cycle de vie d'une commande ----------------
 
-    /// <summary>Crée la commande au statut Pending et fige la devise du moment.</summary>
+    // Crée la commande au statut Pending et fige la devise du moment.
     Task<Order> StartPurchaseAsync(string userId, CancellationToken ct = default);
 
-    /// <summary>Lit une commande du membre. Renvoie null si elle ne lui appartient pas.</summary>
+    // Lit une commande du membre. Renvoie null si elle ne lui appartient pas.
     Task<Order?> GetOrderAsync(string userId, int orderId, CancellationToken ct = default);
 
-    /// <summary>Marque la commande payée et accorde les crédits. Idempotent.</summary>
+    // Marque la commande payée et accorde les crédits. Idempotent.
     Task<Order?> ConfirmPurchaseAsync(string userId, int orderId, string? sessionId = null,
         CancellationToken ct = default);
 
-    /// <summary>Marque la commande annulée. Sans effet si elle est déjà payée.</summary>
+    // Marque la commande annulée. Sans effet si elle est déjà payée.
     Task<Order?> CancelPurchaseAsync(string userId, int orderId, CancellationToken ct = default);
 }
 
@@ -165,13 +165,6 @@ public class CreditService(AppDbContext db) : ICreditService
             Orders = orderRows
         };
     }
-    // ---------------- US-44 : cycle de vie d'une commande ----------------
-    //
-    // Les écrans d'achat lisaient jusqu'ici des objets fabriqués dans PreviewData.
-    // La commande est maintenant une vraie ligne en base, créée avant le paiement
-    // et mise à jour après. L'US-43 n'aura qu'à remplacer l'écran simulé par une
-    // session Stripe : la commande existe déjà, son identifiant circule, et c'est
-    // ConfirmPurchaseAsync qui sera appelée par le retour de Stripe.
 
     public async Task<Order> StartPurchaseAsync(string userId, CancellationToken ct = default)
     {

@@ -4,10 +4,8 @@ using Duende.IdentityServer.Models;
 
 namespace Sleeptrack_SaaS.Security;
 
-/// <summary>
-/// In-memory configuration for the first-party Sleeptrack API and browser clients.
-/// User accounts remain in the existing ASP.NET Identity database.
-/// </summary>
+// In-memory configuration for the first-party Sleeptrack API and browser clients.
+// User accounts remain in the existing ASP.NET Identity database.
 public static class IdentityServerConfiguration
 {
     public const string ApiScope = "sleeptrack.api";

@@ -8,10 +8,6 @@
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 
 <div class="form-layout">
-@* Correction — novalidate : sans lui, le navigateur affiche d'abord SA propre
-   bulle (« Entrez un chiffre valide »), qui n'est ni rouge, ni stylable, ni
-   traduite dans nos neuf langues. En la désactivant, c'est la validation
-   d'ASP.NET qui s'affiche : dans nos spans, en rouge, et traduite. *@
     <form class="card entry-form" method="post" novalidate asp-action="Edit" asp-route-id="@Model.Id">
         <a asp-action="Index">← @L["Habits.Back"]</a>
         <h2>@L["Habits.EditTitle"]</h2>

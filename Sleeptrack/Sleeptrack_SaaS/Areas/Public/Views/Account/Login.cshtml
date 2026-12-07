@@ -7,7 +7,6 @@
     var returnUrl = ViewData["ReturnUrl"] as string;
 }
 
-@* Maquette : 20_connexion.png *@
 <section class="auth-split">
     <div class="auth-form">
         @if (TempData["PasswordReset"] is true) { <p role="status">@L["Password.ResetSuccess"]</p> }

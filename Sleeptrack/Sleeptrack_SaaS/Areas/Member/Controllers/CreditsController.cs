@@ -13,21 +13,10 @@ public class CreditsController(ICreditService credits, IPaymentService payments,
 {
     private string UserId => User.GetSleeptrackUserId()!;
 
-    // Écran 19 — US-42 : solde et historique réels.
     [HttpGet("credits")]
     public async Task<IActionResult> Index(CancellationToken ct) =>
         View(await credits.GetMemberPageAsync(UserId, ct));
 
-    // ---------------- US-44 ----------------
-    //
-    // Les trois écrans affichaient des commandes fabriquées dans PreviewData : rien
-    // n'était enregistré, et le solde ne bougeait pas. La commande est maintenant
-    // créée en base avant le paiement, puis confirmée ou annulée.
-    //
-    // Le paiement lui-même reste simulé — c'est l'US-43. Quand Stripe arrivera,
-    // seule la redirection ci-dessous change : au lieu d'aller vers FakeCheckout,
-    // Checkout ouvrira la session Stripe avec l'identifiant de cette commande, et
-    // le retour de Stripe appellera ConfirmPurchaseAsync, exactement comme FakePay.
 
     [HttpPost("credits/checkout"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Checkout(CancellationToken ct)
@@ -74,7 +63,6 @@ public class CreditsController(ICreditService credits, IPaymentService payments,
         return order is null ? NotFound() : RedirectToAction(nameof(Cancel), new { id = order.Id });
     }
 
-    // Écran 20
     [HttpGet("credits/success/{id:int}")]
     public async Task<IActionResult> Success(int id, CancellationToken ct,
         [FromQuery(Name = "session_id")] string? sessionId = null)
@@ -96,7 +84,6 @@ public class CreditsController(ICreditService credits, IPaymentService payments,
         return View(order);
     }
 
-    // Écran 21
     [HttpGet("credits/cancel/{id:int}")]
     public async Task<IActionResult> Cancel(int id, CancellationToken ct)
     {

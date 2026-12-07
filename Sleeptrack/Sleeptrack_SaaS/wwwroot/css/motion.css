@@ -1,15 +1,4 @@
-/* =============================================================================
-   motion.css — US-57 · transitions et animations
-   -----------------------------------------------------------------------------
-   Principe : le mouvement sert à expliquer ce qui vient de changer, puis il
-   s'arrête. Rien ne bouge en continu, rien ne tourne. Toutes les durées sont
-   sous 350 ms et toutes les courbes décélèrent, parce qu'un élément qui freine
-   en arrivant paraît posé alors qu'une vitesse constante paraît mécanique.
-
-   Le bloc prefers-reduced-motion, tout en bas, désactive l'ensemble pour les
-   personnes qui ont demandé moins d'animations dans leur système. C'est une
-   exigence WCAG 2.3.3, pas une politesse.
-   ============================================================================= */
+/* Transitions et animations de l’interface. */
 
 :root {
     /* Décélération marquée : rapide au départ, lente à l'arrivée. */
@@ -18,22 +7,12 @@
 }
 
 
-/* -----------------------------------------------------------------------------
-   1. Transition d'une page à l'autre
-   -----------------------------------------------------------------------------
-   L'API View Transitions anime la navigation entre deux documents sans une
-   ligne de JavaScript. Les navigateurs qui ne la connaissent pas ignorent ce
-   bloc et naviguent normalement : il n'y a rien à prévoir en repli.
-   -------------------------------------------------------------------------- */
+/* Transition entre deux pages pour les navigateurs compatibles. */
 @view-transition {
     navigation: auto;
 }
 
-/* Les deux animations démarrent ensemble : l'ancienne page s'efface et recule
-   d'un cheveu pendant que la nouvelle monte et apparaît. C'est un vrai fondu
-   enchaîné, et non un noir entre les deux. Les durées sont volontairement
-   longues pour l'échelle d'une page entière — en dessous de 400 ms, sur un
-   serveur local où tout arrive instantanément, l'œil ne voit rien passer. */
+/* Fondu enchaîné entre les deux pages. */
 ::view-transition-old(root) {
     animation: st-page-sortie 420ms var(--st-sortie) both;
 }
@@ -55,25 +34,8 @@
     }
 }
 
-/* -----------------------------------------------------------------------------
-   1 bis. Le filet de sécurité
-   -----------------------------------------------------------------------------
-   Une transition entre deux documents n'est jouée que si la page suivante est
-   prête assez vite. En Debug, avec les requêtes Entity Framework et la
-   compilation à la première visite, le serveur dépasse souvent ce délai et le
-   navigateur saute la transition — sans erreur, silencieusement. C'est ce qui
-   fait qu'elle ne se voit qu'une fois sur deux.
-
-   Ce bloc anime donc le contenu à chaque chargement, indépendamment. Quand la
-   transition joue, le fondu et cette montée se complètent ; quand elle est
-   sautée, la montée reste et la page ne surgit jamais d'un coup. Dans les deux
-   cas il se passe quelque chose.
-
-   fill-mode « backwards » et non « both » : avec « both », le transform final
-   resterait appliqué en permanence, et un conteneur transformé devient le
-   repère des éléments position: fixed qu'il contient — .st-modal, qui doit
-   couvrir tout l'écran, se retrouverait enfermée dans la zone de contenu.
-   -------------------------------------------------------------------------- */
+/* Anime le contenu si le navigateur saute la transition de page.
+   Le mode backwards préserve le positionnement des modales. */
 @media (prefers-reduced-motion: no-preference) {
 
     #main-content {
@@ -96,12 +58,7 @@ html {
 }
 
 
-/* Nommer un élément le sort du fondu général : il est reconnu comme « le même »
-   d'une page à l'autre et reste donc immobile pendant que le contenu change.
-   C'est ce détail qui fait la différence entre une application et un diaporama.
-   Un nom doit être unique dans la page — chacun de ces blocs n'apparaît qu'une
-   fois par gabarit. On ne décale jamais en X : la mise en page passe en RTL en
-   arabe et en ourdou, et un mouvement latéral y partirait du mauvais côté. */
+/* Les éléments nommés restent fixes entre deux pages. */
 .sidebar {
     view-transition-name: st-sidebar;
 }
@@ -143,11 +100,7 @@ html {
     box-shadow: 0 14px 30px rgba(16, 32, 26, .13);
 }
 
-/* Apparition au défilement, pilotée par la position dans la fenêtre plutôt que
-   par une minuterie : une carte déjà visible au chargement est posée d'emblée,
-   une carte plus bas se lève quand on arrive dessus. Le @supports est
-   indispensable — sans lui, un navigateur sans timeline de défilement laisserait
-   les cartes bloquées à opacity: 0. */
+/* Active l’apparition au défilement seulement si le navigateur la prend en charge. */
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
 
@@ -192,12 +145,7 @@ html {
 }
 
 
-/* -----------------------------------------------------------------------------
-   4. Boutons et pastilles
-   -----------------------------------------------------------------------------
-   Un très léger enfoncement au clic : le bouton accuse réception avant même que
-   la page suivante ne réponde.
-   -------------------------------------------------------------------------- */
+/* Retour visuel à l’appui sur un bouton. */
 .button,
 .pill,
 .periods button,
@@ -216,14 +164,7 @@ html {
 }
 
 
-/* -----------------------------------------------------------------------------
-   5. Histogramme « Rapports par semaine »
-   -----------------------------------------------------------------------------
-   Les barres poussent depuis leur base. On anime transform et non height :
-   la hauteur réelle est posée en style inline par la vue, et scaleY la
-   respecte tout en restant sur le compositeur, donc sans recalcul de mise en
-   page à chaque image.
-   -------------------------------------------------------------------------- */
+/* scaleY anime les barres sans recalculer leur hauteur. */
 .bars span {
     transform-origin: bottom;
     animation: st-barre 650ms var(--st-sortie) both;
@@ -270,13 +211,7 @@ html {
 }
 
 
-/* -----------------------------------------------------------------------------
-   7. Respect du réglage système
-   -----------------------------------------------------------------------------
-   Quelqu'un qui a coché « réduire les animations » le fait souvent pour une
-   raison médicale : vertiges, migraines, troubles vestibulaires. On coupe tout,
-   y compris la transition de page.
-   -------------------------------------------------------------------------- */
+/* Respecte la préférence système de réduction des animations. */
 @media (prefers-reduced-motion: reduce) {
 
     @view-transition {

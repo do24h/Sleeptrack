@@ -9,9 +9,9 @@ public class Article
     public string Summary { get; set; } = string.Empty;
     public string Body { get; set; } = string.Empty;
     public string? CoverImageUrl { get; set; }
-    /// <summary>Étiquettes séparées par des virgules (ex. "sommeil,routine").</summary>
+    // Étiquettes séparées par des virgules (ex. "sommeil,routine").
     public string? Tags { get; set; }
-    /// <summary>Null = brouillon.</summary>
+    // Null = brouillon.
     public DateTime? PublishedAt { get; set; }
     public string? AuthorUserId { get; set; }
     public ApplicationUser? Author { get; set; }

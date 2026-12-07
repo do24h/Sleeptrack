@@ -1,11 +1,6 @@
 ﻿namespace Sleeptrack_SaaS.Models.Entities;
 
-/// <summary>
-/// Achat de crédits (Stripe). Le cahier nomme le champ AmountUsd : ici Amount + Currency,
-/// parce que l'application vend dans plusieurs devises (US-42). La devise est figée au
-/// moment de l'achat : une commande passée en yens reste en yens, même si le client
-/// change ensuite de langue.
-/// </summary>
+// Commande de crédits dont la devise est fixée à l’achat.
 public class Order
 {
     public int Id { get; set; }

@@ -7,13 +7,7 @@
 }
 <div asp-validation-summary="ModelOnly" class="st-error-text" role="alert"></div>
 
-@* Correction — plus de min/max en dur sur les champs nombre.
-   jQuery lisait ces attributs HTML et appliquait SA règle, avec son message
-   anglais par défaut, en ignorant data-val-range qui porte notre traduction.
-   Les bornes viennent maintenant du seul [Range] du modèle : une seule source,
-   et le message sort dans la langue de l'interface.
-   Les curseurs (type="range") gardent min et max : là, ce ne sont pas des
-   contraintes de validation mais la définition même de la glissière. *@
+@* Les bornes du modèle fournissent les messages traduits. *@
 <div class="form-grid">
     <label>
         @L["Habits.Field.Date"]

@@ -1,6 +1,6 @@
 namespace Sleeptrack_SaaS.Models.Entities;
 
-/// <summary>EXTENSION (US-76) : un clic sur un lien affilié.</summary>
+// EXTENSION (US-76) : un clic sur un lien affilié.
 public class EquipmentClick
 {
     public int Id { get; set; }
