@@ -18,8 +18,8 @@
             <label class="sr-only" for="public-equipment-search">@L["Common.Search"]</label>
             <input id="public-equipment-search" type="search" name="q" value="@Model.Search" placeholder="@L["Common.Search"]…" />
             <label class="sr-only" for="public-equipment-category">@L["Equipment.Category"]</label>
-            <select id="public-equipment-category" name="category" class="public-catalog__select">
-                <option value="">@L["Equipment.Category"] · @L["Common.All"]</option>
+            <select id="public-equipment-category" name="category" class="public-catalog__select" title="@L["Equipment.Category"]">
+                <option value="">@L["Equipment.Category"]</option>
                 @foreach (var category in Model.Categories)
                 {
                     <option value="@category" selected="@(string.Equals(Model.Category, category, StringComparison.OrdinalIgnoreCase))">@category</option>
@@ -66,5 +66,6 @@
 </section>
 
 @section Scripts {
+    <script src="~/js/public-catalog-search.js" asp-append-version="true"></script>
     <script src="~/js/catalog-favorites.js" asp-append-version="true"></script>
 }
