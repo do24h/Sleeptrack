@@ -6,6 +6,17 @@ namespace Sleeptrack_SaaS.Controllers;
 [AllowAnonymous]
 public sealed class ThemePreferenceController : Controller
 {
+    [HttpGet("/preferences/theme")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult Read()
+    {
+        var theme = Request.Cookies["Sleeptrack.Theme"];
+        if (theme is not ("light" or "dark" or "auto"))
+            theme = "light";
+
+        return Json(new { theme });
+    }
+
     [HttpPost("/preferences/theme")]
     [ValidateAntiForgeryToken]
     public IActionResult Save(string theme)

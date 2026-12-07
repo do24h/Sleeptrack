@@ -64,7 +64,7 @@
                         <th scope="col">@L["Habits.Col.Stress"]</th>
                         <th scope="col">@L["Habits.Col.Naps"]</th>
                         <th scope="col">@L["Habits.Col.Score"]</th>
-                        <th scope="col">@L["Common.Actions"]</th>
+                        <th scope="col" aria-label="@L["Common.Actions"]"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -90,7 +90,6 @@
                         </td>
                         <td class="row-actions">
                             <a asp-action="Edit" asp-route-id="@h.Id">@L["Common.Edit"]</a>
-                            <a class="delete-row" asp-action="Delete" asp-route-id="@h.Id">@L["Habits.Delete"]</a>
                         </td>
                     </tr>
                 }

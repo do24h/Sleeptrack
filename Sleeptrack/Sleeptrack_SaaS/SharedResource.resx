@@ -1062,6 +1062,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>Aucun utilisateur trouvé.</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>Modifier un utilisateur</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>Compte verrouillé</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>Créer un utilisateur</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>Créer l’administrateur</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>Pour créer un utilisateur, poursuivez dans le formulaire d’inscription standard afin qu’il fournisse son profil et son consentement et reçoive ses 10 crédits initiaux.</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>Compte administrateur créé. Il devra confirmer son courriel avant de se connecter.</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>Le compte a été créé, mais le courriel de confirmation n’a pas pu être envoyé.</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>Un compte utilise déjà cette adresse courriel.</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>Confirmez votre compte administrateur Sleeptrack</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>Compte actif</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>Verrouiller le compte</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>Déverrouiller le compte</value></data>
@@ -1377,6 +1384,7 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>Le résumé est obligatoire.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>Le contenu est obligatoire.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>Une image de couverture est obligatoire. Ajoutez une URL ou choisissez un fichier.</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>Favori : {0}</value></data>
   <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>Le nom est obligatoire.</value></data>
   <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>La description est obligatoire.</value></data>
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>La catégorie est obligatoire.</value></data>

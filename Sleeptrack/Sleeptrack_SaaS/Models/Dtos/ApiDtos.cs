@@ -69,4 +69,15 @@ public record ArticleDto(
     IReadOnlyList<string> Tags,
     DateTime? PublishedAt);
 
+public record ArticleDetailsDto(
+    int Id,
+    string Title,
+    string Slug,
+    string Type,
+    string Summary,
+    string Body,
+    string? CoverImageUrl,
+    IReadOnlyList<string> Tags,
+    DateTime? PublishedAt);
+
 public record EquipmentDto(int Id, string Name, string Description, string? ImageUrl, string Category, string AffiliateUrl);

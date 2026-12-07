@@ -5,46 +5,78 @@
     ViewData["Title"] = L["Admin.Navigation.Users"].Value;
 }
 
-<section class="admin-users-page">
-    <h1>@ViewData["Title"]</h1>
-    <form method="get" asp-action="Index" role="search">
-        <label asp-for="Search">@L["Admin.Users.Email"]</label>
-        <input asp-for="Search" type="search" />
-        <button class="button" type="submit">@L["Common.Search"]</button>
-    </form>
-    <div class="admin-users-table-wrapper">
-        <table class="admin-users-table">
-            <thead>
-                <tr>
-                    <th scope="col">@L["Admin.Users.Email"]</th>
-                    <th scope="col">@L["Admin.Users.Role"]</th>
-                    <th scope="col">@L["Admin.Navigation.Credits"]</th>
-                    <th scope="col">@L["Admin.Users.Created"]</th>
-                    <th scope="col">@L["Common.Actions"]</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var user in Model.Users)
-                {
-                    <tr>
-                        <td>@user.Email</td>
-                        <td>
-                            @L[$"Admin.Users.Role.{user.Role}"]
-                            @if (user.IsLocked)
-                            {
-                                <span> · @L["Admin.Users.Locked"]</span>
-                            }
-                        </td>
-                        <td>@user.CreditBalance</td>
-                        <td>@user.CreatedAt.ToString("d")</td>
-                        <td><a asp-action="Edit" asp-route-id="@user.Id">@L["Common.Edit"]</a></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+<section class="card admin-content-list">
+    <div class="admin-content-list__heading">
+        <h1>@ViewData["Title"]</h1>
     </div>
+
+    @if (TempData["UserCreated"] is true)
+    {
+        <p class="admin-user-detail__notice" role="status">@L["Admin.Users.AdministratorCreated"]</p>
+    }
+    @if (TempData["UserCreateEmailFailed"] is true)
+    {
+        <p class="admin-user-detail__notice is-warning" role="alert">@L["Admin.Users.CreateEmailFailed"]</p>
+    }
+
+    <div class="admin-list-toolbar">
+        <form class="admin-list-toolbar__search" method="get" asp-action="Index" role="search">
+            <label class="sr-only" for="user-search">@L["Admin.Users.Email"]</label>
+            <input id="user-search" type="search" name="search" value="@Model.Search" placeholder="@L["Admin.Users.Email"]…" />
+            <input type="hidden" name="filter" value="@Model.Filter" />
+            <button type="submit" aria-label="@L["Common.Search"]">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            </button>
+        </form>
+        <nav class="admin-list-toolbar__filters" aria-label="@L["Admin.Users.Role"]">
+            <a class="admin-list-toolbar__chip @(Model.Filter == "all" ? "is-active" : null)"
+               asp-action="Index" asp-route-search="@Model.Search" asp-route-filter="all">@L["Common.All"]</a>
+            <a class="admin-list-toolbar__chip @(Model.Filter == "user" ? "is-active" : null)"
+               asp-action="Index" asp-route-search="@Model.Search" asp-route-filter="user">@L["Admin.Users.Role.User"]</a>
+            <a class="admin-list-toolbar__chip @(Model.Filter == "administrator" ? "is-active" : null)"
+               asp-action="Index" asp-route-search="@Model.Search" asp-route-filter="administrator">@L["Admin.Users.Role.Administrator"]</a>
+            <a class="admin-list-toolbar__chip @(Model.Filter == "blocked" ? "is-active" : null)"
+               asp-action="Index" asp-route-search="@Model.Search" asp-route-filter="blocked">@L["Admin.Users.Locked"]</a>
+        </nav>
+        <a class="button" asp-action="Create">@L["Admin.Users.Create"]</a>
+    </div>
+
     @if (Model.Users.Count == 0)
     {
         <p>@L["Admin.Users.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="entries">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["Admin.Users.Email"]</th>
+                        <th scope="col">@L["Admin.Users.Role"]</th>
+                        <th scope="col">@L["Admin.Navigation.Credits"]</th>
+                        <th scope="col">@L["Admin.Users.Created"]</th>
+                        <th scope="col" aria-label="@L["Common.Actions"]"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td><a class="admin-content-list__item-link" asp-action="Edit" asp-route-id="@user.Id">@user.Email</a></td>
+                            <td>
+                                @L[$"Admin.Users.Role.{user.Role}"]
+                                @if (user.IsLocked)
+                                {
+                                    <span> · @L["Admin.Users.Locked"]</span>
+                                }
+                            </td>
+                            <td>@user.CreditBalance</td>
+                            <td>@user.CreatedAt.ToString("d")</td>
+                            <td><a asp-action="Edit" asp-route-id="@user.Id">@L["Common.Edit"]</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 </section>

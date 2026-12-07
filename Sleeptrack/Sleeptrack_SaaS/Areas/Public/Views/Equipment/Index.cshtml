@@ -1,26 +1,35 @@
 @model Sleeptrack_SaaS.Models.ViewModels.EquipmentCatalogViewModel
 @using Microsoft.Extensions.Localization
+@using System.Security.Claims
 @inject IStringLocalizer<SharedResource> L
 @{
     ViewData["Title"] = L["Navigation.Equipment"].Value;
+    var favoriteUserId = User.FindFirst("sub")?.Value ?? User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    var showFavorites = User.Identity?.IsAuthenticated == true && User.IsInRole(AppRoles.User)
+        && !User.IsInRole(AppRoles.Administrator)
+        && !string.IsNullOrWhiteSpace(favoriteUserId);
 }
 
-<section class="equipment-page">
+<section class="equipment-page" data-favorites-scope="equipment" data-favorites-user="@(showFavorites ? favoriteUserId : string.Empty)">
     <h1>@ViewData["Title"]</h1>
     <p class="equipment-page__intro">@L["Equipment.Disclosure"]</p>
-    <form method="get" asp-action="Index" class="equipment-page__filters">
-        <label>
-            @L["Equipment.Category"]
-            <select asp-for="Category">
-                <option value="">@L["Common.All"]</option>
+    <div class="admin-list-toolbar equipment-page__toolbar">
+        <form class="admin-list-toolbar__search" method="get" asp-action="Index" role="search">
+            <label class="sr-only" for="public-equipment-search">@L["Common.Search"]</label>
+            <input id="public-equipment-search" type="search" name="q" value="@Model.Search" placeholder="@L["Common.Search"]…" />
+            <label class="sr-only" for="public-equipment-category">@L["Equipment.Category"]</label>
+            <select id="public-equipment-category" name="category" class="public-catalog__select" title="@L["Equipment.Category"]">
+                <option value="">@L["Equipment.Category"]</option>
                 @foreach (var category in Model.Categories)
                 {
-                    <option value="@category">@category</option>
+                    <option value="@category" selected="@(string.Equals(Model.Category, category, StringComparison.OrdinalIgnoreCase))">@category</option>
                 }
             </select>
-        </label>
-        <button type="submit" class="button">@L["Articles.Filter"]</button>
-    </form>
+            <button type="submit" aria-label="@L["Common.Search"]">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            </button>
+        </form>
+    </div>
     @if (Model.Items.Count == 0)
     {
         <p>@L["Equipment.Empty"]</p>
@@ -29,7 +38,7 @@
     <div class="equipment-grid">
         @foreach (var item in Model.Items)
         {
-            <article class="equipment-card">
+            <article class="equipment-card" data-favorite-card>
                 @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                 {
                     <img class="equipment-card__image" src="@item.ImageUrl" alt="@item.Name" loading="lazy" />
@@ -44,7 +53,19 @@
                            aria-label="@L["Equipment.PartnerNamed", item.Name]">@L["Equipment.Partner"]</a>
                     }
                 </div>
+                @if (showFavorites)
+                {
+                    <button class="catalog-favorite" type="button" data-favorite-toggle data-favorite-id="equipment-@item.Id"
+                            aria-pressed="false" aria-label="@L["Catalog.FavoriteNamed", item.Name]" title="@L["Catalog.FavoriteNamed", item.Name]">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.53l6.22-.9L12 3z"></path></svg>
+                    </button>
+                }
             </article>
         }
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/public-catalog-search.js" asp-append-version="true"></script>
+    <script src="~/js/catalog-favorites.js" asp-append-version="true"></script>
+}

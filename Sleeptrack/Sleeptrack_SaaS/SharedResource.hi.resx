@@ -427,6 +427,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>कोई उपयोगकर्ता नहीं।</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>उपयोगकर्ता संपादित करें</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>खाता बंद है</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>उपयोगकर्ता बनाएँ</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>प्रशासक बनाएँ</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>सदस्य बनाने के लिए सामान्य पंजीकरण फ़ॉर्म पर जाएँ, जहाँ वे अपनी प्रोफ़ाइल और सहमति देंगे तथा शुरुआती 10 क्रेडिट पाएँगे।</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>प्रशासक खाता बनाया गया। साइन इन करने से पहले उन्हें ईमेल की पुष्टि करनी होगी।</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>खाता बनाया गया, लेकिन पुष्टि ईमेल नहीं भेजा जा सका।</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>इस ईमेल पते से पहले से एक खाता जुड़ा है।</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>अपने Sleeptrack प्रशासक खाते की पुष्टि करें</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>खाता सक्रिय है</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>खाता बंद करें</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>खाता खोलें</value></data>
@@ -705,6 +712,7 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>सारांश आवश्यक है।</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>सामग्री आवश्यक है।</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>कवर छवि आवश्यक है। URL दर्ज करें या फ़ाइल चुनें।</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>पसंदीदा: {0}</value></data>
   <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>नाम आवश्यक है।</value></data>
   <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>विवरण आवश्यक है।</value></data>
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>श्रेणी आवश्यक है।</value></data>

@@ -427,6 +427,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>کوئی صارف نہیں۔</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>صارف میں ترمیم کریں</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>اکاؤنٹ بند ہے</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>صارف بنائیں</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>منتظم بنائیں</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>عام صارف بنانے کے لیے معمول کے رجسٹریشن فارم پر جائیں تاکہ وہ اپنی پروفائل اور رضامندی دے اور ابتدائی 10 کریڈٹس حاصل کرے۔</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>منتظم کا اکاؤنٹ بن گیا۔ سائن اِن سے پہلے اسے اپنا ای میل تصدیق کرنا ہوگا۔</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>اکاؤنٹ بن گیا، لیکن تصدیقی ای میل نہیں بھیجی جا سکی۔</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>اس ای میل پتے پر پہلے سے اکاؤنٹ موجود ہے۔</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>اپنے Sleeptrack منتظم اکاؤنٹ کی تصدیق کریں</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>اکاؤنٹ فعال ہے</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>اکاؤنٹ بند کریں</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>اکاؤنٹ کھولیں</value></data>
@@ -705,6 +712,7 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>خلاصہ لازمی ہے۔</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>مواد لازمی ہے۔</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>سرورق کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>پسندیدہ: {0}</value></data>
   <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>نام لازمی ہے۔</value></data>
   <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>تفصیل لازمی ہے۔</value></data>
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>زمرہ لازمی ہے۔</value></data>

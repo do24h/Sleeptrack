@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Sleeptrack_SaaS.Models.ViewModels;
 
 public class AdminStatViewModel
@@ -57,7 +59,23 @@ public class UserListItemViewModel
 public class UserListViewModel
 {
     public string? Search { get; init; }
+    public string Filter { get; init; } = "all";
     public IReadOnlyList<UserListItemViewModel> Users { get; init; } = [];
+}
+
+public class AdminUserCreateViewModel
+{
+    [Required(ErrorMessage = "Validation.EmailRequired"), EmailAddress(ErrorMessage = "Validation.EmailInvalid")]
+    public string Email { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Validation.PasswordRequired"), DataType(DataType.Password), MinLength(8, ErrorMessage = "Validation.PasswordMinLength")]
+    public string Password { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Validation.ConfirmPasswordRequired"), DataType(DataType.Password), Compare(nameof(Password), ErrorMessage = "Register.PasswordMismatch")]
+    public string ConfirmPassword { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Admin.Users.InvalidRole")]
+    public string Role { get; set; } = AppRoles.User;
 }
 
 public class UserEditViewModel

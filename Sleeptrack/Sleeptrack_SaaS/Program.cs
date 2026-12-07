@@ -68,6 +68,7 @@ builder.Services.AddSwaggerGen(options =>
         [new OpenApiSecuritySchemeReference("oauth2", document)] = [IdentityServerConfiguration.ApiScope]
     });
     options.OperationFilter<AntiforgeryHeaderFilter>();
+    options.OperationFilter<AnonymousApiSecurityFilter>();
 });
 
 builder.Services.AddDbContext<AppDbContext>(options =>

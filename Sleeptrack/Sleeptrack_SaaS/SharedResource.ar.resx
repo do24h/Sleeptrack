@@ -427,6 +427,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>لا يوجد مستخدمون.</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>تعديل مستخدم</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>حساب مقفل</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>إنشاء مستخدم</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>إنشاء مسؤول</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>لإنشاء مستخدم، تابع إلى نموذج التسجيل المعتاد ليُدخل بيانات ملفه الشخصي وموافقته ويحصل على أرصدته العشرة الأولية.</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>تم إنشاء حساب المسؤول. يجب تأكيد بريده الإلكتروني قبل تسجيل الدخول.</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>تم إنشاء الحساب، لكن تعذّر إرسال رسالة التأكيد.</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>يوجد حساب يستخدم عنوان البريد الإلكتروني هذا بالفعل.</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>أكد حسابك الإداري في Sleeptrack</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>حساب نشط</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>قفل الحساب</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>إلغاء قفل الحساب</value></data>
@@ -705,6 +712,7 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>الملخص مطلوب.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>المحتوى مطلوب.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>صورة الغلاف مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>إلى المفضلة: {0}</value></data>
   <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>الاسم مطلوب.</value></data>
   <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>الوصف مطلوب.</value></data>
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>الفئة مطلوبة.</value></data>

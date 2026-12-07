@@ -1058,6 +1058,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>No se encontraron usuarios.</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>Editar un usuario</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>Cuenta bloqueada</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>Crear usuario</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>Crear administrador</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>Para crear un usuario, continúa con el formulario de registro habitual para que facilite sus datos y consentimiento y reciba sus 10 créditos iniciales.</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>Cuenta de administrador creada. Deberá confirmar su correo antes de iniciar sesión.</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>La cuenta se creó, pero no se pudo enviar el correo de confirmación.</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>Ya existe una cuenta con este correo electrónico.</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>Confirma tu cuenta de administrador de Sleeptrack</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>Cuenta activa</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>Bloquear cuenta</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>Desbloquear cuenta</value></data>
@@ -1373,6 +1380,7 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>El resumen es obligatorio.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>El contenido es obligatorio.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>La imagen de portada es obligatoria. Introduce una URL o elige un archivo.</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>Favorito: {0}</value></data>
   <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>El nombre es obligatorio.</value></data>
   <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>La descripción es obligatoria.</value></data>
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>La categoría es obligatoria.</value></data>

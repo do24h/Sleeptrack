@@ -34,18 +34,23 @@ public class EquipmentController(AppDbContext db, EquipmentPhotos photos) : Cont
     }
 
     [HttpGet("equipment")]
-    public async Task<IActionResult> Index(string? category, CancellationToken ct)
+    public async Task<IActionResult> Index(string? q, string? category, CancellationToken ct)
     {
-        if ((category?.Length ?? 0) > 60)
+        if ((q?.Length ?? 0) > 200 || (category?.Length ?? 0) > 60)
             return BadRequest();
 
+        q = string.IsNullOrWhiteSpace(q) ? null : q.Trim();
+        category = string.IsNullOrWhiteSpace(category) ? null : category.Trim();
         var equipment = db.Equipment.AsNoTracking();
         var categories = await equipment.Select(item => item.Category).Distinct().OrderBy(value => value).ToListAsync(ct);
-        if (!string.IsNullOrWhiteSpace(category))
-            equipment = equipment.Where(item => item.Category == category.Trim());
+        if (q is not null)
+            equipment = equipment.Where(item => item.Name.Contains(q) || item.Category.Contains(q) || item.Description.Contains(q));
+        if (category is not null)
+            equipment = equipment.Where(item => item.Category == category);
 
         return View(new EquipmentCatalogViewModel
         {
+            Search = q,
             Category = category,
             Categories = categories,
             Items = await equipment.OrderBy(item => item.DisplayOrder).ThenBy(item => item.Id).ToListAsync(ct)

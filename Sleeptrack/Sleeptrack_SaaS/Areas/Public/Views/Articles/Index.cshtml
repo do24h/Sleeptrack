@@ -1,38 +1,47 @@
 @model Sleeptrack_SaaS.Models.ViewModels.ArticleCatalogViewModel
 @using Microsoft.Extensions.Localization
+@using System.Security.Claims
 @using Sleeptrack_SaaS.Models.Entities
 @inject IStringLocalizer<SharedResource> L
 @{
     ViewData["Title"] = L["Navigation.Articles"].Value;
+    var query = Model.Search;
+    var selectedTag = Model.Tag;
+    var favoriteUserId = User.FindFirst("sub")?.Value ?? User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    var showFavorites = User.Identity?.IsAuthenticated == true && User.IsInRole(AppRoles.User)
+        && !User.IsInRole(AppRoles.Administrator)
+        && !string.IsNullOrWhiteSpace(favoriteUserId);
 }
 
-<section class="articles-page">
+<section class="articles-page" data-favorites-scope="articles" data-favorites-user="@(showFavorites ? favoriteUserId : string.Empty)">
     <h1>@ViewData["Title"]</h1>
     <p class="articles-page__intro">@L["Articles.Intro"]</p>
 
-    <form class="articles-page__filters" method="get" asp-action="Index">
-        <label>
-            @L["Articles.Type"]
-            <select asp-for="Type">
-                <option value="">@L["Common.All"]</option>
+    <div class="admin-list-toolbar articles-page__toolbar">
+        <form class="admin-list-toolbar__search" method="get" asp-action="Index" role="search">
+            <label class="sr-only" for="public-article-search">@L["Common.Search"]</label>
+            <input id="public-article-search" type="search" name="q" value="@query" placeholder="@L["Common.Search"]…" />
+            <label class="sr-only" for="public-article-type">@L["Articles.Type"]</label>
+            <select id="public-article-type" name="type" class="public-catalog__select" title="@L["Articles.Type"]">
+                <option value="">@L["Articles.Type"]</option>
                 @foreach (var type in Enum.GetValues<ArticleType>())
                 {
-                    <option value="@type">@L[$"Articles.Type.{type}"]</option>
+                    <option value="@type" selected="@(Model.Type == type)">@L[$"Articles.Type.{type}"]</option>
                 }
             </select>
-        </label>
-        <label>
-            @L["Articles.Tag"]
-            <select asp-for="Tag">
-                <option value="">@L["Common.All"]</option>
+            <label class="sr-only" for="public-article-tag">@L["Articles.Tag"]</label>
+            <select id="public-article-tag" name="tag" class="public-catalog__select" title="@L["Articles.Tag"]">
+                <option value="">@L["Articles.Tag"]</option>
                 @foreach (var tag in Model.Tags)
                 {
-                    <option value="@tag">@tag</option>
+                    <option value="@tag" selected="@(string.Equals(selectedTag, tag, StringComparison.OrdinalIgnoreCase))">@tag</option>
                 }
             </select>
-        </label>
-        <button type="submit" class="button">@L["Articles.Filter"]</button>
-    </form>
+            <button type="submit" aria-label="@L["Common.Search"]">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            </button>
+        </form>
+    </div>
 
     @if (Model.Articles.Count == 0)
     {
@@ -41,23 +50,34 @@
     <div class="articles-grid">
         @foreach (var article in Model.Articles)
         {
-            <article class="article-card">
-                <div class="article-card__cover-frame">
-                    @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
-                    {
-                        <img class="article-card__cover" data-cover-image src="@article.CoverImageUrl" alt="" loading="lazy" />
-                        <span class="article-card__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
-                    }
-                </div>
-                <div class="article-card__body">
-                    <h2><a asp-action="Details" asp-route-slug="@article.Slug">@article.Title</a></h2>
-                    <p>@article.Summary</p>
-                    <span class="article-card__tag">@L[$"Articles.Type.{article.Type}"]</span>
-                    <a asp-action="Details" asp-route-slug="@article.Slug" aria-label="@L["Articles.ReadNamed", article.Title]">
-                        @L["Articles.Read"]
-                    </a>
-                </div>
+            <article class="article-card" data-favorite-card>
+                <a class="article-card__link" asp-action="Details" asp-route-slug="@article.Slug">
+                    <div class="article-card__cover-frame">
+                        @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
+                        {
+                            <img class="article-card__cover" data-cover-image src="@article.CoverImageUrl" alt="" loading="lazy" />
+                            <span class="article-card__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
+                        }
+                    </div>
+                    <div class="article-card__body">
+                        <h2>@article.Title</h2>
+                        <p>@article.Summary</p>
+                        <span class="article-card__tag">@L[$"Articles.Type.{article.Type}"]</span>
+                    </div>
+                </a>
+                @if (showFavorites)
+                {
+                    <button class="catalog-favorite" type="button" data-favorite-toggle data-favorite-id="article-@article.Id"
+                            aria-pressed="false" aria-label="@L["Catalog.FavoriteNamed", article.Title]" title="@L["Catalog.FavoriteNamed", article.Title]">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.53l6.22-.9L12 3z"></path></svg>
+                    </button>
+                }
             </article>
         }
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/public-catalog-search.js" asp-append-version="true"></script>
+    <script src="~/js/catalog-favorites.js" asp-append-version="true"></script>
+}

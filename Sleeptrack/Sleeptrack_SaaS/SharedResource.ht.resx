@@ -427,6 +427,13 @@
   <data name="Admin.Users.Empty" xml:space="preserve"><value>Pa gen itilizatè.</value></data>
   <data name="Admin.Users.Edit" xml:space="preserve"><value>Modifye yon itilizatè</value></data>
   <data name="Admin.Users.Locked" xml:space="preserve"><value>Kont bloke</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>Kreye itilizatè</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>Kreye administratè</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>Pou kreye yon itilizatè, kontinye nan fòm enskripsyon nòmal la pou li bay enfòmasyon pwofil li ak konsantman li epi resevwa 10 kredi inisyal li yo.</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>Kont administratè a kreye. Li dwe konfime imel li anvan li konekte.</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>Kont la kreye, men imel konfimasyon an pa t ka voye.</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>Gen yon kont ki deja sèvi ak adrès imel sa a.</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>Konfime kont administratè Sleeptrack ou a</value></data>
   <data name="Admin.Users.Active" xml:space="preserve"><value>Kont aktif</value></data>
   <data name="Admin.Users.Lock" xml:space="preserve"><value>Bloke kont lan</value></data>
   <data name="Admin.Users.Unlock" xml:space="preserve"><value>Debloke kont lan</value></data>
@@ -705,6 +712,7 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>Rezime a obligatwa.</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>Kontni an obligatwa.</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>Yon imaj kouvèti obligatwa. Antre yon URL oswa chwazi yon fichye.</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>Favori : {0}</value></data>
   <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>Non an obligatwa.</value></data>
   <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>Deskripsyon an obligatwa.</value></data>
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>Kategori a obligatwa.</value></data>
