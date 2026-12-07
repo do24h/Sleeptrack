@@ -78,7 +78,12 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
-builder.Services.AddIdentityServer(options => options.UserInteraction.LoginUrl = "/login")
+builder.Services.AddIdentityServer(options =>
+    {
+        options.UserInteraction.LoginUrl = "/login";
+        if (!string.IsNullOrWhiteSpace(keysPath))
+            options.KeyManagement.KeyPath = Path.Combine(keysPath, "identityserver");
+    })
     .AddInMemoryIdentityResources(IdentityServerConfiguration.IdentityResources)
     .AddInMemoryApiScopes(IdentityServerConfiguration.ApiScopes)
     .AddInMemoryApiResources(IdentityServerConfiguration.ApiResources)
@@ -227,6 +232,12 @@ app.MapControllerRoute(
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
+    if (app.Configuration.GetValue<bool>("Database:ApplyMigrations"))
+    {
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await db.Database.MigrateAsync();
+    }
+
     await IdentitySeed.RunAsync(scope.ServiceProvider);
 }
 

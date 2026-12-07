@@ -7,6 +7,7 @@ Sleeptrack/*
 **/obj/
 **/node_modules/
 **/.equipment-photos/
+**/keys/
 **/App_Data/
 **/.env*
 **/secrets*.json
