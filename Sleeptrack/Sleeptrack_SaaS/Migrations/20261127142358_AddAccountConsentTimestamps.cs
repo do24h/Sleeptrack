@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Sleeptrack_SaaS.Migrations
 {
-    /// <inheritdoc />
+    // <inheritdoc />
     public partial class AddAccountConsentTimestamps : Migration
     {
-        /// <inheritdoc />
+        // <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<DateTime>(
@@ -24,7 +24,7 @@ namespace Sleeptrack_SaaS.Migrations
                 nullable: true);
         }
 
-        /// <inheritdoc />
+        // <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(

@@ -4,26 +4,12 @@ using Microsoft.AspNetCore.Localization;
 namespace Sleeptrack_SaaS.Services;
 
 
-/// US-54 — multilinguisme avec les mécanismes de localisation d'ASP.NET Core.
-/// Deux notions différentes :
-///   • la LANGUE DE L'INTERFACE : les textes traduits, un fichier .resx par langue.
-///     Le cahier des charges en demande trois : français, anglais et espagnol.
-///     Nous en ajoutons d'autres pour les communautés montréalaises (arabe, mandarin,
-///     japonais, hindi, ourdou, créole haïtien…).
-///   • la CULTURE : le format des dates, des heures et des nombres, qui dépend du PAYS.
-///     Le français du Québec (fr-CA) et celui de France (fr-FR) écrivent les dates et
-///     les nombres différemment, mais partagent les mêmes textes.
-/// Pour ajouter une langue d'interface :
-///   1. ajouter SharedResource.XX.resx à côté de SharedResource.cs, avec les mêmes clés ;
-///   2. ajouter "XX" dans TranslatedLanguages ;
-///   3. ajouter "XX" et ses variantes de pays dans DefaultCultures ;
-///   4. ajouter la culture à proposer dans SelectableCultures.
-/// Aucune vue n'est à modifier : le sélecteur et la page Préférences lisent ces listes.
+// Configure les traductions et les formats propres à chaque culture.
 
 public static class LocalizationSetup
 {
-    /// Les langues pour lesquelles un SharedResource.XX.resx existe réellement.
-    /// C'est cette liste, et elle seule, qui décide de ce que l'utilisateur peut choisir.
+    // Les langues pour lesquelles un SharedResource.XX.resx existe réellement.
+    // C'est cette liste, et elle seule, qui décide de ce que l'utilisateur peut choisir.
     public static readonly string[] TranslatedLanguages =
         ["fr", "en", "es", "ar", "ja", "zh", "hi", "ur", "ht"];
 
@@ -44,16 +30,16 @@ public static class LocalizationSetup
         "ht", "ht-HT"
     ];
 
-    /// La culture proposée dans le sélecteur pour chaque langue traduite. Elle fixe le
-    /// format des dates et des nombres : on garde fr-CA (2026-12-03) et non fr (03/12/2026),
-    /// parce que l'application est québécoise. Une culture dont la langue n'est pas encore
-    /// traduite est simplement ignorée, on peut donc préparer la liste à l'avance.
+    // La culture proposée dans le sélecteur pour chaque langue traduite. Elle fixe le
+    // format des dates et des nombres : on garde fr-CA (2026-12-03) et non fr (03/12/2026),
+    // parce que l'application est québécoise. Une culture dont la langue n'est pas encore
+    // traduite est simplement ignorée, on peut donc préparer la liste à l'avance.
     public static readonly string[] SelectableCultures =
     [
         "fr-CA", "en-CA", "en-US", "es-ES", "ar-MA", "ja-JP", "zh-CN", "hi-IN", "ur-PK", "ht-HT"
     ];
 
-    ///Nom du cookie de culture, lu par le sélecteur de langue (US-55, Rose)
+    // Nom du cookie de culture, lu par le sélecteur de langue (US-55, Rose)
     public static readonly string CultureCookieName = CookieRequestCultureProvider.DefaultCookieName;
 
     public static IServiceCollection AddSleeptrackLocalization(this IServiceCollection services)
@@ -116,9 +102,9 @@ public static class LocalizationSetup
     public record LanguageOption(string Culture, string NativeName, string Language, bool IsTranslated);
     public static IReadOnlyList<LanguageOption> LanguageOptions { get; } = BuildLanguageOptions();
 
-    /// Ce que le sélecteur de langue et la page Préférences affichent : une entrée par
-    /// langue réellement traduite, dans l'ordre de TranslatedLanguages, avec son nom
-    /// écrit dans cette langue (Français, English, Español, العربية…).
+    // Ce que le sélecteur de langue et la page Préférences affichent : une entrée par
+    // langue réellement traduite, dans l'ordre de TranslatedLanguages, avec son nom
+    // écrit dans cette langue (Français, English, Español, العربية…).
     public static IReadOnlyList<LanguageOption> SelectableLanguages { get; } = BuildSelectableLanguages();
 
     private static List<LanguageOption> BuildLanguageOptions() =>
@@ -159,11 +145,7 @@ public static class LocalizationSetup
                 if (name.Length > 0) name = char.ToUpper(name[0], source) + name[1..];
                 return new LanguageOption(info.Name, name, language, true);
             })
-            // On ne réduit plus à une entrée par langue. L'anglais en a deux —
-            // en-CA et en-US — parce qu'elles ne diffèrent pas seulement par le
-            // format des dates : la devise suit la culture, donc « English (Canada) »
-            // affiche des dollars canadiens et « English (United States) » des
-            // dollars américains. Voir Currencies.ByCulture.
+            // Les variantes en-CA et en-US utilisent des devises différentes.
             .OrderBy(o => Array.IndexOf(TranslatedLanguages, o.Language))
             .ThenBy(o => o.Culture, StringComparer.OrdinalIgnoreCase)
             .ToList();

@@ -2,7 +2,7 @@
 @using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = L["Admin.Reports.Title"].Value;   // Maquette 8_admin_rapports
+    ViewData["Title"] = L["Admin.Reports.Title"].Value;
     var pager = new PagerViewModel(Model.Page, Model.TotalPages,
         p => Url.Action("Index", "Reports", new { area = "Admin", q = Model.Q, page = p })!);
     // US-54 — on garde la clé de ressource, pas le texte.
@@ -102,11 +102,6 @@
                 }
             </ul>
             <div class="st-actions" style="margin-top:22px">
-                @* US-39 — « Voir le rapport » menait vers la page membre : mauvais rôle
-                   pour un administrateur, et l'action membre ne retrouve de toute façon
-                   que les rapports de l'appelant. Le panneau ci-dessus est la vue
-                   d'administration du rapport ; le PDF porte le reste, graphique et
-                   détail nuit par nuit compris. *@
                 <a class="button" asp-area="Admin" asp-controller="Reports" asp-action="Download" asp-route-id="@s.Id">@L["Admin.Reports.DownloadPdf"]</a>
             </div>
         }

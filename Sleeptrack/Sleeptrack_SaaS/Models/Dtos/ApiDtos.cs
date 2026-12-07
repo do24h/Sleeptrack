@@ -4,7 +4,7 @@ public record ApiAntiforgeryToken(string HeaderName, string RequestToken);
 
 // DTO pour SignalR (phase 5) et pour la Web API (phase 6). Les entités ne sortent jamais telles quelles.
 
-/// <summary>Message poussé au tableau de bord quand un score est recalculé.</summary>
+// Message poussé au tableau de bord quand un score est recalculé.
 public record ScoreUpdateDto(
     DateTime Date,
     decimal TotalScore,

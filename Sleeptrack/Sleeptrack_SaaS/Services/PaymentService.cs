@@ -8,25 +8,18 @@ namespace Sleeptrack_SaaS.Services;
 
 public interface IPaymentService
 {
-    /// <summary>Faux tant qu'aucune clé Stripe n'est configurée.</summary>
+    // Faux tant qu'aucune clé Stripe n'est configurée.
     bool EstConfigure { get; }
 
-    /// <summary>Ouvre une session de paiement et renvoie son URL, ou null si Stripe n'est pas configuré.</summary>
+    // Ouvre une session de paiement et renvoie son URL, ou null si Stripe n'est pas configuré.
     Task<string?> CreateCheckoutUrlAsync(Order order, string successUrl, string cancelUrl,
         CancellationToken ct = default);
 
-    /// <summary>Redemande à Stripe si la session a bien été payée.</summary>
+    // Redemande à Stripe si la session a bien été payée.
     Task<bool> IsPaidAsync(string sessionId, CancellationToken ct = default);
 }
 
-/// <summary>
-/// US-43 — paiement par Stripe Checkout.
-///
-/// Sans clé configurée, EstConfigure est faux et CreateCheckoutUrlAsync renvoie null :
-/// le contrôleur retombe alors sur l'écran simulé. C'est voulu — le projet doit rester
-/// exécutable par le reste de l'équipe et au moment de la correction sans qu'on ait à
-/// distribuer un compte Stripe.
-/// </summary>
+// Utilise Stripe Checkout lorsque la clé est configurée.
 public sealed class StripePaymentService(IConfiguration configuration,
     ILogger<StripePaymentService> logger) : IPaymentService
 {
@@ -99,11 +92,7 @@ public sealed class StripePaymentService(IConfiguration configuration,
         }
     }
 
-    /// <summary>
-    /// Stripe attend le montant dans la plus petite unité de la devise : 14,00 CAD
-    /// devient 1400, mais 1500 JPY reste 1500 — le yen n'a pas de décimales. C'est
-    /// exactement ce que porte CurrencyOption.Decimals depuis l'US-42.
-    /// </summary>
+    // Convertit le montant dans la plus petite unité de la devise.
     private static long MontantStripe(decimal montant, int decimales) =>
         (long)Math.Round(montant * (decimal)Math.Pow(10, decimales), MidpointRounding.AwayFromZero);
 }

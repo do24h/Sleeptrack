@@ -2,7 +2,7 @@
 @using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = L["Admin.Credits.Title"].Value;   // Maquette 9_admin_credits
+    ViewData["Title"] = L["Admin.Credits.Title"].Value;
     var pager = new PagerViewModel(Model.Page, Model.TotalPages,
         p => Url.Action("Index", "Credits", new { area = "Admin", page = p })!);
 }

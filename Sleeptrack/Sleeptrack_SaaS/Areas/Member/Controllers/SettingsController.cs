@@ -116,9 +116,6 @@ public class SettingsController : Controller
         if (!TimeZones.IsValid(model.Timezone))
             ModelState.AddModelError(nameof(model.Timezone), _localizer["Settings.InvalidTimezone"]);
 
-        // Correction — la langue était validée par une expression régulière figée sur
-        // fr|en|es. On interroge maintenant la liste des cultures réellement proposées,
-        // qui grandit avec le projet.
         if (!LocalizationSetup.SelectableCultures.Contains(model.Language, StringComparer.OrdinalIgnoreCase))
             ModelState.AddModelError(nameof(model.Language), _localizer["Settings.InvalidLanguage"]);
 

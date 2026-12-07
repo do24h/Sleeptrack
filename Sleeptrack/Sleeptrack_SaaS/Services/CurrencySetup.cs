@@ -2,16 +2,7 @@ using Sleeptrack_SaaS.Models;
 
 namespace Sleeptrack_SaaS.Services;
 
-/// <summary>
-/// US-42 — lit le cookie de devise au début de chaque requête.
-///
-/// Même rôle que UseSleeptrackLocalization pour la culture : la devise choisie doit être
-/// connue avant que la moindre vue ne s'affiche, sinon les premiers montants de la page
-/// sortiraient dans la devise de la langue et les suivants dans celle choisie.
-///
-/// À placer APRÈS UseSleeptrackLocalization : quand aucune devise n'est choisie, la
-/// langue sert de repli, et il faut donc qu'elle soit déjà établie.
-/// </summary>
+// Applique le choix de devise après la localisation pour permettre le repli vers la culture.
 public static class CurrencySetup
 {
     public static IApplicationBuilder UseSleeptrackCurrency(this IApplicationBuilder app) =>

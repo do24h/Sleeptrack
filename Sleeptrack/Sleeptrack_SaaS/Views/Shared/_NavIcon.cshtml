@@ -1,10 +1,5 @@
 @model string
-@*
-    US-56 — les icônes de navigation, au même endroit pour les deux barres latérales
-    et pour l'en-tête d'administration. Dessinées en SVG plutôt qu'en police d'icônes :
-    pas de fichier à charger, et elles suivent la couleur du texte (stroke:currentColor),
-    donc elles restent lisibles en thème clair comme en thème sombre.
-*@
+@* Les icônes SVG reprennent la couleur du texte. *@
 @{
     var trace = Model switch
     {

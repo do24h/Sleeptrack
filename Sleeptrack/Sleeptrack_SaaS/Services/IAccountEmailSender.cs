@@ -7,7 +7,7 @@ public interface IAccountEmailSender
     Task SendNoticeAsync(string email, string subject, string htmlBody);
 }
 
-/// <summary>Development-only mail sink: links are written to the application log.</summary>
+// Development-only mail sink: links are written to the application log.
 public sealed class DevelopmentAccountEmailSender(ILogger<DevelopmentAccountEmailSender> logger)
     : IAccountEmailSender
 {
@@ -30,7 +30,7 @@ public sealed class DevelopmentAccountEmailSender(ILogger<DevelopmentAccountEmai
     }
 }
 
-/// <summary>SMTP sender for non-development environments. Credentials come from environment configuration.</summary>
+// SMTP sender for non-development environments. Credentials come from environment configuration.
 public sealed class SmtpAccountEmailSender(IConfiguration configuration) : IAccountEmailSender
 {
     public async Task SendAsync(string email, string subject, string link)

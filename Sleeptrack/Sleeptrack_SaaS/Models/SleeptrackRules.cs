@@ -1,6 +1,6 @@
 ﻿namespace Sleeptrack_SaaS.Models;
 
-/// <summary>Règles métier du client regroupées au même endroit.</summary>
+// Règles métier du client regroupées au même endroit.
 public static class SleeptrackRules
 {
     public const int FreeCreditsOnSignup = 10;

@@ -16,7 +16,6 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<Article> Articles => Set<Article>();
     public DbSet<Equipment> Equipment => Set<Equipment>();
-    // Extensions (à valider avec l'enseignant)
     public DbSet<ArticleView> ArticleViews => Set<ArticleView>();
     public DbSet<EquipmentClick> EquipmentClicks => Set<EquipmentClick>();
 

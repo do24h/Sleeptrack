@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Sleeptrack_SaaS.Migrations
 {
-    /// <inheritdoc />
+    // <inheritdoc />
     public partial class AddPasswordResetVerificationCode : Migration
     {
-        /// <inheritdoc />
+        // <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<int>(
@@ -32,7 +32,7 @@ namespace Sleeptrack_SaaS.Migrations
                 nullable: true);
         }
 
-        /// <inheritdoc />
+        // <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(

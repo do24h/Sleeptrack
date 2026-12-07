@@ -1,9 +1,4 @@
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> L
 @model int
-@*
-    Même composant que côté membre, mais le lien mène à la page d'administration
-    des crédits : un administrateur qui clique sur son solde veut la vue d'ensemble,
-    pas l'écran d'achat.
-*@
 <a class="pill gold" href="/admin/credits">@L["Common.CreditsCount", Model]</a>

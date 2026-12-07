@@ -3,7 +3,7 @@ using Sleeptrack_SaaS.Services;
 
 namespace Sleeptrack_SaaS.Controllers;
 
-/// US-54 — mémorise la langue choisie dans un cookie de culture.
+// US-54 — mémorise la langue choisie dans un cookie de culture.
 public class LanguageController : Controller
 {
     [HttpGet("langue/{culture}")]

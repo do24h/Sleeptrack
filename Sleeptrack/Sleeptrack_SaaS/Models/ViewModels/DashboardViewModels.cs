@@ -33,11 +33,11 @@ public class DashboardViewModel
     public decimal TargetSleepHours { get; set; } = 8;
     public DateTime? LastBedtime { get; set; }
     public DateTime? LastWakeTime { get; set; }
-    /// <summary>Écart moyen des horaires sur 14 jours, en minutes.</summary>
+    // Écart moyen des horaires sur 14 jours, en minutes.
     public int? RegularityMinutes { get; set; }
     public int TrendDays { get; set; } = 7;     // 7, 30 ou 90
     public List<TrendPointViewModel> Trend { get; set; } = new();
     public List<RecentNightViewModel> RecentNights { get; set; } = new();
-    /// <summary>Résumé narratif généré par l'IA à partir des scores déjà calculés.</summary>
+    // Résumé narratif généré par l'IA à partir des scores déjà calculés.
     public string? AiSummary { get; set; }
 }

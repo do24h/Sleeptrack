@@ -1,18 +1,4 @@
-// =============================================================================
-// chart-motion.js — US-57 · animation des graphiques
-// -----------------------------------------------------------------------------
-// Les graphiques sont dessinés dans un <canvas> par Chart.js : le CSS ne peut
-// rien pour eux, tout passe par la configuration de la librairie.
-//
-// Ce fichier ne crée aucun graphique. Il règle les valeurs par défaut de
-// Chart.js, donc les quatre graphiques du projet en héritent sans qu'on
-// touche à admin-registrations.js, sleep-trends.js ni home-trends.js.
-// Il doit donc être chargé APRÈS chart.umd.min.js et AVANT ces trois fichiers.
-//
-// Chaque affectation est protégée : si une clé changeait de nom dans une
-// version future de Chart.js, le graphique s'afficherait sans animation
-// plutôt que de planter la page.
-// =============================================================================
+// Configure les animations après Chart.js et avant la création des graphiques.
 (function () {
     'use strict';
 

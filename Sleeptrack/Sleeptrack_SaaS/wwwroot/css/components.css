@@ -709,13 +709,7 @@ body.app[data-theme="dark"] .st-error-text { color: #ff8fbc; }
 }
 
 
-/* ---------------------------------------------------------------------------
-   US-56 — icônes de navigation
-   site.css dessine un point gris de 16 px devant chaque entrée de la barre
-   latérale (.sidebar__nav a::before). L'icône prend exactement sa place et sa
-   taille : on masque le point là où une icône est présente, sans toucher à
-   site.css qui est partagé par toute l'équipe.
-   --------------------------------------------------------------------------- */
+/* L’icône remplace le point de la barre latérale. */
 .sidebar__nav a:has(> .st-icon)::before {
     display: none;
 }
@@ -742,13 +736,7 @@ body.app[data-theme="dark"] .st-error-text { color: #ff8fbc; }
 }
 
 
-/* ---------------------------------------------------------------------------
-   US-56 — barre latérale du membre sur les pages publiques
-   Articles et Équipement gardent l'en-tête public (langue, déconnexion) et
-   reçoivent en plus le menu de côté. Les couleurs passent toutes par les
-   variables de thème, donc le clair, le sombre et l'automatique suivent sans
-   qu'on ait à écrire trois jeux de règles.
-   --------------------------------------------------------------------------- */
+/* Menu membre sur les pages publiques, avec les couleurs du thème. */
 body.st-with-sidebar .public-header,
 body.st-with-sidebar .banner,
 body.st-with-sidebar > main,
@@ -816,29 +804,7 @@ body.st-with-sidebar .sidebar__nav a.active {
 }
 
 
-/* ---------------------------------------------------------------------------
-   Correction — messages de validation en rouge
-   -----------------------------------------------------------------------------
-   Deux problèmes, pas un seul.
-
-   1. Le résumé de validation n'avait aucune couleur : site.css ne définit
-      .text-danger que pour les thèmes sombre et automatique, jamais en clair.
-      Il sortait donc en rgb(24, 36, 34), c'est-à-dire noir.
-
-   2. Les messages par champ étaient colorés — mais en rgb(162, 29, 77), un
-      bordeaux très foncé. À côté du texte noir de la page, l'œil ne le lit pas
-      comme une alerte : c'est l'effet « gris » qu'on observe à l'écran.
-
-   On passe à un rouge franc et on l'épaissit : un message d'erreur doit se
-   distinguer avant même d'être lu. Contraste mesuré : 5.62:1 sur fond blanc,
-   au-dessus des 4.5:1 exigés par WCAG AA.
-
-   En thème sombre on garde #ff8fbc, la teinte déjà employée par site.css. Ce
-   n'est pas un renoncement : site.css l'impose avec !important sur .text-danger,
-   et lui opposer un second !important ne ferait que déplacer le conflit. Une
-   seule couleur par thème vaut mieux que deux qui se disputent. Son contraste
-   y est de 7.94:1.
-   --------------------------------------------------------------------------- */
+/* Messages de validation contrastés dans les deux thèmes. */
 :root {
     --st-error: #c62828;
 }

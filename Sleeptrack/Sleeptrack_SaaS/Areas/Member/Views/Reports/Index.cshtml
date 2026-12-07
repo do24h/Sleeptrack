@@ -2,7 +2,7 @@
 @using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
 @{
-    ViewData["Title"] = L["Reports.Title"].Value;   // Maquettes 3_rapports_credits et 15_credits_insuffisants
+    ViewData["Title"] = L["Reports.Title"].Value;
 }
 <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
 @if (TempData["ReportNotice"] is string notice)
@@ -13,10 +13,6 @@
 <div class="st-two st-two--even">
     <section class="card purple st-generate" aria-labelledby="gen-title">
         <h2 id="gen-title">@L["Reports.Generate"]</h2>
-        @* Correction — novalidate : sans lui, le navigateur affiche d'abord SA propre
-           bulle (« Entrez un chiffre valide »), qui n'est ni rouge, ni stylable, ni
-           traduite dans nos neuf langues. En la désactivant, c'est la validation
-           d'ASP.NET qui s'affiche : dans nos spans, en rouge, et traduite. *@
         <form asp-area="Member" asp-controller="Reports" asp-action="Generate" method="post" novalidate>
             <div asp-validation-summary="ModelOnly" class="st-error" role="alert"></div>
             <div class="st-fields">
@@ -127,10 +123,6 @@
     </div>
 }
 
-@* Correction — sans ces deux fichiers, novalidate laisserait la page sans aucune
-   vérification côté client : le formulaire partirait au serveur, qui renverrait la
-   page avec les messages. Ça marche, mais c'est un aller-retour pour une virgule.
-   Avec eux, le message rouge apparaît immédiatement, sous le champ fautif. *@
 @section Scripts {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <partial name="_ValidationScriptsPartial" />

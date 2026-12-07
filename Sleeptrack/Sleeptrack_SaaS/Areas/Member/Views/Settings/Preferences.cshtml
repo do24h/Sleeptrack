@@ -18,10 +18,6 @@
 <div class="form-layout">
     <section class="card entry-form" aria-labelledby="preferences-title">
         <h2 id="preferences-title">@L["Settings.Appearance"]</h2>
-        @* Correction — novalidate : sans lui, le navigateur affiche d'abord SA propre
-           bulle (« Entrez un chiffre valide »), qui n'est ni rouge, ni stylable, ni
-           traduite dans nos neuf langues. En la désactivant, c'est la validation
-           d'ASP.NET qui s'affiche : dans nos spans, en rouge, et traduite. *@
         <form id="preferences-form" method="post" novalidate asp-area="Member" asp-controller="Settings" asp-action="Preferences">
             @Html.AntiForgeryToken()
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
@@ -149,8 +145,6 @@
 </div>
 
 @section Scripts {
-    @* Correction — voir le novalidate du formulaire : la validation côté client
-       remplace la bulle du navigateur par nos messages rouges et traduits. *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/preferences-preview.js" asp-append-version="true"></script>

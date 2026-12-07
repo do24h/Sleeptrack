@@ -4,7 +4,7 @@ namespace Sleeptrack_SaaS.Models {
 
 public record ScorePoint(DateOnly Date, int Total, int Duration, int Quality, int Routine, int Habit);
 
-/// <summary>Contenu sérialisé dans Report.ScoresJson.</summary>
+// Contenu sérialisé dans Report.ScoresJson.
 public class ReportData
 {
     public int DaysCount { get; set; }
@@ -20,12 +20,7 @@ public class ReportData
     public double TrendDelta { get; set; }
     public List<ScorePoint> Points { get; set; } = new();
 
-    /// <summary>
-    /// US-63 — résumé narratif. Il est rangé ici, dans le JSON déjà sérialisé des
-    /// scores, plutôt que dans une nouvelle colonne : ajouter une propriété à une
-    /// classe sérialisée est rétrocompatible (les anciens rapports la relisent à
-    /// null) et évite une migration de base pour un simple champ de texte.
-    /// </summary>
+    // Résumé narratif facultatif, stocké avec les données du rapport.
     public string? AiSummary { get; set; }
 }
 

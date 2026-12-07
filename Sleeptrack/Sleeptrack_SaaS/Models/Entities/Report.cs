@@ -9,7 +9,7 @@ public class Report
     public DateTime DateRangeStart { get; set; }
     public DateTime DateRangeEnd { get; set; }
     public string ScoresJson { get; set; } = "{}";
-    /// <summary>Recommandations (et résumé IA) en JSON.</summary>
+    // Recommandations (et résumé IA) en JSON.
     public string RecommendationsJson { get; set; } = "[]";
     public string? PdfPath { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
