@@ -705,4 +705,9 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>सारांश आवश्यक है।</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>सामग्री आवश्यक है।</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>कवर छवि आवश्यक है। URL दर्ज करें या फ़ाइल चुनें।</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>नाम आवश्यक है।</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>विवरण आवश्यक है।</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>श्रेणी आवश्यक है।</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>एफ़िलिएट लिंक आवश्यक है।</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>उपकरण की फ़ोटो आवश्यक है। URL दर्ज करें या फ़ाइल चुनें।</value></data>
 </root>

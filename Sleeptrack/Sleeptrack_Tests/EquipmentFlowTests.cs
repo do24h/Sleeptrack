@@ -58,8 +58,15 @@ public sealed class EquipmentFlowTests
             Assert.Equal("/admin", signedIn.Headers.Location?.OriginalString);
 
             const string create = "/admin/equipment/new";
-            using var withoutPhoto = await SaveAsync(client, create, "Masque", displayOrder: 20);
-            Assert.Equal(HttpStatusCode.Redirect, withoutPhoto.StatusCode);
+            using var withoutPhoto = await SaveAsync(client, create, "Sans photo");
+            Assert.Equal(HttpStatusCode.OK, withoutPhoto.StatusCode);
+            var invalidForm = await withoutPhoto.Content.ReadAsStringAsync();
+            Assert.Contains("data-valmsg-for=\"ImageUrl\"", invalidForm);
+            Assert.Contains("La photo de l", WebUtility.HtmlDecode(invalidForm));
+
+            using var mask = await SaveAsync(client, create, "Masque",
+                imageUrl: "https://example.test/masque.png", displayOrder: 20);
+            Assert.Equal(HttpStatusCode.Redirect, mask.StatusCode);
 
             using var remotePhoto = await SaveAsync(client, create, "Lampe",
                 imageUrl: "https://example.test/lampe.png", displayOrder: 10);
@@ -106,7 +113,7 @@ public sealed class EquipmentFlowTests
             var adminCatalog = await client.GetStringAsync("/admin/equipment");
             Assert.Matches(@"<td><a[^>]*>Masque</a></td>\s*<td>Sommeil</td>\s*<td>20</td>\s*<td>1</td>", adminCatalog);
             Assert.Matches(@"<td><a[^>]*>Lampe</a></td>\s*<td>Sommeil</td>\s*<td>10</td>\s*<td>0</td>", adminCatalog);
-            Assert.Null(items[0].ImageUrl);
+            Assert.Equal("https://example.test/masque.png", items[0].ImageUrl);
             Assert.Equal("https://example.test/lampe.png", items[1].ImageUrl);
             var equipment = items[2];
             var url = Assert.IsType<string>(equipment.ImageUrl);

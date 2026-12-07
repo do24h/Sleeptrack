@@ -705,4 +705,9 @@
   <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>خلاصہ لازمی ہے۔</value></data>
   <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>مواد لازمی ہے۔</value></data>
   <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>سرورق کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>نام لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>تفصیل لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>زمرہ لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>افیلی ایٹ لنک لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>آلے کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
 </root>

@@ -4453,7 +4453,8 @@ body.app .content {
     line-height: 1.55;
 }
 
-#admin-article-form .input-validation-error {
+#admin-article-form .input-validation-error,
+#admin-equipment-form .input-validation-error {
     border-color: #a21d4d;
 }
 
