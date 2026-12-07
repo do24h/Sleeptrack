@@ -1,12 +1,15 @@
 @using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Services
 @{
     var showClock = !bool.TryParse(Context.Request.Cookies["Sleeptrack.ShowClock"], out var parsedShowClock) || parsedShowClock;
     var clockFormat = Context.Request.Cookies["Sleeptrack.ClockFormat"] == "12" ? "12" : "24";
     var timezone = Sleeptrack_SaaS.Services.TimeZones.IsValid(Context.Request.Cookies["Sleeptrack.Timezone"])
         ? Context.Request.Cookies["Sleeptrack.Timezone"] : "";
     var timezoneMode = Context.Request.Cookies["Sleeptrack.TimezoneMode"] == "device" ? "device" : "manual";
-    var displayName = string.IsNullOrWhiteSpace(Context.Request.Cookies["Sleeptrack.DisplayName"])
-        ? User.Identity?.Name : Context.Request.Cookies["Sleeptrack.DisplayName"];
+    var userId = User.GetSleeptrackUserId();
+    var displayNameCookie = string.IsNullOrWhiteSpace(userId) ? null : UserPreferenceCookieNames.DisplayName(userId);
+    var savedDisplayName = displayNameCookie is null ? null : Context.Request.Cookies[displayNameCookie];
+    var displayName = string.IsNullOrWhiteSpace(savedDisplayName) ? User.Identity?.Name : savedDisplayName;
 }
 <header class="banner">
     <div class="clock" aria-label="@L["Common.LocalTime"]" data-clock-format="@clockFormat" data-timezone="@timezone" data-timezone-mode="@timezoneMode" hidden="@(!showClock)">
