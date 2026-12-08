@@ -1,4 +1,4 @@
-@using Microsoft.Extensions.Localization
+﻿@using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> L
 @functions {
     string Active(string path, bool exact = false) {
@@ -23,7 +23,8 @@
         ("/admin/articles",  "Navigation.Articles",       "articles",  false),
         ("/admin/equipment", "Navigation.Equipment",      "equipment", false),
         ("/admin/reports",   "Admin.Navigation.Reports",  "reports",   false),
-        ("/admin/credits",   "Admin.Navigation.Credits",  "credits",   false)
+        ("/admin/credits",   "Admin.Navigation.Credits",  "credits",   false),
+        ("/admin/messages",  "Navigation.Messages",       "messages",  false)
         // L'entrée « Paramètres » arrive avec la page /admin/settings.
     };
 }
@@ -37,6 +38,7 @@
             <a class="@actif" href="@entree.Url" aria-current="@(actif == "active" ? "page" : null)">
                 <partial name="_NavIcon" model="@entree.Icone" />
                 <span>@L[entree.Cle]</span>
+                @if (entree.Url == "/admin/messages") { @await Component.InvokeAsync("UnreadMessages") }
             </a>
         }
         <a href="/">

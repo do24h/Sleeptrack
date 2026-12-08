@@ -1425,4 +1425,55 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>Scores are calculated by the application, not by the assistant. Its answers are not medical advice.</value>
   </data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>Messaging</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Write to the Sleeptrack team. Their reply arrives here, live.</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>Your message</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Sleeptrack team</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>Write a message first.</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>No messages yet.</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>The message could not be sent. Please try again.</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>No conversations.</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>Last message</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>Unread</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>All conversations</value>
+  </data>
 </root>

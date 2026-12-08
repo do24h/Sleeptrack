@@ -757,4 +757,55 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>Se aplikasyon an ki kalkile nòt yo, pa asistan an. Repons li yo pa ranplase konsèy yon doktè.</value>
   </data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>Mesajri</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Ekri ekip Sleeptrack la. Repons lan rive isit la, an dirèk.</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>Mesaj ou</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>Voye</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>Ou</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Ekip Sleeptrack</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>Manm</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>Ekri yon mesaj anvan.</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>Pa gen mesaj pou kounye a.</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>Mesaj la pa t kapab voye. Eseye ankò.</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>Pa gen konvèsasyon.</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>Dènye mesaj</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>Kilè</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>Pa li</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>Tout konvèsasyon</value>
+  </data>
 </root>
