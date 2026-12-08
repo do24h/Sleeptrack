@@ -44,14 +44,15 @@ public sealed class IdentityServerSecurityTests : IDisposable
     }
 
     [Fact]
-    public void React_et_Swagger_sont_des_clients_publics_avec_PKCE()
+    public void React_Swagger_et_le_mobile_sont_des_clients_publics_avec_PKCE()
     {
         var clients = IdentityServerConfiguration.GetClients("https://localhost").ToDictionary(client => client.ClientId);
 
         foreach (var clientId in new[]
         {
             IdentityServerConfiguration.ReactClientId,
-            IdentityServerConfiguration.SwaggerClientId
+            IdentityServerConfiguration.SwaggerClientId,
+            IdentityServerConfiguration.MobileClientId
         })
         {
             var client = Assert.Contains(clientId, clients);
@@ -65,6 +66,8 @@ public sealed class IdentityServerSecurityTests : IDisposable
             clients[IdentityServerConfiguration.ReactClientId].RedirectUris);
         Assert.Contains("https://localhost/swagger/oauth2-redirect.html",
             clients[IdentityServerConfiguration.SwaggerClientId].RedirectUris);
+        Assert.Equal("com.sleeptrack.mobile://auth",
+            Assert.Single(clients[IdentityServerConfiguration.MobileClientId].RedirectUris));
     }
 
     [Fact]

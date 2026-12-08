@@ -13,7 +13,7 @@
         <h1>Connexion</h1>
         <p class="muted">Content de vous revoir.</p>
         <form method="post" asp-area="Public" asp-controller="Account" asp-action="Login" asp-antiforgery="true">
-            <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <label asp-for="Email">
                 <span class="auth-field-label">@L["Account.Email"]</span>
