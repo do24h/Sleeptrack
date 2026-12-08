@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -1425,4 +1425,7 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>Scores are calculated by the application, not by the assistant. Its answers are not medical advice.</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>Enter your bedtime and wake-up time, then rate your sleep quality and how rested you feel. You can also log your daily habits.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calculates a score out of 100 using sleep duration, quality and schedule regularity.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>Compare your nights over 7, 30 or 90 days and see how your schedule and scores change.</value></data>
 </root>

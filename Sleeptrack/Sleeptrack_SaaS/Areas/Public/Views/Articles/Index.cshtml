@@ -14,8 +14,10 @@
 }
 
 <section class="articles-page" data-favorites-scope="articles" data-favorites-user="@(showFavorites ? favoriteUserId : string.Empty)">
-    <h1>@ViewData["Title"]</h1>
-    <p class="articles-page__intro">@L["Articles.Intro"]</p>
+    <div class="catalog-heading">
+        <h1>@L["Navigation.Articles"]</h1>
+        <p>@L["Articles.Intro"]</p>
+    </div>
 
     <div class="admin-list-toolbar articles-page__toolbar">
         <form class="admin-list-toolbar__search" method="get" asp-action="Index" role="search">

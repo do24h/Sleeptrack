@@ -11,8 +11,10 @@
 }
 
 <section class="equipment-page" data-favorites-scope="equipment" data-favorites-user="@(showFavorites ? favoriteUserId : string.Empty)">
-    <h1>@ViewData["Title"]</h1>
-    <p class="equipment-page__intro">@L["Equipment.Disclosure"]</p>
+    <div class="catalog-heading">
+        <h1>@L["Navigation.Equipment"]</h1>
+        <p>@L["Equipment.Disclosure"]</p>
+    </div>
     <div class="admin-list-toolbar equipment-page__toolbar">
         <form class="admin-list-toolbar__search" method="get" asp-action="Index" role="search">
             <label class="sr-only" for="public-equipment-search">@L["Common.Search"]</label>
