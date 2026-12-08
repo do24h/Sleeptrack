@@ -5726,3 +5726,90 @@ body.public[data-theme="dark"] .home-trends__intro {
 .home-how-it-works__steps p {
     margin-block: .55rem 0;
 }
+
+/* Palette de nuit des catalogues publics. */
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) {
+    --background: #0d1030;
+    --surface: #181c47;
+    --surface-alt: #262b63;
+    --border: #3c427c;
+    --text: #eceaff;
+    --muted: #c1c4e3;
+    background-color: var(--background);
+    color: var(--text);
+    color-scheme: dark;
+}
+
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(main, .main, .content, .pagehead) {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.sidebar, .public-header, .public-footer, .article-card, .equipment-card, .article-detail, .admin-list-toolbar) {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.public-catalog__select, .admin-list-toolbar input, .article-card__tag, .article-detail__notice) {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.article-card__body p, .equipment-card__body p, .article-detail__info, .articles-page__intro, .equipment-page__intro) {
+    color: var(--muted);
+}
+
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.article-detail__breadcrumb a, .article-detail__body a) {
+    color: #d2c9ff;
+}
+
+body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipment-page)) .equipment-card__partner {
+    background-color: #ffc58a;
+    color: #171a3d;
+}
+
+@media (prefers-color-scheme: dark) {
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) {
+        --background: #0d1030;
+        --surface: #181c47;
+        --surface-alt: #262b63;
+        --border: #3c427c;
+        --text: #eceaff;
+        --muted: #c1c4e3;
+        background-color: var(--background);
+        color: var(--text);
+        color-scheme: dark;
+    }
+
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(main, .main, .content, .pagehead) {
+        background-color: var(--background);
+        color: var(--text);
+    }
+
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.sidebar, .public-header, .public-footer, .article-card, .equipment-card, .article-detail, .admin-list-toolbar) {
+        background-color: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+    }
+
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.public-catalog__select, .admin-list-toolbar input, .article-card__tag, .article-detail__notice) {
+        background-color: var(--surface-alt);
+        border-color: var(--border);
+        color: var(--text);
+    }
+
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.article-card__body p, .equipment-card__body p, .article-detail__info, .articles-page__intro, .equipment-page__intro) {
+        color: var(--muted);
+    }
+
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) :is(.article-detail__breadcrumb a, .article-detail__body a) {
+        color: #d2c9ff;
+    }
+
+    body.public[data-theme="auto"]:has(:is(.articles-page, .article-detail, .equipment-page)) .equipment-card__partner {
+        background-color: #ffc58a;
+        color: #171a3d;
+    }
+}

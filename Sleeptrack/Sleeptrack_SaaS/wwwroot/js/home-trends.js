@@ -6,7 +6,7 @@ if (demoTrends) {
     const locale = document.documentElement.lang;
     const darkMode = document.body.dataset.theme === 'dark'
         || (document.body.dataset.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    const lineColor = darkMode ? '#59d21b' : '#5d9833';
+    const lineColor = darkMode ? '#bdbaf7' : '#4a4f9f';
     const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
     const today = new Date();
     const series = Array.from({ length: 90 }, (_, index) => {
@@ -29,7 +29,7 @@ if (demoTrends) {
                 pointRadius: 4,
                 pointHoverRadius: 6,
                 borderWidth: 3,
-                backgroundColor: darkMode ? '#59d21b26' : '#5d983326',
+                backgroundColor: darkMode ? '#bdbaf726' : '#4a4f9f26',
                 fill: true,
                 tension: 0
             }]
