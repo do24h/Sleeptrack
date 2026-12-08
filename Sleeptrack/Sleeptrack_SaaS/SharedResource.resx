@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -1480,4 +1480,7 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>Toutes les conversations</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>Indiquez vos heures de coucher et de lever, puis évaluez votre qualité de sommeil et votre sensation de repos. Vous pouvez aussi noter vos habitudes de la journée.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calcule un score sur 100 à partir de la durée du sommeil, de sa qualité et de la régularité de vos horaires.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>Comparez vos nuits sur 7, 30 ou 90 jours. Consultez les tendances pour voir comment vos horaires et vos scores évoluent.</value></data>
 </root>

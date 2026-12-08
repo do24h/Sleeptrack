@@ -1,132 +1,132 @@
 @model IReadOnlyList<Sleeptrack_SaaS.Models.Entities.Article>
-@using Microsoft.Extensions.Localization
+@using System.Globalization
 @{
     ViewData["Title"] = L["Home.Title"];
+    var number = CultureInfo.CurrentCulture;
 }
-<section class="home-hero">
-    <div>
-        <span class="intro-pill">🟢 @L["Home.Intro"]</span>
-        <h1>@L["Home.HeadlineLine1"]
-            <br />@L["Home.HeadlineLine2"]
-        </h1>
-        <p>@L["Home.DescriptionLine1"]
-            <br />@L["Home.DescriptionLine2"]
-        </p>
-        <div class="hero-actions">
-            <a class="button" href="/register">@L["Common.StartFree"]</a>
-            <a class="button neutral" href="/login">@L["Common.SignIn"]</a>
-        </div>
-        <small>@L["Home.CreditOffer", 10] · FR · EN · ES · @L["Home.NoSensor"]</small>
-    </div>
-    <div class="hero-preview">
-        <section class="card blue">
-            <p>@L["Home.YourSleepScore"]</p>
-            <div class="score-ring">
-                <strong>82</strong>
-                <small>/100</small>
+<div class="st-landing">
+    <section class="st-landing__night" aria-labelledby="landing-title">
+        <div class="st-landing__wrap st-landing__hero">
+            <div>
+                <h1 id="landing-title">@L["Home.HeadlineLine1"] @L["Home.HeadlineLine2"]</h1>
+                <p class="st-landing__lead">@L["Home.DescriptionLine1"] @L["Home.DescriptionLine2"]</p>
+                <div class="st-landing__actions">
+
+                    <a class="st-landing__button" href="/register">@L["Common.StartFree"]</a>
+                    <a class="st-landing__button st-landing__button--ghost" href="/login">@L["Common.SignIn"]</a>
+                </div>
+                <p class="st-landing__fine">@L["Home.CreditOffer", SleeptrackRules.FreeCreditsOnSignup] · FR · EN · ES · @L["Home.NoSensor"]</p>
             </div>
-            <p class="center">@L["Home.ScoreDimensions"]</p>
-        </section>
-        <div class="card float-duration">@L["Dashboard.Duration"]<strong>7 h 12</strong>
-        </div>
-        <div class="card purple float-regularity">@L["Dashboard.Regularity"]<strong>± 24 min</strong>
-        </div>
-        <div class="card float-update">
-            <b>🟢 @L["Home.LiveScore"]</b>
-            <p>@L["Home.NewScore"]: 82 (+6)</p>
-        </div>
-    </div>
-</section>
-<section id="fonctionnement" class="steps">
-    <div style="position:relative">
-        <span class="step-connector" aria-hidden="true"
-            style="position:absolute;left:70px;right:30px;top:26px;height:4px;background-image:radial-gradient(circle,#bdcbc3 1.8px,transparent 2px);background-size:13px 4px;background-repeat:repeat-x">
-        </span>
-        <b>1</b>
-        <h2>@L["Home.Step1Title"]</h2>
-        <p>@L["Home.Step1Text"]</p>
-    </div>
-    <div style="position:relative">
-        <span class="step-connector" aria-hidden="true"
-            style="position:absolute;left:70px;right:30px;top:26px;height:4px;background-image:radial-gradient(circle,#bdcbc3 1.8px,transparent 2px);background-size:13px 4px;background-repeat:repeat-x">
-        </span>
-        <b>2</b>
-        <h2>@L["Home.Step2Title"]</h2>
-        <p>@L["Home.Step2Text"]</p>
-    </div>
-    <div>
-        <b>3</b>
-        <h2>@L["Home.Step3Title"]</h2>
-        <p>@L["Home.Step3Text"]</p>
-    </div>
-</section>
-<section class="home-trends">
-    <div class="home-trends__intro">
-        <h2 class="home-trends__title">@L["Home.TrendsTitle"]</h2>
-        <p>@L["Home.TrendsDescriptionLine1"]
-            @L["Home.TrendsDescriptionLine2"]
-        </p>
-        <a class="home-trends__link" href="#comment-ca-marche">@L["Home.HowItWorksLink"] <span aria-hidden="true">→</span></a>
-    </div>
-    <section class="card" data-demo-trends aria-labelledby="demo-trends-title">
-        <div class="section-head">
-            <h2 id="demo-trends-title">@L["Dashboard.Trends"]</h2>
-            <div class="periods" role="group" aria-label="@L["Phase4.Period"]">
-                @foreach (var days in new[] { 7, 30, 90 })
-                {
-                    <button type="button" data-demo-days="@days" class="@(days == 7 ? "selected" : null)"
-                            aria-pressed="@(days == 7 ? "true" : "false")">@L["Dashboard.Period" + days]</button>
-                }
+            <div class="st-landing__dial">
+                <div class="st-landing__rings">
+                    <svg viewBox="0 0 280 280" aria-hidden="true">
+                        <circle cx="140" cy="140" r="122" fill="none" stroke="#ffffff36" stroke-dasharray="2 6" />
+                        <circle cx="140" cy="140" r="110" fill="none" stroke="#ffffff22" stroke-width="16" />
+                        <circle class="st-landing__arc" cx="140" cy="140" r="110" pathLength="100" fill="none" stroke="#ffc58a" stroke-width="16" stroke-linecap="round" stroke-dasharray="30 100" transform="rotate(258 140 140)" />
+                        <circle cx="140" cy="140" r="82" fill="none" stroke="#ffffff22" stroke-width="8" />
+                        <circle class="st-landing__arc" cx="140" cy="140" r="82" pathLength="100" fill="none" stroke="#bdbaf7" stroke-width="8" stroke-linecap="round" stroke-dasharray="82 100" transform="rotate(-90 140 140)" />
+                    </svg>
+                    <div class="st-landing__score">
+                        <bdi><strong>@(82.ToString(number))</strong><small>/100</small></bdi>
+                    </div>
+                </div>
+                <div class="st-landing__chip st-landing__chip--duration">@L["Dashboard.Duration"]<strong>@L["Nights.DurationDisplay", 7, 12]</strong></div>
+                <div class="st-landing__chip st-landing__chip--regularity">@L["Dashboard.Regularity"]<strong>± @L["Nights.Minutes", 24]</strong></div>
+                <p class="st-landing__live"><span aria-hidden="true"></span>@L["Home.LiveScore"] <bdi>82 (+6)</bdi></p>
             </div>
         </div>
-        <canvas role="img" aria-label="@L["Dashboard.TrendImageAlt"]"
-                data-demo-score-label="@L["Dashboard.SleepScore"]"></canvas>
     </section>
-</section>
-<section id="comment-ca-marche" class="home-how-it-works" aria-labelledby="home-how-title" tabindex="-1">
-    <h2 id="home-how-title">@L["Home.HowItWorks"]</h2>
-    <ol class="home-how-it-works__steps">
-        @for (var step = 1; step <= 3; step++)
-        {
-            <li>
-                <h3>@L[$"Home.Step{step}Title"]</h3>
-                <p>@L[$"Home.HowDetail{step}"]</p>
-            </li>
-        }
-    </ol>
-</section>
-<section aria-labelledby="home-articles">
-    <h2 id="home-articles">@L["Navigation.Articles"]</h2>
-    @if (Model.Count == 0)
-    {
-        <p>@L["Phase4.NoArticles"]</p>
-    }
-    else
-    {
-        <div class="articles-grid home-article-grid">
-            @foreach (var article in Model)
-            {
-                <article>
-                    <a class="home-article-preview" asp-controller="Articles" asp-action="Details" asp-route-slug="@article.Slug">
-                        @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
-                        {
-                            <img src="@article.CoverImageUrl" alt="" loading="lazy" data-cover-image />
-                        }
-                        <div>
-                            <h3>@article.Title</h3>
-                            <p>@article.Summary</p>
+
+    <div class="st-landing__dawn">
+        <div class="st-landing__wrap">
+            <section class="st-landing__how st-landing__panel" id="fonctionnement">
+                <ol>
+                    @for (var step = 1; step <= 3; step++)
+                    {
+                        <li>
+                            <h2>@L[$"Home.Step{step}Title"]</h2>
+                            <p>@L[$"Home.Step{step}Text"]</p>
+                        </li>
+                    }
+                </ol>
+            </section>
+
+            <section class="st-landing__trends" aria-labelledby="landing-trends-title">
+                <div>
+                    <h2 id="landing-trends-title">@L["Home.TrendsTitle"]</h2>
+                    <p>@L["Home.TrendsDescriptionLine1"] @L["Home.TrendsDescriptionLine2"]</p>
+                    <a class="st-landing__link" href="#comment-ca-marche">@L["Home.HowItWorksLink"]</a>
+                </div>
+                <div class="st-landing__panel" data-demo-trends>
+                    <div class="st-landing__chart-head">
+                        <h3>@L["Dashboard.Trends"]</h3>
+                        <div class="st-landing__periods" role="group" aria-label="@L["Phase4.Period"]">
+                            @foreach (var days in new[] { 7, 30, 90 })
+                            {
+                                <button type="button" data-demo-days="@days" class="@(days == 7 ? "selected" : null)" aria-pressed="@(days == 7 ? "true" : "false")">@L["Dashboard.Period" + days]</button>
+                            }
                         </div>
-                    </a>
-                </article>
-            }
+                    </div>
+                    <canvas role="img" aria-label="@L["Dashboard.TrendImageAlt"]" data-demo-score-label="@L["Dashboard.SleepScore"]"></canvas>
+                </div>
+            </section>
+
+            <section class="st-landing__how st-landing__panel" id="comment-ca-marche" aria-labelledby="landing-how-title" tabindex="-1">
+                <h2 id="landing-how-title">@L["Home.HowItWorks"]</h2>
+                <ol>
+                    @for (var step = 1; step <= 3; step++)
+                    {
+                        <li>
+                            <h3>@L[$"Home.Step{step}Title"]</h3>
+                            <p>@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "fr" or "en" or "es" ? L[$"Home.HowDetail{step}"] : L[$"Home.Step{step}Text"])</p>
+                        </li>
+                    }
+                </ol>
+            </section>
+
+            <section class="st-landing__articles" aria-labelledby="landing-articles">
+                <h2 id="landing-articles">@L["Navigation.Articles"]</h2>
+                @if (Model.Count == 0)
+                {
+                    <p>@L["Phase4.NoArticles"]</p>
+                }
+                else
+                {
+                    <div class="st-landing__rail" tabindex="0" role="group" aria-labelledby="landing-articles">
+                        @foreach (var article in Model)
+                        {
+                            <a class="st-landing__article" asp-controller="Articles" asp-action="Details" asp-route-slug="@article.Slug">
+                                <span class="st-landing__thumb">
+                                    @if (!string.IsNullOrWhiteSpace(article.CoverImageUrl))
+                                    {
+                                        <img src="@article.CoverImageUrl" alt="" loading="lazy" data-cover-image />
+                                    }
+                                </span>
+                                <div>
+                                    <h3>@article.Title</h3>
+                                    <p>@article.Summary</p>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                }
+                <div class="st-landing__catalog-actions">
+                    <a class="st-landing__button st-landing__button--soft" asp-area="Public" asp-controller="Articles" asp-action="Index">@L["Phase4.SeeArticles"]</a>
+                </div>
+            </section>
+
+            <section class="st-landing__final" aria-labelledby="landing-final-title">
+                <h2 id="landing-final-title">@L["Home.ReadyTitle"]</h2>
+                <a class="st-landing__button" href="/register">@L["Home.CreateAccount"]</a>
+            </section>
         </div>
-    }
-    <a class="button neutral" asp-controller="Articles" asp-action="Index">@L["Phase4.SeeArticles"]</a>
-</section>
-<section class="home-cta">
-    <h2>@L["Home.ReadyTitle"]</h2>
-    <a class="button" href="/register">@L["Home.CreateAccount"]</a>
-</section>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@@12..96,700;12..96,800&amp;family=Figtree:wght@@400;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
