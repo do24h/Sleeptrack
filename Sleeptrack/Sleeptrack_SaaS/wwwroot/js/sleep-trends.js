@@ -35,9 +35,11 @@ function renderSleepTrends() {
             return wholeHours + ' h' + (remainder ? ' ' + String(remainder).padStart(2, '0') : '');
         };
 
-        new window.Chart(trendsCanvas, {
+        const lineReveal = createLineReveal();
+        const chart = new window.Chart(trendsCanvas, {
             type: 'line',
             data: chartData,
+            plugins: [lineReveal.plugin],
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
@@ -80,9 +82,10 @@ function renderSleepTrends() {
                     },
                     x: { ticks: { color: tickColor, maxTicksLimit: 8, maxRotation: 0, padding: 8 }, grid: { display: false }, border: { display: false } }
                 },
-                animation: { duration: 550 }
+                animation: false
             }
         });
+        lineReveal.playWhenVisible(chart);
     }
 }
 

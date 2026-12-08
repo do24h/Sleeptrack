@@ -1,3 +1,63 @@
+function createLineReveal() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let progress = reducedMotion.matches ? 1 : 0;
+    let frame;
+    let observer;
+
+    function stop() {
+        cancelAnimationFrame(frame);
+        observer?.disconnect();
+    }
+
+    function play(chart) {
+        stop();
+        progress = reducedMotion.matches ? 1 : 0;
+        chart.draw();
+        if (progress === 1) return;
+
+        const start = performance.now();
+        function step(now) {
+            const elapsed = reducedMotion.matches ? 1 : Math.min(1, (now - start) / 650);
+            progress = 1 - (1 - elapsed) ** 2;
+            chart.draw();
+            if (elapsed < 1) frame = requestAnimationFrame(step);
+        }
+        frame = requestAnimationFrame(step);
+    }
+
+    function playWhenVisible(chart) {
+        if (reducedMotion.matches) return;
+        if (!('IntersectionObserver' in window)) {
+            play(chart);
+            return;
+        }
+
+        observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) play(chart);
+        }, { threshold: 0.2 });
+        observer.observe(chart.canvas);
+    }
+
+    return {
+        play,
+        playWhenVisible,
+        plugin: {
+            id: 'lineReveal',
+            beforeDatasetsDraw(chart) {
+                chart.ctx.save();
+                if (progress === 1) return;
+                chart.ctx.beginPath();
+                chart.ctx.rect(0, 0, chart.width * progress, chart.height);
+                chart.ctx.clip();
+            },
+            afterDatasetsDraw(chart) {
+                chart.ctx.restore();
+            },
+            afterDestroy: stop
+        }
+    };
+}
+
 // Configure les animations après Chart.js et avant la création des graphiques.
 (function () {
     'use strict';
