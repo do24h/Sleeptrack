@@ -594,7 +594,7 @@ namespace Sleeptrack_SaaS.Migrations.PostgreSql
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("Bedtime")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -620,7 +620,7 @@ namespace Sleeptrack_SaaS.Migrations.PostgreSql
                         .HasColumnType("text");
 
                     b.Property<DateTime>("WakeTime")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 

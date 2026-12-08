@@ -252,7 +252,26 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapControllers();
-app.MapHub<DashboardHub>("/hubs/dashboard", options => options.CloseOnAuthenticationExpiration = true);
+app.MapHub<DashboardHub>("/hubs/dashboard", options => options.CloseOnAuthenticationExpiration = true)
+    .RequireAuthorization(policy => policy.AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme)
+        .RequireAuthenticatedUser());
+app.MapHub<DashboardHub>("/tableau-de-bord/actualisations", options => options.CloseOnAuthenticationExpiration = true)
+    .Add(endpoint =>
+    {
+        var handleRequest = endpoint.RequestDelegate!;
+        endpoint.RequestDelegate = context =>
+        {
+            var origin = context.Request.Headers.Origin;
+            var requestOrigin = $"{context.Request.Scheme}://{context.Request.Host}";
+            if (origin.Count != 0 && !string.Equals(origin.ToString(), requestOrigin, StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return Task.CompletedTask;
+            }
+
+            return handleRequest(context);
+        };
+    });
 
 app.MapControllerRoute(
     name: "default",

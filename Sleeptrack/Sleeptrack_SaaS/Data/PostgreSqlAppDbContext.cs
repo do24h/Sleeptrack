@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Sleeptrack_SaaS.Models.Entities;
 
 namespace Sleeptrack_SaaS.Data;
 
@@ -7,6 +8,17 @@ namespace Sleeptrack_SaaS.Data;
 public sealed class PostgreSqlAppDbContext(DbContextOptions<PostgreSqlAppDbContext> options) : AppDbContext(options)
 {
     protected override string CheckColumn(string name) => $"\"{name}\"";
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<SleepEntry>(entry =>
+        {
+            entry.Property(night => night.Bedtime).HasColumnType("timestamp without time zone");
+            entry.Property(night => night.WakeTime).HasColumnType("timestamp without time zone");
+        });
+    }
 
     public override Task LockSleepJournalAsync(string userId, CancellationToken ct) =>
         Database.ExecuteSqlInterpolatedAsync(

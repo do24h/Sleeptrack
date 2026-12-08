@@ -15,7 +15,7 @@ public sealed class SleepJournalService(AppDbContext db, IUserClock clock, IScor
     {
         var zone = await clock.GetTimeZoneAsync(ct);
         var today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, zone).Date;
-        var date = form.Date!.Value.Date;
+        var date = DateTime.SpecifyKind(form.Date!.Value.Date, DateTimeKind.Unspecified);
         if (date > today)
             return Error(nameof(form.Date), "Validation.DateFuture");
         if (date < today.AddYears(-5))

@@ -1,10 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.SignalR;
 
 namespace Sleeptrack_SaaS.Hubs;
 
-[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = AppRoles.User)]
+[Authorize(Roles = AppRoles.User)]
 public sealed class DashboardHub : Hub<IDashboardClient>
 {
 }

@@ -25,7 +25,13 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IStringLoca
     [HttpGet("api/dashboard")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = AppRoles.User)]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public async Task<IActionResult> Data(int days = 7, CancellationToken ct = default)
+    public Task<IActionResult> Data(int days = 7, CancellationToken ct = default) => DashboardDataAsync(days, ct);
+
+    [HttpGet("tableau-de-bord/donnees")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public Task<IActionResult> BrowserData(int days = 7, CancellationToken ct = default) => DashboardDataAsync(days, ct);
+
+    private async Task<IActionResult> DashboardDataAsync(int days, CancellationToken ct)
     {
         var dashboard = await LoadDashboardAsync(days, ct);
         var metrics = dashboard.Metrics;
@@ -114,9 +120,9 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IStringLoca
         }).ToList();
         var previous = await scores.Where(score => score.Date >= previousStart && score.Date < first)
             .Select(score => (decimal?)score.TotalScore).AverageAsync(ct);
-        var latest = await scores.SingleAsync(score => score.Date == last.Value, ct);
-        var latestNight = await db.SleepEntries.AsNoTracking()
-            .SingleOrDefaultAsync(night => night.UserId == userId && night.Date == last.Value, ct);
+        var latestRow = current.Single(row => row.Score.Date == last.Value);
+        var latest = latestRow.Score;
+        var latestNight = latestRow.Night;
         var routine = ReadRoutine(latest.ComponentsJson);
         var metrics = new MemberDashboardMetrics(
             last.Value,

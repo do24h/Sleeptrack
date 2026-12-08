@@ -81,7 +81,7 @@
     }
     useEffect(() => {
       if (!window.signalR) return;
-      const connection = new signalR.HubConnectionBuilder().withUrl("/hubs/dashboard").withAutomaticReconnect().build();
+      const connection = new signalR.HubConnectionBuilder().withUrl("/tableau-de-bord/actualisations").withAutomaticReconnect().build();
       const reload = () => refresh((value) => value + 1);
       connection.on("ScoresUpdated", () => {
         liveUpdate.current = true;
