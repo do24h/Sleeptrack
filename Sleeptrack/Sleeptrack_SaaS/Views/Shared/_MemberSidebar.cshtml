@@ -1,4 +1,4 @@
-@using Microsoft.Extensions.Localization
+﻿@using Microsoft.Extensions.Localization
 @* US-56 — ce partiel vivait dans Areas/Member/Views/Shared. Il est remonté dans
    /Views/Shared pour que la zone Public puisse l'afficher elle aussi : Articles
    et Équipement sont des pages publiques, et le membre connecté y perdait sa
@@ -11,6 +11,7 @@
         ("/tableau-de-bord",      "Navigation.Dashboard",   "dashboard"),
         ("/nuits",                "Navigation.SleepEntries","entry"),
         ("/reports",              "Navigation.Reports",     "reports"),
+        ("/assistant",            "Navigation.Assistant",   "assistant"),
         ("/articles",             "Navigation.Articles",    "articles"),
         ("/equipment",            "Navigation.Equipment",   "equipment"),
         ("/settings/profile",     "Navigation.Profile",     "profile"),

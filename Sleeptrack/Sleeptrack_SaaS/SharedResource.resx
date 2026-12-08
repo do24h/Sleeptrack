@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -1390,13 +1390,43 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>La catégorie est obligatoire.</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>Le lien affilié est obligatoire.</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>La photo de l’équipement est obligatoire. Ajoutez une URL ou choisissez un fichier.</value></data>
-  <data name="Home.HowDetail1" xml:space="preserve">
-    <value>Indiquez vos heures de coucher et de lever, puis évaluez votre qualité de sommeil et votre sensation de repos. Vous pouvez aussi noter vos habitudes de la journée.</value>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>Assistant</value>
   </data>
-  <data name="Home.HowDetail2" xml:space="preserve">
-    <value>Sleeptrack calcule un score sur 100 à partir de la durée du sommeil, de sa qualité et de la régularité de vos horaires.</value>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>Assistant sommeil</value>
   </data>
-  <data name="Home.HowDetail3" xml:space="preserve">
-    <value>Comparez vos nuits sur 7, 30 ou 90 jours. Consultez les tendances pour voir comment vos horaires et vos scores évoluent.</value>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>Posez une question sur vos nuits, vos scores ou vos habitudes. L'assistant lit vos 14 dernières nuits enregistrées.</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>Votre question</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>Vous</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>Assistant</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>L'assistant réfléchit…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>L'assistant n'a pas pu répondre. Réessayez dans un instant.</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>L'assistant n'est pas configuré sur ce serveur.</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>Écrivez d'abord une question.</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>Les scores sont calculés par l'application, pas par l'assistant. Ses réponses ne remplacent pas un avis médical.</value>
   </data>
 </root>

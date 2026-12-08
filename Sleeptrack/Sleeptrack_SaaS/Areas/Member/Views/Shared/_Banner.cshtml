@@ -1,4 +1,4 @@
-@using Microsoft.Extensions.Localization
+﻿@using Microsoft.Extensions.Localization
 @using Sleeptrack_SaaS.Services
 @{
     var showClock = !bool.TryParse(Context.Request.Cookies["Sleeptrack.ShowClock"], out var parsedShowClock) || parsedShowClock;
@@ -16,6 +16,10 @@
         <span data-hour>--</span>
         <span data-minute>--</span>
     </div>
+    <a class="pill assistant-lien" href="/assistant" title="@L["Assistant.Title"]">
+        <partial name="_NavIcon" model="@("assistant")" />
+        <span>@L["Navigation.Assistant"]</span>
+    </a>
     <partial name="_LanguageSelector" />
     @await Component.InvokeAsync("CreditBalance")
     <a class="pill person" href="/settings/profile">

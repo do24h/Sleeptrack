@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Localization;
@@ -23,7 +23,10 @@ public sealed class HttpAiSummaryService(
     {
         var cle = configuration["Ai:ApiKey"];
         var adresse = configuration["Ai:Endpoint"];
-        if (string.IsNullOrWhiteSpace(cle) || string.IsNullOrWhiteSpace(adresse)) return null;
+
+        // Seule l'adresse est obligatoire : un modèle local servi par Ollama écoute sur
+        // http://localhost:11434/v1/chat/completions et n'attend aucune clé.
+        if (string.IsNullOrWhiteSpace(adresse)) return null;
 
         var corps = new
         {
@@ -48,7 +51,8 @@ public sealed class HttpAiSummaryService(
             {
                 Content = new StringContent(JsonSerializer.Serialize(corps), Encoding.UTF8, "application/json")
             };
-            requete.Headers.TryAddWithoutValidation("Authorization", $"Bearer {cle}");
+            if (!string.IsNullOrWhiteSpace(cle))
+                requete.Headers.TryAddWithoutValidation("Authorization", $"Bearer {cle}");
 
             using var reponse = await client.SendAsync(requete, ct);
             if (!reponse.IsSuccessStatusCode)
@@ -80,26 +84,29 @@ public sealed class HttpAiSummaryService(
     private static string ConstruirePrompt(ReportData data)
     {
         var c = CultureInfo.InvariantCulture;
-        var langue = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var langue = CultureInfo.CurrentUICulture.Name;
 
         return $"""
-                Tu rédiges un court résumé de sommeil pour la personne concernée, en trois
-                phrases au maximum, dans la langue dont le code ISO est « {langue} ».
+                Write a short sleep summary addressed to the person concerned, three
+                sentences at most.
 
-                Voici ses scores, DÉJÀ calculés. Reformule-les, ne les recalcule pas, et
-                n'invente aucun chiffre qui ne figure pas ci-dessous :
+                LANGUAGE RULE, before every other rule: write the whole summary in the
+                language whose culture code is "{langue}". Never use another language.
 
-                - nuits analysées : {data.DaysCount.ToString(c)}
-                - score global moyen : {data.AvgTotal.ToString("0.#", c)} sur 100
-                - durée : {data.AvgDuration.ToString("0.#", c)} sur 40
-                - qualité : {data.AvgQuality.ToString("0.#", c)} sur 30
-                - régularité : {data.AvgRoutine.ToString("0.#", c)} sur 30
-                - meilleure nuit : {data.BestTotal.ToString(c)}
-                - moins bonne nuit : {data.WorstTotal.ToString(c)}
-                - évolution sur la seconde moitié de la période : {data.TrendDelta.ToString("0.#", c)} point(s)
+                Here are their scores, ALREADY computed by the application. Rephrase them,
+                never recalculate them, and never invent a figure that is not listed here:
 
-                Ton neutre et encourageant. Pas de conseil médical, pas de diagnostic.
-                Réponds uniquement par le résumé, sans titre ni liste.
+                - nights analysed: {data.DaysCount.ToString(c)}
+                - average overall score: {data.AvgTotal.ToString("0.#", c)} out of 100
+                - duration: {data.AvgDuration.ToString("0.#", c)} out of 40
+                - quality: {data.AvgQuality.ToString("0.#", c)} out of 30
+                - routine: {data.AvgRoutine.ToString("0.#", c)} out of 30
+                - best night: {data.BestTotal.ToString(c)}
+                - worst night: {data.WorstTotal.ToString(c)}
+                - change over the second half of the period: {data.TrendDelta.ToString("0.#", c)} point(s)
+
+                Neutral and encouraging tone. No medical advice, no diagnosis.
+                Answer with the summary only, no title and no list.
                 """;
     }
 }
@@ -130,5 +137,22 @@ public sealed class LocalAiSummaryService(IStringLocalizer<SharedResource> local
         texte.Append(' ').Append(localizer["Ai.LocalNote"].Value);
 
         return Task.FromResult<string?>(texte.ToString());
+    }
+}
+
+// Enchaîne le service distant et le repli local : si le modèle ne répond pas, le
+// rapport sort quand même avec un résumé composé localement et annoncé comme tel.
+public sealed class FallbackAiSummaryService(
+    IAiSummaryService distant,
+    IAiSummaryService local,
+    ILogger<FallbackAiSummaryService> logger) : IAiSummaryService
+{
+    public async Task<string?> SummarizeAsync(ReportData data, CancellationToken ct = default)
+    {
+        var texte = await distant.SummarizeAsync(data, ct);
+        if (!string.IsNullOrWhiteSpace(texte)) return texte;
+
+        logger.LogInformation("Le modèle n'a rien renvoyé ; repli sur le résumé local.");
+        return await local.SummarizeAsync(data, ct);
     }
 }

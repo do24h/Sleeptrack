@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -718,13 +718,43 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>Kategori a obligatwa.</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>Lyen afilye a obligatwa.</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>Foto ekipman an obligatwa. Antre yon URL oswa chwazi yon fichye.</value></data>
-  <data name="Home.HowDetail1" xml:space="preserve">
-    <value>Antre lè ou al dòmi ak lè ou leve, epi evalye kalite dòmi ou ak jan ou santi ou repoze. Ou ka note abitid ou chak jou tou.</value>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>Asistan</value>
   </data>
-  <data name="Home.HowDetail2" xml:space="preserve">
-    <value>Sleeptrack kalkile yon nòt sou 100 dapre kantite tan ou dòmi, kalite dòmi an ak regilarite orè ou.</value>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>Asistan dòmi</value>
   </data>
-  <data name="Home.HowDetail3" xml:space="preserve">
-    <value>Konpare nuit ou yo sou 7, 30 oswa 90 jou pou wè kijan orè ou ak nòt ou chanje.</value>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>Poze yon kesyon sou nwit ou yo, nòt ou yo oswa abitid ou yo. Asistan an li 14 dènye nwit ou anrejistre yo.</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>Kesyon ou</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>Voye</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>Efase</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>Ou</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>Asistan</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>Asistan an ap reflechi…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>Asistan an pa t kapab reponn. Eseye ankò nan yon ti moman.</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>Asistan an pa konfigire sou sèvè sa a.</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>Ekri yon kesyon anvan.</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>Se aplikasyon an ki kalkile nòt yo, pa asistan an. Repons li yo pa ranplase konsèy yon doktè.</value>
   </data>
 </root>

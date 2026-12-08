@@ -1,4 +1,4 @@
-@model string
+﻿@model string
 @* Les icônes SVG reprennent la couleur du texte. *@
 @{
     var trace = Model switch
@@ -13,6 +13,7 @@
         "users"     => "<circle cx='9' cy='8' r='3.2'/><path d='M3 20a6 6 0 0 1 12 0'/><path d='M16 5.6a3.2 3.2 0 0 1 0 6.1'/><path d='M17.4 14.6A6 6 0 0 1 21 20'/>",
         "credits"   => "<circle cx='12' cy='12' r='8'/><path d='M12 7v10'/><path d='M14.5 9.6a2.5 2.5 0 0 0-5 .4c0 2.5 5 1.5 5 4a2.5 2.5 0 0 1-5 .4'/>",
         "home"      => "<path d='M4 11 12 4.5 20 11'/><path d='M6.5 9.5V20h11V9.5'/>",
+        "assistant" => "<path d='M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z'/><path d='M9 11h.01M12 11h.01M15 11h.01'/>",
         "moon"      => "<path d='M20 13.6A8 8 0 1 1 10.4 4a6.5 6.5 0 0 0 9.6 9.6Z'/>",
         "logout"    => "<path d='M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9'/><path d='M15 8.5 18.5 12 15 15.5'/><path d='M18.5 12H9'/>",
         _           => "<circle cx='12' cy='12' r='8'/>"
