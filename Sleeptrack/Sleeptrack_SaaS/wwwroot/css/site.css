@@ -1216,14 +1216,64 @@ small,
 }
 
 .banner {
-    height: 110px;
+    min-height: 110px;
     background-color: #fad4dd;
     background-image: repeating-linear-gradient(92deg, transparent 0 15px, #efb7c455 16px 18px, transparent 19px 29px), repeating-linear-gradient(88deg, transparent 0 36px, #e8a2b33b 37px 39px, transparent 40px 53px);
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
     gap: 10px;
     padding: 20px 36px
+}
+
+.banner > * {
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.banner .person {
+    justify-content: flex-start;
+}
+
+.banner .person > :last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.banner > [hidden] {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .banner {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner .clock {
+        justify-content: center;
+        margin-inline: 0;
+    }
+
+    .banner .pill,
+    .banner .gear {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+
+    .banner .person > :last-child {
+        white-space: nowrap;
+    }
+
+    .banner .gear {
+        border-radius: 30px;
+    }
 }
 
 body.app[data-banner="night"] .banner {
@@ -2547,9 +2597,10 @@ progress::-webkit-progress-value {
     }
 
     .banner {
-        height: 85px;
+        min-height: 85px;
+        justify-content: flex-start;
         padding: 12px;
-        gap: 6px
+        gap: 8px
     }
 
     .clock {
@@ -2571,8 +2622,11 @@ progress::-webkit-progress-value {
         min-width: 0
     }
 
-    .gear {
-        display: none
+    .banner .gear {
+        display: inline-grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 44px;
     }
 
     .pagehead {
