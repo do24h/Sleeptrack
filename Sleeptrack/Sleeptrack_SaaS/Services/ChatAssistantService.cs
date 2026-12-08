@@ -7,21 +7,16 @@ using Sleeptrack_SaaS.Data;
 
 namespace Sleeptrack_SaaS.Services;
 
-// Un tour de conversation. Role vaut "user" ou "assistant".
 public sealed record ChatTurn(string Role, string Content);
 
 public interface IChatAssistantService
 {
-    // Faux quand aucun modèle n'est configuré : la vue affiche alors un message
-    // clair au lieu d'un champ de saisie qui ne répondrait jamais.
     bool Available { get; }
 
     Task<string?> AnswerAsync(IReadOnlyList<ChatTurn> historique, string question,
         string contexte, CancellationToken ct = default);
 }
 
-// Construit le contexte envoyé au modèle à partir des données RÉELLES du membre.
-// Le modèle ne calcule aucun score : il reçoit ceux que le moteur C# a déjà produits.
 public interface IMemberSleepContext
 {
     Task<string> BuildAsync(string userId, CancellationToken ct = default);
@@ -94,8 +89,6 @@ public sealed class MemberSleepContext(AppDbContext db) : IMemberSleepContext
     }
 }
 
-// Appelle un modèle exposant l'API de complétion de discussion compatible OpenAI.
-// Ollama la fournit sur http://localhost:11434/v1/chat/completions, sans clé.
 public sealed class HttpChatAssistantService(
     IHttpClientFactory fabrique,
     IConfiguration configuration,
@@ -168,9 +161,6 @@ public sealed class HttpChatAssistantService(
         }
     }
 
-    // La consigne est en anglais : un petit modèle local répond dans la langue de son
-    // instruction système avant celle de la question. En français, il répondait en
-    // français même à une question posée en anglais.
     private static string Consigne(string contexte)
     {
         var langue = CultureInfo.CurrentUICulture.Name;
@@ -199,7 +189,6 @@ public sealed class HttpChatAssistantService(
     }
 }
 
-// Utilisé quand aucune adresse de modèle n'est configurée.
 public sealed class UnavailableChatAssistantService(IStringLocalizer<SharedResource> localizer)
     : IChatAssistantService
 {

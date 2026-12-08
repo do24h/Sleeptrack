@@ -163,12 +163,6 @@ namespace Sleeptrack_SaaS.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("DeletionScheduledAtUtc")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("DeletionWasLocked")
-                        .HasColumnType("bit");
-
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -178,6 +172,12 @@ namespace Sleeptrack_SaaS.Migrations
 
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("date");
+
+                    b.Property<DateTime?>("DeletionScheduledAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("DeletionWasLocked")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
@@ -497,6 +497,45 @@ namespace Sleeptrack_SaaS.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Sleeptrack_SaaS.Models.Entities.Message", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AuthorUserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("FromAdmin")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MemberUserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MemberUserId", "CreatedAt");
+
+                    b.ToTable("Messages");
+                });
+
             modelBuilder.Entity("Sleeptrack_SaaS.Models.Entities.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -802,6 +841,17 @@ namespace Sleeptrack_SaaS.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Sleeptrack_SaaS.Models.Entities.Message", b =>
+                {
+                    b.HasOne("Sleeptrack_SaaS.Models.Entities.ApplicationUser", "MemberUser")
+                        .WithMany()
+                        .HasForeignKey("MemberUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MemberUser");
                 });
 
             modelBuilder.Entity("Sleeptrack_SaaS.Models.Entities.Order", b =>
