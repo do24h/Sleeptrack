@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -757,4 +757,7 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>التطبيق هو من يحسب النتائج وليس المساعد. إجاباته ليست بديلاً عن استشارة طبية.</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>أدخل وقت نومك ووقت استيقاظك، ثم قيّم جودة نومك ومدى شعورك بالراحة. يمكنك أيضًا تسجيل عاداتك اليومية.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>يحسب Sleeptrack درجة من 100 بناءً على مدة نومك وجودته وانتظام مواعيده.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>قارن لياليك على مدى 7 أو 30 أو 90 يومًا. راجع الاتجاهات لترى كيف تتغير مواعيد نومك ودرجاتك.</value></data>
 </root>

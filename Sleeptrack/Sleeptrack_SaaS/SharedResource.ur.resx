@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -757,4 +757,7 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>اسکور ایپلیکیشن شمار کرتی ہے، معاون نہیں۔ اس کے جوابات طبی مشورہ نہیں ہیں۔</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>سونے اور جاگنے کے اوقات درج کریں، پھر اپنی نیند کے معیار اور اس بات کا اندازہ لگائیں کہ آپ کتنا آرام محسوس کرتے ہیں۔ آپ دن بھر کی عادات بھی درج کر سکتے ہیں۔</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack نیند کے دورانیے، معیار اور سونے جاگنے کے اوقات کی باقاعدگی کی بنیاد پر 100 میں سے اسکور نکالتا ہے۔</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>7، 30 یا 90 دنوں کی راتوں کا موازنہ کریں۔ رجحانات دیکھ کر جانیں کہ آپ کے سونے جاگنے کے اوقات اور اسکور کیسے بدل رہے ہیں۔</value></data>
 </root>

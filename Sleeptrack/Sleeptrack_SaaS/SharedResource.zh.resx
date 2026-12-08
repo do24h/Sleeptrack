@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -757,4 +757,7 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>评分由应用计算，而非助手。其回答不能替代医疗建议。</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>记录您的就寝和起床时间，然后评价睡眠质量和起床后的休息感受。您也可以记录白天的习惯。</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack 根据睡眠时长、睡眠质量和作息规律性计算睡眠评分，满分为 100 分。</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>比较过去 7 天、30 天或 90 天的睡眠记录，查看趋势，了解作息时间和睡眠评分的变化。</value></data>
 </root>
