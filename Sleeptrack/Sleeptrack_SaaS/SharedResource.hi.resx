@@ -760,4 +760,55 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>अपने सोने और जागने का समय दर्ज करें। फिर नींद की गुणवत्ता और आप कितना तरोताज़ा महसूस करते हैं, इसका आकलन करें। आप अपनी रोज़ की आदतें भी दर्ज कर सकते हैं।</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack नींद की अवधि, उसकी गुणवत्ता और आपके सोने-जागने के समय की नियमितता के आधार पर 100 में से स्कोर देता है।</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>7, 30 या 90 दिनों की अपनी रातों की तुलना करें। रुझानों में देखें कि आपके सोने-जागने का समय और स्कोर कैसे बदलते हैं।</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>संदेश प्रबंधन</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Sleeptrack टीम को लिखें। उत्तर यहीं, तुरंत मिलेगा।</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>आपका संदेश</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>भेजें</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>आप</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Sleeptrack टीम</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>सदस्य</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>पहले कोई संदेश लिखें।</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>अभी कोई संदेश नहीं।</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>संदेश नहीं भेजा जा सका। पुनः प्रयास करें।</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>कोई बातचीत नहीं।</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>अंतिम संदेश</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>कब</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>अपठित</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>सभी बातचीत</value>
+  </data>
 </root>

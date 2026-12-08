@@ -760,4 +760,55 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>أدخل وقت نومك ووقت استيقاظك، ثم قيّم جودة نومك ومدى شعورك بالراحة. يمكنك أيضًا تسجيل عاداتك اليومية.</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>يحسب Sleeptrack درجة من 100 بناءً على مدة نومك وجودته وانتظام مواعيده.</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>قارن لياليك على مدى 7 أو 30 أو 90 يومًا. راجع الاتجاهات لترى كيف تتغير مواعيد نومك ودرجاتك.</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>المراسلة</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>اكتب إلى فريق Sleeptrack. يصلك الرد هنا مباشرة.</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>رسالتك</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>فريق Sleeptrack</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>عضو</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>اكتب رسالة أولاً.</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>لا توجد رسائل بعد.</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>تعذّر إرسال الرسالة. حاول مرة أخرى.</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>لا توجد محادثات.</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>آخر رسالة</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>متى</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>غير مقروءة</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>كل المحادثات</value>
+  </data>
 </root>

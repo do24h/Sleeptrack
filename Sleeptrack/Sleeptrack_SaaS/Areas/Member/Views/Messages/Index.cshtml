@@ -1,0 +1,39 @@
+﻿@model IReadOnlyList<Sleeptrack_SaaS.Services.MessageView>
+<h1>@L["Messages.Title"]</h1>
+
+<section class="card messagerie" data-messagerie data-role="membre">
+    <p class="messagerie__intro">@L["Messages.Intro"]</p>
+
+    <div class="messagerie__fil" data-fil role="log" aria-live="polite" aria-label="@L["Messages.Title"]">
+        @if (Model.Count == 0)
+        {
+            <p class="messagerie__vide" data-vide>@L["Messages.Empty.Thread"]</p>
+        }
+        @foreach (var message in Model)
+        {
+            <div class="messagerie__tour messagerie__tour--@(message.FromAdmin ? "admin" : "moi")">
+                <span class="messagerie__qui">@L[message.FromAdmin ? "Messages.Support" : "Messages.You"]</span>
+                <p class="messagerie__texte">@message.Body</p>
+                <time datetime="@message.CreatedAt.ToString("O")">@message.CreatedAt.ToLocalTime().ToString("g")</time>
+            </div>
+        }
+    </div>
+
+    <form class="messagerie__saisie" method="post" data-form>
+        @Html.AntiForgeryToken()
+        <label class="sr-only" for="body">@L["Messages.Placeholder"]</label>
+        <input id="body" name="body" type="text" autocomplete="off" maxlength="2000"
+               placeholder="@L["Messages.Placeholder"]" />
+        <button class="button" type="submit">@L["Messages.Send"]</button>
+    </form>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@@10.0.0/dist/browser/signalr.min.js"></script>
+    <script src="~/js/messaging.js" asp-append-version="true"
+            data-url="/messages"
+            data-hub="/hubs/messaging"
+            data-moi="@L["Messages.You"]"
+            data-autre="@L["Messages.Support"]"
+            data-erreur="@L["Messages.Error"]" defer></script>
+}

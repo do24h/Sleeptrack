@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     "use strict";
 
     if (typeof window === "undefined" || !window.matchMedia) {
@@ -41,9 +41,16 @@
         [".dashboard-bottom > .card", "pop"],
         [".dashboard-side > .card", "pop"],
         [".admin-metrics > .card", "pop"],
-        [".admin-charts > .card:not(.admin-registration-card)", "pop"],
+        [".admin-charts > .card", "pop"],
         [".admin-bottom > .card", "pop"],
         [".card.pink .metric", "pop"],
+        [".assistant__intro", "gauche"],
+        [".assistant__fil", "zoom"],
+        [".assistant__saisie", ""],
+        [".assistant__avis", ""],
+        [".messagerie__intro", "gauche"],
+        [".messagerie__fil", "zoom"],
+        [".messagerie__saisie", ""],
         [".admin-list-toolbar", ""],
         [".list-card", ""],
         [".admin-user-detail__card", ""],
@@ -51,7 +58,9 @@
         [".night-detail-scale", ""],
         [".form-layout > *", ""],
         [".entries tbody tr", ""],
-        [".recent-night-list li", ""]
+        [".recent-night-list li", ""],
+        ["main > section", ""],
+        ["main > .card", ""]
     ];
 
     function creerObservateurReveal() {
@@ -81,7 +90,7 @@
         }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
     }
 
-    var exclus = ".home-hero, .hero-preview, .hero-preview *";
+    var exclus = ".home-hero, .hero-preview, .hero-preview *, .assistant, .messagerie";
 
     function marquer(racine) {
         var aReveler = [];

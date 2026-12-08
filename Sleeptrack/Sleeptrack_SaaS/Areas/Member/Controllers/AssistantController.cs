@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -25,8 +25,6 @@ public class AssistantController(
         return View();
     }
 
-    // L'historique circule avec la requête : rien n'est stocké en base, donc aucune
-    // migration et aucune donnée de conversation conservée après la session.
     [HttpPost("assistant/message"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Message(string question, string? history, CancellationToken ct)
     {
@@ -60,8 +58,6 @@ public class AssistantController(
             var brut = JsonSerializer.Deserialize<List<ChatTurn>>(history,
                 new JsonSerializerOptions(JsonSerializerDefaults.Web)) ?? [];
 
-            // On ne fait confiance ni au rôle ni à la longueur : les deux viennent du
-            // navigateur et serviraient sinon à détourner la consigne du modèle.
             return brut
                 .Where(t => t.Role is "user" or "assistant" && !string.IsNullOrWhiteSpace(t.Content))
                 .Select(t => new ChatTurn(t.Role,

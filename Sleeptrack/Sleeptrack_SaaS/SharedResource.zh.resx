@@ -760,4 +760,55 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>记录您的就寝和起床时间，然后评价睡眠质量和起床后的休息感受。您也可以记录白天的习惯。</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack 根据睡眠时长、睡眠质量和作息规律性计算睡眠评分，满分为 100 分。</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>比较过去 7 天、30 天或 90 天的睡眠记录，查看趋势，了解作息时间和睡眠评分的变化。</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>消息管理</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>给 Sleeptrack 团队留言，回复会实时显示在这里。</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>你的消息</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>你</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Sleeptrack 团队</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>会员</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>请先输入消息。</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>暂无消息。</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>消息发送失败，请重试。</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>暂无会话。</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>最新消息</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>未读</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>全部会话</value>
+  </data>
 </root>
