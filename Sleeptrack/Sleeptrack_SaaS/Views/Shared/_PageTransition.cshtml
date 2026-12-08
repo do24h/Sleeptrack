@@ -1,0 +1,14 @@
+<script>
+    const pageRoot = document.documentElement;
+    pageRoot.classList.add('page-enter');
+    window.addEventListener('pagereveal', event => {
+        const transition = event.viewTransition;
+        window.sleeptrackPageTransition = transition;
+        pageRoot.classList.toggle('page-enter', !transition);
+        transition?.ready.catch(() => {
+            if (window.sleeptrackPageTransition === transition) {
+                pageRoot.classList.add('page-enter');
+            }
+        });
+    });
+</script>

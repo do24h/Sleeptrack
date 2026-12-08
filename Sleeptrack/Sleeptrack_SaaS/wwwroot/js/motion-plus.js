@@ -41,7 +41,7 @@
         [".dashboard-bottom > .card", "pop"],
         [".dashboard-side > .card", "pop"],
         [".admin-metrics > .card", "pop"],
-        [".admin-charts > .card", "pop"],
+        [".admin-charts > .card:not(.admin-registration-card)", "pop"],
         [".admin-bottom > .card", "pop"],
         [".card.pink .metric", "pop"],
         [".admin-list-toolbar", ""],
@@ -51,9 +51,7 @@
         [".night-detail-scale", ""],
         [".form-layout > *", ""],
         [".entries tbody tr", ""],
-        [".recent-night-list li", ""],
-        ["main > section", ""],
-        ["main > .card", ""]
+        [".recent-night-list li", ""]
     ];
 
     function creerObservateurReveal() {

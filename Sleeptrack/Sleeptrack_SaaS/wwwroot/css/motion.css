@@ -14,17 +14,16 @@
 
 /* Fondu enchaîné entre les deux pages. */
 ::view-transition-old(root) {
-    animation: st-page-sortie 420ms var(--st-sortie) both;
+    animation: st-page-sortie 180ms ease-out both;
 }
 
 ::view-transition-new(root) {
-    animation: st-page-fondu 420ms var(--st-sortie) both;
+    animation: st-page-fondu 180ms ease-out both;
 }
 
 @keyframes st-page-sortie {
     to {
         opacity: 0;
-        transform: scale(.99);
     }
 }
 
@@ -34,19 +33,15 @@
     }
 }
 
-/* Anime le contenu si le navigateur saute la transition de page.
-   Le mode backwards préserve le positionnement des modales. */
 @media (prefers-reduced-motion: no-preference) {
-
-    #main-content {
-        animation: st-contenu 420ms var(--st-sortie) backwards;
+    .page-enter #main-content {
+        animation: st-page-enter 220ms ease-out;
     }
 }
 
-@keyframes st-contenu {
+@keyframes st-page-enter {
     from {
-        opacity: 0;
-        transform: translateY(14px);
+        opacity: .65;
     }
 }
 
@@ -105,7 +100,7 @@ html {
     @media (prefers-reduced-motion: no-preference) {
 
         .admin-metrics > .card,
-        .admin-charts > .card,
+        .admin-charts > .card:not(.admin-registration-card),
         .admin-bottom > .card,
         .home-trends > .card,
         .metrics > .card,

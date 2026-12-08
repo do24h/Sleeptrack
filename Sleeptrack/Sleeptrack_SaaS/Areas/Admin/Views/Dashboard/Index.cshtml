@@ -30,12 +30,12 @@
 </div>
 
 <div class="admin-charts">
-    <section class="card" aria-labelledby="admin-signups">
+    <section class="card admin-registration-card" aria-labelledby="admin-signups">
         <div class="section-head">
             <div><h2 id="admin-signups">@L["Phase4.SignupChart"]</h2>
-                <small>@L["Phase4.PeriodCount", Model.Days, Model.Registrations.Sum(point => point.Count)]</small>
+                <small data-admin-period-summary aria-live="polite">@L["Phase4.PeriodCount", Model.Days, Model.Registrations.Sum(point => point.Count)]</small>
             </div>
-            <form class="periods" asp-action="Index" method="get" aria-label="@L["Phase4.Period"]">
+            <form class="periods" asp-action="Index" method="get" data-admin-period aria-label="@L["Phase4.Period"]">
                 @foreach (var days in new[] { 7, 30, 90 })
                 {
                     var selected = days == Model.Days;
@@ -67,7 +67,7 @@
 </div>
 
 <div class="admin-bottom">
-    <section class="card">
+    <section class="card" data-admin-period-panel="articles">
         <h2>@L["Phase4.TopArticles", Model.Days]</h2>
         @if (Model.Articles.Count == 0)
         {
@@ -89,7 +89,7 @@
         }
         <a href="/admin/articles">@L["Phase4.SeeArticles"] →</a>
     </section>
-    <section class="card">
+    <section class="card" data-admin-period-panel="equipment">
         <h2>@L["Phase4.AffiliateClicks", Model.Days]</h2>
         @if (Model.AffiliateClicks.Count == 0)
         {
