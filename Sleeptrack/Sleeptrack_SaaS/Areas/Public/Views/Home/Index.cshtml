@@ -61,12 +61,12 @@
     </div>
 </section>
 <section class="home-trends">
-    <div>
-        <h2>@L["Home.TrendsTitle"]</h2>
+    <div class="home-trends__intro">
+        <h2 class="home-trends__title">@L["Home.TrendsTitle"]</h2>
         <p>@L["Home.TrendsDescriptionLine1"]
-            <br />@L["Home.TrendsDescriptionLine2"]
+            @L["Home.TrendsDescriptionLine2"]
         </p>
-        <a href="#fonctionnement">@L["Home.HowItWorksLink"] →</a>
+        <a class="home-trends__link" href="#comment-ca-marche">@L["Home.HowItWorksLink"] <span aria-hidden="true">→</span></a>
     </div>
     <section class="card" data-demo-trends aria-labelledby="demo-trends-title">
         <div class="section-head">
@@ -82,6 +82,18 @@
         <canvas role="img" aria-label="@L["Dashboard.TrendImageAlt"]"
                 data-demo-score-label="@L["Dashboard.SleepScore"]"></canvas>
     </section>
+</section>
+<section id="comment-ca-marche" class="home-how-it-works" aria-labelledby="home-how-title" tabindex="-1">
+    <h2 id="home-how-title">@L["Home.HowItWorks"]</h2>
+    <ol class="home-how-it-works__steps">
+        @for (var step = 1; step <= 3; step++)
+        {
+            <li>
+                <h3>@L[$"Home.Step{step}Title"]</h3>
+                <p>@L[$"Home.HowDetail{step}"]</p>
+            </li>
+        }
+    </ol>
 </section>
 <section aria-labelledby="home-articles">
     <h2 id="home-articles">@L["Navigation.Articles"]</h2>

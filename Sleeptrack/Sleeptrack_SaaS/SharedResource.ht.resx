@@ -718,4 +718,13 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>Kategori a obligatwa.</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>Lyen afilye a obligatwa.</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>Foto ekipman an obligatwa. Antre yon URL oswa chwazi yon fichye.</value></data>
+  <data name="Home.HowDetail1" xml:space="preserve">
+    <value>Antre lè ou al dòmi ak lè ou leve, epi evalye kalite dòmi ou ak jan ou santi ou repoze. Ou ka note abitid ou chak jou tou.</value>
+  </data>
+  <data name="Home.HowDetail2" xml:space="preserve">
+    <value>Sleeptrack kalkile yon nòt sou 100 dapre kantite tan ou dòmi, kalite dòmi an ak regilarite orè ou.</value>
+  </data>
+  <data name="Home.HowDetail3" xml:space="preserve">
+    <value>Konpare nuit ou yo sou 7, 30 oswa 90 jou pou wè kijan orè ou ak nòt ou chanje.</value>
+  </data>
 </root>

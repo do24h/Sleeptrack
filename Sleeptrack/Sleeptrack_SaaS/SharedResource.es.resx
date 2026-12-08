@@ -1386,4 +1386,13 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>La categoría es obligatoria.</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>El enlace de afiliado es obligatorio.</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>La foto del equipo es obligatoria. Introduce una URL o elige un archivo.</value></data>
+  <data name="Home.HowDetail1" xml:space="preserve">
+    <value>Ingresa tus horas de acostarte y levantarte, y evalúa la calidad de tu sueño y cuánto has descansado. También puedes anotar tus hábitos diarios.</value>
+  </data>
+  <data name="Home.HowDetail2" xml:space="preserve">
+    <value>Sleeptrack calcula una puntuación sobre 100 según la duración, la calidad del sueño y la regularidad de tus horarios.</value>
+  </data>
+  <data name="Home.HowDetail3" xml:space="preserve">
+    <value>Compara tus noches durante 7, 30 o 90 días y observa cómo cambian tus horarios y puntuaciones.</value>
+  </data>
 </root>

@@ -55,7 +55,7 @@
                 <g class="dots">
                     @foreach (var p in Model.TrendDots)
                     {
-                        <circle cx="@p.X" cy="@p.Y" r="5" />
+                        <circle cx="@FormattableString.Invariant($"{p.X:0.##}")" cy="@FormattableString.Invariant($"{p.Y:0.##}")" r="5" />
                     }
                 </g>
             </svg>

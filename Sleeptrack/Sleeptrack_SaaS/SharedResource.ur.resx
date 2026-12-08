@@ -718,4 +718,13 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>زمرہ لازمی ہے۔</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>افیلی ایٹ لنک لازمی ہے۔</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>آلے کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
+  <data name="Home.HowDetail1" xml:space="preserve">
+    <value>سونے اور جاگنے کا وقت درج کریں، پھر نیند کے معیار اور آرام کے احساس کی درجہ بندی کریں۔ آپ روزمرہ کی عادات بھی درج کر سکتے ہیں۔</value>
+  </data>
+  <data name="Home.HowDetail2" xml:space="preserve">
+    <value>Sleeptrack نیند کے دورانیے، معیار اور اوقات کی باقاعدگی کی بنیاد پر 100 میں سے اسکور نکالتا ہے۔</value>
+  </data>
+  <data name="Home.HowDetail3" xml:space="preserve">
+    <value>7، 30 یا 90 دنوں کی راتوں کا موازنہ کریں اور دیکھیں کہ آپ کے اوقات اور اسکور کیسے بدلتے ہیں۔</value>
+  </data>
 </root>

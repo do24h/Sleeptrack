@@ -2,6 +2,7 @@ const demoTrends = document.querySelector('[data-demo-trends]');
 if (demoTrends) {
     const canvas = demoTrends.querySelector('canvas');
     const buttons = [...demoTrends.querySelectorAll('[data-demo-days]')];
+    const lineReveal = createLineReveal();
     const locale = document.documentElement.lang;
     const darkMode = document.body.dataset.theme === 'dark'
         || (document.body.dataset.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -33,8 +34,10 @@ if (demoTrends) {
                 tension: 0
             }]
         },
+        plugins: [lineReveal.plugin],
         options: {
             locale,
+            animation: false,
             layout: { padding: { top: 22, right: 10, bottom: 6, left: 10 } },
             interaction: { mode: 'nearest', intersect: false },
             plugins: {
@@ -59,7 +62,7 @@ if (demoTrends) {
         }
     }) : null;
 
-    function selectPeriod(button) {
+    function selectPeriod(button, animate = true) {
         const days = Number(button.dataset.demoDays);
         for (const choice of buttons) {
             const selected = choice === button;
@@ -70,10 +73,12 @@ if (demoTrends) {
             const points = series.slice(-days);
             chart.data.labels = points.map(point => point.label);
             chart.data.datasets[0].data = points.map(point => point.score);
-            chart.update();
+            chart.update('none');
+            if (animate) lineReveal.play(chart);
         }
     }
 
     for (const button of buttons) button.addEventListener('click', () => selectPeriod(button));
-    selectPeriod(buttons[0]);
+    selectPeriod(buttons[0], false);
+    if (chart) lineReveal.playWhenVisible(chart);
 }
