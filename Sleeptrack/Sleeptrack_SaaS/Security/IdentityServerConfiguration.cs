@@ -12,6 +12,7 @@ public static class IdentityServerConfiguration
     public const string ApiResource = "sleeptrack-api";
     public const string ReactClientId = "sleeptrack-react";
     public const string SwaggerClientId = "sleeptrack-swagger";
+    public const string MobileClientId = "sleeptrack-mobile";
 
     public static IEnumerable<IdentityResource> IdentityResources =>
     [
@@ -55,6 +56,18 @@ public static class IdentityServerConfiguration
                 IdentityServerConstants.StandardScopes.Email,
                 ApiScope
             ]
+        },
+        new Client
+        {
+            ClientId = MobileClientId,
+            ClientName = "Sleeptrack Mobile",
+            AllowedGrantTypes = GrantTypes.Code,
+            RequireClientSecret = false,
+            RequirePkce = true,
+            RequireConsent = false,
+            AccessTokenLifetime = 600,
+            RedirectUris = ["com.sleeptrack.mobile://auth"],
+            AllowedScopes = [IdentityServerConstants.StandardScopes.OpenId, ApiScope]
         },
         new Client
         {
