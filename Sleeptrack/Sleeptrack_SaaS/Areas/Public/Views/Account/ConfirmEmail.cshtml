@@ -1,0 +1,39 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = L["Account.ConfirmTitle"];
+}
+
+<section class="auth-page">
+    <div class="auth-card auth-center">
+        <div class="mail-icon" aria-hidden="true">✉</div>
+        @if (ViewData["Confirmed"] is true)
+        {
+            <h1>@L["Account.EmailConfirmed"]</h1>
+            <p>@L["Account.EmailConfirmedBody"]</p>
+            <a class="button" href="/login">@L["Common.SignIn"]</a>
+        }
+        else
+        {
+            <h1>@L["Account.CheckEmail"]</h1>
+            @if (TempData["ConfirmationEmailError"] is true || ViewData["SendFailed"] is true)
+            {
+                <p class="text-danger" role="alert">@L["Account.ConfirmationEmailFailed"]</p>
+            }
+            <p class="muted">@L["Account.ConfirmationPreparedFor"]</p>
+            <p><strong>@(ViewData["Email"] ?? "")</strong></p>
+            <p class="muted">@L["Account.EmailDevelopmentInfo"]</p>
+            @if (ViewData["Sent"] is true)
+            {
+                <p role="status">@L["Account.EmailResentGeneric"]</p>
+            }
+            <form method="post" asp-area="Public" asp-controller="Account" asp-action="ConfirmEmail">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="email" value="@ViewData["Email"]" />
+                <button class="button neutral" type="submit">@L["Account.ResendEmail"]</button>
+            </form>
+            <p class="auth-links"><a href="/register">@L["Account.ChangeEmail"]</a></p>
+            <small>@L["Account.CreditsAfterConfirmation"]</small>
+        }
+    </div>
+</section>

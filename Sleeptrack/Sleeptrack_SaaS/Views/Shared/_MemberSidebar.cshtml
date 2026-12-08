@@ -1,0 +1,34 @@
+@using Microsoft.Extensions.Localization
+@{
+    var path = Context.Request.Path.Value ?? "";
+    var items = new (string Url, string Cle, string Icone)[]
+    {
+        ("/tableau-de-bord",      "Navigation.Dashboard",   "dashboard"),
+        ("/nuits",                "Navigation.SleepEntries","entry"),
+        ("/reports",              "Navigation.Reports",     "reports"),
+        ("/messages",             "Navigation.Messages",    "messages"),
+        ("/articles",             "Navigation.Articles",    "articles"),
+        ("/equipment",            "Navigation.Equipment",   "equipment"),
+        ("/settings/profile",     "Navigation.Profile",     "profile"),
+        ("/settings/preferences", "Navigation.Preferences", "settings")
+    };
+}
+<aside class="sidebar">
+    <a class="logo" href="/tableau-de-bord">Sleeptrack</a>
+    <small>@L["Navigation.SleepTracking"]</small>
+    <nav class="sidebar__nav" aria-label="@L["Navigation.MemberArea"]">
+        @foreach (var item in items)
+        {
+            var isActive = path.StartsWith(item.Url) || (item.Url == "/nuits" && path.StartsWith("/jours"));
+            <a class="@(isActive ? "active" : "")" href="@item.Url" aria-current="@(isActive ? "page" : null)">
+                <partial name="_NavIcon" model="@item.Icone" />
+                <span>@L[item.Cle]</span>
+                @if (item.Url == "/messages") { @await Component.InvokeAsync("UnreadMessages") }
+            </a>
+        }
+        <a href="/">
+            <partial name="_NavIcon" model="@("home")" />
+            <span>@L["Navigation.Home"]</span>
+        </a>
+    </nav>
+</aside>

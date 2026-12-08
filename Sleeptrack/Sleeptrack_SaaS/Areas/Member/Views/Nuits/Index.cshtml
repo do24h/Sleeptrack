@@ -1,0 +1,90 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@using Sleeptrack_SaaS.Services
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepListViewModel
+@{
+    ViewData["Title"] = L["Nights.HistoryTitle"];
+    var periods = HabitService.AllowedDays;
+    var search = Model.Search ?? Model.Date?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    string IndexUrl(int days, int page = 1) => Url.Action("Index", "Nuits", new { search, days, page })!;
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages, page => IndexUrl(Model.Days, page));
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+@if (TempData["NightSaved"] is string saved)
+{
+    <p class="st-flash st-flash--ok" role="status">@saved</p>
+}
+
+<div class="list-toolbar">
+    <div class="tabs">
+        <a asp-action="Index" aria-current="page" class="selected">@L["Entry.TabNights"]</a>
+        <a asp-controller="Jours" asp-action="Index">@L["Entry.TabDays"]</a>
+        <form class="st-inline-search" asp-action="Index" method="get" role="search">
+            <input type="hidden" name="days" value="@Model.Days" />
+            <label for="search" class="sr-only">@L["Nights.Search"]</label>
+            <input id="search" type="search" name="search" value="@search" placeholder="@L["Nights.SearchHint"]" />
+            <button type="submit" class="button neutral">@L["Common.Search"]</button>
+        </form>
+    </div>
+    <a class="button" asp-action="Create">+ @L["Nights.Create"]</a>
+</div>
+
+<nav class="st-periods" aria-label="@L["Habits.PeriodLabel"]">
+    <span class="muted">@L["Habits.PeriodLabel"] :</span>
+    @foreach (var days in periods)
+    {
+        <a class="@(Model.Days == days ? "pill selected" : "pill")"
+           aria-current="@(Model.Days == days ? "true" : null)" href="@IndexUrl(days)">
+            @(days == 0 ? L["Common.All"].Value : L["Common.Days", days].Value)
+        </a>
+    }
+</nav>
+<section class="card list-card">
+    <span asp-validation-for="Date" role="alert" class="text-danger"></span>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="muted">@L["Nights.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="entries">
+                <thead>
+                    <tr>
+                        @foreach (var column in new[] { "Date", "ShortBed", "ShortWake", "ShortDuration", "ShortQuality", "ShortRest", "Score", "Actions" })
+                        {
+                            @if (column == "Actions")
+                            {
+                                <th scope="col" aria-label="@L["Common.Actions"]"></th>
+                            }
+                            else
+                            {
+                                <th scope="col">@L["Nights." + column]</th>
+                            }
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var night in Model.Items)
+                    {
+                        <tr>
+                            <td><strong><a data-night-details asp-action="Details" asp-route-id="@night.Entry.Id">@night.Entry.Date.ToString("ddd d MMM")</a></strong></td>
+                            <td>@night.Entry.Bedtime.ToString("t")</td>
+                            <td>@night.Entry.WakeTime.ToString("t")</td>
+                            <td>@L["Nights.DurationDisplay", night.MinutesAsleep / 60, night.MinutesAsleep % 60]</td>
+                            <td>@night.Entry.QualityRating/10</td>
+                            <td>@night.Entry.RefreshmentRating/10</td>
+                            <td><span class="badge">@(night.Score?.ToString("0") ?? "—")</span></td>
+                            <td class="row-actions">
+                                <a asp-action="Edit" asp-route-id="@night.Entry.Id">@L["Nights.ShortEdit"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <small class="muted">@L[Model.Items.Count == 1 ? "Nights.CountSingle" : "Nights.Count", Model.Items.Count]</small>
+    <partial name="_Pager" model="pager" />
+</section>

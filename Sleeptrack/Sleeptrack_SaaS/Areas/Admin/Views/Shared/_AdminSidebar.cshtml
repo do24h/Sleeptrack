@@ -1,0 +1,49 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@functions {
+    string Active(string path, bool exact = false) {
+        var current = (Context.Request.Path.Value ?? "").TrimEnd('/');
+
+        bool isActive = exact ?
+            current.Equals(path, StringComparison.OrdinalIgnoreCase) :
+            current.Equals(path, StringComparison.OrdinalIgnoreCase) ||
+            current.StartsWith(
+                path + "/",
+                StringComparison.OrdinalIgnoreCase);
+
+        return isActive ? "active" : "";
+    }
+}
+@{
+    // US-56 — chemin, clé de traduction, icône, et correspondance exacte ou non.
+    var entrees = new (string Url, string Cle, string Icone, bool Exact)[]
+    {
+        ("/admin",           "Admin.Navigation.Overview", "dashboard", true),
+        ("/admin/users",     "Admin.Navigation.Users",    "users",     false),
+        ("/admin/articles",  "Navigation.Articles",       "articles",  false),
+        ("/admin/equipment", "Navigation.Equipment",      "equipment", false),
+        ("/admin/reports",   "Admin.Navigation.Reports",  "reports",   false),
+        ("/admin/credits",   "Admin.Navigation.Credits",  "credits",   false),
+        ("/admin/messages",  "Navigation.Messages",       "messages",  false)
+        // L'entrée « Paramètres » arrive avec la page /admin/settings.
+    };
+}
+<aside class="sidebar">
+    <a class="logo" href="/admin">Sleeptrack</a>
+    <small class="muted">@L["Navigation.AdminArea"]</small>
+    <nav class="sidebar__nav" aria-label="@L["Navigation.AdminArea"]">
+        @foreach (var entree in entrees)
+        {
+            var actif = Active(entree.Url, entree.Exact);
+            <a class="@actif" href="@entree.Url" aria-current="@(actif == "active" ? "page" : null)">
+                <partial name="_NavIcon" model="@entree.Icone" />
+                <span>@L[entree.Cle]</span>
+                @if (entree.Url == "/admin/messages") { @await Component.InvokeAsync("UnreadMessages") }
+            </a>
+        }
+        <a href="/">
+            <partial name="_NavIcon" model="@("home")" />
+            <span>@L["Navigation.Home"]</span>
+        </a>
+    </nav>
+</aside>

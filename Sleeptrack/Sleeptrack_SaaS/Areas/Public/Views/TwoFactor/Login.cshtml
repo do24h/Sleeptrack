@@ -1,0 +1,38 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@model VerifyTwoFactorViewModel
+@{
+    ViewData["Title"] = "Vérification en deux étapes";
+}
+
+
+<section class="auth-page">
+    <div class="auth-card auth-center">
+        <h1>Vérification en deux étapes</h1>
+        <p class="muted">Entrez le code à 6 chiffres de votre application d'authentification.</p>
+        <form method="post" asp-area="Public" asp-controller="TwoFactor" asp-action="Login">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="code-digits" role="group" aria-label="Code à 6 chiffres">
+                @for (var i = 1; i <= 6; i++)
+                {
+                    <input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre @i" data-code-digit />
+                }
+            </div>
+            <input type="hidden" id="Code" name="Code" />
+            <input asp-for="RememberMe" type="hidden" />
+            <input asp-for="ReturnUrl" type="hidden" />
+            <label>Ou utilisez un code de récupération
+                <input asp-for="RecoveryCode" autocomplete="one-time-code" />
+            </label>
+            <label class="check check--center">
+                <input type="checkbox" name="RememberMachine" value="true" /> Se souvenir de cet appareil
+            </label>
+            <button class="button auth-submit" type="submit">Vérifier</button>
+        </form>
+        <p class="auth-links"><a href="/login">← Retour à la connexion</a></p>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/code-digits.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,126 @@
+@model Sleeptrack_SaaS.Models.ViewModels.EquipmentEditViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@{
+    var editing = Model.Id.HasValue;
+    ViewData["Title"] = L[editing ? "Admin.Equipment.Edit" : "Admin.Equipment.Create"].Value;
+}
+
+<section class="card admin-content-form">
+    <a asp-action="Index">@L["Navigation.Equipment"]</a>
+    <h1>@ViewData["Title"]</h1>
+    <form id="admin-equipment-form" class="admin-content-form__editor" method="post" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" enctype="multipart/form-data">
+        @if (ViewData.ModelState.TryGetValue(string.Empty, out var generalState) && generalState.Errors.Count > 0)
+        {
+            <ul class="st-error-text" role="alert">
+                @foreach (var error in generalState.Errors)
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        }
+        <div class="admin-equipment-form__layout">
+            <div class="admin-equipment-form__fields">
+                <label>
+                    @L["Admin.Equipment.Name"]
+                    <input asp-for="Name" aria-describedby="equipment-name-error" aria-required="true" />
+                    <span asp-validation-for="Name" id="equipment-name-error" class="st-error-text"></span>
+                </label>
+                <label class="wide">
+                    @L["Admin.Equipment.Description"]
+                    <textarea asp-for="Description" aria-describedby="equipment-description-error" aria-required="true"></textarea>
+                    <span asp-validation-for="Description" id="equipment-description-error" class="st-error-text"></span>
+                </label>
+                <div class="admin-equipment-form__pair">
+                    <label>
+                        @L["Equipment.Category"]
+                        <input asp-for="Category" aria-describedby="equipment-category-error" aria-required="true" />
+                        <span asp-validation-for="Category" id="equipment-category-error" class="st-error-text"></span>
+                    </label>
+                    <label>
+                        @L["Admin.Equipment.Order"]
+                        <input asp-for="DisplayOrder" aria-describedby="equipment-displayorder-error" min="0" />
+                        <span asp-validation-for="DisplayOrder" id="equipment-displayorder-error" class="st-error-text"></span>
+                    </label>
+                </div>
+            </div>
+            <aside class="admin-equipment-form__aside" aria-label="@L["Admin.Content.ImagePreview"]">
+                <div class="admin-content-form__image-sources">
+                    <label>
+                        @L["Admin.Content.Image"]
+                        <input asp-for="ImageUrl" type="text" inputmode="url" autocomplete="url"
+                               data-image-required-message="@L["Admin.Equipment.ImageRequired"]"
+                               aria-describedby="equipment-image-source-hint equipment-image-url-error" />
+                        <small id="equipment-image-source-hint">@L["Admin.Equipment.ImageSourceHint"]</small>
+                        <span asp-validation-for="ImageUrl" id="equipment-image-url-error" class="st-error-text"></span>
+                    </label>
+                    <label>
+                        @L["Admin.Equipment.ImageFile"]
+                        <input asp-for="ImageFile" type="file" accept="image/jpeg,image/png,image/webp"
+                               aria-describedby="equipment-photo-hint equipment-photo-error" />
+                        <small id="equipment-photo-hint">@L["Admin.Equipment.ImageHint"]</small>
+                        <span asp-validation-for="ImageFile" id="equipment-photo-error" class="st-error-text"></span>
+                    </label>
+                </div>
+                <div class="admin-content-form__image-preview" data-image-preview data-url-input="ImageUrl"
+                     data-file-input="ImageFile" data-initial-url="@Model.CurrentImageUrl">
+                    <img data-image-preview-img alt="@Model.Name" hidden />
+                    <span data-image-preview-placeholder>@L["Admin.Content.ImagePreview"]</span>
+                    <span data-image-preview-error hidden>@L["Admin.Content.ImageUnavailable"]</span>
+                </div>
+                <label class="admin-equipment-form__affiliate">
+                    @L["Admin.Equipment.AffiliateUrl"]
+                    <input asp-for="AffiliateUrl" aria-describedby="equipment-affiliateurl-error" aria-required="true" type="url" />
+                    <span asp-validation-for="AffiliateUrl" id="equipment-affiliateurl-error" class="st-error-text"></span>
+                </label>
+            </aside>
+        </div>
+    </form>
+    <div class="admin-content-form__footer">
+        <div class="form-actions">
+            <button class="button" type="submit" form="admin-equipment-form">@L["Common.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
+        </div>
+        @if (editing)
+        {
+            <form class="admin-content-form__delete" method="post" asp-action="Delete" asp-route-id="@Model.Id">
+                <label class="check"><input asp-for="ConfirmDelete" required /> @L["Admin.Content.ConfirmDelete"]</label>
+                <button class="button pink" type="submit">@L["Admin.Content.Delete"]</button>
+            </form>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        jQuery(function ($) {
+            const form = $("#admin-equipment-form");
+            const imageUrl = form.find("[name='ImageUrl']");
+            const imageFile = form.find("[name='ImageFile']");
+            const existingImage = form.find("[data-image-preview]").attr("data-initial-url");
+
+            imageUrl.rules("add", {
+                required: {
+                    depends: () => !existingImage && imageFile[0].files.length === 0
+                },
+                normalizer: value => value.trim(),
+                messages: { required: imageUrl.attr("data-image-required-message") }
+            });
+
+            imageUrl.add(imageFile).on("input change", function () {
+                if (imageUrl.hasClass("input-validation-error")) imageUrl.valid();
+            });
+
+            form.on("input", "[aria-required='true']", function () {
+                if (!this.classList.contains("input-validation-error") || !$(this).valid()) return;
+                const message = document.getElementById(this.getAttribute("aria-describedby"));
+                message.textContent = "";
+                message.classList.remove("field-validation-error");
+                message.classList.add("field-validation-valid");
+            });
+        });
+    </script>
+    <script src="~/js/admin-content-image-preview.js" asp-append-version="true"></script>
+}

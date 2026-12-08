@@ -1,0 +1,34 @@
+@using System.Linq
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Services
+@inject IStringLocalizer<SharedResource> L
+@*
+ 
+*@
+@{
+    var current = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture.Name
+                  ?? LocalizationSetup.DefaultCulture;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var languages = LocalizationSetup.SelectableLanguages;
+}
+<form class="st-language" method="get" action="/langue" aria-label="@L["Common.Language"]">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <select id="culture-select" name="culture" class="pill public-header__language"
+            aria-label="@L["Common.Language"]" onchange="this.form.submit()">
+        @foreach (var option in languages)
+        {
+        
+            var plusieurs = languages.Count(autre =>
+                string.Equals(autre.Language, option.Language, StringComparison.OrdinalIgnoreCase)) > 1;
+            var etiquette = (plusieurs ? option.Culture : option.Language).ToUpperInvariant();
+
+            <option value="@option.Culture"
+                    selected="@(string.Equals(option.Culture, current, StringComparison.OrdinalIgnoreCase))"
+                    title="@option.NativeName">
+                @etiquette
+            </option>
+        }
+    </select>
+    <noscript><button type="submit" class="pill">@L["Common.Apply"]</button></noscript>
+</form>

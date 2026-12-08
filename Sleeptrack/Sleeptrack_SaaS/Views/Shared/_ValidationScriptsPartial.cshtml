@@ -1,0 +1,37 @@
+@using System.Text.Json
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+@* Utilise les messages traduits des ressources pour la validation jQuery. *@
+@{
+    var messagesValidation = JsonSerializer.Serialize(new
+    {
+        required = L["Validation.Required"].Value,
+        email = L["Validation.Js.Email"].Value,
+        number = L["Validation.Js.Number"].Value,
+        date = L["Validation.Js.Date"].Value,
+        maxlength = L["Validation.Js.MaxLength"].Value,
+        min = L["Validation.Js.Min"].Value,
+        max = L["Validation.Js.Max"].Value
+    });
+}
+<script>
+    (function () {
+        if (!window.jQuery || !jQuery.validator) return;
+
+        var m = @Html.Raw(messagesValidation);
+        var f = jQuery.validator.format;
+
+        jQuery.extend(jQuery.validator.messages, {
+            required: m.required,
+            email: m.email,
+            number: m.number,
+            date: m.date,
+            maxlength: f(m.maxlength),
+            min: f(m.min),
+            max: f(m.max)
+        });
+    })();
+</script>

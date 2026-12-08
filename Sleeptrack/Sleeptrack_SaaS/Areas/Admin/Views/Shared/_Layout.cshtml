@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+@{
+    var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"])
+        ? Context.Request.Cookies["Sleeptrack.Theme"]!
+        : "light";
+}
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@ViewData["Title"] – Sleeptrack</title>
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/member-theme.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/admin-theme.css" asp-append-version="true" />
+        @* US-56 — les barres latérales s'affichent sur toutes les pages : leur CSS
+           doit venir du gabarit, pas de chaque vue. *@
+        <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion-plus.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/messaging.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/sleeptrack-theme.css" asp-append-version="true" />
+        <script src="~/js/motion-plus.js" asp-append-version="true" defer></script>
+    </head>
+
+    <body class="app admin-app" data-theme="@theme">
+        <form id="theme-preference-antiforgery" hidden>@Html.AntiForgeryToken()</form>
+        <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
+        <partial name="_AdminSidebar" />
+        <div class="main">
+            <partial name="_AdminHeader" />
+            <main class="content" id="main-content" tabindex="-1">@RenderBody()</main>
+        </div>
+        <script src="~/js/screens.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
+</html>

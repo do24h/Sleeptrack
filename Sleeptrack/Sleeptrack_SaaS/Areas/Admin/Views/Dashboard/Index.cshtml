@@ -1,0 +1,142 @@
+@using System.Text.Json
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Sleeptrack_SaaS.SharedResource> L
+@model AdminStatsViewModel
+@{
+    ViewData["Title"] = L["Phase4.AdminTitle"];
+}
+<h1>@L["Phase4.AdminTitle"]</h1>
+<div class="admin-metrics">
+    <section class="card blue">@L["Phase4.Users"]<strong>@Model.Users.ToString("N0")</strong></section>
+    <section class="card purple">@L["Phase4.MonthNights"]<strong>@Model.Nights.ToString("N0")</strong></section>
+    <section class="card cyan">@L["Phase4.Reports"]<strong>@Model.Reports.ToString("N0")</strong>
+        <small>@L["Phase4.MonthCount", Model.MonthReports]</small>
+    </section>
+    <section class="card pink">@L["Phase4.Credits"]<strong>@Model.CreditsUsed.ToString("N0")</strong>
+        <small>@L["Phase4.CreditBalance", Model.CreditBalance]</small>
+    </section>
+    <section class="card brown">
+        @L["Phase4.Revenue"]
+        @if (Model.Revenue.Count == 0)
+        {
+            <strong>0</strong>
+        }
+        @foreach (var item in Model.Revenue)
+        {
+            <strong>@item.Amount.ToString("N2") @item.Currency</strong>
+        }
+        <small>@L["Phase4.Purchases", Model.Purchases]</small>
+    </section>
+</div>
+
+<div class="admin-charts">
+    <section class="card admin-registration-card" aria-labelledby="admin-signups">
+        <div class="section-head">
+            <div><h2 id="admin-signups">@L["Phase4.SignupChart"]</h2>
+                <small data-admin-period-summary aria-live="polite">@L["Phase4.PeriodCount", Model.Days, Model.Registrations.Sum(point => point.Count)]</small>
+            </div>
+            <form class="periods" asp-action="Index" method="get" data-admin-period aria-label="@L["Phase4.Period"]">
+                @foreach (var days in new[] { 7, 30, 90 })
+                {
+                    var selected = days == Model.Days;
+                    <button type="submit" name="days" value="@days" class="@(selected ? "selected" : null)"
+                            aria-pressed="@(selected ? "true" : "false")">@L["Dashboard.Period" + days]</button>
+                }
+            </form>
+        </div>
+        <div class="admin-registration-chart">
+            <canvas id="admin-registrations" role="img" aria-labelledby="admin-signups"
+                    data-labels="@JsonSerializer.Serialize(Model.Registrations.Select(point => point.Date.ToString("dd MMM")))"
+                    data-counts="@JsonSerializer.Serialize(Model.Registrations.Select(point => point.Count))"></canvas>
+        </div>
+    </section>
+    <section class="card">
+        <h2>@L["Phase4.WeeklyReports"]</h2>
+        <small>@L["Phase4.SixWeeks"]</small>
+        <div class="bars">
+            @{ var max = Math.Max(1, Model.WeeklyReports.Max(point => point.Count)); }
+            @foreach (var point in Model.WeeklyReports)
+            {
+                <div><b>@point.Count</b>
+                    <span aria-hidden="true" style="height:@(Math.Round(point.Count * 145d / max))px"></span>
+                    <small>@point.Date.ToString("dd MMM")</small>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+
+<div class="admin-bottom">
+    <section class="card" data-admin-period-panel="articles">
+        <h2>@L["Phase4.TopArticles", Model.Days]</h2>
+        @if (Model.Articles.Count == 0)
+        {
+            <p class="muted">@L["Phase4.NoReads"]</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="entries compact">
+                    <thead><tr><th scope="col">@L["Phase4.ArticleTitle"]</th><th scope="col">@L["Phase4.Reads"]</th><th scope="col">@L["Phase4.UniqueReads"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in Model.Articles)
+                        {
+                            <tr><td>@item.Title</td><td>@item.Reads</td><td>@item.UniqueReaders</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <a href="/admin/articles">@L["Phase4.SeeArticles"] →</a>
+    </section>
+    <section class="card" data-admin-period-panel="equipment">
+        <h2>@L["Phase4.AffiliateClicks", Model.Days]</h2>
+        @if (Model.AffiliateClicks.Count == 0)
+        {
+            <p class="muted">@L["Phase4.NoClicks"]</p>
+        }
+        else
+        {
+            var maxClicks = Model.AffiliateClicks.Max(item => item.Count);
+            @foreach (var item in Model.AffiliateClicks)
+            {
+                <p>@item.Name <b class="right">@item.Count</b></p>
+                <progress class="affiliate" value="@item.Count" max="@maxClicks" aria-label="@item.Name"></progress>
+            }
+        }
+    </section>
+    <section class="card activity">
+        <h2>@L["Phase4.Activity"]</h2>
+        @if (Model.Activity.Count == 0)
+        {
+            <p>@L["Phase4.Empty"]</p>
+        }
+        @foreach (var item in Model.Activity.Take(3))
+        {
+            <p>@L["Phase4.Event" + item.Kind]
+                <small><time datetime="@item.At.ToString("O")">@item.At.ToString("u")</time></small>
+            </p>
+        }
+        @if (Model.Activity.Count > 3)
+        {
+            <details class="admin-more-activity">
+                <summary>
+                    <span class="admin-more-open">+ @L["Phase4.MoreActivity"]</span>
+                    <span class="admin-more-close">− @L["Phase4.LessActivity"]</span>
+                </summary>
+                @foreach (var item in Model.Activity.Skip(3))
+                {
+                    <p>@L["Phase4.Event" + item.Kind]
+                        <small><time datetime="@item.At.ToString("O")">@item.At.ToString("u")</time></small>
+                    </p>
+                }
+            </details>
+        }
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
+    <script src="~/js/chart-motion.js" asp-append-version="true"></script>
+    <script src="~/js/admin-registrations.js" asp-append-version="true"></script>
+}

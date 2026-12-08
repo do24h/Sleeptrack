@@ -1,0 +1,45 @@
+@model Sleeptrack_SaaS.Models.Entities.Article
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = Model.Title;
+    var tags = Model.Tags?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+}
+
+<article class="article-detail">
+    <nav class="article-detail__breadcrumb" aria-label="@L["Articles.Breadcrumb"]">
+        <a asp-action="Index">@L["Navigation.Articles"]</a>
+        <span aria-hidden="true"> › </span>
+        <span aria-current="page">@Model.Title</span>
+    </nav>
+
+    <div class="article-detail__cover-frame">
+        @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+        {
+            <img class="article-detail__cover" data-cover-image src="@Model.CoverImageUrl" alt="@Model.Title" />
+            <span class="article-detail__cover-fallback" data-cover-fallback hidden>@L["Articles.ImageUnavailable"]</span>
+        }
+    </div>
+
+    <h1>@Model.Title</h1>
+    <p class="article-detail__info">
+        @L[$"Articles.Type.{Model.Type}"] · @Model.PublishedAt?.ToString("d")
+    </p>
+    @if (tags is { Length: > 0 })
+    {
+        <div class="article-detail__tags">
+            @foreach (var tag in tags)
+            {
+                <a asp-action="Index" asp-route-tag="@tag">@tag</a>
+            }
+        </div>
+    }
+
+    <div class="article-detail__body">
+        @foreach (var paragraph in Model.Body.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            <p>@paragraph</p>
+        }
+    </div>
+    <p class="article-detail__notice">@L["Articles.Disclaimer"]</p>
+</article>

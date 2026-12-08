@@ -1,0 +1,193 @@
+/* Palette du tableau de bord, inspirée du ciel nocturne de l'accueil. */
+body.app:has(#react-dashboard) {
+    --dashboard-paper: #f7f4ff;
+    --dashboard-surface: #fff;
+    --dashboard-ink: #171a3d;
+    --dashboard-muted: #565c7b;
+    --dashboard-line: #e6e3f7;
+    --dashboard-soft: #eceafa;
+    --dashboard-shadow: #2a2f6e19;
+    --dashboard-night: #12163a;
+    --dashboard-dawn: #ffc58a;
+    background: var(--dashboard-paper);
+    color: var(--dashboard-ink);
+}
+
+body.app[data-theme="dark"]:has(#react-dashboard) {
+    --dashboard-paper: #0d1030; --dashboard-surface: #181c47; --dashboard-ink: #eceaff;
+    --dashboard-muted: #c1c4e3; --dashboard-line: #393e75; --dashboard-soft: #262b63;
+    --dashboard-shadow: #0005;
+}
+
+@media (prefers-color-scheme: dark) {
+    body.app[data-theme="auto"]:has(#react-dashboard) {
+        --dashboard-paper: #0d1030; --dashboard-surface: #181c47; --dashboard-ink: #eceaff;
+        --dashboard-muted: #c1c4e3; --dashboard-line: #393e75; --dashboard-soft: #262b63;
+        --dashboard-shadow: #0005;
+    }
+}
+
+body.app[data-theme]:has(#react-dashboard) :is(.main, .content, .pagehead) {
+    background: var(--dashboard-paper);
+    color: var(--dashboard-ink);
+}
+
+body.app[data-theme]:has(#react-dashboard) .sidebar {
+    background: var(--dashboard-surface);
+    border-color: var(--dashboard-line);
+    color: var(--dashboard-ink);
+}
+
+body.app[data-theme]:has(#react-dashboard) .sidebar :is(.logo, .sidebar__nav a.active) { color: var(--dashboard-ink); }
+body.app[data-theme]:has(#react-dashboard) .sidebar :is(.sidebar__nav a, small) { color: var(--dashboard-muted); }
+body.app[data-theme]:has(#react-dashboard) .sidebar__nav a:is(.active, :hover) { background: var(--dashboard-soft); color: var(--dashboard-ink); }
+body.app[data-theme]:has(#react-dashboard) .pagehead h1 { color: var(--dashboard-ink); }
+body.app:has(#react-dashboard) .pagehead__cloud svg { visibility: hidden; }
+body.app[data-theme]:has(#react-dashboard) .pagehead__cloud {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--dashboard-dawn);
+    box-shadow: inset -12px -4px var(--dashboard-paper);
+}
+
+body.app:has(#react-dashboard) .banner {
+    border-radius: 0 0 28px 28px;
+}
+
+#react-dashboard .welcome {
+    background: linear-gradient(105deg, #ffe3bf, #ffc58a);
+    color: #171a3d;
+    border-radius: 24px;
+}
+
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .welcome :is(h2, p) { color: #171a3d; }
+#react-dashboard .welcome .button { background: #12163a; color: #fff; }
+#react-dashboard .welcome p::before {
+    content: "";
+    display: inline-block;
+    width: .58rem;
+    height: .58rem;
+    margin-inline-end: .5rem;
+    border-radius: 50%;
+    background: #16804c;
+}
+
+#react-dashboard .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#react-dashboard .dashboard-bottom { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card {
+    min-width: 0;
+    border-radius: 25px;
+    background: var(--dashboard-surface);
+    border-color: var(--dashboard-line);
+    color: var(--dashboard-ink);
+    box-shadow: 0 12px 32px var(--dashboard-shadow);
+}
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card :is(h2, summary, th, td) { color: inherit; }
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card :is(.muted, small) { color: var(--dashboard-muted); }
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card.brown { color: var(--dashboard-ink); }
+#react-dashboard .card.brown :is(.recent-nights-link, a:not(.button)) { color: var(--dashboard-ink); }
+#react-dashboard .recent-night-list {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+#react-dashboard .recent-night-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--dashboard-soft);
+    color: var(--dashboard-ink);
+}
+
+#react-dashboard .recent-night-list strong {
+    white-space: nowrap;
+}
+
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card.blue {
+    background: linear-gradient(155deg, #3a3f93, #252a67);
+    color: #fff;
+}
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card.purple {
+    background: linear-gradient(150deg, #c6c1fa, #a19bea);
+    color: #171a3d;
+}
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card.pink {
+    background: linear-gradient(150deg, #ffe0b9, #ffb36b);
+    color: #171a3d;
+}
+body.app[data-theme]:has(#react-dashboard) #react-dashboard .card.cyan {
+    background: radial-gradient(ellipse at top right, #42499a, transparent 75%), #12163a;
+    color: #fff;
+}
+body.app[data-theme]:has(#react-dashboard) #react-dashboard :is(.blue, .cyan) small { color: #dfdcff; }
+body.app[data-theme]:has(#react-dashboard) #react-dashboard :is(.purple, .pink) :is(small, .muted, a) { color: #252044; }
+
+.dashboard-score-dial { position: relative; width: min(100%, 154px); margin: .7rem auto; }
+.dashboard-score-dial svg { display: block; width: 100%; }
+.dashboard-score-dial__value { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.dashboard-score-dial__value strong { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: #fff; }
+.dashboard-score-dial__value small { margin: .25rem 0 0; }
+.dashboard-score-dial__track { fill: none; stroke-width: 12; stroke: #ffffff33; }
+.dashboard-score-dial__fill { fill: none; stroke-width: 12; stroke: #ffc58a; stroke-linecap: round; }
+
+#react-dashboard .periods button { background: var(--dashboard-soft); color: var(--dashboard-ink); }
+#react-dashboard .periods button[aria-pressed="true"] { background: #343a8a !important; color: #fff !important; }
+#react-dashboard .section-head { flex-wrap: wrap; gap: 12px; }
+#react-dashboard .sleep-trends-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block: 0 12px;
+}
+
+#react-dashboard .sleep-trends-tabs button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--dashboard-line);
+    border-radius: 12px;
+    background: var(--dashboard-soft);
+    color: var(--dashboard-ink);
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+#react-dashboard .sleep-trends-tabs button:hover {
+    border-color: var(--dashboard-muted);
+}
+
+#react-dashboard .sleep-trends-tabs button[aria-pressed="true"] {
+    background: #303681;
+    border-color: #303681;
+    color: #fff;
+    font-weight: 600;
+}
+
+#react-dashboard .sleep-trends-tabs button:focus-visible {
+    outline: 2px solid var(--dashboard-ink);
+    outline-offset: 2px;
+}
+
+#react-dashboard .sleep-trends-chart { min-width: 0; }
+
+@media (max-width: 1180px) {
+    #react-dashboard .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #react-dashboard .dashboard-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+    #react-dashboard .metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .dashboard-score-dial__fill {
+        transition: stroke-dashoffset .7s ease;
+        animation: dashboard-score-draw .9s ease-out backwards;
+    }
+}
+@keyframes dashboard-score-draw { from { stroke-dashoffset: 100; } }

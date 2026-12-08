@@ -1,0 +1,58 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepEntryFormViewModel
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var id = ViewContext.RouteData.Values["id"];
+    var editing = string.Equals(action, "Edit", StringComparison.OrdinalIgnoreCase);
+    var savedScore = ViewData["NightEditScore"] as Sleeptrack_SaaS.Models.Entities.SleepScore;
+}
+<div class="form-layout">
+    <form class="card entry-form" asp-action="@action" asp-route-id="@id" method="post" novalidate data-night-form>
+        <a asp-action="Index">← @L["Nights.Back"]</a>
+        <h2>@ViewData["Title"]</h2>
+        <div asp-validation-summary="ModelOnly" class="st-error-text" role="alert"></div>
+        <div class="form-grid">
+            <partial name="_Fields" model="Model" />
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">@L["Nights.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Nights.Cancel"]</a>
+            <button class="button pink discard" type="reset">@L["Nights.RestoreFields"]</button>
+        </div>
+    </form>
+    <aside class="stack">
+        <section class="card blue">
+            <h2>@L[editing ? "Nights.SavedScore" : "Nights.Score"]</h2>
+            @if (editing)
+            {
+                <p><strong class="huge">@(savedScore?.TotalScore.ToString("0") ?? "—")</strong> /100</p>
+                @if (savedScore is not null)
+                {
+                    <ul class="night-edit-score-parts">
+                        <li>@L["Nights.ShortDuration"] · @savedScore.DurationScore.ToString("0")/40</li>
+                        <li>@L["Nights.ShortQuality"] · @savedScore.QualityScore.ToString("0")/30</li>
+                        <li>@L["Dashboard.Regularity"] · @savedScore.RoutineScore.ToString("0")/30</li>
+                    </ul>
+                }
+            }
+            <p>@L[editing ? "Nights.RecalculateOnSave" : "Nights.ScoreAfterSave"]</p>
+        </section>
+        <section class="card rules">
+            <h2>@L["Nights.Rules"]</h2>
+            <ul>
+                <li>@L["Nights.OnePerDate"]</li>
+                <li>@L["Validation.Rating", "", 1, 10]</li>
+                <li>@L["Nights.InvalidDuration"]</li>
+                @if (editing)
+                {
+                    <li>@L["Nights.ServerValidation"]</li>
+                }
+            </ul>
+        </section>
+        <section class="card cyan">
+            <h2>@L["Nights.Tip"]</h2>
+            <p>@L["Nights.TipText"]</p>
+        </section>
+    </aside>
+</div>

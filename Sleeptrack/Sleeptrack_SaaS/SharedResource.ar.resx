@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Common.All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Common.Days" xml:space="preserve"><value>{0} يوم</value></data>
+  <data name="Common.Actions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="Unit.Min" xml:space="preserve"><value>د</value></data>
+  <data name="Unit.Drinks" xml:space="preserve"><value>أكواب</value></data>
+  <data name="Entry.Title" xml:space="preserve"><value>الإدخال</value></data>
+  <data name="Entry.TabNights" xml:space="preserve"><value>ليل (نوم)</value></data>
+  <data name="Entry.TabDays" xml:space="preserve"><value>نهار (عادات)</value></data>
+  <data name="Habits.PageTitle" xml:space="preserve"><value>الإدخال · الأيام</value></data>
+  <data name="Habits.New" xml:space="preserve"><value>+ يوم جديد</value></data>
+  <data name="Habits.SearchLabel" xml:space="preserve"><value>البحث عن يوم</value></data>
+  <data name="Habits.SearchPlaceholder" xml:space="preserve"><value>تاريخ (2026-11-21) أو كلمة من الملاحظات…</value></data>
+  <data name="Habits.PeriodLabel" xml:space="preserve"><value>الفترة</value></data>
+  <data name="Habits.Col.Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Habits.Col.Caffeine" xml:space="preserve"><value>آخر كافيين</value></data>
+  <data name="Habits.Col.Alcohol" xml:space="preserve"><value>الكحول</value></data>
+  <data name="Habits.Col.Screen" xml:space="preserve"><value>الشاشة قبل النوم</value></data>
+  <data name="Habits.Col.Exercise" xml:space="preserve"><value>التمارين</value></data>
+  <data name="Habits.Col.Stress" xml:space="preserve"><value>التوتر</value></data>
+  <data name="Habits.Col.Naps" xml:space="preserve"><value>الغفوات</value></data>
+  <data name="Habits.Col.Score" xml:space="preserve"><value>درجة العادات</value></data>
+  <data name="Habits.Empty" xml:space="preserve"><value>لا توجد أيام مُدخَلة حتى الآن.</value></data>
+  <data name="Habits.EmptyFiltered" xml:space="preserve"><value>لا يوجد يوم يطابق هذا البحث.</value></data>
+  <data name="Habits.ScorePending" xml:space="preserve"><value>ستظهر درجة العادات عند توصيل محرّك حساب الدرجات.</value></data>
+  <data name="Habits.Count" xml:space="preserve"><value>{0} يوم معروض</value></data>
+  <data name="Habits.AddTitle" xml:space="preserve"><value>إضافة يوم</value></data>
+  <data name="Habits.Back" xml:space="preserve"><value>العودة إلى الأيام</value></data>
+  <data name="Habits.Field.Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Habits.Field.Caffeine" xml:space="preserve"><value>آخر كافيين</value></data>
+  <data name="Habits.Field.CaffeineHint" xml:space="preserve"><value>اتركه فارغًا إذا لم يكن هناك كافيين.</value></data>
+  <data name="Habits.Field.Alcohol" xml:space="preserve"><value>الكحول (أكواب)</value></data>
+  <data name="Habits.Field.Screen" xml:space="preserve"><value>الشاشة قبل النوم (دقيقة)</value></data>
+  <data name="Habits.Field.Exercise" xml:space="preserve"><value>التمارين (دقيقة)</value></data>
+  <data name="Habits.Field.Naps" xml:space="preserve"><value>الغفوات (دقيقة)</value></data>
+  <data name="Habits.Field.Stress" xml:space="preserve"><value>مستوى التوتر</value></data>
+  <data name="Habits.Field.Notes" xml:space="preserve"><value>الملاحظات</value></data>
+  <data name="Habits.NotesPlaceholder" xml:space="preserve"><value>يوم مزدحم…</value></data>
+  <data name="Habits.Saved" xml:space="preserve"><value>تم حفظ اليوم.</value></data>
+  <data name="Habits.Rules.Title" xml:space="preserve"><value>قواعد الإدخال</value></data>
+  <data name="Habits.Rules.OnePerDay" xml:space="preserve"><value>إدخال واحد لكل يوم.</value></data>
+  <data name="Habits.Rules.Rating" xml:space="preserve"><value>التوتر من 1 إلى 10.</value></data>
+  <data name="Habits.Rules.Positive" xml:space="preserve"><value>المدد بالدقائق ولا يمكن أن تكون سالبة.</value></data>
+  <data name="Habits.Rules.NoDiagnosis" xml:space="preserve"><value>Sleeptrack يُعلم ويتابع: ولا يقدّم أبدًا تشخيصًا طبيًا.</value></data>
+  <data name="Habits.EditComingSoon" xml:space="preserve"><value>تعديل اليوم قادم مع القصة US-24.</value></data>
+  <data name="Validation.Summary" xml:space="preserve"><value>يُرجى تصحيح الحقول المحدَّدة.</value></data>
+  <data name="Validation.DateRequired" xml:space="preserve"><value>التاريخ مطلوب.</value></data>
+  <data name="Validation.DateFuture" xml:space="preserve"><value>لا يمكن أن يكون التاريخ في المستقبل.</value></data>
+  <data name="Validation.DateTooOld" xml:space="preserve"><value>لا يمكن أن يكون التاريخ أقدم من خمس سنوات.</value></data>
+  <data name="Validation.NumberRange" xml:space="preserve"><value>أدخل رقمًا بين {1} و{2}.</value></data>
+  <data name="Validation.Rating" xml:space="preserve"><value>يجب أن يكون التقييم بين {1} و{2}.</value></data>
+  <data name="Validation.NotesTooLong" xml:space="preserve"><value>لا يمكن أن تتجاوز الملاحظات {1} حرفًا.</value></data>
+  <data name="Validation.DuplicateDate" xml:space="preserve"><value>يوجد سجلّ لهذا التاريخ بالفعل. عدِّله بدلًا من إنشاء سجلّ جديد.</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Common.Timezone" xml:space="preserve"><value>المنطقة الزمنية</value></data>
+  <data name="Common.Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Popup.Title" xml:space="preserve"><value>تحقَّق من هذه النقاط</value></data>
+  <data name="Popup.Close" xml:space="preserve"><value>فهمت</value></data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0} رصيد</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>بيانات تجريبية</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>الوقت المحلي</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>للمعلومة فقط، وليست تشخيصًا طبيًا.</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>مخطّط أولي v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>المقالات</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>لوحة المتابعة</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>المعدّات</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>مساحة العضو</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>التقارير والأرصدة</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>الإدخال</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>متابعة النوم</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>النوم 23:20 · الاستيقاظ 06:32</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>المدة</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>الهدف</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>الكافيين · الشاشة · التوتر</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>درجة العادات</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>للعلم</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>آخر 14 يومًا</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>أحدث الليالي</value></data>
+  <data name="Dashboard.SleepInsight" xml:space="preserve"><value>ملخّص النوم</value></data>
+  <data name="Dashboard.InsightSource" xml:space="preserve"><value>نظرة عامة تلقائية مبنية على بيانات نومك.</value></data>
+  <data name="Dashboard.InsightNoNights" xml:space="preserve"><value>أدخِل بعض الليالي للحصول على نظرة عامة عن نومك.</value></data>
+  <data name="Dashboard.InsightNoScores" xml:space="preserve"><value>تم حفظ ليالِيك. ستظهر الدرجات بمجرد أن يصبح حسابها متاحًا.</value></data>
+  <data name="Dashboard.InsightScore" xml:space="preserve"><value>آخر درجة نوم لك هي {0}/100. واصِل إدخال ليالِيك لمتابعة تطوّرها.</value></data>
+  <data name="Dashboard.InsightHabitMissing" xml:space="preserve"><value>أضِف عاداتك لترى درجتها أيضًا.</value></data>
+  <data name="Dashboard.AllNights" xml:space="preserve"><value>عرض كل ليالِيّ</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>إدخال ليلتي</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>الاثنين 28 سبتمبر</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>الأحد 27 سبتمبر</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>السبت 26 سبتمبر</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7 أيام</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30 يومًا</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90 يومًا</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>الانتظام</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>النوم 15/15 · الاستيقاظ 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>المدة 34 · الجودة 26 · الانتظام 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>درجة النوم</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>الملخّص</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>انتظامك يتحسّن. قد يساعد تقليل وقت الشاشة قبل النوم.</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>درجة ليالِيك ومدتها وانتظامها</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>تطوّر درجة النوم</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>الاتجاهات</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>مرحبًا بك في مساحة نومك.</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>راجِع أحدث درجاتك وتطوّر ليالِيك.</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>ابدأ مجانًا</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>الشروط</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>الأربعاء 23 سبتمبر</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>إنشاء حسابي</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>{0} رصيد مجاني</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>درجة نوم من 0 إلى 100، محسوبة انطلاقًا</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>من ليالِيك وعاداتك.</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>نَم أفضل،</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>واعرف السبب.</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>طريقة العمل</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>اعرف كيف يعمل</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>متابعة النوم، بدون أجهزة استشعار</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>الدرجة تُحدَّث مباشرة</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>درجة جديدة</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>بدون أجهزة استشعار</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>فترات موضَّحة بالرسم</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>هل أنت مستعد لنوم أفضل؟</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>ليلتك وعاداتك</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>أدخِل</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>نتيجة واضحة، من 0 إلى 100</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>احصل على درجة</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>اتجاهات وتقارير ونصائح</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>تقدَّم</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>الصفحة الرئيسية</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>رسوم بيانية على 7 و30 و90 يومًا،</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>تُحدَّث مباشرة دون إعادة تحميل الصفحة.</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>تابِع اتجاهاتك</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>المدة · الجودة · الانتظام</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>درجة نومك</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>التنقّل الرئيسي</value></data>
+  <data name="Nights.Title" xml:space="preserve"><value>الليالي</value></data>
+  <data name="Nights.Habits" xml:space="preserve"><value>نهار (عادات)</value></data>
+  <data name="Nights.Create" xml:space="preserve"><value>ليلة جديدة</value></data>
+  <data name="Nights.Edit" xml:space="preserve"><value>تعديل الليلة</value></data>
+  <data name="Nights.Delete" xml:space="preserve"><value>حذف الليلة</value></data>
+  <data name="Nights.Details" xml:space="preserve"><value>تفاصيل الليلة</value></data>
+  <data name="Nights.Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Nights.Back" xml:space="preserve"><value>العودة إلى الليالي</value></data>
+  <data name="Nights.Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Nights.Date" xml:space="preserve"><value>تاريخ الليلة</value></data>
+  <data name="Nights.Bedtime" xml:space="preserve"><value>وقت النوم</value></data>
+  <data name="Nights.WakeTime" xml:space="preserve"><value>وقت الاستيقاظ</value></data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>مدة الخلود إلى النوم (دقائق)</value></data>
+  <data name="Nights.Awakenings" xml:space="preserve"><value>مرات الاستيقاظ</value></data>
+  <data name="Nights.QualityRating" xml:space="preserve"><value>جودة النوم</value></data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>الإحساس بالراحة</value></data>
+  <data name="Nights.Notes" xml:space="preserve"><value>الملاحظات</value></data>
+  <data name="Nights.FilterDate" xml:space="preserve"><value>التصفية حسب التاريخ</value></data>
+  <data name="Nights.Filter" xml:space="preserve"><value>تصفية</value></data>
+  <data name="Nights.Reset" xml:space="preserve"><value>إزالة التصفية</value></data>
+  <data name="Nights.Empty" xml:space="preserve"><value>لا توجد ليالٍ لهذا التحديد.</value></data>
+  <data name="Nights.Duration" xml:space="preserve"><value>مدة النوم</value></data>
+  <data name="Nights.Minutes" xml:space="preserve"><value>{0} د</value></data>
+  <data name="Nights.Score" xml:space="preserve"><value>الدرجة</value></data>
+  <data name="Nights.Actions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>هل تريد حذف ليلة {0}؟</value></data>
+  <data name="Nights.InsufficientData" xml:space="preserve"><value>البيانات غير كافية لتقييم الانتظام.</value></data>
+  <data name="Nights.TimeRequired" xml:space="preserve"><value>أدخل الوقت.</value></data>
+  <data name="Nights.RatingRequired" xml:space="preserve"><value>أدخل التقييم.</value></data>
+  <data name="Nights.InvalidTime" xml:space="preserve"><value>أدخل وقتًا صالحًا بدقة الدقيقة في منطقتك الزمنية.</value></data>
+  <data name="Nights.InvalidDuration" xml:space="preserve"><value>يجب أن يكون الوقت في السرير بين 1 و16 ساعة.</value></data>
+  <data name="Nights.DuplicateDate" xml:space="preserve"><value>توجد ليلة لهذا التاريخ بالفعل.</value></data>
+  <data name="Nights.InvalidValue" xml:space="preserve"><value>أدخل قيمة صالحة.</value></data>
+  <data name="Nights.RestoreFields" xml:space="preserve"><value>إعادة التعيين</value></data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>تُظهر تفاصيل الليلة درجتك بعد الحفظ.</value></data>
+  <data name="Nights.Rules" xml:space="preserve"><value>قواعد التحقّق</value></data>
+  <data name="Nights.OnePerDate" xml:space="preserve"><value>إدخال واحد لكل ليلة.</value></data>
+  <data name="Nights.Tip" xml:space="preserve"><value>نصيحة</value></data>
+  <data name="Nights.TipText" xml:space="preserve"><value>سجِّل أوقاتك كل صباح لمتابعة انتظامك.</value></data>
+  <data name="Nights.HistoryTitle" xml:space="preserve"><value>الإدخال · الليالي</value></data>
+  <data name="Nights.SleepTab" xml:space="preserve"><value>ليل (نوم)</value></data>
+  <data name="Nights.Search" xml:space="preserve"><value>ابحث عن تاريخ أو ملاحظة…</value></data>
+  <data name="Nights.Period" xml:space="preserve"><value>{0} يوم</value></data>
+  <data name="Nights.Pagination" xml:space="preserve"><value>صفحات الليالي</value></data>
+  <data name="Nights.ShortBed" xml:space="preserve"><value>النوم</value></data>
+  <data name="Nights.ShortWake" xml:space="preserve"><value>الاستيقاظ</value></data>
+  <data name="Nights.ShortDuration" xml:space="preserve"><value>المدة</value></data>
+  <data name="Nights.ShortQuality" xml:space="preserve"><value>الجودة</value></data>
+  <data name="Nights.ShortRest" xml:space="preserve"><value>الراحة</value></data>
+  <data name="Nights.ShortEdit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Nights.ShortDelete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0} س {1:00}</value></data>
+  <data name="Nights.HistoryHint" xml:space="preserve"><value>إدخال واحد لكل ليلة · اختر «تعديل» لفتح صفحة التعديل.</value></data>
+  <data name="Nights.Indicators" xml:space="preserve"><value>مؤشّرات الليلة</value></data>
+  <data name="Nights.NoNotes" xml:space="preserve"><value>لا توجد ملاحظات لهذه الليلة.</value></data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>يُرجى إدخال وقت النوم.</value></data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>يُرجى إدخال وقت الاستيقاظ.</value></data>
+  <data name="Nights.Saved" xml:space="preserve"><value>تم حفظ الليلة.</value></data>
+  <data name="Nights.CountSingle" xml:space="preserve"><value>{0} ليلة معروضة.</value></data>
+  <data name="Nights.Count" xml:space="preserve"><value>{0} ليلة معروضة.</value></data>
+  <data name="Nights.SavedScore" xml:space="preserve"><value>الدرجة المحفوظة</value></data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>يُعاد حساب الدرجة عند حفظ التعديلات.</value></data>
+  <data name="Nights.ServerValidation" xml:space="preserve"><value>يتم التحقّق من القيم على الخادم.</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>تاريخ (2026-11-21) أو كلمة من الملاحظات…</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>بعض المعلومات لتخصيص متابعتك.</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>تاريخ الميلاد</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>المنطقة الزمنية</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>هدف النوم (ساعات)</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>الهدف الشخصي</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>مثال: النوم بانتظام أكبر</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>8 أحرف على الأقل، مع حرف كبير ورقم ورمز.</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>اختر قيمة بين 4 و12 ساعة.</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>أوافق على معالجة بيانات نومي الحسّاسة.</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>أفهم أن Sleeptrack لا يقدّم استشارة طبية.</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>إنشاء حسابي · 10 أرصدة مجانية</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>لديك حساب بالفعل؟</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>ما تحصل عليه</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>10 أرصدة مجانية</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>درجة نوم من 0 إلى 100</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>اتجاهات على 7 و30 و90 يومًا</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>تقارير PDF وملخّص بالذكاء الاصطناعي</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>لا حاجة إلى بطاقة.</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>بياناتك تبقى خاصة</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>يمكنك تصدير حسابك أو حذفه في أي وقت.</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>موافقتك مطلوبة.</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>يُرجى تأكيد أنك تفهم هذه المعلومة.</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>البريد الإلكتروني مطلوب.</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>أدخل عنوان بريد إلكتروني صالحًا.</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>كلمة المرور مطلوبة.</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على {1} حرفًا على الأقل.</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>يُرجى تأكيد كلمة المرور.</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>تاريخ الميلاد مطلوب.</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>يجب أن يكون تاريخ الميلاد سابقًا لتاريخ اليوم.</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>المنطقة الزمنية مطلوبة.</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>اختر إحدى المناطق الزمنية المتاحة.</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>هدف النوم مطلوب.</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>يجب أن يكون الهدف بين {1} و{2} ساعة.</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>الهدف الشخصي مطلوب.</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>لا يمكن أن يتجاوز الهدف الشخصي {1} حرفًا.</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>الحساب مقفل مؤقتًا. أعد المحاولة لاحقًا.</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>نسيت كلمة المرور</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>أدخل بريدك الإلكتروني. سنرسل إليك رمز تحقّق لإدخاله في الموقع.</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>إرسال رمز التحقّق</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>إذا كان هذا العنوان يطابق حسابًا مؤكَّدًا، فقد أُرسل رابط إعادة التعيين.</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>العودة إلى تسجيل الدخول</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>ليس لديك حساب؟</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>كلمة مرور جديدة</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>اختر كلمة مرور لا تستخدمها في مكان آخر.</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>8 أحرف على الأقل، مع حرف كبير ورقم ورمز.</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>حفظ كلمة المرور</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>تم تغيير كلمة المرور. يمكنك الآن تسجيل الدخول.</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>الطلب غير صالح أو منتهي الصلاحية. اطلب رمزًا جديدًا.</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>إعادة تعيين كلمة مرور Sleeptrack</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>رمز التحقّق</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>إذا كان هذا العنوان يطابق حسابًا مؤكَّدًا، فقد أُرسل رمز. تنتهي صلاحيته بعد 10 دقائق.</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>الرمز غير صالح أو منتهي الصلاحية أو مُستخدَم من قبل. اطلب رمزًا جديدًا.</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>لم يتم إرسال البريد الإلكتروني. تحقّق من إعدادات خدمة البريد وأعد المحاولة.</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>طلب رمز جديد</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>تمكين التحقّق بخطوتين</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>التحقّق بخطوتين مُمكَّن</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>سيُطلب رمز من تطبيق المصادقة عند تسجيل الدخول.</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. إعداد تطبيق المصادقة</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>في تطبيقك، أضِف حسابًا، واختر إدخال مفتاح إعداد، ثم اختر رمزًا مبنيًا على الوقت.</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>مفتاح الإعداد</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>نسخ المفتاح</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>تم نسخ المفتاح.</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>تعذَّر النسخ. حدِّد المفتاح وانسخه يدويًا.</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. التحقّق من الرمز المكوَّن من 6 أرقام</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>الرقم {0}</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>تمكين التحقّق بخطوتين</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>رموز الاستعادة</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>كل رمز استعادة يُستخدم مرة واحدة فقط.</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>تظهر الرموز بعد التحقّق. احفظها في مكان آمن.</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>التطبيقات المتوافقة</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator وMicrosoft Authenticator وAuthy وغيرها من تطبيقات TOTP.</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>رمز المصادقة غير صالح. تحقّق من وقت جهازك وأعد المحاولة.</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>العودة إلى الملف الشخصي</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>تم تمكين التحقّق بخطوتين.</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>احفظ هذه الرموز في مكان آمن. لن تُعرض مرة أخرى.</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>إنهاء</value></data>
+  <data name="Habits.EditTitle" xml:space="preserve"><value>تعديل يوم</value></data>
+  <data name="Habits.DeleteTitle" xml:space="preserve"><value>حذف يوم</value></data>
+  <data name="Habits.Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Habits.DeletePrompt" xml:space="preserve"><value>هل تريد حذف سجلّ عادات يوم {0}؟</value></data>
+  <data name="Habits.Updated" xml:space="preserve"><value>تم تعديل سجلّ العادات.</value></data>
+  <data name="Habits.Deleted" xml:space="preserve"><value>تم حذف سجلّ العادات.</value></data>
+  <data name="Validation.HabitTime" xml:space="preserve"><value>أدخل وقتًا بين 00:00 و23:59.</value></data>
+  <data name="Navigation.AdminArea" xml:space="preserve"><value>مساحة الإدارة</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>العودة إلى الصفحة الرئيسية</value></data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Admin.Navigation.Users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve"><value>الأرصدة</value></data>
+  <data name="Account.AccessDenied" xml:space="preserve"><value>تم رفض الوصول</value></data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve"><value>هذه الصفحة مخصّصة للمسؤولين.</value></data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve"><value>تعذَّر إنشاء الحساب. أعد المحاولة لاحقًا.</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>سعيدون بعودتك.</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>تذكَّرني</value></data>
+  <data name="Account.ForgotPassword" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="Account.SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>ليس لديك حساب بعد؟</value></data>
+  <data name="Account.CreateAccount" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Account.TwoFactorHint" xml:space="preserve"><value>سيُطلب منك رمز إذا كان التحقّق بخطوتين مُمكَّنًا.</value></data>
+  <data name="Account.SleepBetter" xml:space="preserve"><value>نَم أفضل، يومًا بعد يوم.</value></data>
+  <data name="Account.SleepScore" xml:space="preserve"><value>درجة نومك</value></data>
+  <data name="Account.FreeCredits" xml:space="preserve"><value>10 أرصدة مجانية عند التسجيل</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+  <data name="Account.EmailRequired" xml:space="preserve"><value>أدخل بريدك الإلكتروني.</value></data>
+  <data name="Account.EmailInvalid" xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صالحًا.</value></data>
+  <data name="Account.PasswordRequired" xml:space="preserve"><value>أدخل كلمة المرور.</value></data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>الإدارة · لوحة المتابعة</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>التسجيلات · آخر 30 يومًا</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>التقارير المُنشأة</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>الأرصدة المستهلَكة</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>الإيرادات · آخر 30 يومًا</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>النشاط الأخير</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>لا يوجد نشاط حديث.</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>تقرير مُنشأ</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>شراء أرصدة</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>الفترة</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>سجِّل ليلة لترى اتجاهاتك.</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{0} يوم من {1}</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>الدرجة المتوسطة: {0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>الفرق عن الفترة السابقة: {0:+0.0;-0.0;0.0} نقطة</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>عرض بيانات الرسم البياني</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>مدة النوم (س)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>تباين وقت النوم (س)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>تباين وقت الاستيقاظ (س)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>الدرجة من 100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>الساعات</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>مقالات عن النوم</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>عرض المقالات</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>ستظهر المقالات المنشورة هنا.</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>الليالي المُدخَلة (30 يومًا)</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>{0} في آخر 30 يومًا</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>الرصيد الإجمالي: {0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>المشتريات المدفوعة: {0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>التسجيلات</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>التسجيلات خلال {0} يومًا: {1}</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>التقارير الأسبوعية</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>آخر 6 أسابيع</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>المقالات الأكثر قراءة ({0} يومًا)</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>لا توجد قراءات مسجَّلة في هذه الفترة.</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>القراءات</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>القرّاء الفريدون</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>النقرات التابعة ({0} يومًا)</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>لا توجد نقرات مسجَّلة في هذه الفترة.</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>مقال منشور</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>عرض المزيد</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>عرض أقل</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>نصائح بسيطة لنوم أفضل.</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>الوسم</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>تصفية</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>لا توجد مقالات.</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>مقال</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>دليل</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>قراءة</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>قراءة «{0}»</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>مسار التنقّل</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>معلومات عامة لا تُغني عن استشارة طبية.</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>الدور</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>مستخدم</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>مسؤول</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>تاريخ التسجيل</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>لا يوجد مستخدمون.</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>تعديل مستخدم</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>حساب مقفل</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>إنشاء مستخدم</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>إنشاء مسؤول</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>لإنشاء مستخدم، تابع إلى نموذج التسجيل المعتاد ليُدخل بيانات ملفه الشخصي وموافقته ويحصل على أرصدته العشرة الأولية.</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>تم إنشاء حساب المسؤول. يجب تأكيد بريده الإلكتروني قبل تسجيل الدخول.</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>تم إنشاء الحساب، لكن تعذّر إرسال رسالة التأكيد.</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>يوجد حساب يستخدم عنوان البريد الإلكتروني هذا بالفعل.</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>أكد حسابك الإداري في Sleeptrack</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>حساب نشط</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>قفل الحساب</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>إلغاء قفل الحساب</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>أؤكّد الحذف النهائي للحساب وبياناته.</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>أكِّد حذف الحساب.</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>اختر دورًا صالحًا.</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>تعذَّر تحديث الحساب.</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>هذا الحقل مطلوب.</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>لا يجب أن يتجاوز هذا الحقل {1} حرفًا.</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>أدخل عنوان HTTP أو HTTPS صالحًا.</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>عنوان الصورة</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>أدخل رابطًا أو اختر ملفًا. إذا قدمت الاثنين، فسيتم استخدام الصورة من جهازك.</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>أؤكّد الحذف النهائي.</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>أكِّد الحذف.</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>إنشاء مقال</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>تعديل المقال</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>المُعرِّف (عنوان المقال)</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>استخدم حروفًا لاتينية صغيرة وأرقامًا وشُرَطًا بين الكلمات.</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>هذا العنوان مُستخدَم بالفعل.</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>اختر نوع مقال صالحًا.</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>وسوم مفصولة بفواصل</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>الملخّص</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>المحتوى</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>مسوّدة</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>منشور</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>الفئة</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>قد نحصل على عمولة على المشتريات التي تُجرى عبر الروابط التابعة.</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>لا توجد معدّات.</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>عرض عند الشريك</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>عرض «{0}» عند الشريك</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>إضافة معدّات</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>تعديل المعدّات</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>الرابط التابع</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>ترتيب العرض</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>أدخل ترتيبًا أكبر من أو يساوي صفرًا.</value></data>
+  <data name="Dashboard.LatestSummary" xml:space="preserve"><value>ملخّص الليلة الأخيرة</value></data>
+  <data name="Dashboard.NoScore" xml:space="preserve"><value>لا توجد درجة متاحة حتى الآن.</value></data>
+  <data name="Dashboard.LogFirstNight" xml:space="preserve"><value>إدخال ليلتي الأولى</value></data>
+  <data name="Dashboard.NoHabitScore" xml:space="preserve"><value>لا توجد درجة عادات متاحة.</value></data>
+  <data name="Dashboard.LogHabits" xml:space="preserve"><value>إدخال عاداتي</value></data>
+  <data name="Dashboard.DurationValue" xml:space="preserve"><value>{0} س {1:00}</value></data>
+  <data name="Dashboard.GoalHours" xml:space="preserve"><value>{0} س</value></data>
+  <data name="Dashboard.DurationProgress" xml:space="preserve"><value>التقدّم نحو هدف النوم</value></data>
+  <data name="Dashboard.LatestNight" xml:space="preserve"><value>آخر ليلة مسجَّلة</value></data>
+  <data name="Dashboard.RegularityValue" xml:space="preserve"><value>± {0} د</value></data>
+  <data name="Dashboard.RegularityProgress" xml:space="preserve"><value>انتظام الأوقات</value></data>
+  <data name="Dashboard.RegularityBreakdownValue" xml:space="preserve"><value>النوم ±{0} د · الاستيقاظ ±{1} د</value></data>
+  <data name="Dashboard.NoRegularity" xml:space="preserve"><value>أدخِل بعض الليالي لحساب انتظامك.</value></data>
+  <data name="Dashboard.ScoreDate" xml:space="preserve"><value>ليلة {0}</value></data>
+  <data name="Dashboard.LastScoreRecorded" xml:space="preserve"><value>آخر ليلة مسجَّلة في {0}.</value></data>
+  <data name="Dashboard.NoNightYet" xml:space="preserve"><value>ستظهر درجاتك بعد إدخال ليلتك الأولى.</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>النسق</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Settings.ThemeAuto" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="Settings.Banner" xml:space="preserve"><value>الشريط</value></data>
+  <data name="Settings.BannerRose" xml:space="preserve"><value>وردي</value></data>
+  <data name="Settings.BannerNight" xml:space="preserve"><value>ليلي</value></data>
+  <data name="Settings.BannerDawn" xml:space="preserve"><value>فجر</value></data>
+  <data name="Settings.Clock" xml:space="preserve"><value>الساعة</value></data>
+  <data name="Settings.ShowClock" xml:space="preserve"><value>إظهار الوقت في الشريط</value></data>
+  <data name="Settings.ClockFormat" xml:space="preserve"><value>تنسيق الوقت</value></data>
+  <data name="Settings.Clock24" xml:space="preserve"><value>24 ساعة</value></data>
+  <data name="Settings.Clock12" xml:space="preserve"><value>12 ساعة</value></data>
+  <data name="Settings.Timezone" xml:space="preserve"><value>المنطقة الزمنية</value></data>
+  <data name="Settings.ZoneToronto" xml:space="preserve"><value>مونتريال / تورونتو</value></data>
+  <data name="Settings.ZoneHalifax" xml:space="preserve"><value>هاليفاكس</value></data>
+  <data name="Settings.ZoneVancouver" xml:space="preserve"><value>فانكوفر</value></data>
+  <data name="Settings.ZoneParis" xml:space="preserve"><value>باريس</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Settings.Security" xml:space="preserve"><value>الأمان</value></data>
+  <data name="Settings.TwoFactorOn" xml:space="preserve"><value>التحقّق بخطوتين مُمكَّن.</value></data>
+  <data name="Settings.TwoFactorOff" xml:space="preserve"><value>التحقّق بخطوتين غير مُمكَّن.</value></data>
+  <data name="Settings.ManageTwoFactor" xml:space="preserve"><value>إدارة التحقّق بخطوتين</value></data>
+  <data name="Settings.EnableTwoFactor" xml:space="preserve"><value>تمكين التحقّق بخطوتين</value></data>
+  <data name="Settings.ChangePassword" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="Settings.Data" xml:space="preserve"><value>بياناتي</value></data>
+  <data name="Settings.SensitiveDataHint" xml:space="preserve"><value>بيانات نومك خاصة. يمكنك تنزيل نسخة منها.</value></data>
+  <data name="Settings.Export" xml:space="preserve"><value>تنزيل بياناتي</value></data>
+  <data name="Settings.ExportFormat" xml:space="preserve"><value>نزِّل مستند PDF واضحًا يتضمّن ملفك الشخصي وليالِيك وعاداتك ودرجاتك وتقاريرك والتوصيات والأرصدة والمشتريات.</value></data>
+  <data name="Settings.DeleteTitle" xml:space="preserve"><value>حذف حسابي</value></data>
+  <data name="Settings.DeleteWarning" xml:space="preserve"><value>هذا الإجراء نهائي ويحذف حسابك والبيانات المرتبطة به.</value></data>
+  <data name="Settings.CurrentPassword" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="Settings.DeleteConfirm" xml:space="preserve"><value>أؤكّد الحذف النهائي لحسابي.</value></data>
+  <data name="Settings.DeleteButton" xml:space="preserve"><value>حذف حسابي</value></data>
+  <data name="Settings.DeleteCheckError" xml:space="preserve"><value>أكِّد الحذف وتحقّق من كلمة المرور.</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>تم حفظ إعداداتك.</value></data>
+  <data name="Settings.InvalidTimezone" xml:space="preserve"><value>اختر منطقة زمنية صالحة.</value></data>
+  <data name="Settings.InvalidTheme" xml:space="preserve"><value>اختر نسقًا متاحًا.</value></data>
+  <data name="Settings.InvalidBanner" xml:space="preserve"><value>اختر شريطًا متاحًا.</value></data>
+  <data name="Settings.InvalidClockFormat" xml:space="preserve"><value>اختر تنسيق 12 أو 24 ساعة.</value></data>
+  <data name="Settings.InvalidLanguage" xml:space="preserve"><value>اختر لغة متاحة.</value></data>
+  <data name="Account.ConfirmTitle" xml:space="preserve"><value>تأكيد البريد الإلكتروني</value></data>
+  <data name="Account.EmailConfirmed" xml:space="preserve"><value>تم تأكيد العنوان</value></data>
+  <data name="Account.EmailConfirmedBody" xml:space="preserve"><value>تم تأكيد بريدك الإلكتروني. يمكنك الآن تسجيل الدخول.</value></data>
+  <data name="Account.CheckEmail" xml:space="preserve"><value>تحقّق من بريدك الإلكتروني</value></data>
+  <data name="Account.ConfirmationPreparedFor" xml:space="preserve"><value>رابط التأكيد موجَّه إلى هذا العنوان:</value></data>
+  <data name="Account.EmailDevelopmentInfo" xml:space="preserve"><value>بدون خادم SMTP في بيئة التطوير، يُكتب الرابط في مخرجات التطبيق.</value></data>
+  <data name="Account.EmailResentGeneric" xml:space="preserve"><value>إذا كان الحساب موجودًا، فقد أُرسل رابط جديد.</value></data>
+  <data name="Account.ConfirmationEmailFailed" xml:space="preserve"><value>فشل إرسال البريد الإلكتروني. تحقّق من إعدادات SMTP ثم أعد المحاولة.</value></data>
+  <data name="Account.ResendEmail" xml:space="preserve"><value>إعادة إرسال البريد الإلكتروني</value></data>
+  <data name="Account.ChangeEmail" xml:space="preserve"><value>تغيير عنوان البريد الإلكتروني</value></data>
+  <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>ستتوفّر أرصدتك العشرة بعد التأكيد.</value></data>
+  <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>تم تحديث درجات لوحة المتابعة.</value></data>
+  <data name="Reports.Title" xml:space="preserve"><value>التقارير والأرصدة</value></data>
+  <data name="Reports.Generate" xml:space="preserve"><value>إنشاء تقرير مميّز</value></data>
+  <data name="Reports.Cost" xml:space="preserve"><value>التكلفة: {0} رصيد · الرصيد: {1}</value></data>
+  <data name="Reports.GenerateButton" xml:space="preserve"><value>إنشاء التقرير</value></data>
+  <data name="Reports.Balance" xml:space="preserve"><value>رصيد الأرصدة</value></data>
+  <data name="Reports.CreditExplain" xml:space="preserve"><value>رصيد واحد = تقرير مميّز واحد · بدون اشتراك</value></data>
+  <data name="Reports.BuyCredits" xml:space="preserve"><value>شراء أرصدة</value></data>
+  <data name="Reports.History" xml:space="preserve"><value>سجلّ التقارير</value></data>
+  <data name="Reports.EmptyReports" xml:space="preserve"><value>لا توجد تقارير حتى الآن.</value></data>
+  <data name="Reports.ColRange" xml:space="preserve"><value>الفترة</value></data>
+  <data name="Reports.ColCreated" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="Reports.ColScore" xml:space="preserve"><value>الدرجة</value></data>
+  <data name="Reports.View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Reports.Transactions" xml:space="preserve"><value>سجلّ المعاملات</value></data>
+  <data name="Reports.EmptyTransactions" xml:space="preserve"><value>لا توجد معاملات.</value></data>
+  <data name="Reports.ColDate" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Reports.ColType" xml:space="preserve"><value>النوع</value></data>
+  <data name="Reports.ColAmount" xml:space="preserve"><value>المبلغ</value></data>
+  <data name="Reports.ColBalance" xml:space="preserve"><value>الرصيد</value></data>
+  <data name="Reports.InsufficientTitle" xml:space="preserve"><value>الأرصدة غير كافية</value></data>
+  <data name="Reports.InsufficientBody" xml:space="preserve"><value>إنشاء تقرير يتطلّب {0} رصيد.</value></data>
+  <data name="Reports.InsufficientBalance" xml:space="preserve"><value>رصيدك هو {0}.</value></data>
+  <data name="Reports.BuyPack" xml:space="preserve"><value>شراء {0} رصيد · {1}</value></data>
+  <data name="Reports.Later" xml:space="preserve"><value>لاحقًا</value></data>
+  <data name="Reports.DetailsTitle" xml:space="preserve"><value>تقرير {0}</value></data>
+  <data name="Reports.ReportHeading" xml:space="preserve"><value>تقرير · {0} {1}</value></data>
+  <data name="Reports.GeneratedOn" xml:space="preserve"><value>أُنشئ في {0} · {1} رصيد مستهلَك</value></data>
+  <data name="Reports.AvgAria" xml:space="preserve"><value>الدرجة المتوسطة {0} من 100</value></data>
+  <data name="Reports.Average" xml:space="preserve"><value>المتوسط</value></data>
+  <data name="Reports.TrendTitle" xml:space="preserve"><value>اتجاهات الدرجة</value></data>
+  <data name="Reports.TrendAria" xml:space="preserve"><value>تطوّر درجة النوم خلال الفترة</value></data>
+  <data name="Reports.TrendCaption" xml:space="preserve"><value>درجة النوم لكل ليلة · التغيّر: {0} نقطة</value></data>
+  <data name="Reports.Recommendations" xml:space="preserve"><value>التوصيات</value></data>
+  <data name="Reports.AiTitle" xml:space="preserve"><value>ملخّص بالذكاء الاصطناعي</value></data>
+  <data name="Reports.AiBody" xml:space="preserve"><value>سيُضاف الملخّص بالذكاء الاصطناعي في المرحلة 9: نص يُولَّد من الدرجات المحسوبة مسبقًا.</value></data>
+  <data name="Reports.AiNote" xml:space="preserve"><value>الذكاء الاصطناعي لا يحسب الدرجة أبدًا: محرّك الحساب يبقى حتميًا.</value></data>
+  <data name="Reports.PdfPreview" xml:space="preserve"><value>معاينة ملف PDF</value></data>
+  <data name="Reports.DownloadPdf" xml:space="preserve"><value>تنزيل ملف PDF</value></data>
+  <data name="Reports.SendEmail" xml:space="preserve"><value>الإرسال بالبريد الإلكتروني</value></data>
+  <data name="Reports.SentTo" xml:space="preserve"><value>الإرسال إلى: {0}</value></data>
+  <data name="Reports.Disclaimer" xml:space="preserve"><value>هذا التقرير للعلم ولا يُعدّ استشارة طبية.</value></data>
+  <data name="Reports.Start" xml:space="preserve"><value>البداية</value></data>
+  <data name="Reports.End" xml:space="preserve"><value>النهاية</value></data>
+  <data name="Credits.Title" xml:space="preserve"><value>شراء أرصدة</value></data>
+  <data name="Credits.NoExpiry" xml:space="preserve"><value>الأرصدة لا تنتهي صلاحيتها.</value></data>
+  <data name="Credits.Recap" xml:space="preserve"><value>الملخّص</value></data>
+  <data name="Credits.CurrentBalance" xml:space="preserve"><value>الرصيد الحالي</value></data>
+  <data name="Credits.Purchased" xml:space="preserve"><value>الأرصدة المشتراة</value></data>
+  <data name="Credits.NewBalance" xml:space="preserve"><value>الرصيد الجديد</value></data>
+  <data name="Credits.Total" xml:space="preserve"><value>المجموع</value></data>
+  <data name="Credits.PayStripe" xml:space="preserve"><value>الدفع عبر Stripe</value></data>
+  <data name="Credits.SecureNote" xml:space="preserve"><value>الدفع مؤمَّن عبر Stripe. لا يحتفظ Sleeptrack بأي بطاقة.</value></data>
+  <data name="Credits.WhyTitle" xml:space="preserve"><value>لماذا الأرصدة؟</value></data>
+  <data name="Credits.Why1" xml:space="preserve"><value>تدفع فقط مقابل التقارير التي تريدها</value></data>
+  <data name="Credits.Why2" xml:space="preserve"><value>{0} أرصدة مجانية عند التسجيل</value></data>
+  <data name="Credits.Why3" xml:space="preserve"><value>سجلّ لكل معاملة</value></data>
+  <data name="Credits.HistoryTitle" xml:space="preserve"><value>سجلّ أرصدتي</value></data>
+  <data name="Credits.EmptyHistory" xml:space="preserve"><value>لا توجد معاملات حتى الآن.</value></data>
+  <data name="Credits.ColOperation" xml:space="preserve"><value>العملية</value></data>
+  <data name="Credits.ColCredits" xml:space="preserve"><value>الأرصدة</value></data>
+  <data name="Credits.PurchasesTitle" xml:space="preserve"><value>مشترياتي</value></data>
+  <data name="Credits.EmptyPurchases" xml:space="preserve"><value>لا توجد مشتريات حتى الآن.</value></data>
+  <data name="Credits.TypeFreeGrant" xml:space="preserve"><value>أرصدة مجانية</value></data>
+  <data name="Credits.TypePurchase" xml:space="preserve"><value>شراء</value></data>
+  <data name="Credits.TypeSpend" xml:space="preserve"><value>استهلاك</value></data>
+  <data name="Credits.StatusPending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Credits.StatusPaid" xml:space="preserve"><value>مدفوعة</value></data>
+  <data name="Credits.StatusFailed" xml:space="preserve"><value>فاشلة</value></data>
+  <data name="Credits.StatusCanceled" xml:space="preserve"><value>ملغاة</value></data>
+  <data name="Credits.SuccessTitle" xml:space="preserve"><value>تم الدفع بنجاح</value></data>
+  <data name="Credits.SuccessBody" xml:space="preserve"><value>تمت إضافة {0} رصيد إلى حسابك.</value></data>
+  <data name="Credits.OrderRef" xml:space="preserve"><value>الطلب رقم {0}</value></data>
+  <data name="Credits.GenerateReport" xml:space="preserve"><value>إنشاء تقرير</value></data>
+  <data name="Credits.BackToCredits" xml:space="preserve"><value>العودة إلى الأرصدة</value></data>
+  <data name="Credits.CancelTitle" xml:space="preserve"><value>تم إلغاء الدفع</value></data>
+  <data name="Credits.CancelBody" xml:space="preserve"><value>لم يتم خصم أي مبلغ.</value></data>
+  <data name="Credits.CancelBalance" xml:space="preserve"><value>يبقى رصيدك {0} رصيد.</value></data>
+  <data name="Credits.Retry" xml:space="preserve"><value>إعادة محاولة الدفع</value></data>
+  <data name="Credits.Help" xml:space="preserve"><value>هل هناك مشكلة؟ راسلنا من صفحة الملف الشخصي.</value></data>
+  <data name="Credits.FakeTitle" xml:space="preserve"><value>الدفع (محاكاة)</value></data>
+  <data name="Credits.FakeBody" xml:space="preserve"><value>محاكاة في بيئة التطوير: سيتم توصيل Stripe في المرحلة 9.</value></data>
+  <data name="Credits.FakePay" xml:space="preserve"><value>الدفع (محاكاة)</value></data>
+  <data name="Admin.Reports.Title" xml:space="preserve"><value>الإدارة · التقارير</value></data>
+  <data name="Admin.Reports.Last30" xml:space="preserve"><value>آخر 30 يومًا</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>البحث بالبريد الإلكتروني</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="Admin.Reports.Empty" xml:space="preserve"><value>لا توجد تقارير.</value></data>
+  <data name="Admin.Reports.ColUser" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="Admin.Reports.ColRange" xml:space="preserve"><value>المدى</value></data>
+  <data name="Admin.Reports.Download" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="Admin.Reports.Detail" xml:space="preserve"><value>تفاصيل التقرير</value></data>
+  <data name="Admin.Reports.ChooseOne" xml:space="preserve"><value>اختر تقريرًا من القائمة لعرض تفاصيله.</value></data>
+  <data name="Admin.Reports.DownloadPdf" xml:space="preserve"><value>تنزيل ملف PDF</value></data>
+  <data name="Admin.Reports.ViewReport" xml:space="preserve"><value>عرض التقرير</value></data>
+  <data name="Admin.Credits.Title" xml:space="preserve"><value>الإدارة · الأرصدة والطلبات</value></data>
+  <data name="Admin.Credits.Awarded" xml:space="preserve"><value>الأرصدة الممنوحة</value></data>
+  <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>مشتريات Stripe</value></data>
+  <data name="Admin.Credits.Revenue" xml:space="preserve"><value>الإيرادات</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>معاملات الأرصدة</value></data>
+  <data name="Admin.Credits.ColReference" xml:space="preserve"><value>المرجع</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>طلبات Stripe</value></data>
+  <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>لا توجد طلبات.</value></data>
+  <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>للقراءة فقط: السجلّ محفوظ للتدقيق.</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Profile.MyInfo" xml:space="preserve"><value>معلوماتي</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>تم حفظ الملف الشخصي.</value></data>
+  <data name="Profile.TargetSleep" xml:space="preserve"><value>هدف النوم (ساعات)</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>تُستخدم هذه المعلومات لتخصيص درجاتك وتقاريرك.</value></data>
+  <data name="Profile.CreditUnit" xml:space="preserve"><value>رصيد واحد = تقرير مميّز واحد</value></data>
+  <data name="Profile.MyAccount" xml:space="preserve"><value>حسابي</value></data>
+  <data name="Profile.NightsCount" xml:space="preserve"><value>الليالي المسجَّلة</value></data>
+  <data name="Profile.TwoFactorStatus" xml:space="preserve"><value>التحقّق بخطوتين: {0}</value></data>
+  <data name="Profile.Enabled" xml:space="preserve"><value>مُمكَّن</value></data>
+  <data name="Profile.Disabled" xml:space="preserve"><value>غير مُمكَّن</value></data>
+  <data name="Profile.Manage2fa" xml:space="preserve"><value>إدارة التحقّق بخطوتين</value></data>
+  <data name="Profile.ResetPassword" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Profile.SensitiveHint" xml:space="preserve"><value>بيانات نومك حسّاسة.</value></data>
+  <data name="Profile.DeleteWarning" xml:space="preserve"><value>هذا الإجراء نهائي ويحذف البيانات المرتبطة به.</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>الكشف التلقائي عن المنطقة الزمنية لجهازي</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>الوضع التلقائي يتبع المنطقة الزمنية المضبوطة على جهازك. عطّل هذا الخيار للاختيار يدويًا.</value></data>
+  <data name="Advice.TrendDown" xml:space="preserve"><value>تراجعت درجاتك بمقدار {0} نقطة في النصف الثاني من الفترة. انظر ما الذي تغيّر في عاداتك حينها.</value></data>
+  <data name="Advice.Quality" xml:space="preserve"><value>نومك متقطّع: الوقت في السرير يتجاوز بوضوح وقت النوم الفعلي. تخصيص السرير للنوم والنهوض عند الاستيقاظ الطويل يساعد غالبًا.</value></data>
+  <data name="Advice.AllGood" xml:space="preserve"><value>درجاتك ثابتة وجيّدة طوال الفترة. لا شيء يحتاج تصحيحًا: واصل إدخال ليالِيك لمتابعة التطوّر.</value></data>
+  <data name="Advice.Duration" xml:space="preserve"><value>مدة نومك كثيرًا ما تبتعد عن هدفك. جرّب تقديم موعد النوم بخمس عشرة دقيقة كل أسبوع حتى تبلغ الهدف.</value></data>
+  <data name="Advice.FewNights" xml:space="preserve"><value>الفترة المدروسة تضمّ ليالي قليلة. مدى لا يقلّ عن أسبوعين يعطي قراءة أدقّ للاتجاهات.</value></data>
+  <data name="Advice.Habits" xml:space="preserve"><value>عاداتك في النهار تؤثّر على ليالِيك. الكافيين المتأخّر والشاشات قبل النوم هما المجالان اللذان يظهر فيهما التغيير الصغير أسرع.</value></data>
+  <data name="Advice.TrendUp" xml:space="preserve"><value>تحسّنت درجاتك بمقدار {0} نقطة في النصف الثاني من الفترة. ما تفعله الآن ناجح، فواصل عليه.</value></data>
+  <data name="Advice.Routine" xml:space="preserve"><value>مواعيد نومك واستيقاظك تتغيّر كثيرًا من يوم إلى آخر. الحفاظ على موعد استيقاظ واحد، حتى في عطلة نهاية الأسبوع، هو أقوى عامل في الانتظام.</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>تخطّي إلى المحتوى الرئيسي</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>قيمة `requestToken` التي تحصل عليها عبر `GET /api/antiforgery` في الجلسة نفسها.</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>في Swagger، اضغط «Authorize» وسجّل الدخول بحساب عضو. يستخدم الوصول إلى API تدفق Authorization Code مع PKCE. لكتابة البيانات، نفّذ `GET /api/antiforgery` وانسخ `requestToken` إلى الترويسة التي يحدّدها `headerName`. أدخل أوقات النوم بالتنسيق `HH:mm:ss` والتواريخ بالتنسيق `YYYY-MM-DD`. القوائم مرتّبة من الأحدث إلى الأقدم. استخدم `offset` و`limit` للتنقّل فيها.</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>أفضل ليلة</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>أسوأ ليلة</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>الليالي المحللة</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>تقرير Sleeptrack الخاص بك — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>تجد في المرفقات تقرير نومك للفترة {0}.</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>تم إرسال التقرير إلى {0}.</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>فشل الإرسال. لا يزال التقرير متاحًا للتنزيل.</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>على مدى {0} ليلة، متوسط نتيجتك الإجمالية هو {1} من 100، وأفضل نتيجة {2}.</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>ملخص أُنشئ تلقائيًا من نتائجك، دون خدمة ذكاء اصطناعي.</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>لم يتم تأكيد الدفع. لم تُضف أي أرصدة.</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>تفاصيل العادات</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>مؤشرات اليوم</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>لا توجد ملاحظات لهذا اليوم.</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>لوحة تحكم تفاعلية</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>جارٍ تحميل لوحة التحكم…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>تعذّر تحميل لوحة التحكم.</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>تعذّر حفظ الليلة. حاول مرة أخرى.</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>جارٍ حفظ الليلة…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>العملة</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>حسب اللغة</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>تُعرض الأسعار والمبالغ بهذه العملة.</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>عملة غير معروفة.</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>هذا الحقل مطلوب.</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صالحًا.</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>أدخل رقمًا صالحًا.</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>أدخل تاريخًا صالحًا.</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>أدخل {0} حرفًا على الأكثر.</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>أدخل قيمة أكبر من أو تساوي {0}.</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>أدخل قيمة أصغر من أو تساوي {0}.</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>العنوان مطلوب.</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>معرّف رابط المقال مطلوب.</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>الملخص مطلوب.</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>المحتوى مطلوب.</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>صورة الغلاف مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>إلى المفضلة: {0}</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>الاسم مطلوب.</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>الوصف مطلوب.</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>الفئة مطلوبة.</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>رابط التسويق بالعمولة مطلوب.</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>صورة المعدّات مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>المساعد</value>
+  </data>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>مساعد النوم</value>
+  </data>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>اطرح سؤالاً عن لياليك أو نتائجك أو عاداتك. يقرأ المساعد آخر 14 ليلة مسجّلة.</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>سؤالك</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>المساعد</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>المساعد يفكّر…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>تعذّر على المساعد الإجابة. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>المساعد غير مهيّأ على هذا الخادم.</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>اكتب سؤالاً أولاً.</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>التطبيق هو من يحسب النتائج وليس المساعد. إجاباته ليست بديلاً عن استشارة طبية.</value>
+  </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>أدخل وقت نومك ووقت استيقاظك، ثم قيّم جودة نومك ومدى شعورك بالراحة. يمكنك أيضًا تسجيل عاداتك اليومية.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>يحسب Sleeptrack درجة من 100 بناءً على مدة نومك وجودته وانتظام مواعيده.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>قارن لياليك على مدى 7 أو 30 أو 90 يومًا. راجع الاتجاهات لترى كيف تتغير مواعيد نومك ودرجاتك.</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>المراسلة</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>اكتب إلى فريق Sleeptrack. يصلك الرد هنا مباشرة.</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>رسالتك</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>فريق Sleeptrack</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>عضو</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>اكتب رسالة أولاً.</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>لا توجد رسائل بعد.</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>تعذّر إرسال الرسالة. حاول مرة أخرى.</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>لا توجد محادثات.</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>آخر رسالة</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>متى</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>غير مقروءة</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>كل المحادثات</value>
+  </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>لون الساعة</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>مثل اللافتة</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>تسجيل الدخول باستخدام Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>تعذر تسجيل الدخول باستخدام Google. حاول مجددًا أو استخدم بريدك الإلكتروني.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>هذا البريد مسجل بالفعل. سجّل الدخول ببريدك ثم اربط Google في ملفك الشخصي.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>ربط حساب Google</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>تم ربط حساب Google الخاص بك.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>تعذر ربط الحساب. استخدم البريد الإلكتروني المؤكد نفسه في ملفك الشخصي.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>امسح رمز الاستجابة السريعة باستخدام تطبيق المصادقة.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>أو</value></data>
+</root>

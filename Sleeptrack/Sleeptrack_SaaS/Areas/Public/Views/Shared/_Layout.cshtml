@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+@{
+    var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"])
+        ? Context.Request.Cookies["Sleeptrack.Theme"]!
+        : "light";
+
+    // Articles et Équipement gardent l'espace utilisateur lorsqu'un membre y accède.
+    var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+    var barreLaterale = User.Identity?.IsAuthenticated == true
+        && User.IsInRole(AppRoles.User)
+        && !User.IsInRole(AppRoles.Administrator)
+        && (controleur == "Articles" || controleur == "Equipment");
+
+    var banner = new[] { "rose", "night", "dawn" }.Contains(Context.Request.Cookies["Sleeptrack.Banner"])
+        ? Context.Request.Cookies["Sleeptrack.Banner"]! : "rose";
+    var classeCorps = barreLaterale ? "app public st-with-sidebar" : "public";
+}
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@ViewData["Title"] – Sleeptrack</title>
+        <!-- <partial name="_ThemeInit" /> -->
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/site_ajout_account_settings.css" asp-append-version="true" />
+        @if (barreLaterale)
+        {
+            <partial name="_PageTransition" />
+            <link rel="stylesheet" href="~/css/member-theme.css" asp-append-version="true" />
+        }
+        <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion-plus.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/sleeptrack-theme.css" asp-append-version="true" />
+        <script src="~/js/motion-plus.js" asp-append-version="true" defer></script>
+        @await RenderSectionAsync("Styles", required: false)
+    </head>
+
+    <body class="@classeCorps" data-theme="@theme" data-banner="@banner">
+        <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
+        @if (barreLaterale)
+        {
+            <partial name="_MemberSidebar" />
+        }
+        @if (barreLaterale)
+        {
+            <partial name="~/Areas/Member/Views/Shared/_Banner.cshtml" />
+        }
+        else
+        {
+            <partial name="_PublicHeader" />
+        }
+        <main class="container" id="main-content" tabindex="-1"> @RenderBody() </main>
+        <partial name="_PublicFooter" />
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+        @if (barreLaterale)
+        {
+            <script src="~/js/screens.js" asp-append-version="true"></script>
+            <script src="~/js/device-timezone.js" asp-append-version="true"></script>
+        }
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
+</html>

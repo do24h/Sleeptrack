@@ -1,0 +1,35 @@
+@model Order
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Credits.SuccessTitle"].Value;
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+@* US-43 — si Stripe n'a pas confirmé le paiement, on le dit ici plutôt que de
+   laisser croire à un achat réussi. *@
+@if (TempData["CreditsNotice"] is string avis)
+{
+    <p class="st-flash" role="alert">@avis</p>
+}
+
+<section class="card st-status">
+    <div class="st-status__icon st-status__icon--ok" aria-hidden="true">✓</div>
+    <h2>@L["Credits.SuccessTitle"]</h2>
+    <p class="muted">@L["Credits.SuccessBody", Model.CreditsGranted]</p>
+    <div class="st-status__box">
+        <div>
+            <small>@L["Credits.NewBalance"]</small>
+            <strong>@L["Common.CreditsCount", ViewBag.Balance]</strong>
+        </div>
+        <div class="st-status__ref">
+            <small>@L["Credits.OrderRef", Model.Id]</small>
+            <small>@DisplayHelpers.Short(Model.StripeSessionId)</small>
+        </div>
+    </div>
+    <div class="st-actions">
+        <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Index">@L["Credits.GenerateReport"]</a>
+        <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">@L["Credits.BackToCredits"]</a>
+    </div>
+</section>

@@ -1,0 +1,132 @@
+@using System.Text.Json
+@model ReportDetailsViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Reports.DetailsTitle", Model.RangeLabel].Value;
+    var d = Model.Data;
+    // US-54 — on garde la clé de ressource, pas le texte : la jauge se traduit avec la page.
+    var meters = new (string Key, double Value, int Max, string Css)[]
+    {
+        ("Dashboard.Duration", d.AvgDuration, 40, "st-green"),
+        ("Nights.ShortQuality", d.AvgQuality, 30, "st-purple"),
+        ("Dashboard.Regularity", d.AvgRoutine, 30, "st-cyan")
+    };
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+@* US-40 — confirmation ou échec de l'envoi par courriel. role="status" pour que les
+   lecteurs d'écran l'annoncent sans voler le focus. *@
+@if (TempData["ReportNotice"] is string notice)
+{
+    <p class="st-flash" role="status">@notice</p>
+}
+
+<div class="st-two">
+    <div class="st-stack">
+        <section class="card">
+            <h2>@L["Reports.DetailsTitle", Model.RangeLabel]</h2>
+            <p class="st-sub">@L["Reports.GeneratedOn", Model.Report.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd"), SleeptrackRules.ReportCost]</p>
+            <div class="st-score">
+                <div class="st-ring" role="img" aria-label="@L["Reports.AvgAria", Math.Round(d.AvgTotal)]">
+                    <strong>@Math.Round(d.AvgTotal)</strong>
+                    <small>@L["Reports.Average"]</small>
+                </div>
+                <div class="st-meters">
+                    @foreach (var m in meters)
+                    {
+                        <div class="st-meter">
+                            <div class="st-meter__head"><span>@L[m.Key]</span><b>@m.Value.ToString("0")/@m.Max</b></div>
+                            <div class="st-meter__track" role="progressbar" aria-label="@L[m.Key]"
+                                 aria-valuenow="@ReportDetailsViewModel.Pct(m.Value, m.Max)" aria-valuemin="0" aria-valuemax="100">
+                                <span class="st-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>@L["Reports.TrendTitle"]</h2>
+            @{ var points = d.Points.OrderBy(point => point.Date).ToArray(); }
+            @if (points.Length == 0)
+            {
+                <p>@L["Phase4.NoScores"]</p>
+            }
+            else
+            {
+                var chart = new
+                {
+                    labels = points.Select(point => point.Date.ToString("d")),
+                    datasets = new[] { new { label = L["Dashboard.SleepScore"].Value, yAxisID = "score", data = points.Select(point => point.Total) } }
+                };
+                <div class="sleep-trends-chart">
+                    <canvas id="sleep-trends" role="img" aria-label="@L["Reports.TrendAria"]"
+                            aria-describedby="report-trend-caption" data-series="@JsonSerializer.Serialize(chart)"
+                            data-score-axis="@L["Phase4.ScoreAxis"]" data-date-axis="@L["Nights.Date"]"></canvas>
+                </div>
+                <small id="report-trend-caption">@L["Reports.TrendCaption", (d.TrendDelta >= 0 ? "+" : "") + d.TrendDelta.ToString("0.#")]</small>
+                <details class="st-report-trend-data">
+                    <summary>@L["Phase4.ShowData"]</summary>
+                    <table class="entries">
+                        <thead><tr><th scope="col">@L["Nights.Date"]</th><th scope="col">@L["Phase4.ScoreAxis"]</th></tr></thead>
+                        <tbody>
+                            @foreach (var point in points)
+                            {
+                                <tr><th scope="row">@point.Date.ToString("d")</th><td>@point.Total/100</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </details>
+            }
+        </section>
+
+        <section class="card">
+            <h2>@L["Reports.Recommendations"]</h2>
+            <ul class="st-checks">
+                @foreach (var r in Model.Recommendations)
+                {
+                    <li>@DisplayHelpers.Advice(L, r)</li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <div class="st-stack">
+        @if (!string.IsNullOrWhiteSpace(Model.AiSummary))
+        {
+            <section class="card cyan">
+                <h2>@L["Reports.AiTitle"]</h2>
+                <p>@Model.AiSummary</p>
+                <small>@L["Reports.AiNote"]</small>
+            </section>
+        }
+
+        <section class="card">
+            <h2>@L["Reports.PdfPreview"]</h2>
+            <div class="st-pdf" aria-hidden="true">
+                <i class="st-pdf__title"></i>
+                <div class="st-pdf__head">
+                    <span class="st-pdf__ring"></span>
+                    <span class="st-pdf__lines"><i></i><i></i><i></i></span>
+                </div>
+                <i></i><i></i><i></i><i style="width:70%"></i><i></i><i></i><i style="width:55%"></i>
+            </div>
+        </section>
+
+        <div class="st-actions">
+            <a class="button" asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@Model.Report.Id">@L["Reports.DownloadPdf"]</a>
+            <form asp-area="Member" asp-controller="Reports" asp-action="Email" asp-route-id="@Model.Report.Id" method="post">
+                <button type="submit" class="button neutral">@L["Reports.SendEmail"]</button>
+            </form>
+        </div>
+        <small>@L["Reports.SentTo", Model.Email]</small>
+        <small>@L["Reports.Disclaimer"]</small>
+    </div>
+</div>
+@section Scripts {
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
+    <script defer src="~/js/chart-motion.js" asp-append-version="true"></script>
+    <script defer src="~/js/sleep-trends.js" asp-append-version="true"></script>
+}

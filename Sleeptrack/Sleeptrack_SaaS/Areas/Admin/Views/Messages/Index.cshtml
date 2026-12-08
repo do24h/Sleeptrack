@@ -1,0 +1,31 @@
+@model IReadOnlyList<Sleeptrack_SaaS.Services.ThreadSummary>
+<h1>@L["Messages.AdminTitle"]</h1>
+
+@if (Model.Count == 0)
+{
+    <p class="muted">@L["Messages.NoThread"]</p>
+}
+else
+{
+    <table class="entries">
+        <thead>
+            <tr>
+                <th>@L["Messages.Member"]</th>
+                <th>@L["Messages.LastMessage"]</th>
+                <th>@L["Messages.When"]</th>
+                <th>@L["Messages.Unread"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fil in Model)
+            {
+                <tr>
+                    <td><a href="/admin/messages/@fil.MemberUserId">@fil.MemberName</a></td>
+                    <td>@fil.Preview</td>
+                    <td>@(fil.LastAt?.ToLocalTime().ToString("g"))</td>
+                    <td>@(fil.UnreadForAdmin > 0 ? fil.UnreadForAdmin.ToString() : "")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

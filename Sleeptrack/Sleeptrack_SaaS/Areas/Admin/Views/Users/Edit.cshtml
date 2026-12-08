@@ -1,0 +1,114 @@
+@model Sleeptrack_SaaS.Models.ViewModels.UserEditViewModel
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = L["Admin.Users.Edit"].Value;
+}
+
+<section class="admin-user-detail">
+    <a class="admin-user-detail__back" asp-action="Index">← @L["Admin.Navigation.Users"]</a>
+    <header class="admin-user-detail__heading">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p class="admin-user-detail__email">@Model.Email</p>
+        </div>
+        <span class="admin-user-detail__status @(Model.DeletionScheduledAtUtc.HasValue ? "is-pending" : Model.IsLocked ? "is-locked" : "is-active")">
+            @L[Model.DeletionScheduledAtUtc.HasValue ? "Admin.Users.DeletionPending" : Model.IsLocked ? "Admin.Users.Locked" : "Admin.Users.Active"]
+        </span>
+    </header>
+
+    @if (TempData["DeletionNoticeSent"] is not null)
+    {
+        <p class="admin-user-detail__notice" role="status">@L["Admin.Users.DeletionEmailSent"]</p>
+    }
+    @if (TempData["DeletionNoticeFailed"] is not null)
+    {
+        <p class="admin-user-detail__notice is-warning" role="alert">@L["Admin.Users.DeletionEmailFailed"]</p>
+    }
+    <div asp-validation-summary="All" class="admin-user-detail__validation" role="alert"></div>
+
+    <div class="admin-user-detail__layout">
+        <section class="admin-user-detail__card">
+            <h2>@L["Admin.Users.PersonalInformation"]</h2>
+            @if (Model.CanManage)
+            {
+                <form method="post" asp-action="Edit" asp-route-id="@Model.Id" class="admin-user-detail__form">
+                    <div class="admin-user-detail__facts">
+                        <div><span>@L["Admin.Users.Email"]</span><strong>@Model.Email</strong></div>
+                        <div><span>@L["Admin.Users.Created"]</span><strong>@Model.CreatedAt.ToLocalTime().ToString("d")</strong></div>
+                        @if (Model.Role == AppRoles.User)
+                        {
+                            <div><span>@L["Register.DateOfBirth"]</span><strong>@Model.DateOfBirth.ToString("d")</strong></div>
+                            <div><span>@L["Settings.Timezone"]</span><strong>@Model.Timezone</strong></div>
+                            <div><span>@L["Profile.TargetSleep"]</span><strong>@L["Dashboard.GoalHours", Model.TargetSleepHours]</strong></div>
+                            <div class="wide"><span>@L["Register.Goal"]</span><strong>@(string.IsNullOrWhiteSpace(Model.Goal) ? "—" : Model.Goal)</strong></div>
+                        }
+                    </div>
+                    <label>
+                        @L["Admin.Users.Role"]
+                        <select asp-for="Role">
+                            <option value="User">@L["Admin.Users.Role.User"]</option>
+                            <option value="Administrator">@L["Admin.Users.Role.Administrator"]</option>
+                        </select>
+                    </label>
+                    <div class="admin-user-detail__actions">
+                        <button type="submit" class="button">@L["Common.Save"]</button>
+                        <button type="submit" class="button neutral" form="user-lock-form" name="locked" value="@(Model.IsLocked ? "false" : "true")">
+                            @L[Model.IsLocked ? "Admin.Users.Unlock" : "Admin.Users.Lock"]
+                        </button>
+                        <a asp-action="Index" class="button neutral">@L["Common.Cancel"]</a>
+                    </div>
+                </form>
+                <form id="user-lock-form" method="post" asp-action="Lockout" asp-route-id="@Model.Id" hidden></form>
+            }
+            else
+            {
+                <dl class="admin-user-detail__facts">
+                    <div><dt>@L["Admin.Users.Email"]</dt><dd>@Model.Email</dd></div>
+                    <div><dt>@L["Admin.Users.Created"]</dt><dd>@Model.CreatedAt.ToLocalTime().ToString("d")</dd></div>
+                    @if (Model.Role == AppRoles.User)
+                    {
+                        <div><dt>@L["Register.DateOfBirth"]</dt><dd>@Model.DateOfBirth.ToString("d")</dd></div>
+                        <div><dt>@L["Settings.Timezone"]</dt><dd>@Model.Timezone</dd></div>
+                        <div><dt>@L["Profile.TargetSleep"]</dt><dd>@L["Dashboard.GoalHours", Model.TargetSleepHours]</dd></div>
+                        <div class="wide"><dt>@L["Register.Goal"]</dt><dd>@(string.IsNullOrWhiteSpace(Model.Goal) ? "—" : Model.Goal)</dd></div>
+                    }
+                </dl>
+            }
+        </section>
+
+        <aside class="admin-user-detail__sidebar">
+            @if (Model.Role == AppRoles.User)
+            {
+                <section class="admin-user-detail__card admin-user-detail__credits">
+                    <h2>@L["Admin.Navigation.Credits"]</h2>
+                    <strong>@Model.CreditBalance</strong>
+                </section>
+            }
+            @if (Model.DeletionScheduledAtUtc.HasValue)
+            {
+                <section class="admin-user-detail__card admin-user-detail__deletion is-pending">
+                    <h2>@L["Admin.Users.DeletionPending"]</h2>
+                    <p>@L["Admin.Users.DeletionCountdown", Model.DeletionDaysRemaining, Model.DeletionScheduledAtUtc.Value.ToString("yyyy-MM-dd")]</p>
+                    <form method="post" asp-action="CancelDeletion" asp-route-id="@Model.Id">
+                        <button type="submit" class="button neutral">@L["Admin.Users.CancelDeletion"]</button>
+                    </form>
+                </section>
+            }
+            else if (Model.CanManage)
+            {
+                <section class="admin-user-detail__card admin-user-detail__deletion">
+                    <h2>@L["Admin.Users.Delete"]</h2>
+                    <p>@L["Admin.Users.DeletionGracePeriod", 30]</p>
+                    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+                        <label class="admin-user-detail__confirm">
+                            <input asp-for="ConfirmDelete" required />
+                            @L["Admin.Users.DeleteConfirm"]
+                        </label>
+                        <button type="submit" class="button pink">@L["Admin.Users.ScheduleDeletion"]</button>
+                    </form>
+                </section>
+            }
+        </aside>
+    </div>
+</section>

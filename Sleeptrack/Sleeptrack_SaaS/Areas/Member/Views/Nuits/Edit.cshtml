@@ -1,0 +1,11 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepEntryFormViewModel
+@{ ViewData["Title"] = L["Nights.Edit"]; }
+<partial name="Form" model="Model" />
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationPopup" />
+}

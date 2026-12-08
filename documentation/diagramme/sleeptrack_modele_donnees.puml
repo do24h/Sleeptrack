@@ -1,0 +1,166 @@
+@startuml sleeptrack_modele_donnees
+title Sleeptrack — Modèle de données (diagramme entité-relation)
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classAttributeIconSize 0
+
+skinparam class {
+  BorderColor #444444
+  ArrowColor #444444
+}
+
+' ===== User =====
+entity "User (hérite de IdentityUser)" as User #D3D1C7 {
+  * Id : string <<PK>>
+  --
+  **Hérité de IdentityUser**
+  UserName : string
+  Email : string
+  PasswordHash : string
+  TwoFactorEnabled : bool
+  --
+  **Ajouté par Sleeptrack**
+  DateOfBirth : date
+  Timezone : string
+  TargetSleepHours : decimal
+  Goal : string
+  CreatedAt : datetime
+}
+
+' ===== Suivi du sommeil =====
+entity SleepEntry #9FE1CB {
+  * Id : int <<PK>>
+  --
+  UserId : string <<FK>>
+  Date : date
+  Bedtime : datetime
+  WakeTime : datetime
+  SleepOnsetMinutes : int
+  Awakenings : int
+  QualityRating : int (1-10)
+  RefreshmentRating : int (1-10)
+  Notes : string?
+  CreatedAt : datetime
+  --
+  UQ (UserId, Date) · une entrée par nuit
+}
+
+entity SleepScore #9FE1CB {
+  * Id : int <<PK>>
+  --
+  UserId : string <<FK>>
+  Date : date
+  DurationScore : int (0-40)
+  QualityScore : int (0-30)
+  RoutineScore : int (0-30)
+  TotalScore : int (0-100)
+  HabitScore : int (0-100)
+  ComponentsJson : json
+  --
+  UQ (UserId, Date) · calcul déterministe
+}
+
+entity HabitEntry #9FE1CB {
+  * Id : int <<PK>>
+  --
+  UserId : string <<FK>>
+  Date : date
+  CaffeineLastTime : time?
+  AlcoholDrinks : int
+  ScreenMinutesBeforeBed : int
+  ExerciseMinutes : int
+  StressLevel : int (1-10)
+  NapMinutes : int
+  Notes : string?
+  --
+  UQ (UserId, Date) · une entrée par jour
+}
+
+' ===== Rapports et crédits =====
+entity Report #CECBF6 {
+  * Id : int <<PK>>
+  --
+  UserId : string <<FK>>
+  DateRangeStart : date
+  DateRangeEnd : date
+  ScoresJson : json
+  RecommendationsJson : json
+  PdfPath : string
+  CreatedAt : datetime
+  --
+  Génération = 1 crédit exactement
+}
+
+entity CreditTransaction #CECBF6 {
+  * Id : int <<PK>>
+  --
+  UserId : string <<FK>>
+  Type : enum
+  Amount : int
+  Balance : int
+  ReferenceId : int?
+  CreatedAt : datetime
+  --
+  Type: FreeGrant, Purchase, Spend
+}
+
+entity "Order" as Order #CECBF6 {
+  * Id : int <<PK>>
+  --
+  UserId : string <<FK>>
+  StripeSessionId : string
+  AmountUsd : decimal
+  Status : enum
+  CreditsGranted : int
+  CreatedAt : datetime
+  --
+  Forfait: 30 crédits pour 10 $ US
+}
+
+' ===== Contenu et affiliation =====
+entity Article #F5C4B3 {
+  * Id : int <<PK>>
+  --
+  AuthorUserId : string <<FK>>
+  Title : string
+  Slug : string <<UQ>>
+  Type : string
+  Summary : string
+  Body : text
+  CoverImageUrl : string?
+  Tags : string
+  PublishedAt : datetime?
+  --
+  Détail public via /articles/{slug}
+}
+
+entity Equipment #F5C4B3 {
+  * Id : int <<PK>>
+  --
+  Name : string
+  Description : string
+  ImageUrl : string
+  AffiliateUrl : string
+  Category : string
+  DisplayOrder : int
+  --
+  Aucune relation (modèle client)
+}
+
+' ===== Relations =====
+User ||--o{ SleepEntry : saisit
+User ||--o{ SleepScore : obtient
+User ||--o{ HabitEntry : saisit
+User ||--o{ Report : génère
+User ||--o{ CreditTransaction : possède
+User ||--o{ Order : passe
+User ||--o{ Article : rédige
+
+' Liens logiques (même UserId + Date), sans clé étrangère
+SleepEntry ..> SleepScore : calcul
+HabitEntry ..> SleepScore : calcul
+
+@enduml

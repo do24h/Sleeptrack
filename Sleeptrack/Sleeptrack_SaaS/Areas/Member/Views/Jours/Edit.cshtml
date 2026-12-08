@@ -1,0 +1,47 @@
+@model HabitEntryFormViewModel
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = L["Entry.Title"].Value + " · " + L["Habits.EditTitle"].Value;
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+<div class="form-layout">
+    <form class="card entry-form" method="post" novalidate asp-action="Edit" asp-route-id="@Model.Id">
+        <a asp-action="Index">← @L["Habits.Back"]</a>
+        <h2>@L["Habits.EditTitle"]</h2>
+
+        <partial name="_HabitFields" model="Model" />
+
+        <div class="form-actions">
+            <button class="button" type="submit">@L["Common.Save"]</button>
+            <a class="button neutral" asp-action="Index">@L["Common.Cancel"]</a>
+            <a class="button pink discard" asp-action="Delete" asp-route-id="@Model.Id">@L["Habits.Delete"]</a>
+        </div>
+    </form>
+
+    <aside class="stack">
+        <section class="card pink">
+            <p>@L["Habits.Col.Score"]</p>
+            <strong class="huge">@(Model.HabitScore?.ToString("0") ?? "—")</strong> /100
+            @if (Model.HabitScore is null)
+            {
+                <small>@L["Habits.ScorePending"]</small>
+            }
+        </section>
+        <section class="card rules">
+            <h2>@L["Habits.Rules.Title"]</h2>
+            <p>· @L["Habits.Rules.OnePerDay"]</p>
+            <p>· @L["Habits.Rules.Rating"]</p>
+            <p>· @L["Habits.Rules.Positive"]</p>
+        </section>
+        <p class="muted">@L["Habits.Rules.NoDiagnosis"]</p>
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationPopup" />
+}

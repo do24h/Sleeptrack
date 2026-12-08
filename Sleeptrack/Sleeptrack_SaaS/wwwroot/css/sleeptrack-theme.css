@@ -1,0 +1,218 @@
+/* Palette commune aux pages publiques, à l'espace membre et à l'administration. */
+body:is(.public, .app) {
+    --background: #f7f4ff;
+    --surface: #fff;
+    --surface-alt: #efecfa;
+    --border: #e2ddf2;
+    --text: #171a3d;
+    --muted: #585d79;
+    --brand-midnight: #12163a;
+    --brand-accent: #ffc58a;
+    --brand-primary: #383e87;
+    --brand-on-primary: #fff;
+    --brand-link: #383e87;
+    --brand-focus: #6650b5;
+    --brand-shadow: #2a2f6e14;
+    background: var(--background);
+    color: var(--text);
+}
+
+body:is(.public, .app)[data-theme="dark"] {
+    --background: #0d1030;
+    --surface: #181c47;
+    --surface-alt: #262b63;
+    --border: #3c427c;
+    --text: #eceaff;
+    --muted: #c1c4e3;
+    --brand-primary: #bdbaf7;
+    --brand-on-primary: #12163a;
+    --brand-link: #d2c9ff;
+    --brand-focus: #d2c9ff;
+    --brand-shadow: #0004;
+}
+
+@media (prefers-color-scheme: dark) {
+    body:is(.public, .app)[data-theme="auto"] {
+        --background: #0d1030;
+        --surface: #181c47;
+        --surface-alt: #262b63;
+        --border: #3c427c;
+        --text: #eceaff;
+        --muted: #c1c4e3;
+        --brand-primary: #bdbaf7;
+        --brand-on-primary: #12163a;
+        --brand-link: #d2c9ff;
+        --brand-focus: #d2c9ff;
+        --brand-shadow: #0004;
+    }
+}
+
+body.app[data-theme] :is(.main, .content, .pagehead) {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+body:is(.public, .app)[data-theme] :is(.sidebar, .public-header, .public-footer, .auth-card, .article-card, .equipment-card, .article-detail, .admin-list-toolbar, .card:not(.blue, .purple, .pink, .cyan, .brown)) {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body:is(.public, .app)[data-theme] :is(.sidebar .logo, .public-header__logo, .pagehead h1) { color: var(--text); }
+body:is(.public, .app)[data-theme] :is(.sidebar__nav a, .public-header__nav a) { color: var(--muted); }
+body.app[data-theme] .sidebar__nav a:is(.active, :hover) {
+    background-color: var(--surface-alt);
+    color: var(--text);
+}
+
+body.app[data-theme][data-banner="rose"] .banner {
+    background: linear-gradient(115deg, #ffdbe8, #efa6c3);
+}
+body.app[data-banner="dawn"] .banner {
+    background: linear-gradient(115deg, #ffe9c9, #f2c9b0);
+}
+body.app[data-banner="night"] .banner {
+    background: radial-gradient(ellipse at top right, #3a3f93, transparent 72%), linear-gradient(145deg, #12163a, #252a67);
+}
+body.app[data-theme] .banner .clock[data-clock-color="night"] > span {
+    background: #3a3776;
+    color: #fff;
+}
+body.app[data-theme] .banner .clock[data-clock-color="rose"] > span {
+    background: #f6a9c7;
+    color: #351727;
+}
+body.app[data-theme] .banner .clock[data-clock-color="dawn"] > span {
+    background: #ffd5a3;
+    color: #3d2517;
+}
+
+body:is(.public, .app) :is(.button, .public-header__register, .public-header__dashboard):not(.neutral, .danger, .pink) {
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+}
+
+body:is(.public, .app)[data-theme] :is(.button.neutral, .public-header__login, .public-catalog__select, .admin-list-toolbar__chip:not(.is-active), .article-card__tag) {
+    background-color: var(--surface-alt);
+    color: var(--text);
+}
+
+body:is(.public, .app) :is(.periods button[aria-pressed="true"], .admin-list-toolbar__chip.is-active, .segmented .selected) {
+    background-color: #383e87 !important;
+    color: #fff !important;
+}
+
+body:is(.public, .app) :is(.equipment-card__partner, .button.pink) {
+    background-color: var(--brand-accent);
+    color: var(--brand-midnight);
+}
+
+body:is(.public, .app)[data-theme] :is(.auth-card, .entry-form, .admin-list-toolbar, .admin-form) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]), select, textarea):not(.input-validation-error, [aria-invalid="true"]) {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body:is(.public, .app)[data-theme] :is(.auth-card, .entry-form, .admin-list-toolbar) :is(input, textarea)::placeholder {
+    color: var(--muted);
+}
+
+body.app[data-theme] table.entries tbody :is(th, td) {
+    background-color: var(--surface-alt);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.app[data-theme] table.entries thead th { color: var(--muted); }
+body:is(.public, .app)[data-theme] :is(.entries, .auth-card, .article-detail) a:not(.button, .danger) { color: var(--brand-link); }
+body:is(.public, .app) :is(a, button, input, select, textarea):focus-visible { outline-color: var(--brand-focus); }
+
+body.app[data-theme] .card.blue { background: linear-gradient(150deg, #3a3f93, #252a67); }
+body.app[data-theme] .card.purple { background: #614b95; }
+body.app[data-theme] .card.pink { background: #794472; }
+body.app[data-theme] .card.cyan { background: #39598a; }
+body.app[data-theme] .card.brown { background: #724a4b; }
+body.app[data-theme] .card:is(.blue, .purple, .pink, .cyan, .brown) :is(h2, h3, p, small, .muted) { color: #fff; }
+
+body:is(.public, .app) :is(.auth-card, .article-card, .equipment-card, .article-detail) {
+    box-shadow: 0 12px 28px var(--brand-shadow);
+}
+
+/* Navigation et catalogue publics. */
+.public-header__nav a[aria-current="page"] {
+    color: var(--brand-link);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-accent);
+    text-underline-offset: .32em;
+}
+
+:where(.articles-page, .equipment-page) .catalog-heading {
+    margin-block: 0 1.5rem;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border-radius: 24px;
+    background: radial-gradient(ellipse at top right, #4a4f9f, transparent 72%), #12163a;
+    color: #fff;
+}
+
+:where(.articles-page, .equipment-page) .catalog-heading h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    text-wrap: balance;
+}
+
+:where(.articles-page, .equipment-page) .catalog-heading p {
+    max-inline-size: 65ch;
+    margin: .55rem 0 0;
+    color: #e2dfff;
+}
+
+body.public :is(.article-card, .equipment-card) {
+    border-radius: 22px;
+    overflow-wrap: anywhere;
+}
+
+body.public :is(.article-card__cover-frame, .equipment-card__image) {
+    background-color: var(--surface-alt);
+}
+
+body.public :is(.articles-page__toolbar, .equipment-page__toolbar) {
+    border-radius: 18px;
+    box-shadow: 0 6px 18px var(--brand-shadow);
+}
+
+body.public :is(.articles-page__toolbar, .equipment-page__toolbar) form {
+    min-inline-size: 0;
+    flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body.public :is(.article-card, .equipment-card) {
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    body.public :is(.article-card, .equipment-card):focus-within {
+        box-shadow: 0 14px 28px var(--brand-shadow);
+    }
+}
+
+.st-landing__catalog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+
+body.public[data-theme] .auth-split .auth-promo,
+body.public[data-theme] :is(.auth-split, .register-layout) .button.auth-submit {
+    background: var(--brand-primary);
+    color: var(--brand-on-primary);
+}
+
+body.public[data-theme] .auth-split .auth-promo small {
+    color: inherit;
+}
+
+body.public[data-theme] :is(.auth-split, .register-layout) .button.auth-submit:hover {
+    background: color-mix(in srgb, var(--brand-primary) 90%, var(--brand-on-primary));
+}

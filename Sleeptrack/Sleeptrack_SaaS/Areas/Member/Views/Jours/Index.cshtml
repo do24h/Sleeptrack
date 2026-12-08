@@ -1,0 +1,102 @@
+@model HabitListViewModel
+@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Habits.PageTitle"].Value;
+    var min = L["Unit.Min"].Value;
+    var periods = new[] { 7, 30, 90, 0 };
+
+    string PeriodUrl(int days) => Url.Action("Index", "Jours",
+        new { area = "Member", search = Model.Search, days })!;
+
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages,
+        p => Url.Action("Index", "Jours", new { area = "Member", search = Model.Search, days = Model.Days, page = p })!);
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+@if (TempData["HabitSaved"] is string saved)
+{
+    <p class="st-flash st-flash--ok" role="status">@saved</p>
+}
+
+<div class="list-toolbar">
+    <div class="tabs">
+        <a href="/nuits">@L["Entry.TabNights"]</a>
+        <a class="selected" href="/jours" aria-current="page">@L["Entry.TabDays"]</a>
+        <form method="get" asp-area="Member" asp-controller="Jours" asp-action="Index" class="st-inline-search" role="search">
+            <input type="hidden" name="days" value="@Model.Days" />
+            <label for="search" class="sr-only">@L["Habits.SearchLabel"]</label>
+            <input id="search" type="search" name="search" value="@Model.Search"
+                   placeholder="@L["Habits.SearchPlaceholder"]" />
+            <button type="submit" class="button neutral">@L["Common.Search"]</button>
+        </form>
+    </div>
+    <a class="button pink" href="/jours/nouvelle">@L["Habits.New"]</a>
+</div>
+
+<nav class="st-periods" aria-label="@L["Habits.PeriodLabel"]">
+    <span class="muted">@L["Habits.PeriodLabel"] :</span>
+    @foreach (var d in periods)
+    {
+        <a class="@(Model.Days == d ? "pill selected" : "pill")" href="@PeriodUrl(d)">
+            @(d == 0 ? L["Common.All"].Value : L["Common.Days", d].Value)
+        </a>
+    }
+</nav>
+
+<section class="card list-card">
+    @if (Model.Items.Count == 0)
+    {
+        <p class="muted">@(Model.Search is null ? L["Habits.Empty"] : L["Habits.EmptyFiltered"])</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="entries">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["Habits.Col.Date"]</th>
+                        <th scope="col">@L["Habits.Col.Caffeine"]</th>
+                        <th scope="col">@L["Habits.Col.Alcohol"]</th>
+                        <th scope="col">@L["Habits.Col.Screen"]</th>
+                        <th scope="col">@L["Habits.Col.Exercise"]</th>
+                        <th scope="col">@L["Habits.Col.Stress"]</th>
+                        <th scope="col">@L["Habits.Col.Naps"]</th>
+                        <th scope="col">@L["Habits.Col.Score"]</th>
+                        <th scope="col" aria-label="@L["Common.Actions"]"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var h in Model.Items)
+                {
+                    <tr>
+                        <td><strong><a data-habit-details asp-action="Details" asp-route-id="@h.Id">@h.Date.ToString("ddd d MMM yyyy", CultureInfo.CurrentCulture)</a></strong></td>
+                        <td>@(h.CaffeineLastTime is null ? "—" : h.CaffeineLastTime.Value.ToString("hh\\:mm"))</td>
+                        <td>@h.AlcoholDrinks</td>
+                        <td>@h.ScreenMinutesBeforeBed @min</td>
+                        <td>@h.ExerciseMinutes @min</td>
+                        <td>@h.StressLevel/10</td>
+                        <td>@h.NapMinutes @min</td>
+                        <td>
+                            @if (h.HabitScore is null)
+                            {
+                                <span class="muted" title="@L["Habits.ScorePending"]">—</span>
+                            }
+                            else
+                            {
+                                <span class="badge">@h.HabitScore.Value.ToString("0")</span>
+                            }
+                        </td>
+                        <td class="row-actions">
+                            <a asp-action="Edit" asp-route-id="@h.Id">@L["Common.Edit"]</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <small class="muted">@L["Habits.Count", Model.Items.Count]</small>
+    }
+    <partial name="_Pager" model="pager" />
+</section>

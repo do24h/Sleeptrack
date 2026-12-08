@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Save" xml:space="preserve"><value>محفوظ کریں</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>منسوخ کریں</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>ترمیم کریں</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>تلاش کریں</value></data>
+  <data name="Common.All" xml:space="preserve"><value>سب</value></data>
+  <data name="Common.Days" xml:space="preserve"><value>{0} دن</value></data>
+  <data name="Common.Actions" xml:space="preserve"><value>اعمال</value></data>
+  <data name="Unit.Min" xml:space="preserve"><value>منٹ</value></data>
+  <data name="Unit.Drinks" xml:space="preserve"><value>گلاس</value></data>
+  <data name="Entry.Title" xml:space="preserve"><value>اندراج</value></data>
+  <data name="Entry.TabNights" xml:space="preserve"><value>رات (نیند)</value></data>
+  <data name="Entry.TabDays" xml:space="preserve"><value>دن (عادات)</value></data>
+  <data name="Habits.PageTitle" xml:space="preserve"><value>اندراج · دن</value></data>
+  <data name="Habits.New" xml:space="preserve"><value>+ نیا دن</value></data>
+  <data name="Habits.SearchLabel" xml:space="preserve"><value>دن تلاش کریں</value></data>
+  <data name="Habits.SearchPlaceholder" xml:space="preserve"><value>تاریخ (2026-11-21) یا نوٹ کا کوئی لفظ…</value></data>
+  <data name="Habits.PeriodLabel" xml:space="preserve"><value>مدت</value></data>
+  <data name="Habits.Col.Date" xml:space="preserve"><value>تاریخ</value></data>
+  <data name="Habits.Col.Caffeine" xml:space="preserve"><value>آخری کیفین</value></data>
+  <data name="Habits.Col.Alcohol" xml:space="preserve"><value>الکحل</value></data>
+  <data name="Habits.Col.Screen" xml:space="preserve"><value>سونے سے پہلے اسکرین</value></data>
+  <data name="Habits.Col.Exercise" xml:space="preserve"><value>ورزش</value></data>
+  <data name="Habits.Col.Stress" xml:space="preserve"><value>ذہنی دباؤ</value></data>
+  <data name="Habits.Col.Naps" xml:space="preserve"><value>قیلولہ</value></data>
+  <data name="Habits.Col.Score" xml:space="preserve"><value>عادات کا اسکور</value></data>
+  <data name="Habits.Empty" xml:space="preserve"><value>ابھی تک کوئی دن درج نہیں ہوا۔</value></data>
+  <data name="Habits.EmptyFiltered" xml:space="preserve"><value>اس تلاش سے کوئی دن مطابقت نہیں رکھتا۔</value></data>
+  <data name="Habits.ScorePending" xml:space="preserve"><value>اسکورنگ انجن جُڑنے پر عادات کا اسکور دکھایا جائے گا۔</value></data>
+  <data name="Habits.Count" xml:space="preserve"><value>{0} دن دکھائے گئے</value></data>
+  <data name="Habits.AddTitle" xml:space="preserve"><value>دن شامل کریں</value></data>
+  <data name="Habits.Back" xml:space="preserve"><value>دنوں پر واپس</value></data>
+  <data name="Habits.Field.Date" xml:space="preserve"><value>تاریخ</value></data>
+  <data name="Habits.Field.Caffeine" xml:space="preserve"><value>آخری کیفین</value></data>
+  <data name="Habits.Field.CaffeineHint" xml:space="preserve"><value>اگر کیفین نہ لی ہو تو خالی چھوڑ دیں۔</value></data>
+  <data name="Habits.Field.Alcohol" xml:space="preserve"><value>الکحل (گلاس)</value></data>
+  <data name="Habits.Field.Screen" xml:space="preserve"><value>سونے سے پہلے اسکرین (منٹ)</value></data>
+  <data name="Habits.Field.Exercise" xml:space="preserve"><value>ورزش (منٹ)</value></data>
+  <data name="Habits.Field.Naps" xml:space="preserve"><value>قیلولہ (منٹ)</value></data>
+  <data name="Habits.Field.Stress" xml:space="preserve"><value>ذہنی دباؤ کی سطح</value></data>
+  <data name="Habits.Field.Notes" xml:space="preserve"><value>نوٹس</value></data>
+  <data name="Habits.NotesPlaceholder" xml:space="preserve"><value>مصروف دن…</value></data>
+  <data name="Habits.Saved" xml:space="preserve"><value>دن محفوظ کر لیا گیا۔</value></data>
+  <data name="Habits.Rules.Title" xml:space="preserve"><value>اندراج کے اصول</value></data>
+  <data name="Habits.Rules.OnePerDay" xml:space="preserve"><value>ہر دن کے لیے ایک اندراج۔</value></data>
+  <data name="Habits.Rules.Rating" xml:space="preserve"><value>ذہنی دباؤ 1 سے 10 تک ہوتا ہے۔</value></data>
+  <data name="Habits.Rules.Positive" xml:space="preserve"><value>دورانیے منٹوں میں ہیں اور منفی نہیں ہو سکتے۔</value></data>
+  <data name="Habits.Rules.NoDiagnosis" xml:space="preserve"><value>Sleeptrack معلومات دیتا اور ریکارڈ رکھتا ہے: یہ کبھی طبی تشخیص نہیں کرتا۔</value></data>
+  <data name="Habits.EditComingSoon" xml:space="preserve"><value>دن کی ترمیم کہانی US-24 کے ساتھ آئے گی۔</value></data>
+  <data name="Validation.Summary" xml:space="preserve"><value>براہِ کرم نشان زدہ خانے درست کریں۔</value></data>
+  <data name="Validation.DateRequired" xml:space="preserve"><value>تاریخ لازمی ہے۔</value></data>
+  <data name="Validation.DateFuture" xml:space="preserve"><value>تاریخ مستقبل کی نہیں ہو سکتی۔</value></data>
+  <data name="Validation.DateTooOld" xml:space="preserve"><value>تاریخ 5 سال سے پرانی نہیں ہو سکتی۔</value></data>
+  <data name="Validation.NumberRange" xml:space="preserve"><value>{1} اور {2} کے درمیان کوئی عدد درج کریں۔</value></data>
+  <data name="Validation.Rating" xml:space="preserve"><value>درجہ بندی {1} اور {2} کے درمیان ہونی چاہیے۔</value></data>
+  <data name="Validation.NotesTooLong" xml:space="preserve"><value>نوٹس {1} حروف سے زیادہ نہیں ہو سکتے۔</value></data>
+  <data name="Validation.DuplicateDate" xml:space="preserve"><value>اس تاریخ کا اندراج پہلے سے موجود ہے۔ نیا بنانے کے بجائے اسے ترمیم کریں۔</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>زبان</value></data>
+  <data name="Common.Timezone" xml:space="preserve"><value>ٹائم زون</value></data>
+  <data name="Common.Apply" xml:space="preserve"><value>لاگو کریں</value></data>
+  <data name="Popup.Title" xml:space="preserve"><value>ان نکات کی جانچ کریں</value></data>
+  <data name="Popup.Close" xml:space="preserve"><value>سمجھ گیا</value></data>
+  <data name="Common.CreditsCount" xml:space="preserve"><value>{0} کریڈٹ</value></data>
+  <data name="Common.DemoData" xml:space="preserve"><value>نمونہ ڈیٹا</value></data>
+  <data name="Common.LocalTime" xml:space="preserve"><value>مقامی وقت</value></data>
+  <data name="Common.NoMedicalAdvice" xml:space="preserve"><value>صرف معلومات کے لیے؛ یہ طبی تشخیص نہیں ہے۔</value></data>
+  <data name="Common.WireframeVersion" xml:space="preserve"><value>وائر فریم v1 – Sleeptrack</value></data>
+  <data name="Navigation.Articles" xml:space="preserve"><value>مضامین</value></data>
+  <data name="Navigation.Dashboard" xml:space="preserve"><value>ڈیش بورڈ</value></data>
+  <data name="Navigation.Equipment" xml:space="preserve"><value>سامان</value></data>
+  <data name="Navigation.MemberArea" xml:space="preserve"><value>ممبر ایریا</value></data>
+  <data name="Navigation.Preferences" xml:space="preserve"><value>ترتیبات</value></data>
+  <data name="Navigation.Profile" xml:space="preserve"><value>پروفائل</value></data>
+  <data name="Navigation.Reports" xml:space="preserve"><value>رپورٹس اور کریڈٹ</value></data>
+  <data name="Navigation.SleepEntries" xml:space="preserve"><value>اندراج</value></data>
+  <data name="Navigation.SleepTracking" xml:space="preserve"><value>نیند کی نگرانی</value></data>
+  <data name="Dashboard.BedtimeWake" xml:space="preserve"><value>سونا 23:20 · جاگنا 06:32</value></data>
+  <data name="Dashboard.Duration" xml:space="preserve"><value>دورانیہ</value></data>
+  <data name="Dashboard.Goal" xml:space="preserve"><value>ہدف</value></data>
+  <data name="Dashboard.HabitFactors" xml:space="preserve"><value>کیفین · اسکرین · ذہنی دباؤ</value></data>
+  <data name="Dashboard.HabitsScore" xml:space="preserve"><value>عادات کا اسکور</value></data>
+  <data name="Dashboard.Informative" xml:space="preserve"><value>معلوماتی</value></data>
+  <data name="Dashboard.Last14Days" xml:space="preserve"><value>پچھلے 14 دن</value></data>
+  <data name="Dashboard.LatestNights" xml:space="preserve"><value>حالیہ راتیں</value></data>
+  <data name="Dashboard.SleepInsight" xml:space="preserve"><value>نیند کا خلاصہ</value></data>
+  <data name="Dashboard.InsightSource" xml:space="preserve"><value>آپ کے نیند کے ڈیٹا پر مبنی خودکار جائزہ۔</value></data>
+  <data name="Dashboard.InsightNoNights" xml:space="preserve"><value>اپنی نیند کا جائزہ دیکھنے کے لیے چند راتیں درج کریں۔</value></data>
+  <data name="Dashboard.InsightNoScores" xml:space="preserve"><value>آپ کی راتیں محفوظ ہو گئیں۔ حساب مکمل ہوتے ہی اسکور دکھائے جائیں گے۔</value></data>
+  <data name="Dashboard.InsightScore" xml:space="preserve"><value>آپ کا تازہ ترین نیند اسکور {0}/100 ہے۔ تبدیلی دیکھنے کے لیے راتیں درج کرتے رہیں۔</value></data>
+  <data name="Dashboard.InsightHabitMissing" xml:space="preserve"><value>اپنی عادات درج کریں تاکہ ان کا اسکور بھی نظر آئے۔</value></data>
+  <data name="Dashboard.AllNights" xml:space="preserve"><value>میری تمام راتیں دیکھیں</value></data>
+  <data name="Dashboard.LogNight" xml:space="preserve"><value>اپنی رات درج کریں</value></data>
+  <data name="Dashboard.Night1" xml:space="preserve"><value>پیر 28 ستمبر</value></data>
+  <data name="Dashboard.Night2" xml:space="preserve"><value>اتوار 27 ستمبر</value></data>
+  <data name="Dashboard.Night3" xml:space="preserve"><value>ہفتہ 26 ستمبر</value></data>
+  <data name="Dashboard.Period7" xml:space="preserve"><value>7 دن</value></data>
+  <data name="Dashboard.Period30" xml:space="preserve"><value>30 دن</value></data>
+  <data name="Dashboard.Period90" xml:space="preserve"><value>90 دن</value></data>
+  <data name="Dashboard.Regularity" xml:space="preserve"><value>باقاعدگی</value></data>
+  <data name="Dashboard.RegularityBreakdown" xml:space="preserve"><value>سونا 15/15 · جاگنا 7/15</value></data>
+  <data name="Dashboard.ScoreBreakdown" xml:space="preserve"><value>دورانیہ 34 · معیار 26 · باقاعدگی 22</value></data>
+  <data name="Dashboard.SleepScore" xml:space="preserve"><value>نیند کا اسکور</value></data>
+  <data name="Dashboard.Summary" xml:space="preserve"><value>خلاصہ</value></data>
+  <data name="Dashboard.SummaryText" xml:space="preserve"><value>آپ کی باقاعدگی بہتر ہو رہی ہے۔ سونے سے پہلے اسکرین کا وقت کم کرنا مدد دے سکتا ہے۔</value></data>
+  <data name="Dashboard.TrendCaption" xml:space="preserve"><value>ہر رات کا اسکور، دورانیہ اور باقاعدگی</value></data>
+  <data name="Dashboard.TrendImageAlt" xml:space="preserve"><value>نیند کے اسکور کا رجحان</value></data>
+  <data name="Dashboard.Trends" xml:space="preserve"><value>رجحانات</value></data>
+  <data name="Dashboard.Welcome" xml:space="preserve"><value>اپنی نیند کی جگہ میں خوش آمدید۔</value></data>
+  <data name="Dashboard.WelcomeSummary" xml:space="preserve"><value>اپنے تازہ ترین اسکور اور راتوں کی پیش رفت دیکھیں۔</value></data>
+  <data name="Common.Privacy" xml:space="preserve"><value>رازداری</value></data>
+  <data name="Common.Register" xml:space="preserve"><value>سائن اپ</value></data>
+  <data name="Common.SignIn" xml:space="preserve"><value>سائن اِن</value></data>
+  <data name="Common.StartFree" xml:space="preserve"><value>مفت شروع کریں</value></data>
+  <data name="Common.Terms" xml:space="preserve"><value>شرائط</value></data>
+  <data name="Home.ChartCaption" xml:space="preserve"><value>بدھ 23 ستمبر</value></data>
+  <data name="Home.CreateAccount" xml:space="preserve"><value>میرا اکاؤنٹ بنائیں</value></data>
+  <data name="Home.CreditOffer" xml:space="preserve"><value>{0} مفت کریڈٹ</value></data>
+  <data name="Home.DescriptionLine1" xml:space="preserve"><value>0 سے 100 تک نیند کا اسکور، جو</value></data>
+  <data name="Home.DescriptionLine2" xml:space="preserve"><value>آپ کی راتوں اور عادات سے نکلتا ہے۔</value></data>
+  <data name="Home.HeadlineLine1" xml:space="preserve"><value>بہتر سوئیں،</value></data>
+  <data name="Home.HeadlineLine2" xml:space="preserve"><value>اور وجہ جانیں۔</value></data>
+  <data name="Home.HowItWorks" xml:space="preserve"><value>یہ کیسے کام کرتا ہے</value></data>
+  <data name="Home.HowItWorksLink" xml:space="preserve"><value>دیکھیں یہ کیسے کام کرتا ہے</value></data>
+  <data name="Home.Intro" xml:space="preserve"><value>بغیر سینسر کے نیند کی نگرانی</value></data>
+  <data name="Home.LiveScore" xml:space="preserve"><value>اسکور فوری اپ ڈیٹ ہوتا ہے</value></data>
+  <data name="Home.NewScore" xml:space="preserve"><value>نیا اسکور</value></data>
+  <data name="Home.NoSensor" xml:space="preserve"><value>کوئی سینسر نہیں</value></data>
+  <data name="Home.PeriodsIllustrated" xml:space="preserve"><value>تصویری اوقات</value></data>
+  <data name="Home.ReadyTitle" xml:space="preserve"><value>بہتر سونے کے لیے تیار ہیں؟</value></data>
+  <data name="Home.Step1Text" xml:space="preserve"><value>آپ کی رات اور عادات</value></data>
+  <data name="Home.Step1Title" xml:space="preserve"><value>درج کریں</value></data>
+  <data name="Home.Step2Text" xml:space="preserve"><value>0 سے 100 تک واضح نتیجہ</value></data>
+  <data name="Home.Step2Title" xml:space="preserve"><value>اسکور حاصل کریں</value></data>
+  <data name="Home.Step3Text" xml:space="preserve"><value>رجحانات، رپورٹس اور مشورے</value></data>
+  <data name="Home.Step3Title" xml:space="preserve"><value>آگے بڑھیں</value></data>
+  <data name="Home.Title" xml:space="preserve"><value>مرکزی صفحہ</value></data>
+  <data name="Home.TrendsDescriptionLine1" xml:space="preserve"><value>7، 30 اور 90 دن کے گراف،</value></data>
+  <data name="Home.TrendsDescriptionLine2" xml:space="preserve"><value>صفحہ دوبارہ لوڈ کیے بغیر فوری اپ ڈیٹ۔</value></data>
+  <data name="Home.TrendsTitle" xml:space="preserve"><value>اپنے رجحانات دیکھیں</value></data>
+  <data name="Home.ScoreDimensions" xml:space="preserve"><value>دورانیہ · معیار · باقاعدگی</value></data>
+  <data name="Home.YourSleepScore" xml:space="preserve"><value>آپ کا نیند اسکور</value></data>
+  <data name="Navigation.Main" xml:space="preserve"><value>مرکزی نیویگیشن</value></data>
+  <data name="Nights.Title" xml:space="preserve"><value>راتیں</value></data>
+  <data name="Nights.Habits" xml:space="preserve"><value>دن (عادات)</value></data>
+  <data name="Nights.Create" xml:space="preserve"><value>نئی رات</value></data>
+  <data name="Nights.Edit" xml:space="preserve"><value>رات میں ترمیم کریں</value></data>
+  <data name="Nights.Delete" xml:space="preserve"><value>رات حذف کریں</value></data>
+  <data name="Nights.Details" xml:space="preserve"><value>رات کی تفصیل</value></data>
+  <data name="Nights.Save" xml:space="preserve"><value>محفوظ کریں</value></data>
+  <data name="Nights.Back" xml:space="preserve"><value>راتوں پر واپس</value></data>
+  <data name="Nights.Cancel" xml:space="preserve"><value>منسوخ کریں</value></data>
+  <data name="Nights.Date" xml:space="preserve"><value>رات کی تاریخ</value></data>
+  <data name="Nights.Bedtime" xml:space="preserve"><value>سونے کا وقت</value></data>
+  <data name="Nights.WakeTime" xml:space="preserve"><value>جاگنے کا وقت</value></data>
+  <data name="Nights.SleepOnsetMinutes" xml:space="preserve"><value>نیند آنے میں لگا وقت (منٹ)</value></data>
+  <data name="Nights.Awakenings" xml:space="preserve"><value>رات میں جاگنا</value></data>
+  <data name="Nights.QualityRating" xml:space="preserve"><value>نیند کا معیار</value></data>
+  <data name="Nights.RefreshmentRating" xml:space="preserve"><value>تازہ دم محسوس کرنا</value></data>
+  <data name="Nights.Notes" xml:space="preserve"><value>نوٹس</value></data>
+  <data name="Nights.FilterDate" xml:space="preserve"><value>تاریخ سے چھانٹیں</value></data>
+  <data name="Nights.Filter" xml:space="preserve"><value>چھانٹیں</value></data>
+  <data name="Nights.Reset" xml:space="preserve"><value>چھانٹ ہٹائیں</value></data>
+  <data name="Nights.Empty" xml:space="preserve"><value>اس انتخاب کے لیے کوئی رات نہیں۔</value></data>
+  <data name="Nights.Duration" xml:space="preserve"><value>سونے کا دورانیہ</value></data>
+  <data name="Nights.Minutes" xml:space="preserve"><value>{0} منٹ</value></data>
+  <data name="Nights.Score" xml:space="preserve"><value>اسکور</value></data>
+  <data name="Nights.Actions" xml:space="preserve"><value>اعمال</value></data>
+  <data name="Nights.ConfirmDelete" xml:space="preserve"><value>کیا {0} کی رات حذف کرنی ہے؟</value></data>
+  <data name="Nights.InsufficientData" xml:space="preserve"><value>باقاعدگی جانچنے کے لیے ڈیٹا ناکافی ہے۔</value></data>
+  <data name="Nights.TimeRequired" xml:space="preserve"><value>وقت درج کریں۔</value></data>
+  <data name="Nights.RatingRequired" xml:space="preserve"><value>درجہ بندی درج کریں۔</value></data>
+  <data name="Nights.InvalidTime" xml:space="preserve"><value>اپنے ٹائم زون میں منٹ تک درست وقت درج کریں۔</value></data>
+  <data name="Nights.InvalidDuration" xml:space="preserve"><value>بستر پر گزارا وقت 1 سے 16 گھنٹے کے درمیان ہونا چاہیے۔</value></data>
+  <data name="Nights.DuplicateDate" xml:space="preserve"><value>اس تاریخ کی رات پہلے سے موجود ہے۔</value></data>
+  <data name="Nights.InvalidValue" xml:space="preserve"><value>درست قدر درج کریں۔</value></data>
+  <data name="Nights.RestoreFields" xml:space="preserve"><value>خانے دوبارہ ترتیب دیں</value></data>
+  <data name="Nights.ScoreAfterSave" xml:space="preserve"><value>محفوظ کرنے کے بعد رات کی تفصیل میں آپ کا اسکور نظر آئے گا۔</value></data>
+  <data name="Nights.Rules" xml:space="preserve"><value>توثیق کے اصول</value></data>
+  <data name="Nights.OnePerDate" xml:space="preserve"><value>ہر رات کے لیے ایک اندراج۔</value></data>
+  <data name="Nights.Tip" xml:space="preserve"><value>مشورہ</value></data>
+  <data name="Nights.TipText" xml:space="preserve"><value>باقاعدگی جانچنے کے لیے ہر صبح اپنے اوقات درج کریں۔</value></data>
+  <data name="Nights.HistoryTitle" xml:space="preserve"><value>اندراج · راتیں</value></data>
+  <data name="Nights.SleepTab" xml:space="preserve"><value>رات (نیند)</value></data>
+  <data name="Nights.Search" xml:space="preserve"><value>تاریخ یا نوٹ تلاش کریں…</value></data>
+  <data name="Nights.Period" xml:space="preserve"><value>{0} دن</value></data>
+  <data name="Nights.Pagination" xml:space="preserve"><value>راتوں کے صفحات</value></data>
+  <data name="Nights.ShortBed" xml:space="preserve"><value>سونا</value></data>
+  <data name="Nights.ShortWake" xml:space="preserve"><value>جاگنا</value></data>
+  <data name="Nights.ShortDuration" xml:space="preserve"><value>دورانیہ</value></data>
+  <data name="Nights.ShortQuality" xml:space="preserve"><value>معیار</value></data>
+  <data name="Nights.ShortRest" xml:space="preserve"><value>آرام</value></data>
+  <data name="Nights.ShortEdit" xml:space="preserve"><value>ترمیم</value></data>
+  <data name="Nights.ShortDelete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Nights.DurationDisplay" xml:space="preserve"><value>{0} گھنٹے {1:00}</value></data>
+  <data name="Nights.HistoryHint" xml:space="preserve"><value>ہر رات ایک اندراج · ترمیم کا صفحہ کھولنے کے لیے «ترمیم» چنیں۔</value></data>
+  <data name="Nights.Indicators" xml:space="preserve"><value>رات کے اشاریے</value></data>
+  <data name="Nights.NoNotes" xml:space="preserve"><value>اس رات کے لیے کوئی نوٹ نہیں۔</value></data>
+  <data name="Nights.BedtimeRequired" xml:space="preserve"><value>سونے کا وقت درج کریں۔</value></data>
+  <data name="Nights.WakeTimeRequired" xml:space="preserve"><value>جاگنے کا وقت درج کریں۔</value></data>
+  <data name="Nights.Saved" xml:space="preserve"><value>رات محفوظ کر لی گئی۔</value></data>
+  <data name="Nights.CountSingle" xml:space="preserve"><value>{0} رات دکھائی گئی۔</value></data>
+  <data name="Nights.Count" xml:space="preserve"><value>{0} راتیں دکھائی گئیں۔</value></data>
+  <data name="Nights.SavedScore" xml:space="preserve"><value>محفوظ شدہ اسکور</value></data>
+  <data name="Nights.RecalculateOnSave" xml:space="preserve"><value>تبدیلیاں محفوظ کرنے پر اسکور دوبارہ شمار ہوتا ہے۔</value></data>
+  <data name="Nights.ServerValidation" xml:space="preserve"><value>قدریں سرور پر جانچی جاتی ہیں۔</value></data>
+  <data name="Nights.SearchHint" xml:space="preserve"><value>تاریخ (2026-11-21) یا نوٹس میں سے کوئی لفظ…</value></data>
+  <data name="Register.Title" xml:space="preserve"><value>اکاؤنٹ بنائیں</value></data>
+  <data name="Register.Intro" xml:space="preserve"><value>کچھ معلومات تاکہ نگرانی آپ کے مطابق ہو۔</value></data>
+  <data name="Register.Email" xml:space="preserve"><value>ای میل</value></data>
+  <data name="Register.Password" xml:space="preserve"><value>پاس ورڈ</value></data>
+  <data name="Register.ConfirmPassword" xml:space="preserve"><value>پاس ورڈ کی تصدیق</value></data>
+  <data name="Register.DateOfBirth" xml:space="preserve"><value>تاریخِ پیدائش</value></data>
+  <data name="Register.Timezone" xml:space="preserve"><value>ٹائم زون</value></data>
+  <data name="Register.TargetSleepHours" xml:space="preserve"><value>نیند کا ہدف (گھنٹے)</value></data>
+  <data name="Register.Goal" xml:space="preserve"><value>ذاتی ہدف</value></data>
+  <data name="Register.GoalPlaceholder" xml:space="preserve"><value>مثال: زیادہ باقاعدگی سے سونا</value></data>
+  <data name="Register.PasswordHint" xml:space="preserve"><value>کم از کم 8 حروف، جن میں بڑا حرف، ہندسہ اور علامت ہو۔</value></data>
+  <data name="Register.SleepGoalHint" xml:space="preserve"><value>4 سے 12 گھنٹے کے درمیان کوئی قدر چنیں۔</value></data>
+  <data name="Register.ConsentText" xml:space="preserve"><value>میں اپنے حساس نیند ڈیٹا کی کارروائی پر رضامند ہوں۔</value></data>
+  <data name="Register.MedicalNoticeText" xml:space="preserve"><value>میں سمجھتا/سمجھتی ہوں کہ Sleeptrack طبی مشورہ نہیں دیتا۔</value></data>
+  <data name="Register.Submit" xml:space="preserve"><value>اکاؤنٹ بنائیں · 10 مفت کریڈٹ</value></data>
+  <data name="Register.AlreadyAccount" xml:space="preserve"><value>پہلے سے اکاؤنٹ ہے؟</value></data>
+  <data name="Register.BenefitsTitle" xml:space="preserve"><value>آپ کو کیا ملتا ہے</value></data>
+  <data name="Register.BenefitCredits" xml:space="preserve"><value>10 مفت کریڈٹ</value></data>
+  <data name="Register.BenefitScore" xml:space="preserve"><value>0 سے 100 تک نیند کا اسکور</value></data>
+  <data name="Register.BenefitTrends" xml:space="preserve"><value>7، 30 اور 90 دن کے رجحانات</value></data>
+  <data name="Register.BenefitReports" xml:space="preserve"><value>PDF رپورٹس اور AI خلاصہ</value></data>
+  <data name="Register.NoCard" xml:space="preserve"><value>کارڈ کی ضرورت نہیں۔</value></data>
+  <data name="Register.PrivacyTitle" xml:space="preserve"><value>آپ کا ڈیٹا نجی رہتا ہے</value></data>
+  <data name="Register.PrivacyText" xml:space="preserve"><value>آپ کسی بھی وقت اپنا اکاؤنٹ برآمد یا حذف کر سکتے ہیں۔</value></data>
+  <data name="Register.PasswordMismatch" xml:space="preserve"><value>پاس ورڈ مطابقت نہیں رکھتے۔</value></data>
+  <data name="Register.ConsentRequired" xml:space="preserve"><value>آپ کی رضامندی لازمی ہے۔</value></data>
+  <data name="Register.MedicalNoticeRequired" xml:space="preserve"><value>براہِ کرم تصدیق کریں کہ آپ یہ معلومات سمجھتے ہیں۔</value></data>
+  <data name="Validation.EmailRequired" xml:space="preserve"><value>ای میل لازمی ہے۔</value></data>
+  <data name="Validation.EmailInvalid" xml:space="preserve"><value>درست ای میل پتہ درج کریں۔</value></data>
+  <data name="Validation.PasswordRequired" xml:space="preserve"><value>پاس ورڈ لازمی ہے۔</value></data>
+  <data name="Validation.PasswordMinLength" xml:space="preserve"><value>پاس ورڈ میں کم از کم {1} حروف ہونے چاہییں۔</value></data>
+  <data name="Validation.ConfirmPasswordRequired" xml:space="preserve"><value>براہِ کرم اپنے پاس ورڈ کی تصدیق کریں۔</value></data>
+  <data name="Validation.DateOfBirthRequired" xml:space="preserve"><value>تاریخِ پیدائش لازمی ہے۔</value></data>
+  <data name="Validation.DateOfBirthPast" xml:space="preserve"><value>تاریخِ پیدائش آج سے پہلے کی ہونی چاہیے۔</value></data>
+  <data name="Validation.TimezoneRequired" xml:space="preserve"><value>ٹائم زون لازمی ہے۔</value></data>
+  <data name="Validation.TimezoneInvalid" xml:space="preserve"><value>دستیاب ٹائم زونز میں سے کوئی چنیں۔</value></data>
+  <data name="Validation.TargetSleepHoursRequired" xml:space="preserve"><value>نیند کا ہدف لازمی ہے۔</value></data>
+  <data name="Validation.TargetSleepHoursRange" xml:space="preserve"><value>نیند کا ہدف {1} سے {2} گھنٹے کے درمیان ہونا چاہیے۔</value></data>
+  <data name="Validation.GoalRequired" xml:space="preserve"><value>ذاتی ہدف لازمی ہے۔</value></data>
+  <data name="Validation.GoalMaxLength" xml:space="preserve"><value>ذاتی ہدف {1} حروف سے زیادہ نہیں ہو سکتا۔</value></data>
+  <data name="Common.SignOut" xml:space="preserve"><value>سائن آؤٹ</value></data>
+  <data name="Account.LoginFailed" xml:space="preserve"><value>ای میل یا پاس ورڈ غلط ہے۔</value></data>
+  <data name="Account.LoginLocked" xml:space="preserve"><value>اکاؤنٹ عارضی طور پر بند ہے۔ بعد میں دوبارہ کوشش کریں۔</value></data>
+  <data name="Password.ForgotTitle" xml:space="preserve"><value>پاس ورڈ بھول گئے</value></data>
+  <data name="Password.ForgotIntro" xml:space="preserve"><value>اپنا ای میل درج کریں۔ ہم آپ کو سائٹ پر درج کرنے کے لیے تصدیقی کوڈ بھیجیں گے۔</value></data>
+  <data name="Password.Email" xml:space="preserve"><value>ای میل</value></data>
+  <data name="Password.SendLink" xml:space="preserve"><value>تصدیقی کوڈ بھیجیں</value></data>
+  <data name="Password.LinkSent" xml:space="preserve"><value>اگر یہ پتہ کسی تصدیق شدہ اکاؤنٹ سے مطابقت رکھتا ہے تو ری سیٹ لنک بھیج دیا گیا ہے۔</value></data>
+  <data name="Password.BackToLogin" xml:space="preserve"><value>سائن اِن پر واپس</value></data>
+  <data name="Password.NoAccount" xml:space="preserve"><value>اکاؤنٹ نہیں ہے؟</value></data>
+  <data name="Password.CreateAccount" xml:space="preserve"><value>اکاؤنٹ بنائیں</value></data>
+  <data name="Password.ResetTitle" xml:space="preserve"><value>نیا پاس ورڈ</value></data>
+  <data name="Password.ResetIntro" xml:space="preserve"><value>ایسا پاس ورڈ چنیں جو آپ کہیں اور استعمال نہ کرتے ہوں۔</value></data>
+  <data name="Password.NewPassword" xml:space="preserve"><value>نیا پاس ورڈ</value></data>
+  <data name="Password.ConfirmPassword" xml:space="preserve"><value>پاس ورڈ کی تصدیق</value></data>
+  <data name="Password.Rules" xml:space="preserve"><value>کم از کم 8 حروف، جن میں بڑا حرف، ہندسہ اور علامت ہو۔</value></data>
+  <data name="Password.Save" xml:space="preserve"><value>نیا پاس ورڈ محفوظ کریں</value></data>
+  <data name="Password.ResetSuccess" xml:space="preserve"><value>آپ کا پاس ورڈ بدل گیا۔ اب آپ سائن اِن کر سکتے ہیں۔</value></data>
+  <data name="Password.InvalidLink" xml:space="preserve"><value>درخواست غلط یا میعاد ختم ہے۔ نیا کوڈ طلب کریں۔</value></data>
+  <data name="Password.ResetEmailSubject" xml:space="preserve"><value>اپنا Sleeptrack پاس ورڈ ری سیٹ کریں</value></data>
+  <data name="Password.Code" xml:space="preserve"><value>تصدیقی کوڈ</value></data>
+  <data name="Password.CodeSent" xml:space="preserve"><value>اگر یہ پتہ کسی تصدیق شدہ اکاؤنٹ سے مطابقت رکھتا ہے تو کوڈ بھیج دیا گیا ہے۔ یہ 10 منٹ میں ختم ہو جاتا ہے۔</value></data>
+  <data name="Password.InvalidCode" xml:space="preserve"><value>کوڈ غلط، میعاد ختم یا پہلے استعمال شدہ ہے۔ نیا کوڈ طلب کریں۔</value></data>
+  <data name="Password.EmailError" xml:space="preserve"><value>ای میل نہیں بھیجی جا سکی۔ ای میل سروس کی ترتیبات جانچ کر دوبارہ کوشش کریں۔</value></data>
+  <data name="Password.Resend" xml:space="preserve"><value>نیا کوڈ طلب کریں</value></data>
+  <data name="TwoFactor.EnableTitle" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال کریں</value></data>
+  <data name="TwoFactor.EnabledTitle" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال ہے</value></data>
+  <data name="TwoFactor.EnabledBody" xml:space="preserve"><value>سائن اِن کرتے وقت آپ کی توثیقی ایپ سے کوڈ طلب کیا جائے گا۔</value></data>
+  <data name="TwoFactor.StepSetup" xml:space="preserve"><value>1. اپنی توثیقی ایپ ترتیب دیں</value></data>
+  <data name="TwoFactor.SetupInstructions" xml:space="preserve"><value>اپنی ایپ میں اکاؤنٹ شامل کریں، سیٹ اپ کلید درج کرنے کا اختیار چنیں، اور وقت پر مبنی کوڈ منتخب کریں۔</value></data>
+  <data name="TwoFactor.KeyLabel" xml:space="preserve"><value>سیٹ اپ کلید</value></data>
+  <data name="TwoFactor.CopyKey" xml:space="preserve"><value>کلید کاپی کریں</value></data>
+  <data name="TwoFactor.Copied" xml:space="preserve"><value>کلید کاپی ہو گئی۔</value></data>
+  <data name="TwoFactor.CopyFailed" xml:space="preserve"><value>کاپی نہ ہو سکی۔ کلید منتخب کر کے دستی طور پر کاپی کریں۔</value></data>
+  <data name="TwoFactor.StepVerify" xml:space="preserve"><value>2. 6 ہندسوں کا کوڈ تصدیق کریں</value></data>
+  <data name="TwoFactor.CodeLabel" xml:space="preserve"><value>ہندسہ {0}</value></data>
+  <data name="TwoFactor.EnableButton" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال کریں</value></data>
+  <data name="TwoFactor.Cancel" xml:space="preserve"><value>منسوخ کریں</value></data>
+  <data name="TwoFactor.RecoveryTitle" xml:space="preserve"><value>بحالی کوڈ</value></data>
+  <data name="TwoFactor.RecoverySingleUse" xml:space="preserve"><value>ہر بحالی کوڈ صرف ایک بار استعمال ہو سکتا ہے۔</value></data>
+  <data name="TwoFactor.RecoveryHint" xml:space="preserve"><value>کوڈ توثیق کے بعد دکھائے جاتے ہیں۔ انہیں محفوظ جگہ رکھیں۔</value></data>
+  <data name="TwoFactor.AppsTitle" xml:space="preserve"><value>ہم آہنگ ایپس</value></data>
+  <data name="TwoFactor.AppsList" xml:space="preserve"><value>Google Authenticator، Microsoft Authenticator، Authy اور دیگر TOTP ایپس۔</value></data>
+  <data name="TwoFactor.InvalidCode" xml:space="preserve"><value>توثیقی کوڈ غلط ہے۔ اپنے آلے کا وقت جانچ کر دوبارہ کوشش کریں۔</value></data>
+  <data name="TwoFactor.Return" xml:space="preserve"><value>پروفائل پر واپس</value></data>
+  <data name="TwoFactor.EnabledNow" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال ہو گئی۔</value></data>
+  <data name="TwoFactor.SaveRecovery" xml:space="preserve"><value>ان کوڈز کو محفوظ جگہ رکھیں۔ یہ دوبارہ نہیں دکھائے جائیں گے۔</value></data>
+  <data name="TwoFactor.Finish" xml:space="preserve"><value>مکمل</value></data>
+  <data name="Habits.EditTitle" xml:space="preserve"><value>دن میں ترمیم کریں</value></data>
+  <data name="Habits.DeleteTitle" xml:space="preserve"><value>دن حذف کریں</value></data>
+  <data name="Habits.Delete" xml:space="preserve"><value>حذف کریں</value></data>
+  <data name="Habits.DeletePrompt" xml:space="preserve"><value>کیا {0} کا عادات کا اندراج حذف کرنا ہے؟</value></data>
+  <data name="Habits.Updated" xml:space="preserve"><value>عادات کا اندراج اپ ڈیٹ ہو گیا۔</value></data>
+  <data name="Habits.Deleted" xml:space="preserve"><value>عادات کا اندراج حذف ہو گیا۔</value></data>
+  <data name="Validation.HabitTime" xml:space="preserve"><value>00:00 اور 23:59 کے درمیان کوئی وقت درج کریں۔</value></data>
+  <data name="Navigation.AdminArea" xml:space="preserve"><value>انتظامی حصہ</value></data>
+  <data name="Navigation.Home" xml:space="preserve"><value>مرکزی صفحہ پر واپس</value></data>
+  <data name="Admin.Navigation.Overview" xml:space="preserve"><value>مجموعی جائزہ</value></data>
+  <data name="Admin.Navigation.Users" xml:space="preserve"><value>صارفین</value></data>
+  <data name="Admin.Navigation.Reports" xml:space="preserve"><value>رپورٹس</value></data>
+  <data name="Admin.Navigation.Credits" xml:space="preserve"><value>کریڈٹ</value></data>
+  <data name="Account.AccessDenied" xml:space="preserve"><value>رسائی مسترد</value></data>
+  <data name="Account.AdminRoleRequired" xml:space="preserve"><value>یہ صفحہ صرف منتظمین کے لیے ہے۔</value></data>
+  <data name="Account.RoleAssignmentFailed" xml:space="preserve"><value>اکاؤنٹ نہیں بنایا جا سکا۔ بعد میں دوبارہ کوشش کریں۔</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>سائن اِن</value></data>
+  <data name="Account.WelcomeBack" xml:space="preserve"><value>دوبارہ خوش آمدید۔</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>ای میل</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>پاس ورڈ</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>مجھے یاد رکھیں</value></data>
+  <data name="Account.ForgotPassword" xml:space="preserve"><value>پاس ورڈ بھول گئے؟</value></data>
+  <data name="Account.SignIn" xml:space="preserve"><value>سائن اِن</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>اکاؤنٹ چاہیے؟</value></data>
+  <data name="Account.CreateAccount" xml:space="preserve"><value>اکاؤنٹ بنائیں</value></data>
+  <data name="Account.TwoFactorHint" xml:space="preserve"><value>اگر دو مرحلوں کی توثیق فعال ہے تو آپ سے کوڈ طلب کیا جائے گا۔</value></data>
+  <data name="Account.SleepBetter" xml:space="preserve"><value>دن بہ دن بہتر نیند۔</value></data>
+  <data name="Account.SleepScore" xml:space="preserve"><value>آپ کا نیند اسکور</value></data>
+  <data name="Account.FreeCredits" xml:space="preserve"><value>سائن اپ پر 10 مفت کریڈٹ</value></data>
+  <data name="Account.LoginInvalid" xml:space="preserve"><value>ای میل یا پاس ورڈ غلط ہے۔</value></data>
+  <data name="Account.EmailRequired" xml:space="preserve"><value>اپنا ای میل پتہ درج کریں۔</value></data>
+  <data name="Account.EmailInvalid" xml:space="preserve"><value>درست ای میل پتہ درج کریں۔</value></data>
+  <data name="Account.PasswordRequired" xml:space="preserve"><value>اپنا پاس ورڈ درج کریں۔</value></data>
+  <data name="Phase4.AdminTitle" xml:space="preserve"><value>انتظامیہ · ڈیش بورڈ</value></data>
+  <data name="Phase4.Users" xml:space="preserve"><value>صارفین</value></data>
+  <data name="Phase4.Signups" xml:space="preserve"><value>رجسٹریشن · پچھلے 30 دن</value></data>
+  <data name="Phase4.Reports" xml:space="preserve"><value>بنائی گئی رپورٹس</value></data>
+  <data name="Phase4.Credits" xml:space="preserve"><value>خرچ شدہ کریڈٹ</value></data>
+  <data name="Phase4.Revenue" xml:space="preserve"><value>آمدنی · پچھلے 30 دن</value></data>
+  <data name="Phase4.Activity" xml:space="preserve"><value>حالیہ سرگرمی</value></data>
+  <data name="Phase4.Empty" xml:space="preserve"><value>کوئی حالیہ سرگرمی نہیں۔</value></data>
+  <data name="Phase4.EventSignup" xml:space="preserve"><value>رجسٹریشن</value></data>
+  <data name="Phase4.EventReport" xml:space="preserve"><value>رپورٹ بنائی گئی</value></data>
+  <data name="Phase4.EventPurchase" xml:space="preserve"><value>کریڈٹ کی خریداری</value></data>
+  <data name="Phase4.Period" xml:space="preserve"><value>مدت</value></data>
+  <data name="Phase4.NoScores" xml:space="preserve"><value>رجحانات دیکھنے کے لیے ایک رات درج کریں۔</value></data>
+  <data name="Phase4.Coverage" xml:space="preserve"><value>{1} میں سے {0} دن</value></data>
+  <data name="Phase4.Average" xml:space="preserve"><value>اوسط اسکور: {0:0.0}/100</value></data>
+  <data name="Phase4.Comparison" xml:space="preserve"><value>پچھلی مدت سے فرق: {0:+0.0;-0.0;0.0} پوائنٹ</value></data>
+  <data name="Phase4.ShowData" xml:space="preserve"><value>گراف کا ڈیٹا دیکھیں</value></data>
+  <data name="Phase4.DurationHours" xml:space="preserve"><value>سونے کا دورانیہ (گھنٹے)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>سونے کے وقت میں تبدیلی (گھنٹے)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>جاگنے کے وقت میں تبدیلی (گھنٹے)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>اسکور /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>گھنٹے</value></data>
+  <data name="Phase4.Articles" xml:space="preserve"><value>نیند پر مضامین</value></data>
+  <data name="Phase4.SeeArticles" xml:space="preserve"><value>مضامین دیکھیں</value></data>
+  <data name="Phase4.NoArticles" xml:space="preserve"><value>شائع شدہ مضامین یہاں دکھائے جائیں گے۔</value></data>
+  <data name="Phase4.MonthNights" xml:space="preserve"><value>درج شدہ راتیں (30 دن)</value></data>
+  <data name="Phase4.MonthCount" xml:space="preserve"><value>پچھلے 30 دنوں میں {0}</value></data>
+  <data name="Phase4.CreditBalance" xml:space="preserve"><value>کل بیلنس: {0}</value></data>
+  <data name="Phase4.Purchases" xml:space="preserve"><value>ادا شدہ خریداریاں: {0}</value></data>
+  <data name="Phase4.SignupChart" xml:space="preserve"><value>رجسٹریشن</value></data>
+  <data name="Phase4.PeriodCount" xml:space="preserve"><value>{0} دنوں میں رجسٹریشن: {1}</value></data>
+  <data name="Phase4.WeeklyReports" xml:space="preserve"><value>ہفتہ وار رپورٹس</value></data>
+  <data name="Phase4.SixWeeks" xml:space="preserve"><value>پچھلے 6 ہفتے</value></data>
+  <data name="Phase4.TopArticles" xml:space="preserve"><value>سب سے زیادہ پڑھے گئے مضامین ({0} دن)</value></data>
+  <data name="Phase4.NoReads" xml:space="preserve"><value>اس مدت میں کوئی مطالعہ درج نہیں ہوا۔</value></data>
+  <data name="Phase4.ArticleTitle" xml:space="preserve"><value>عنوان</value></data>
+  <data name="Phase4.Reads" xml:space="preserve"><value>مطالعات</value></data>
+  <data name="Phase4.UniqueReads" xml:space="preserve"><value>منفرد قارئین</value></data>
+  <data name="Phase4.AffiliateClicks" xml:space="preserve"><value>ملحقہ کلکس ({0} دن)</value></data>
+  <data name="Phase4.NoClicks" xml:space="preserve"><value>اس مدت میں کوئی کلک درج نہیں ہوا۔</value></data>
+  <data name="Phase4.EventArticle" xml:space="preserve"><value>مضمون شائع ہوا</value></data>
+  <data name="Phase4.MoreActivity" xml:space="preserve"><value>مزید دیکھیں</value></data>
+  <data name="Phase4.LessActivity" xml:space="preserve"><value>کم دیکھیں</value></data>
+  <data name="Articles.Intro" xml:space="preserve"><value>بہتر نیند کے لیے سادہ مشورے۔</value></data>
+  <data name="Articles.Type" xml:space="preserve"><value>قسم</value></data>
+  <data name="Articles.Tag" xml:space="preserve"><value>ٹیگ</value></data>
+  <data name="Articles.Filter" xml:space="preserve"><value>چھانٹیں</value></data>
+  <data name="Articles.Empty" xml:space="preserve"><value>کوئی مضمون نہیں۔</value></data>
+  <data name="Articles.Type.Article" xml:space="preserve"><value>مضمون</value></data>
+  <data name="Articles.Type.Guide" xml:space="preserve"><value>رہنما</value></data>
+  <data name="Articles.Read" xml:space="preserve"><value>پڑھیں</value></data>
+  <data name="Articles.ReadNamed" xml:space="preserve"><value>«{0}» پڑھیں</value></data>
+  <data name="Articles.Breadcrumb" xml:space="preserve"><value>راستہ</value></data>
+  <data name="Articles.Disclaimer" xml:space="preserve"><value>عمومی معلومات جو طبی مشورے کا متبادل نہیں۔</value></data>
+  <data name="Admin.Users.Email" xml:space="preserve"><value>ای میل</value></data>
+  <data name="Admin.Users.Role" xml:space="preserve"><value>کردار</value></data>
+  <data name="Admin.Users.Role.User" xml:space="preserve"><value>صارف</value></data>
+  <data name="Admin.Users.Role.Administrator" xml:space="preserve"><value>منتظم</value></data>
+  <data name="Admin.Users.Created" xml:space="preserve"><value>رجسٹریشن</value></data>
+  <data name="Admin.Users.Empty" xml:space="preserve"><value>کوئی صارف نہیں۔</value></data>
+  <data name="Admin.Users.Edit" xml:space="preserve"><value>صارف میں ترمیم کریں</value></data>
+  <data name="Admin.Users.Locked" xml:space="preserve"><value>اکاؤنٹ بند ہے</value></data>
+  <data name="Admin.Users.Create" xml:space="preserve"><value>صارف بنائیں</value></data>
+  <data name="Admin.Users.CreateAdministrator" xml:space="preserve"><value>منتظم بنائیں</value></data>
+  <data name="Admin.Users.MemberRegistrationHint" xml:space="preserve"><value>عام صارف بنانے کے لیے معمول کے رجسٹریشن فارم پر جائیں تاکہ وہ اپنی پروفائل اور رضامندی دے اور ابتدائی 10 کریڈٹس حاصل کرے۔</value></data>
+  <data name="Admin.Users.AdministratorCreated" xml:space="preserve"><value>منتظم کا اکاؤنٹ بن گیا۔ سائن اِن سے پہلے اسے اپنا ای میل تصدیق کرنا ہوگا۔</value></data>
+  <data name="Admin.Users.CreateEmailFailed" xml:space="preserve"><value>اکاؤنٹ بن گیا، لیکن تصدیقی ای میل نہیں بھیجی جا سکی۔</value></data>
+  <data name="Admin.Users.EmailExists" xml:space="preserve"><value>اس ای میل پتے پر پہلے سے اکاؤنٹ موجود ہے۔</value></data>
+  <data name="Account.ConfirmationSubject" xml:space="preserve"><value>اپنے Sleeptrack منتظم اکاؤنٹ کی تصدیق کریں</value></data>
+  <data name="Admin.Users.Active" xml:space="preserve"><value>اکاؤنٹ فعال ہے</value></data>
+  <data name="Admin.Users.Lock" xml:space="preserve"><value>اکاؤنٹ بند کریں</value></data>
+  <data name="Admin.Users.Unlock" xml:space="preserve"><value>اکاؤنٹ کھولیں</value></data>
+  <data name="Admin.Users.Delete" xml:space="preserve"><value>اکاؤنٹ حذف کریں</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>میں اکاؤنٹ اور اس کے ڈیٹا کو مستقل حذف کرنے کی تصدیق کرتا/کرتی ہوں۔</value></data>
+  <data name="Admin.Users.ConfirmRequired" xml:space="preserve"><value>اکاؤنٹ حذف کرنے کی تصدیق کریں۔</value></data>
+  <data name="Admin.Users.InvalidRole" xml:space="preserve"><value>درست کردار چنیں۔</value></data>
+  <data name="Admin.Users.SaveError" xml:space="preserve"><value>اکاؤنٹ اپ ڈیٹ نہیں ہو سکا۔</value></data>
+  <data name="Admin.Content.Required" xml:space="preserve"><value>یہ خانہ لازمی ہے۔</value></data>
+  <data name="Admin.Content.MaxLength" xml:space="preserve"><value>اس خانے میں {1} حروف سے زیادہ نہیں ہو سکتے۔</value></data>
+  <data name="Admin.Content.InvalidUrl" xml:space="preserve"><value>درست HTTP یا HTTPS پتہ درج کریں۔</value></data>
+  <data name="Admin.Content.Image" xml:space="preserve"><value>تصویر کا پتہ</value></data>
+    <data name="Admin.Equipment.ImageSourceHint" xml:space="preserve"><value>URL درج کریں یا فائل منتخب کریں۔ اگر دونوں دیں تو آپ کے کمپیوٹر کی تصویر استعمال ہوگی۔</value></data>
+  <data name="Admin.Content.ConfirmDelete" xml:space="preserve"><value>میں مستقل حذف کرنے کی تصدیق کرتا/کرتی ہوں۔</value></data>
+  <data name="Admin.Content.ConfirmRequired" xml:space="preserve"><value>حذف کرنے کی تصدیق کریں۔</value></data>
+  <data name="Admin.Content.Delete" xml:space="preserve"><value>حذف کریں</value></data>
+  <data name="Admin.Articles.Create" xml:space="preserve"><value>مضمون بنائیں</value></data>
+  <data name="Admin.Articles.Edit" xml:space="preserve"><value>مضمون میں ترمیم کریں</value></data>
+  <data name="Admin.Articles.Title" xml:space="preserve"><value>عنوان</value></data>
+  <data name="Admin.Articles.Slug" xml:space="preserve"><value>سلگ (مضمون کا پتہ)</value></data>
+  <data name="Admin.Articles.InvalidSlug" xml:space="preserve"><value>چھوٹے حروف، ہندسے اور الفاظ کے درمیان ڈیش استعمال کریں۔</value></data>
+  <data name="Admin.Articles.DuplicateSlug" xml:space="preserve"><value>یہ پتہ پہلے سے استعمال میں ہے۔</value></data>
+  <data name="Admin.Articles.InvalidType" xml:space="preserve"><value>مضمون کی درست قسم چنیں۔</value></data>
+  <data name="Admin.Articles.Tags" xml:space="preserve"><value>کوما سے الگ کیے گئے ٹیگ</value></data>
+  <data name="Admin.Articles.Summary" xml:space="preserve"><value>خلاصہ</value></data>
+  <data name="Admin.Articles.Body" xml:space="preserve"><value>متن</value></data>
+  <data name="Admin.Articles.Status" xml:space="preserve"><value>حالت</value></data>
+  <data name="Admin.Articles.Draft" xml:space="preserve"><value>مسودہ</value></data>
+  <data name="Admin.Articles.Published" xml:space="preserve"><value>شائع شدہ</value></data>
+  <data name="Equipment.Category" xml:space="preserve"><value>زمرہ</value></data>
+  <data name="Equipment.Disclosure" xml:space="preserve"><value>ملحقہ لنکس سے کی گئی خریداری پر ہمیں کمیشن مل سکتا ہے۔</value></data>
+  <data name="Equipment.Empty" xml:space="preserve"><value>کوئی سامان نہیں۔</value></data>
+  <data name="Equipment.Partner" xml:space="preserve"><value>شراکت دار پر دیکھیں</value></data>
+  <data name="Equipment.PartnerNamed" xml:space="preserve"><value>شراکت دار پر «{0}» دیکھیں</value></data>
+  <data name="Admin.Equipment.Create" xml:space="preserve"><value>سامان شامل کریں</value></data>
+  <data name="Admin.Equipment.Edit" xml:space="preserve"><value>سامان میں ترمیم کریں</value></data>
+  <data name="Admin.Equipment.Name" xml:space="preserve"><value>نام</value></data>
+  <data name="Admin.Equipment.Description" xml:space="preserve"><value>تفصیل</value></data>
+  <data name="Admin.Equipment.AffiliateUrl" xml:space="preserve"><value>ملحقہ لنک</value></data>
+  <data name="Admin.Equipment.Order" xml:space="preserve"><value>ترتیب</value></data>
+  <data name="Admin.Equipment.InvalidOrder" xml:space="preserve"><value>صفر یا اس سے زیادہ ترتیب درج کریں۔</value></data>
+  <data name="Dashboard.LatestSummary" xml:space="preserve"><value>پچھلی رات کا خلاصہ</value></data>
+  <data name="Dashboard.NoScore" xml:space="preserve"><value>ابھی کوئی اسکور دستیاب نہیں۔</value></data>
+  <data name="Dashboard.LogFirstNight" xml:space="preserve"><value>اپنی پہلی رات درج کریں</value></data>
+  <data name="Dashboard.NoHabitScore" xml:space="preserve"><value>عادات کا کوئی اسکور دستیاب نہیں۔</value></data>
+  <data name="Dashboard.LogHabits" xml:space="preserve"><value>اپنی عادات درج کریں</value></data>
+  <data name="Dashboard.DurationValue" xml:space="preserve"><value>{0} گھنٹے {1:00}</value></data>
+  <data name="Dashboard.GoalHours" xml:space="preserve"><value>{0} گھنٹے</value></data>
+  <data name="Dashboard.DurationProgress" xml:space="preserve"><value>نیند کے ہدف کی جانب پیش رفت</value></data>
+  <data name="Dashboard.LatestNight" xml:space="preserve"><value>آخری درج شدہ رات</value></data>
+  <data name="Dashboard.RegularityValue" xml:space="preserve"><value>± {0} منٹ</value></data>
+  <data name="Dashboard.RegularityProgress" xml:space="preserve"><value>اوقات کی باقاعدگی</value></data>
+  <data name="Dashboard.RegularityBreakdownValue" xml:space="preserve"><value>سونا ±{0} منٹ · جاگنا ±{1} منٹ</value></data>
+  <data name="Dashboard.NoRegularity" xml:space="preserve"><value>باقاعدگی شمار کرنے کے لیے چند راتیں درج کریں۔</value></data>
+  <data name="Dashboard.ScoreDate" xml:space="preserve"><value>{0} کی رات</value></data>
+  <data name="Dashboard.LastScoreRecorded" xml:space="preserve"><value>آخری رات {0} کو درج ہوئی۔</value></data>
+  <data name="Dashboard.NoNightYet" xml:space="preserve"><value>پہلی رات درج کرنے کے بعد آپ کے اسکور نظر آئیں گے۔</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>ظاہری شکل</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>تھیم</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>ہلکا</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>گہرا</value></data>
+  <data name="Settings.ThemeAuto" xml:space="preserve"><value>خودکار</value></data>
+  <data name="Settings.Banner" xml:space="preserve"><value>بینر</value></data>
+  <data name="Settings.BannerRose" xml:space="preserve"><value>گلابی</value></data>
+  <data name="Settings.BannerNight" xml:space="preserve"><value>رات</value></data>
+  <data name="Settings.BannerDawn" xml:space="preserve"><value>سحر</value></data>
+  <data name="Settings.Clock" xml:space="preserve"><value>گھڑی</value></data>
+  <data name="Settings.ShowClock" xml:space="preserve"><value>بینر میں وقت دکھائیں</value></data>
+  <data name="Settings.ClockFormat" xml:space="preserve"><value>وقت کی شکل</value></data>
+  <data name="Settings.Clock24" xml:space="preserve"><value>24 گھنٹے</value></data>
+  <data name="Settings.Clock12" xml:space="preserve"><value>12 گھنٹے</value></data>
+  <data name="Settings.Timezone" xml:space="preserve"><value>ٹائم زون</value></data>
+  <data name="Settings.ZoneToronto" xml:space="preserve"><value>مونٹریال / ٹورنٹو</value></data>
+  <data name="Settings.ZoneHalifax" xml:space="preserve"><value>ہیلی فیکس</value></data>
+  <data name="Settings.ZoneVancouver" xml:space="preserve"><value>وینکوور</value></data>
+  <data name="Settings.ZoneParis" xml:space="preserve"><value>پیرس</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>زبان</value></data>
+  <data name="Settings.Security" xml:space="preserve"><value>سیکیورٹی</value></data>
+  <data name="Settings.TwoFactorOn" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال ہے۔</value></data>
+  <data name="Settings.TwoFactorOff" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال نہیں ہے۔</value></data>
+  <data name="Settings.ManageTwoFactor" xml:space="preserve"><value>دو مرحلوں کی توثیق منظم کریں</value></data>
+  <data name="Settings.EnableTwoFactor" xml:space="preserve"><value>دو مرحلوں کی توثیق فعال کریں</value></data>
+  <data name="Settings.ChangePassword" xml:space="preserve"><value>پاس ورڈ تبدیل کریں</value></data>
+  <data name="Settings.Data" xml:space="preserve"><value>میرا ڈیٹا</value></data>
+  <data name="Settings.SensitiveDataHint" xml:space="preserve"><value>آپ کا نیند ڈیٹا نجی ہے۔ آپ اس کی نقل ڈاؤن لوڈ کر سکتے ہیں۔</value></data>
+  <data name="Settings.Export" xml:space="preserve"><value>میرا ڈیٹا ڈاؤن لوڈ کریں</value></data>
+  <data name="Settings.ExportFormat" xml:space="preserve"><value>ایک واضح PDF ڈاؤن لوڈ کریں جس میں آپ کی پروفائل، راتیں، عادات، اسکور، رپورٹس، مشورے، کریڈٹ اور خریداریاں شامل ہوں۔</value></data>
+  <data name="Settings.DeleteTitle" xml:space="preserve"><value>میرا اکاؤنٹ حذف کریں</value></data>
+  <data name="Settings.DeleteWarning" xml:space="preserve"><value>یہ عمل مستقل ہے اور آپ کا اکاؤنٹ اور متعلقہ ڈیٹا حذف کر دیتا ہے۔</value></data>
+  <data name="Settings.CurrentPassword" xml:space="preserve"><value>موجودہ پاس ورڈ</value></data>
+  <data name="Settings.DeleteConfirm" xml:space="preserve"><value>میں اپنے اکاؤنٹ کے مستقل حذف کی تصدیق کرتا/کرتی ہوں۔</value></data>
+  <data name="Settings.DeleteButton" xml:space="preserve"><value>میرا اکاؤنٹ حذف کریں</value></data>
+  <data name="Settings.DeleteCheckError" xml:space="preserve"><value>حذف کی تصدیق کریں اور پاس ورڈ جانچیں۔</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>آپ کی ترتیبات محفوظ ہو گئیں۔</value></data>
+  <data name="Settings.InvalidTimezone" xml:space="preserve"><value>درست ٹائم زون چنیں۔</value></data>
+  <data name="Settings.InvalidTheme" xml:space="preserve"><value>دستیاب تھیم چنیں۔</value></data>
+  <data name="Settings.InvalidBanner" xml:space="preserve"><value>دستیاب بینر چنیں۔</value></data>
+  <data name="Settings.InvalidClockFormat" xml:space="preserve"><value>12 یا 24 گھنٹے کی شکل چنیں۔</value></data>
+  <data name="Settings.InvalidLanguage" xml:space="preserve"><value>دستیاب زبان چنیں۔</value></data>
+  <data name="Account.ConfirmTitle" xml:space="preserve"><value>ای میل کی تصدیق</value></data>
+  <data name="Account.EmailConfirmed" xml:space="preserve"><value>پتہ تصدیق شدہ</value></data>
+  <data name="Account.EmailConfirmedBody" xml:space="preserve"><value>آپ کا ای میل تصدیق ہو گیا۔ اب آپ سائن اِن کر سکتے ہیں۔</value></data>
+  <data name="Account.CheckEmail" xml:space="preserve"><value>اپنی ای میل دیکھیں</value></data>
+  <data name="Account.ConfirmationPreparedFor" xml:space="preserve"><value>تصدیقی لنک اس پتے کے لیے ہے:</value></data>
+  <data name="Account.EmailDevelopmentInfo" xml:space="preserve"><value>ترقیاتی ماحول میں SMTP نہ ہونے پر لنک ایپلیکیشن کے آؤٹ پٹ میں لکھا جاتا ہے۔</value></data>
+  <data name="Account.EmailResentGeneric" xml:space="preserve"><value>اگر اکاؤنٹ موجود ہے تو نیا لنک بھیج دیا گیا ہے۔</value></data>
+  <data name="Account.ConfirmationEmailFailed" xml:space="preserve"><value>ای میل نہیں بھیجی جا سکی۔ SMTP ترتیبات جانچ کر دوبارہ کوشش کریں۔</value></data>
+  <data name="Account.ResendEmail" xml:space="preserve"><value>ای میل دوبارہ بھیجیں</value></data>
+  <data name="Account.ChangeEmail" xml:space="preserve"><value>ای میل پتہ تبدیل کریں</value></data>
+  <data name="Account.CreditsAfterConfirmation" xml:space="preserve"><value>تصدیق کے بعد آپ کے 10 کریڈٹ دستیاب ہوں گے۔</value></data>
+  <data name="Dashboard.ScoresUpdated" xml:space="preserve"><value>ڈیش بورڈ کے اسکور اپ ڈیٹ ہو گئے۔</value></data>
+  <data name="Reports.Title" xml:space="preserve"><value>رپورٹس اور کریڈٹ</value></data>
+  <data name="Reports.Generate" xml:space="preserve"><value>پریمیم رپورٹ بنائیں</value></data>
+  <data name="Reports.Cost" xml:space="preserve"><value>لاگت: {0} کریڈٹ · بیلنس: {1}</value></data>
+  <data name="Reports.GenerateButton" xml:space="preserve"><value>رپورٹ بنائیں</value></data>
+  <data name="Reports.Balance" xml:space="preserve"><value>کریڈٹ بیلنس</value></data>
+  <data name="Reports.CreditExplain" xml:space="preserve"><value>1 کریڈٹ = 1 پریمیم رپورٹ · کوئی سبسکرپشن نہیں</value></data>
+  <data name="Reports.BuyCredits" xml:space="preserve"><value>کریڈٹ خریدیں</value></data>
+  <data name="Reports.History" xml:space="preserve"><value>رپورٹس کی تاریخ</value></data>
+  <data name="Reports.EmptyReports" xml:space="preserve"><value>ابھی کوئی رپورٹ نہیں۔</value></data>
+  <data name="Reports.ColRange" xml:space="preserve"><value>مدت</value></data>
+  <data name="Reports.ColCreated" xml:space="preserve"><value>تاریخِ تخلیق</value></data>
+  <data name="Reports.ColScore" xml:space="preserve"><value>اسکور</value></data>
+  <data name="Reports.View" xml:space="preserve"><value>دیکھیں</value></data>
+  <data name="Reports.Transactions" xml:space="preserve"><value>لین دین کی تاریخ</value></data>
+  <data name="Reports.EmptyTransactions" xml:space="preserve"><value>کوئی لین دین نہیں۔</value></data>
+  <data name="Reports.ColDate" xml:space="preserve"><value>تاریخ</value></data>
+  <data name="Reports.ColType" xml:space="preserve"><value>قسم</value></data>
+  <data name="Reports.ColAmount" xml:space="preserve"><value>مقدار</value></data>
+  <data name="Reports.ColBalance" xml:space="preserve"><value>بیلنس</value></data>
+  <data name="Reports.InsufficientTitle" xml:space="preserve"><value>کریڈٹ ناکافی</value></data>
+  <data name="Reports.InsufficientBody" xml:space="preserve"><value>رپورٹ بنانے کے لیے {0} کریڈٹ درکار ہے۔</value></data>
+  <data name="Reports.InsufficientBalance" xml:space="preserve"><value>آپ کا بیلنس {0} ہے۔</value></data>
+  <data name="Reports.BuyPack" xml:space="preserve"><value>{0} کریڈٹ خریدیں · {1}</value></data>
+  <data name="Reports.Later" xml:space="preserve"><value>بعد میں</value></data>
+  <data name="Reports.DetailsTitle" xml:space="preserve"><value>{0} کی رپورٹ</value></data>
+  <data name="Reports.ReportHeading" xml:space="preserve"><value>رپورٹ · {0} {1}</value></data>
+  <data name="Reports.GeneratedOn" xml:space="preserve"><value>{0} کو بنائی گئی · {1} کریڈٹ استعمال</value></data>
+  <data name="Reports.AvgAria" xml:space="preserve"><value>اوسط اسکور {0} از 100</value></data>
+  <data name="Reports.Average" xml:space="preserve"><value>اوسط</value></data>
+  <data name="Reports.TrendTitle" xml:space="preserve"><value>اسکور کے رجحانات</value></data>
+  <data name="Reports.TrendAria" xml:space="preserve"><value>مدت کے دوران نیند کے اسکور کی تبدیلی</value></data>
+  <data name="Reports.TrendCaption" xml:space="preserve"><value>فی رات نیند کا اسکور · تبدیلی: {0} پوائنٹ</value></data>
+  <data name="Reports.Recommendations" xml:space="preserve"><value>سفارشات</value></data>
+  <data name="Reports.AiTitle" xml:space="preserve"><value>AI خلاصہ</value></data>
+  <data name="Reports.AiBody" xml:space="preserve"><value>AI خلاصہ مرحلہ 9 میں آئے گا: پہلے سے شمار شدہ اسکور سے بنایا گیا متن۔</value></data>
+  <data name="Reports.AiNote" xml:space="preserve"><value>AI کبھی اسکور شمار نہیں کرتا: اسکورنگ انجن قطعی رہتا ہے۔</value></data>
+  <data name="Reports.PdfPreview" xml:space="preserve"><value>PDF کا پیش منظر</value></data>
+  <data name="Reports.DownloadPdf" xml:space="preserve"><value>PDF ڈاؤن لوڈ کریں</value></data>
+  <data name="Reports.SendEmail" xml:space="preserve"><value>ای میل سے بھیجیں</value></data>
+  <data name="Reports.SentTo" xml:space="preserve"><value>بھیجا گیا: {0}</value></data>
+  <data name="Reports.Disclaimer" xml:space="preserve"><value>یہ رپورٹ معلوماتی ہے اور طبی مشورہ نہیں۔</value></data>
+  <data name="Reports.Start" xml:space="preserve"><value>آغاز</value></data>
+  <data name="Reports.End" xml:space="preserve"><value>اختتام</value></data>
+  <data name="Credits.Title" xml:space="preserve"><value>کریڈٹ خریدیں</value></data>
+  <data name="Credits.NoExpiry" xml:space="preserve"><value>کریڈٹ کبھی ختم نہیں ہوتے۔</value></data>
+  <data name="Credits.Recap" xml:space="preserve"><value>تفصیل</value></data>
+  <data name="Credits.CurrentBalance" xml:space="preserve"><value>موجودہ بیلنس</value></data>
+  <data name="Credits.Purchased" xml:space="preserve"><value>خریدے گئے کریڈٹ</value></data>
+  <data name="Credits.NewBalance" xml:space="preserve"><value>نیا بیلنس</value></data>
+  <data name="Credits.Total" xml:space="preserve"><value>کل</value></data>
+  <data name="Credits.PayStripe" xml:space="preserve"><value>Stripe سے ادائیگی کریں</value></data>
+  <data name="Credits.SecureNote" xml:space="preserve"><value>ادائیگی Stripe کے ذریعے محفوظ۔ Sleeptrack کوئی کارڈ محفوظ نہیں کرتا۔</value></data>
+  <data name="Credits.WhyTitle" xml:space="preserve"><value>کریڈٹ کیوں؟</value></data>
+  <data name="Credits.Why1" xml:space="preserve"><value>آپ صرف مطلوبہ رپورٹس کی ادائیگی کرتے ہیں</value></data>
+  <data name="Credits.Why2" xml:space="preserve"><value>رجسٹریشن پر {0} مفت کریڈٹ</value></data>
+  <data name="Credits.Why3" xml:space="preserve"><value>ہر لین دین کی تاریخ</value></data>
+  <data name="Credits.HistoryTitle" xml:space="preserve"><value>میرے کریڈٹ کی تاریخ</value></data>
+  <data name="Credits.EmptyHistory" xml:space="preserve"><value>ابھی کوئی لین دین نہیں۔</value></data>
+  <data name="Credits.ColOperation" xml:space="preserve"><value>عمل</value></data>
+  <data name="Credits.ColCredits" xml:space="preserve"><value>کریڈٹ</value></data>
+  <data name="Credits.PurchasesTitle" xml:space="preserve"><value>میری خریداریاں</value></data>
+  <data name="Credits.EmptyPurchases" xml:space="preserve"><value>ابھی کوئی خریداری نہیں۔</value></data>
+  <data name="Credits.TypeFreeGrant" xml:space="preserve"><value>مفت کریڈٹ</value></data>
+  <data name="Credits.TypePurchase" xml:space="preserve"><value>خریداری</value></data>
+  <data name="Credits.TypeSpend" xml:space="preserve"><value>خرچ</value></data>
+  <data name="Credits.StatusPending" xml:space="preserve"><value>زیرِ التوا</value></data>
+  <data name="Credits.StatusPaid" xml:space="preserve"><value>ادا شدہ</value></data>
+  <data name="Credits.StatusFailed" xml:space="preserve"><value>ناکام</value></data>
+  <data name="Credits.StatusCanceled" xml:space="preserve"><value>منسوخ</value></data>
+  <data name="Credits.SuccessTitle" xml:space="preserve"><value>ادائیگی کامیاب</value></data>
+  <data name="Credits.SuccessBody" xml:space="preserve"><value>آپ کے اکاؤنٹ میں {0} کریڈٹ شامل کر دیے گئے۔</value></data>
+  <data name="Credits.OrderRef" xml:space="preserve"><value>آرڈر #{0}</value></data>
+  <data name="Credits.GenerateReport" xml:space="preserve"><value>رپورٹ بنائیں</value></data>
+  <data name="Credits.BackToCredits" xml:space="preserve"><value>کریڈٹ پر واپس</value></data>
+  <data name="Credits.CancelTitle" xml:space="preserve"><value>ادائیگی منسوخ</value></data>
+  <data name="Credits.CancelBody" xml:space="preserve"><value>کوئی رقم نہیں کاٹی گئی۔</value></data>
+  <data name="Credits.CancelBalance" xml:space="preserve"><value>آپ کا بیلنس {0} کریڈٹ ہی رہے گا۔</value></data>
+  <data name="Credits.Retry" xml:space="preserve"><value>ادائیگی دوبارہ کریں</value></data>
+  <data name="Credits.Help" xml:space="preserve"><value>کوئی مسئلہ؟ پروفائل کے صفحے سے ہمیں لکھیں۔</value></data>
+  <data name="Credits.FakeTitle" xml:space="preserve"><value>ادائیگی (نقل)</value></data>
+  <data name="Credits.FakeBody" xml:space="preserve"><value>ترقیاتی ماحول میں نقل: Stripe مرحلہ 9 میں جوڑا جائے گا۔</value></data>
+  <data name="Credits.FakePay" xml:space="preserve"><value>ادائیگی کریں (نقل)</value></data>
+  <data name="Admin.Reports.Title" xml:space="preserve"><value>انتظامیہ · رپورٹس</value></data>
+  <data name="Admin.Reports.Last30" xml:space="preserve"><value>پچھلے 30 دن</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>ای میل سے تلاش کریں</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>صارف</value></data>
+  <data name="Admin.Reports.Empty" xml:space="preserve"><value>کوئی رپورٹ نہیں ملی۔</value></data>
+  <data name="Admin.Reports.ColUser" xml:space="preserve"><value>صارف</value></data>
+  <data name="Admin.Reports.ColRange" xml:space="preserve"><value>حد</value></data>
+  <data name="Admin.Reports.Download" xml:space="preserve"><value>ڈاؤن لوڈ</value></data>
+  <data name="Admin.Reports.Detail" xml:space="preserve"><value>رپورٹ کی تفصیل</value></data>
+  <data name="Admin.Reports.ChooseOne" xml:space="preserve"><value>تفصیل دیکھنے کے لیے فہرست سے کوئی رپورٹ چنیں۔</value></data>
+  <data name="Admin.Reports.DownloadPdf" xml:space="preserve"><value>PDF ڈاؤن لوڈ کریں</value></data>
+  <data name="Admin.Reports.ViewReport" xml:space="preserve"><value>رپورٹ دیکھیں</value></data>
+  <data name="Admin.Credits.Title" xml:space="preserve"><value>انتظامیہ · کریڈٹ اور آرڈر</value></data>
+  <data name="Admin.Credits.Awarded" xml:space="preserve"><value>دیے گئے کریڈٹ</value></data>
+  <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe خریداریاں</value></data>
+  <data name="Admin.Credits.Revenue" xml:space="preserve"><value>آمدنی</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>کریڈٹ لین دین</value></data>
+  <data name="Admin.Credits.ColReference" xml:space="preserve"><value>حوالہ</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe آرڈرز</value></data>
+  <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>حالت</value></data>
+  <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>کوئی آرڈر نہیں۔</value></data>
+  <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>صرف پڑھنے کے لیے: آڈٹ کے لیے تاریخ محفوظ رکھی گئی ہے۔</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>پروفائل</value></data>
+  <data name="Profile.MyInfo" xml:space="preserve"><value>میری معلومات</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>پروفائل محفوظ ہو گئی۔</value></data>
+  <data name="Profile.TargetSleep" xml:space="preserve"><value>نیند کا ہدف (گھنٹے)</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>یہ معلومات آپ کے اسکور اور رپورٹس کو آپ کے مطابق بناتی ہیں۔</value></data>
+  <data name="Profile.CreditUnit" xml:space="preserve"><value>1 کریڈٹ = 1 پریمیم رپورٹ</value></data>
+  <data name="Profile.MyAccount" xml:space="preserve"><value>میرا اکاؤنٹ</value></data>
+  <data name="Profile.NightsCount" xml:space="preserve"><value>درج شدہ راتیں</value></data>
+  <data name="Profile.TwoFactorStatus" xml:space="preserve"><value>دو مرحلوں کی توثیق: {0}</value></data>
+  <data name="Profile.Enabled" xml:space="preserve"><value>فعال</value></data>
+  <data name="Profile.Disabled" xml:space="preserve"><value>غیر فعال</value></data>
+  <data name="Profile.Manage2fa" xml:space="preserve"><value>دو مرحلوں کی توثیق منظم کریں</value></data>
+  <data name="Profile.ResetPassword" xml:space="preserve"><value>پاس ورڈ ری سیٹ کریں</value></data>
+  <data name="Profile.SensitiveHint" xml:space="preserve"><value>آپ کا نیند ڈیٹا حساس ہے۔</value></data>
+  <data name="Profile.DeleteWarning" xml:space="preserve"><value>یہ عمل مستقل ہے اور متعلقہ ڈیٹا حذف کر دیتا ہے۔</value></data>
+  <data name="Settings.TimezoneAuto" xml:space="preserve"><value>میرے آلے کا ٹائم زون خودکار طور پر معلوم کریں</value></data>
+  <data name="Settings.TimezoneHint" xml:space="preserve"><value>خودکار آپشن آپ کے آلے پر مقرر ٹائم زون کی پیروی کرتا ہے۔ دستی انتخاب کے لیے اسے بند کریں۔</value></data>
+  <data name="Advice.TrendDown" xml:space="preserve"><value>مدت کے دوسرے نصف میں آپ کے اسکور {0} پوائنٹ گرے۔ دیکھیں کہ اُس وقت آپ کی عادات میں کیا بدلا۔</value></data>
+  <data name="Advice.Quality" xml:space="preserve"><value>آپ کی نیند ٹوٹی ہوئی ہے: بستر پر گزارا وقت اصل میں سوئے ہوئے وقت سے نمایاں طور پر زیادہ ہے۔ بستر کو صرف نیند کے لیے رکھنا اور طویل جاگنے پر اٹھ جانا اکثر مدد دیتا ہے۔</value></data>
+  <data name="Advice.AllGood" xml:space="preserve"><value>پوری مدت میں آپ کے اسکور مستحکم اور اچھے ہیں۔ درست کرنے کو کچھ نہیں: تبدیلی دیکھنے کے لیے راتیں درج کرتے رہیں۔</value></data>
+  <data name="Advice.Duration" xml:space="preserve"><value>آپ کی نیند کا دورانیہ اکثر آپ کے ہدف سے دور رہتا ہے۔ ہر ہفتے سونے کا وقت پندرہ منٹ پہلے کرنے کی کوشش کریں، یہاں تک کہ ہدف مل جائے۔</value></data>
+  <data name="Advice.FewNights" xml:space="preserve"><value>زیرِ تجزیہ مدت میں راتیں کم ہیں۔ کم از کم دو ہفتوں کا دورانیہ رجحانات کو زیادہ قابلِ اعتماد طور پر دکھاتا ہے۔</value></data>
+  <data name="Advice.Habits" xml:space="preserve"><value>دن کی عادات آپ کی راتوں پر اثر ڈالتی ہیں۔ دیر سے لی گئی کیفین اور سونے سے پہلے کی اسکرین وہ دو چیزیں ہیں جہاں چھوٹی تبدیلی سب سے جلد نظر آتی ہے۔</value></data>
+  <data name="Advice.TrendUp" xml:space="preserve"><value>مدت کے دوسرے نصف میں آپ کے اسکور {0} پوائنٹ بڑھے۔ آپ اِس وقت جو کر رہے ہیں وہ کام کر رہا ہے، اسے جاری رکھیں۔</value></data>
+  <data name="Advice.Routine" xml:space="preserve"><value>آپ کے سونے اور جاگنے کے اوقات دن بہ دن بہت بدلتے ہیں۔ ہفتے کے آخر سمیت ایک ہی وقت پر جاگنا باقاعدگی کے لیے سب سے مؤثر طریقہ ہے۔</value></data>
+  <data name="Accessibility.SkipToContent" xml:space="preserve"><value>مرکزی مواد پر جائیں</value></data>
+  <data name="Api.AntiforgeryHeader" xml:space="preserve"><value>اسی سیشن میں `GET /api/antiforgery` سے حاصل کردہ `requestToken` کی قدر۔</value></data>
+  <data name="Api.Documentation" xml:space="preserve"><value>Swagger میں «Authorize» منتخب کریں اور ممبر اکاؤنٹ سے لاگ اِن کریں۔ API رسائی کے لیے Authorization Code اور PKCE استعمال ہوتے ہیں۔ ڈیٹا لکھنے کے لیے `GET /api/antiforgery` چلائیں اور `requestToken` کو `headerName` میں بتائی گئی ہیڈر میں کاپی کریں۔ نیند کے اوقات `HH:mm:ss` فارمیٹ میں اور تاریخیں `YYYY-MM-DD` فارمیٹ میں درج کریں۔ فہرستیں نئی سے پرانی ترتیب میں ہیں۔ اُنہیں دیکھنے کے لیے `offset` اور `limit` استعمال کریں۔</value></data>
+  <data name="Reports.PdfBest" xml:space="preserve"><value>بہترین رات</value></data>
+  <data name="Reports.PdfWorst" xml:space="preserve"><value>بدترین رات</value></data>
+  <data name="Reports.PdfNights" xml:space="preserve"><value>تجزیہ شدہ راتیں</value></data>
+  <data name="Reports.EmailSubject" xml:space="preserve"><value>آپ کی Sleeptrack رپورٹ — {0}</value></data>
+  <data name="Reports.EmailBody" xml:space="preserve"><value>منسلک ہے {0} کی مدت کی آپ کی نیند کی رپورٹ۔</value></data>
+  <data name="Reports.EmailSent" xml:space="preserve"><value>رپورٹ {0} کو بھیج دی گئی۔</value></data>
+  <data name="Reports.EmailFailed" xml:space="preserve"><value>بھیجنا ناکام رہا۔ رپورٹ ڈاؤن لوڈ کے لیے دستیاب ہے۔</value></data>
+  <data name="Ai.LocalSummary" xml:space="preserve"><value>تجزیہ شدہ {0} راتوں میں آپ کا اوسط مجموعی اسکور 100 میں سے {1} ہے، اور بہترین نتیجہ {2} ہے۔</value></data>
+  <data name="Ai.LocalNote" xml:space="preserve"><value>یہ خلاصہ آپ کے اسکور سے خودکار طور پر بنایا گیا ہے، کسی مصنوعی ذہانت کی سروس کے بغیر۔</value></data>
+  <data name="Credits.PaymentNotConfirmed" xml:space="preserve"><value>ادائیگی کی تصدیق نہیں ہوئی۔ کوئی کریڈٹ شامل نہیں کیا گیا۔</value></data>
+  <data name="Habits.Details" xml:space="preserve"><value>عادات کی تفصیلات</value></data>
+  <data name="Habits.Indicators" xml:space="preserve"><value>دن کے اشاریے</value></data>
+  <data name="Habits.NoNotes" xml:space="preserve"><value>اس دن کے لیے کوئی نوٹ نہیں ہے۔</value></data>
+  <data name="Dashboard.React.Open" xml:space="preserve"><value>انٹرایکٹو ڈیش بورڈ</value></data>
+  <data name="Dashboard.React.Loading" xml:space="preserve"><value>ڈیش بورڈ لوڈ ہو رہا ہے…</value></data>
+  <data name="Dashboard.React.Failed" xml:space="preserve"><value>ڈیش بورڈ لوڈ نہیں ہو سکا۔</value></data>
+  <data name="Dashboard.React.Retry" xml:space="preserve"><value>دوبارہ کوشش کریں</value></data>
+  <data name="Nights.React.Failed" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</value></data>
+  <data name="Nights.React.Sending" xml:space="preserve"><value>نیند کا ریکارڈ محفوظ ہو رہا ہے…</value></data>
+  <data name="Settings.Currency" xml:space="preserve"><value>کرنسی</value></data>
+  <data name="Settings.CurrencyAuto" xml:space="preserve"><value>زبان کے مطابق</value></data>
+  <data name="Settings.CurrencyHint" xml:space="preserve"><value>قیمتیں اور رقوم اسی کرنسی میں دکھائی جاتی ہیں۔</value></data>
+  <data name="Settings.InvalidCurrency" xml:space="preserve"><value>نامعلوم کرنسی۔</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>یہ خانہ لازمی ہے۔</value></data>
+  <data name="Validation.Js.Email" xml:space="preserve"><value>درست ای میل پتہ درج کریں۔</value></data>
+  <data name="Validation.Js.Number" xml:space="preserve"><value>درست نمبر درج کریں۔</value></data>
+  <data name="Validation.Js.Date" xml:space="preserve"><value>درست تاریخ درج کریں۔</value></data>
+  <data name="Validation.Js.MaxLength" xml:space="preserve"><value>زیادہ سے زیادہ {0} حروف درج کریں۔</value></data>
+  <data name="Validation.Js.Min" xml:space="preserve"><value>{0} یا اس سے بڑی قدر درج کریں۔</value></data>
+  <data name="Validation.Js.Max" xml:space="preserve"><value>{0} یا اس سے چھوٹی قدر درج کریں۔</value></data>
+  <data name="Admin.Articles.TitleRequired" xml:space="preserve"><value>عنوان لازمی ہے۔</value></data>
+  <data name="Admin.Articles.SlugRequired" xml:space="preserve"><value>سلگ لازمی ہے۔</value></data>
+  <data name="Admin.Articles.SummaryRequired" xml:space="preserve"><value>خلاصہ لازمی ہے۔</value></data>
+  <data name="Admin.Articles.BodyRequired" xml:space="preserve"><value>مواد لازمی ہے۔</value></data>
+  <data name="Admin.Articles.ImageRequired" xml:space="preserve"><value>سرورق کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
+  <data name="Catalog.FavoriteNamed" xml:space="preserve"><value>پسندیدہ: {0}</value></data>
+  <data name="Admin.Equipment.NameRequired" xml:space="preserve"><value>نام لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.DescriptionRequired" xml:space="preserve"><value>تفصیل لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>زمرہ لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>افیلی ایٹ لنک لازمی ہے۔</value></data>
+  <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>آلے کی تصویر لازمی ہے۔ یو آر ایل درج کریں یا فائل منتخب کریں۔</value></data>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>معاون</value>
+  </data>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>نیند کا معاون</value>
+  </data>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>اپنی راتوں، اسکور یا عادات کے بارے میں سوال کریں۔ معاون آپ کی آخری 14 درج شدہ راتیں پڑھتا ہے۔</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>آپ کا سوال</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>بھیجیں</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>صاف کریں</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>آپ</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>معاون</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>معاون سوچ رہا ہے…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>معاون جواب نہیں دے سکا۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>اس سرور پر معاون ترتیب نہیں دیا گیا۔</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>پہلے کوئی سوال لکھیں۔</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>اسکور ایپلیکیشن شمار کرتی ہے، معاون نہیں۔ اس کے جوابات طبی مشورہ نہیں ہیں۔</value>
+  </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>سونے اور جاگنے کے اوقات درج کریں، پھر اپنی نیند کے معیار اور اس بات کا اندازہ لگائیں کہ آپ کتنا آرام محسوس کرتے ہیں۔ آپ دن بھر کی عادات بھی درج کر سکتے ہیں۔</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack نیند کے دورانیے، معیار اور سونے جاگنے کے اوقات کی باقاعدگی کی بنیاد پر 100 میں سے اسکور نکالتا ہے۔</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>7، 30 یا 90 دنوں کی راتوں کا موازنہ کریں۔ رجحانات دیکھ کر جانیں کہ آپ کے سونے جاگنے کے اوقات اور اسکور کیسے بدل رہے ہیں۔</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>پیغامات</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>پیغامات</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>پیغام رسانی</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Sleeptrack ٹیم کو لکھیں۔ جواب یہیں، فوری طور پر آئے گا۔</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>آپ کا پیغام</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>بھیجیں</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>آپ</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Sleeptrack ٹیم</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>رکن</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>پہلے کوئی پیغام لکھیں۔</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>ابھی کوئی پیغام نہیں۔</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>پیغام نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>کوئی گفتگو نہیں۔</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>آخری پیغام</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>کب</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>غیر پڑھے</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>تمام گفتگو</value>
+  </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>گھڑی کا رنگ</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>بینر جیسا</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Google سے سائن اِن کریں</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google سے سائن اِن نہیں ہوا۔ دوبارہ کوشش کریں یا ای میل استعمال کریں۔</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>یہ ای میل پہلے سے رجسٹرڈ ہے۔ ای میل سے سائن اِن کریں اور پروفائل میں Google جوڑیں۔</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>میرا Google اکاؤنٹ جوڑیں</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>آپ کا Google اکاؤنٹ جڑ گیا ہے۔</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>اکاؤنٹ نہیں جڑ سکا۔ پروفائل والی تصدیق شدہ ای میل استعمال کریں۔</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>اپنی تصدیقی ایپ سے یہ QR کوڈ اسکین کریں۔</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>یا</value></data>
+</root>

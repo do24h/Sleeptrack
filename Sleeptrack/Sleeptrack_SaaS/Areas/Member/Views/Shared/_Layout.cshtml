@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+@{
+    var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"]) ? Context.Request.Cookies["Sleeptrack.Theme"]! : "light";
+    var banner = new[] { "rose", "night", "dawn" }.Contains(Context.Request.Cookies["Sleeptrack.Banner"]) ? Context.Request.Cookies["Sleeptrack.Banner"]! : "rose";
+}
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@ViewData["Title"] – Sleeptrack</title>
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/site_ajout_account_settings.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/member-theme.css" asp-append-version="true" />
+        @* US-56 — les barres latérales s'affichent sur toutes les pages : leur CSS
+           doit venir du gabarit, pas de chaque vue. *@
+        <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion-plus.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/messaging.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/sleeptrack-theme.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/assistant.css" asp-append-version="true" />
+        <script src="~/js/motion-plus.js" asp-append-version="true" defer></script>
+        @await RenderSectionAsync("Styles", required: false)
+    </head>
+
+    <body class="app" data-theme="@theme" data-banner="@banner">
+        <a class="skip-link" href="#main-content">@L["Accessibility.SkipToContent"]</a>
+        <partial name="_MemberSidebar" />
+        <div class="main">
+            <partial name="_Banner" />
+            <div class="pagehead">
+                <span class="pagehead__cloud" aria-hidden="true">
+                    <svg viewBox="0 0 68 64" focusable="false">
+                        <path d="M18 53h34a13 13 0 0 0 1-26h-1a19 19 0 0 0-37-4A15 15 0 0 0 18 53Z" fill="currentColor" />
+                    </svg>
+                </span>
+                <h1>@ViewData["Title"]</h1>
+            </div>
+            <main class="content" id="main-content" tabindex="-1">@RenderBody()</main>
+        </div>
+        <script src="~/js/screens.js" asp-append-version="true"></script>
+        <script src="~/js/device-timezone.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
+</html>

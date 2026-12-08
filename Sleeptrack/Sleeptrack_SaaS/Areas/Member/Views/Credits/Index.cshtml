@@ -1,0 +1,98 @@
+@model BuyCreditsViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Credits.Title"].Value;
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+<div class="st-two">
+    <section class="card">
+        <h2>@L["Credits.Title"]</h2>
+        <div class="st-pack">
+            <div class="st-pack__top">
+                <strong>@L["Common.CreditsCount", Model.PackSize]</strong>
+                <span>@DisplayHelpers.Money(Model.Price, Model.Currency)</span>
+            </div>
+            <p>@L["Reports.CreditExplain"]</p>
+            <small>@L["Credits.NoExpiry"]</small>
+        </div>
+
+        <h3 class="st-h">@L["Credits.Recap"]</h3>
+        <div class="st-recap">
+            <div class="st-recap__row"><span>@L["Credits.CurrentBalance"]</span><b>@L["Common.CreditsCount", Model.Balance]</b></div>
+            <div class="st-recap__row"><span>@L["Credits.Purchased"]</span><b>+ @L["Common.CreditsCount", Model.PackSize]</b></div>
+            <div class="st-recap__row"><span><b>@L["Credits.NewBalance"]</b></span><b>@L["Common.CreditsCount", Model.NewBalance]</b></div>
+        </div>
+        <div class="st-total"><span>@L["Credits.Total"]</span><strong>@DisplayHelpers.Money(Model.Price, Model.Currency)</strong></div>
+
+        <form asp-area="Member" asp-controller="Credits" asp-action="Checkout" method="post">
+            <button type="submit" class="button st-pay">@L["Credits.PayStripe"]</button>
+        </form>
+        <small>@L["Credits.SecureNote"]</small>
+    </section>
+
+    <div class="st-stack">
+        <section class="card">
+            <h2>@L["Credits.WhyTitle"]</h2>
+            <ul class="st-checks">
+                <li>@L["Credits.Why1"]</li>
+                <li>@L["Credits.Why2", SleeptrackRules.FreeCreditsOnSignup]</li>
+                <li>@L["Credits.Why3"]</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>@L["Credits.HistoryTitle"]</h2>
+            @if (Model.Transactions.Count == 0)
+            {
+                <p class="muted">@L["Credits.EmptyHistory"]</p>
+            }
+            else
+            {
+                <table class="entries">
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Reports.ColDate"]</th>
+                            <th scope="col">@L["Credits.ColOperation"]</th>
+                            <th scope="col">@L["Credits.ColCredits"]</th>
+                            <th scope="col">@L["Reports.ColBalance"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var transaction in Model.Transactions)
+                        {
+                            <tr>
+                                <td>@transaction.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td>@L[DisplayHelpers.LabelKey(transaction.Type)]</td>
+                                <td class="@(transaction.Amount < 0 ? "st-neg" : "st-pos")">
+                                    @(transaction.Amount > 0 ? "+" : "")@transaction.Amount
+                                </td>
+                                <td>@transaction.Balance</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+
+        <section class="card">
+            <h2>@L["Credits.PurchasesTitle"]</h2>
+            @if (Model.Purchases.Count == 0)
+            {
+                <p class="muted">@L["Credits.EmptyPurchases"]</p>
+            }
+            @foreach (var p in Model.Purchases)
+            {
+                <div class="st-row">
+                    <div>
+                        @p.Date.ToString("yyyy-MM-dd") · @L["Common.CreditsCount", p.Credits]
+                        <small>@DisplayHelpers.Money(p.Amount, p.Currency)</small>
+                    </div>
+                    <span class="@DisplayHelpers.BadgeClass(p.Status)">@L[DisplayHelpers.LabelKey(p.Status)]</span>
+                </div>
+            }
+        </section>
+    </div>
+</div>

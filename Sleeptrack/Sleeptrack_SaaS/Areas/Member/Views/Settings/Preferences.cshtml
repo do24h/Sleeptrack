@@ -1,0 +1,161 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@model PreferencesViewModel
+@using Sleeptrack_SaaS.Services
+@{
+    ViewData["Title"] = L["Navigation.Preferences"];
+    var twoFactorEnabled = ViewData["TwoFactorEnabled"] is true;
+}
+
+@if (TempData["PreferencesSaved"] is true)
+{
+    <p class="card" role="status">@L["Settings.Saved"]</p>
+}
+@if (TempData["DeleteError"] is string deleteError)
+{
+    <p class="card text-danger" role="alert">@deleteError</p>
+}
+
+<div class="form-layout">
+    <section class="card entry-form" aria-labelledby="preferences-title">
+        <h2 id="preferences-title">@L["Settings.Appearance"]</h2>
+        <form id="preferences-form" method="post" novalidate asp-area="Member" asp-controller="Settings" asp-action="Preferences">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <fieldset class="field-group">
+                <legend>@L["Settings.Theme"]</legend>
+                <div class="segmented">
+                    <label><input asp-for="Theme" type="radio" value="light" /><span>@L["Settings.ThemeLight"]</span></label>
+                    <label><input asp-for="Theme" type="radio" value="dark" /><span>@L["Settings.ThemeDark"]</span></label>
+                    <label><input asp-for="Theme" type="radio" value="auto" /><span>@L["Settings.ThemeAuto"]</span></label>
+                </div>
+                <span asp-validation-for="Theme" class="text-danger"></span>
+            </fieldset>
+
+            <fieldset class="field-group">
+                <legend>@L["Settings.Banner"]</legend>
+                <div class="banner-options">
+                    <label class="banner-option"><input asp-for="Banner" type="radio" value="rose" /><span class="swatch swatch--rose"></span>@L["Settings.BannerRose"]</label>
+                    <label class="banner-option"><input asp-for="Banner" type="radio" value="night" /><span class="swatch swatch--night"></span>@L["Settings.BannerNight"]</label>
+                    <label class="banner-option"><input asp-for="Banner" type="radio" value="dawn" /><span class="swatch swatch--dawn"></span>@L["Settings.BannerDawn"]</label>
+                </div>
+                <span asp-validation-for="Banner" class="text-danger"></span>
+                <div class="clock-color-option">
+                    <label asp-for="ClockColor">@L["Settings.ClockColor"]</label>
+                    <select asp-for="ClockColor">
+                        <option value="match">@L["Settings.ClockColorMatch"]</option>
+                        <option value="rose">@L["Settings.BannerRose"]</option>
+                        <option value="night">@L["Settings.BannerNight"]</option>
+                        <option value="dawn">@L["Settings.BannerDawn"]</option>
+                    </select>
+                    <span asp-validation-for="ClockColor" class="text-danger"></span>
+                </div>
+            </fieldset>
+
+            <h2 class="section-title">@L["Settings.Clock"]</h2>
+            <label class="check">
+                <input asp-for="ShowClock" />
+                @L["Settings.ShowClock"]
+            </label>
+            <fieldset class="field-group">
+                <legend>@L["Settings.ClockFormat"]</legend>
+                <div class="segmented">
+                    <label><input asp-for="ClockFormat" type="radio" value="24" /><span>@L["Settings.Clock24"]</span></label>
+                    <label><input asp-for="ClockFormat" type="radio" value="12" /><span>@L["Settings.Clock12"]</span></label>
+                </div>
+                <span asp-validation-for="ClockFormat" class="text-danger"></span>
+            </fieldset>
+            <div class="timezone-field">
+                <label class="check timezone-auto-option">
+                    <input asp-for="UseDeviceTimezone" />
+                    @L["Settings.TimezoneAuto"]
+                </label>
+                <label asp-for="Timezone">@L["Settings.Timezone"]</label>
+                <select asp-for="Timezone" class="timezone-select">
+                    @foreach (var zone in Sleeptrack_SaaS.Services.TimeZones.All)
+                    {
+                        <option value="@zone.Id" data-search="@(zone.CityName + " " + zone.Id + " " + zone.DisplayName)">@zone.Label</option>
+                    }
+                </select>
+                <span asp-validation-for="Timezone" class="text-danger"></span>
+                <p class="timezone-hint">@L["Settings.TimezoneHint"]</p>
+            </div>
+
+            <h2 class="section-title">@L["Settings.Language"]</h2>
+            <fieldset class="field-group">
+                <legend>@L["Settings.Language"]</legend>
+                <div class="segmented">
+                    @foreach (var option in LocalizationSetup.SelectableLanguages)
+                    {
+                        <label>
+                            @* La valeur est la CULTURE, pas la langue : « en-CA » et
+                               « en-US » sont deux choix distincts, qui ne diffèrent que
+                               par le format des dates et la devise. *@
+                            <input asp-for="Language" type="radio" value="@option.Culture" />
+                            <span lang="@option.Language">@option.NativeName</span>
+                        </label>
+                    }
+                </div>
+                <span asp-validation-for="Language" class="text-danger"></span>
+            </fieldset>
+
+            <h2 class="section-title">@L["Settings.Currency"]</h2>
+            @* US-42 — la devise suivait la langue, sans moyen d'en changer seule : il
+               fallait passer toute l'application en anglais pour voir des dollars US.
+               « Suivre la langue » reste le choix par défaut, donc rien ne change pour
+               qui n'y touche pas. Les codes ISO ne se traduisent pas. *@
+            <div class="timezone-field">
+                <label asp-for="Currency">@L["Settings.Currency"]</label>
+                <select asp-for="Currency" class="timezone-select">
+                    <option value="@Sleeptrack_SaaS.Models.Currencies.FollowLanguage">@L["Settings.CurrencyAuto"]</option>
+                    @foreach (var devise in Sleeptrack_SaaS.Models.Currencies.Selectable)
+                    {
+                        <option value="@devise.Code">@devise.Code</option>
+                    }
+                </select>
+                <span asp-validation-for="Currency" class="st-error-text"></span>
+                <p class="timezone-hint">@L["Settings.CurrencyHint"]</p>
+            </div>
+
+            <div class="form-actions">
+                <button class="button" type="submit">@L["Common.Save"]</button>
+                <a class="button neutral" href="/settings/preferences">@L["Common.Cancel"]</a>
+            </div>
+        </form>
+    </section>
+
+    <div class="stack">
+        <section class="card" aria-labelledby="settings-security-title">
+            <h2 id="settings-security-title">@L["Settings.Security"]</h2>
+            <p class="muted">@L[twoFactorEnabled ? "Settings.TwoFactorOn" : "Settings.TwoFactorOff"]</p>
+            <a class="button neutral block" href="/settings/2fa">@L[twoFactorEnabled ? "Settings.ManageTwoFactor" : "Settings.EnableTwoFactor"]</a>
+            <a class="button neutral block" href="/forgot-password">@L["Settings.ChangePassword"]</a>
+        </section>
+
+        <section class="card" aria-labelledby="settings-data-title">
+            <h2 id="settings-data-title">@L["Settings.Data"]</h2>
+            <p class="muted">@L["Settings.SensitiveDataHint"]</p>
+            <a class="button neutral block" href="/settings/export">@L["Settings.Export"]</a>
+            <small>@L["Settings.ExportFormat"]</small>
+        </section>
+
+        <section class="card" aria-labelledby="settings-delete-title">
+            <h2 id="settings-delete-title">@L["Settings.DeleteTitle"]</h2>
+            <p class="muted">@L["Settings.DeleteWarning"]</p>
+            <form method="post" asp-area="Member" asp-controller="Settings" asp-action="Delete">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <label for="delete-password">@L["Settings.CurrentPassword"]</label>
+                <input id="delete-password" type="password" name="Password" autocomplete="current-password" required />
+                <label class="check"><input type="checkbox" name="Confirm" value="true" required />@L["Settings.DeleteConfirm"]</label>
+                <button class="button pink block" type="submit">@L["Settings.DeleteButton"]</button>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/preferences-preview.js" asp-append-version="true"></script>
+}

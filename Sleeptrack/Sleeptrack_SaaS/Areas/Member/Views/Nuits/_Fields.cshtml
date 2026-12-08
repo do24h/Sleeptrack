@@ -1,0 +1,46 @@
+
+@using Sleeptrack_SaaS.Models.ViewModels
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@model SleepEntryFormViewModel
+<label asp-for="Date">
+    @L["Nights.Date"]
+    <input asp-for="Date" data-val="true" data-val-required="@L["Validation.Required"]" type="date" required min="@ViewData["NightDateMin"]" max="@ViewData["NightDateMax"]" asp-format="{0:yyyy-MM-dd}" aria-describedby="DateError" />
+    <span asp-validation-for="Date" id="DateError" class="st-error-text"></span>
+</label>
+<label asp-for="Bedtime">
+    @L["Nights.Bedtime"]
+    <input asp-for="Bedtime" data-val="true" data-val-required="@L["Validation.Required"]" type="time" required step="60" asp-format="{0:HH:mm}" aria-describedby="BedtimeError" />
+    <span asp-validation-for="Bedtime" id="BedtimeError" class="st-error-text"></span>
+</label>
+<label asp-for="WakeTime">
+    @L["Nights.WakeTime"]
+    <input asp-for="WakeTime" data-val="true" data-val-required="@L["Validation.Required"]" type="time" required step="60" asp-format="{0:HH:mm}" aria-describedby="WakeTimeError" />
+    <span asp-validation-for="WakeTime" id="WakeTimeError" class="st-error-text"></span>
+</label>
+<label asp-for="SleepOnsetMinutes">
+    @L["Nights.SleepOnsetMinutes"]
+    <input asp-for="SleepOnsetMinutes" type="number" aria-describedby="SleepOnsetMinutesError" />
+    <span asp-validation-for="SleepOnsetMinutes" id="SleepOnsetMinutesError" class="st-error-text"></span>
+</label>
+<label asp-for="Awakenings">
+    @L["Nights.Awakenings"]
+    <input asp-for="Awakenings" type="number" aria-describedby="AwakeningsError" />
+    <span asp-validation-for="Awakenings" id="AwakeningsError" class="st-error-text"></span>
+</label>
+<label asp-for="QualityRating" class="wide range-label">
+    @L["Nights.QualityRating"]
+    <output for="QualityRating">@Model.QualityRating/10</output>
+    <input asp-for="QualityRating" type="range" min="1" max="10" aria-describedby="QualityRatingError" />
+    <span asp-validation-for="QualityRating" id="QualityRatingError" class="st-error-text"></span>
+</label>
+<label asp-for="RefreshmentRating" class="wide range-label">
+    @L["Nights.RefreshmentRating"]
+    <output for="RefreshmentRating">@Model.RefreshmentRating/10</output>
+    <input asp-for="RefreshmentRating" type="range" min="1" max="10" aria-describedby="RefreshmentRatingError" />
+    <span asp-validation-for="RefreshmentRating" id="RefreshmentRatingError" class="st-error-text"></span>
+</label>
+<label asp-for="Notes" class="wide">
+    @L["Nights.Notes"]
+    <textarea asp-for="Notes" maxlength="1000" rows="4" aria-describedby="NotesError"></textarea>
+    <span asp-validation-for="Notes" id="NotesError" class="st-error-text"></span>
+</label>

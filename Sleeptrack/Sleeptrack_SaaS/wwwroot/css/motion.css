@@ -1,0 +1,258 @@
+/* Transitions et animations de l’interface. */
+
+:root {
+    /* Décélération marquée : rapide au départ, lente à l'arrivée. */
+    --st-sortie: cubic-bezier(.2, .7, .2, 1);
+    --st-entree: cubic-bezier(.4, 0, 1, 1);
+}
+
+
+/* Transition entre deux pages pour les navigateurs compatibles. */
+@view-transition {
+    navigation: auto;
+}
+
+/* Fondu enchaîné entre les deux pages. */
+::view-transition-old(root) {
+    animation: st-page-sortie 180ms ease-out both;
+}
+
+::view-transition-new(root) {
+    animation: st-page-fondu 180ms ease-out both;
+}
+
+@keyframes st-page-sortie {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes st-page-fondu {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-enter #main-content {
+        animation: st-page-enter 220ms ease-out;
+    }
+}
+
+@keyframes st-page-enter {
+    from {
+        opacity: .65;
+    }
+}
+
+/* La barre de défilement apparaît sur les pages longues et pas sur les courtes :
+   sans ce réglage, la largeur utile change d'une page à l'autre et le contenu
+   saute de quelques pixels au milieu du fondu. */
+html {
+    scrollbar-gutter: stable;
+}
+
+
+/* Les éléments nommés restent fixes entre deux pages. */
+.sidebar {
+    view-transition-name: st-sidebar;
+}
+
+.public-header {
+    view-transition-name: st-entete-public;
+}
+
+.topline {
+    view-transition-name: st-entete-admin;
+}
+
+.banner {
+    view-transition-name: st-banniere;
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. Cartes : survol et apparition
+   -------------------------------------------------------------------------- */
+.card,
+.metric {
+    transition:
+        transform 220ms var(--st-sortie),
+        box-shadow 220ms var(--st-sortie);
+}
+
+/* Le soulèvement est réservé aux cartes de tableau de bord. Une carte qui
+   contient un formulaire ne doit pas bouger sous le curseur pendant la saisie. */
+.admin-metrics > .card:hover,
+.admin-charts > .card:hover,
+.admin-bottom > .card:hover,
+.home-trends > .card:hover,
+.metrics > .card:hover,
+.metrics > .metric:hover,
+.dashboard-bottom > .card:hover,
+.dashboard-side > .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(16, 32, 26, .13);
+}
+
+/* Active l’apparition au défilement seulement si le navigateur la prend en charge. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+
+        .admin-metrics > .card,
+        .admin-charts > .card:not(.admin-registration-card),
+        .admin-bottom > .card,
+        .home-trends > .card,
+        .metrics > .card,
+        .metrics > .metric,
+        .dashboard-bottom > .card,
+        .dashboard-side > .card {
+            animation: st-carte-entree linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+    }
+}
+
+@keyframes st-carte-entree {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+
+/* -----------------------------------------------------------------------------
+   3. Barre latérale
+   -------------------------------------------------------------------------- */
+.sidebar__nav a {
+    transition:
+        background-color 180ms var(--st-sortie),
+        color 180ms var(--st-sortie);
+}
+
+.sidebar__nav a .st-icon {
+    transition: transform 240ms var(--st-sortie);
+}
+
+.sidebar__nav a:hover .st-icon {
+    transform: translateY(-1px) scale(1.09);
+}
+
+
+/* Retour visuel à l’appui sur un bouton. */
+.button,
+.pill,
+.periods button,
+.public-header__login,
+.public-header__register {
+    transition:
+        transform 140ms var(--st-sortie),
+        background-color 180ms var(--st-sortie),
+        box-shadow 180ms var(--st-sortie);
+}
+
+.button:active,
+.pill:active,
+.periods button:active {
+    transform: scale(.97);
+}
+
+
+/* scaleY anime les barres sans recalculer leur hauteur. */
+.bars span {
+    transform-origin: bottom;
+    animation: st-barre 650ms var(--st-sortie) both;
+}
+
+.bars > div:nth-child(1) span { animation-delay: 0ms; }
+.bars > div:nth-child(2) span { animation-delay: 60ms; }
+.bars > div:nth-child(3) span { animation-delay: 120ms; }
+.bars > div:nth-child(4) span { animation-delay: 180ms; }
+.bars > div:nth-child(5) span { animation-delay: 240ms; }
+.bars > div:nth-child(6) span { animation-delay: 300ms; }
+
+@keyframes st-barre {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. Lignes de tableau
+   -------------------------------------------------------------------------- */
+.entries tbody tr {
+    transition: background-color 150ms var(--st-sortie);
+}
+
+.entries tbody tr:hover {
+    background-color: var(--surface-alt, #eef2f0);
+}
+
+
+/* -----------------------------------------------------------------------------
+   6 bis. Listes du tableau de bord membre
+   -------------------------------------------------------------------------- */
+.recent-night-list li,
+.recent-night-list a {
+    transition:
+        background-color 150ms var(--st-sortie),
+        transform 180ms var(--st-sortie);
+}
+
+.recent-night-list a:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Respecte la préférence système de réduction des animations. */
+@media (prefers-reduced-motion: reduce) {
+
+    @view-transition {
+        navigation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@keyframes st-catalog-card-pop {
+    0% {
+        opacity: 0;
+        scale: .86;
+        translate: 0 24px;
+    }
+
+    65% {
+        opacity: 1;
+        scale: 1.035;
+        translate: 0 -4px;
+    }
+
+    100% {
+        opacity: 1;
+        scale: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-how-it-works:target .home-how-it-works__steps > li {
+        animation: st-catalog-card-pop 540ms ease-out backwards;
+    }
+
+    .home-how-it-works:target .home-how-it-works__steps > li:nth-child(2) {
+        animation-delay: 540ms;
+    }
+
+    .home-how-it-works:target .home-how-it-works__steps > li:nth-child(3) {
+        animation-delay: 1080ms;
+    }
+}

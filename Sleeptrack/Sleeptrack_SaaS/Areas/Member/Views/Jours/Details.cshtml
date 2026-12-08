@@ -1,0 +1,74 @@
+@using System.Globalization
+@using Sleeptrack_SaaS.Models.ViewModels
+@model HabitEntryFormViewModel
+@{
+    ViewData["Title"] = L["Habits.Details"];
+}
+<div class="night-detail">
+    <div class="night-detail-header">
+        <div>
+            <a class="night-detail-back" asp-action="Index">← @L["Habits.Back"]</a>
+            <h2><time datetime="@Model.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@Model.Date.ToString("D")</time></h2>
+        </div>
+        <div class="night-detail-actions">
+            <a class="button neutral" asp-action="Delete" asp-route-id="@Model.Id">@L["Habits.Delete"]</a>
+            <a class="button" asp-action="Edit" asp-route-id="@Model.Id">@L["Common.Edit"]</a>
+        </div>
+    </div>
+
+    <div class="night-detail-grid">
+        <section class="card night-detail-score" aria-labelledby="habit-score-title">
+            <div class="night-detail-dial" style="--night-score: @((int)(Model.HabitScore ?? 0))">
+                <div class="night-detail-dial-inner">
+                    <h3 id="habit-score-title">@L["Dashboard.HabitsScore"]</h3>
+                    <p class="night-detail-value">
+                        @if (Model.HabitScore is decimal score)
+                        {
+                            <bdi dir="ltr">@score.ToString("0")<span class="night-detail-scale"> / 100</span></bdi>
+                        }
+                        else
+                        {
+                            <span>—</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card night-detail-indicators" aria-labelledby="habit-indicators-title">
+            <h3 id="habit-indicators-title">@L["Habits.Indicators"]</h3>
+            <dl class="night-detail-metrics">
+                <div>
+                    <dt>@L["Habits.Field.Caffeine"]</dt>
+                    <dd>
+                        @if (Model.CaffeineLastTime is TimeSpan caffeine)
+                        {
+                            <time datetime="@Model.Date.Add(caffeine).ToString("HH:mm", CultureInfo.InvariantCulture)"><bdi dir="ltr">@Model.Date.Add(caffeine).ToString("t")</bdi></time>
+                        }
+                        else
+                        {
+                            <span>—</span>
+                        }
+                    </dd>
+                </div>
+                <div><dt>@L["Habits.Field.Alcohol"]</dt><dd>@Model.AlcoholDrinks</dd></div>
+                <div><dt>@L["Habits.Field.Screen"]</dt><dd>@L["Nights.Minutes", Model.ScreenMinutesBeforeBed]</dd></div>
+                <div><dt>@L["Habits.Field.Exercise"]</dt><dd>@L["Nights.Minutes", Model.ExerciseMinutes]</dd></div>
+                <div><dt>@L["Habits.Field.Stress"]</dt><dd><bdi dir="ltr">@Model.StressLevel / 10</bdi></dd></div>
+                <div><dt>@L["Habits.Field.Naps"]</dt><dd>@L["Nights.Minutes", Model.NapMinutes]</dd></div>
+            </dl>
+        </section>
+
+        <section class="card night-detail-notes habit-detail-notes">
+            <h3>@L["Habits.Field.Notes"]</h3>
+            @if (string.IsNullOrWhiteSpace(Model.Notes))
+            {
+                <p class="muted">@L["Habits.NoNotes"]</p>
+            }
+            else
+            {
+                <p class="night-detail-note-text">@Model.Notes</p>
+            }
+        </section>
+    </div>
+</div>

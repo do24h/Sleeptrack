@@ -1,0 +1,7 @@
+.expo/
+.env
+.env.*
+!.env.example
+dist/
+android/
+ios/

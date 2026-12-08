@@ -1,0 +1,64 @@
+@using Sleeptrack_SaaS.Models.ViewModels
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider AuthenticationSchemes
+@model LoginViewModel
+@{
+    ViewData["Title"] = L["Account.Login"].Value;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-split">
+    <div class="auth-form">
+        @if (TempData["PasswordReset"] is true) { <p role="status">@L["Password.ResetSuccess"]</p> }
+        <h1>Connexion</h1>
+        <p class="muted">Content de vous revoir.</p>
+        <form method="post" asp-area="Public" asp-controller="Account" asp-action="Login" asp-antiforgery="true">
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <label asp-for="Email">
+                <span class="auth-field-label">@L["Account.Email"]</span>
+                <input asp-for="Email" type="email" autocomplete="email" placeholder="rose@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </label>
+            <label asp-for="Password">
+                <span class="auth-field-label">@L["Account.Password"]</span>
+                <input asp-for="Password" type="password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </label>
+            <div class="auth-row">
+                <label class="check">
+                    <input asp-for="RememberMe" /> Se souvenir de moi
+                </label>
+                <a href="/forgot-password">@L["Account.ForgotPassword"]</a>
+            </div>
+            <button class="button auth-submit" type="submit">@L["Account.SignIn"]</button>
+        </form>
+        @if (await AuthenticationSchemes.GetSchemeAsync("Google") is not null)
+        {
+            <div class="auth-divider">@L["Account.Or"]</div>
+            <form method="post" asp-area="Public" asp-controller="Account" asp-action="GoogleLogin" asp-antiforgery="true">
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button class="google-action auth-google-action" type="submit">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="" />
+                    <span>@L["Account.GoogleSignIn"]</span>
+                </button>
+            </form>
+        }
+        <p class="muted">@L["Account.NoAccount"] <a href="/register">@L["Account.CreateAccount"]</a></p>
+        <small>@L["Account.TwoFactorHint"]</small>
+    </div>
+    <aside class="card blue auth-promo">
+        <h2>@L["Account.SleepBetter"]</h2>
+        <div class="score-ring">
+            <strong>82</strong>
+            <small>/100</small>
+        </div>
+        <p class="center">@L["Account.SleepScore"]</p>
+        <small>@L["Account.FreeCredits"]</small>
+    </aside>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

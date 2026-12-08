@@ -1,0 +1,4 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@model int
+<a class="pill gold" href="/admin/credits">@L["Common.CreditsCount", Model]</a>

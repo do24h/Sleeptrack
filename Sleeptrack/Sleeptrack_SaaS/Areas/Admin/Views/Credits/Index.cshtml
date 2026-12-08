@@ -1,0 +1,85 @@
+@model AdminCreditsViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Admin.Credits.Title"].Value;
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages,
+        p => Url.Action("Index", "Credits", new { area = "Admin", page = p })!);
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="admin-metrics st-metrics-4">
+    <section class="card blue">@L["Admin.Credits.Awarded"]<strong>@DisplayHelpers.Number(Model.CreditsAwarded)</strong></section>
+    <section class="card purple">@L["Phase4.Credits"]<strong>@DisplayHelpers.Number(Model.CreditsSpent)</strong></section>
+    <section class="card cyan">@L["Admin.Credits.StripePurchases"]<strong>@Model.PaidOrders</strong></section>
+    <section class="card pink">
+        @L["Admin.Credits.Revenue"]
+        @if (Model.Revenue.Count == 0)
+        {
+            <strong>@DisplayHelpers.Money(0m, Currencies.DefaultCode)</strong>
+        }
+        @foreach (var ligne in Model.Revenue)
+        {
+            <strong>@DisplayHelpers.Money(ligne.Amount, ligne.Currency)</strong>
+        }
+    </section>
+</div>
+
+<section class="card" style="margin-bottom:15px">
+    <h2>@L["Admin.Credits.TransactionsTitle"]</h2>
+    <div class="table-scroll">
+        <table class="entries">
+            <thead>
+                <tr><th>@L["Admin.Reports.ColUser"]</th><th>@L["Reports.ColType"]</th><th>@L["Reports.ColAmount"]</th><th>@L["Reports.ColBalance"]</th><th>@L["Admin.Credits.ColReference"]</th><th>@L["Reports.ColDate"]</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Transactions)
+                {
+                    <tr>
+                        <td><strong>@t.UserEmail</strong></td>
+                        <td>@L[DisplayHelpers.LabelKey(t.Type)]</td>
+                        <td class="@(t.Amount < 0 ? "st-neg" : "st-pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
+                        <td>@t.Balance</td>
+                        <td class="st-muted-cell">@(string.IsNullOrEmpty(t.ReferenceId) ? "—" : t.ReferenceId)</td>
+                        <td class="st-muted-cell">@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Transactions.Count == 0)
+    {
+        <p class="muted">@L["Reports.EmptyTransactions"]</p>
+    }
+    <partial name="_Pager" model="pager" />
+</section>
+
+<section class="card">
+    <h2>@L["Admin.Credits.OrdersTitle"]</h2>
+    <div class="table-scroll">
+        <table class="entries">
+            <thead>
+                <tr><th>@L["Admin.Reports.ColUser"]</th><th>StripeSessionId</th><th>@L["Reports.ColAmount"]</th><th>@L["Credits.ColCredits"]</th><th>@L["Admin.Credits.ColStatus"]</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td><strong>@o.UserEmail</strong></td>
+                        <td class="st-muted-cell">@DisplayHelpers.Short(o.StripeSessionId)</td>
+                        <td>@DisplayHelpers.Money(o.Amount, o.Currency)</td>
+                        <td>@o.CreditsGranted</td>
+                        <td><span class="@DisplayHelpers.BadgeClass(o.Status)">@L[DisplayHelpers.LabelKey(o.Status)]</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Orders.Count == 0)
+    {
+        <p class="muted">@L["Admin.Credits.EmptyOrders"]</p>
+    }
+    <small class="st-note">@L["Admin.Credits.ReadOnly"]</small>
+</section>

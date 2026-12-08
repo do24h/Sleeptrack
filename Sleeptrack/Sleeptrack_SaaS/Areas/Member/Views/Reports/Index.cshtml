@@ -1,0 +1,129 @@
+@model ReportsIndexViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Reports.Title"].Value;
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+@if (TempData["ReportNotice"] is string notice)
+{
+    <p class="st-flash">@notice</p>
+}
+
+<div class="st-two st-two--even">
+    <section class="card purple st-generate" aria-labelledby="gen-title">
+        <h2 id="gen-title">@L["Reports.Generate"]</h2>
+        <form asp-area="Member" asp-controller="Reports" asp-action="Generate" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="st-error" role="alert"></div>
+            <div class="st-fields">
+                <div>
+                    <label asp-for="Form.Start">@L["Reports.Start"]</label>
+                    <input asp-for="Form.Start" type="date" />
+                    <span asp-validation-for="Form.Start" class="st-error"></span>
+                </div>
+                <div>
+                    <label asp-for="Form.End">@L["Reports.End"]</label>
+                    <input asp-for="Form.End" type="date" />
+                    <span asp-validation-for="Form.End" class="st-error"></span>
+                </div>
+            </div>
+            <p class="st-cost">@L["Reports.Cost", SleeptrackRules.ReportCost, Model.Balance]</p>
+            <button type="submit" class="button">@L["Reports.GenerateButton"]</button>
+        </form>
+    </section>
+
+    <section class="card blue st-balance" aria-labelledby="bal-title">
+        <p id="bal-title">@L["Reports.Balance"]</p>
+        <strong class="st-bignum">@Model.Balance</strong>
+        <small>@L["Reports.CreditExplain"]</small>
+        <div>
+            <a class="button neutral" asp-area="Member" asp-controller="Credits" asp-action="Index">@L["Reports.BuyCredits"]</a>
+        </div>
+    </section>
+</div>
+
+<div class="st-two st-two--even">
+    <section class="card list-card" style="min-height:0">
+        <h2>@L["Reports.History"]</h2>
+        @if (Model.Reports.Count == 0)
+        {
+            <p class="muted">@L["Reports.EmptyReports"]</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead>
+                        <tr><th>@L["Reports.ColRange"]</th><th>@L["Reports.ColCreated"]</th><th>@L["Reports.ColScore"]</th><th aria-label="@L["Common.Actions"]"></th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var r in Model.Reports)
+                    {
+                        <tr>
+                            <td><strong>@DisplayHelpers.Range(r.Start, r.End)</strong></td>
+                            <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                            <td><span class="badge">@r.AvgTotal.ToString("0")</span></td>
+                            <td class="row-actions">
+                                <a asp-area="Member" asp-controller="Reports" asp-action="Details" asp-route-id="@r.Id">@L["Reports.View"]</a>
+                                <a asp-area="Member" asp-controller="Reports" asp-action="Download" asp-route-id="@r.Id">PDF</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section class="card list-card" style="min-height:0">
+        <h2>@L["Reports.Transactions"]</h2>
+        @if (Model.Transactions.Count == 0)
+        {
+            <p class="muted">@L["Reports.EmptyTransactions"]</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead>
+                        <tr><th>@L["Reports.ColDate"]</th><th>@L["Reports.ColType"]</th><th>@L["Reports.ColAmount"]</th><th>@L["Reports.ColBalance"]</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var t in Model.Transactions)
+                    {
+                        <tr>
+                            <td><strong>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</strong></td>
+                            <td>@L[DisplayHelpers.LabelKey(t.Type)]</td>
+                            <td class="@(t.Amount < 0 ? "st-neg" : "st-pos")">@(t.Amount > 0 ? "+" : "")@t.Amount</td>
+                            <td>@t.Balance</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>
+
+@if (Model.ShowInsufficientCredits)
+{
+    <div class="st-modal" role="dialog" aria-modal="true" aria-labelledby="insuff-title">
+        <div class="st-modal__box">
+            <div class="st-status__icon st-status__icon--bad" aria-hidden="true">✕</div>
+            <h2 id="insuff-title">@L["Reports.InsufficientTitle"]</h2>
+            <p class="muted">
+                @L["Reports.InsufficientBody", SleeptrackRules.ReportCost]<br />
+                @L["Reports.InsufficientBalance", L["Common.CreditsCount", Model.Balance]]
+            </p>
+            <a class="button" asp-area="Member" asp-controller="Credits" asp-action="Index">
+                @L["Reports.BuyPack", SleeptrackRules.CreditPackSize, DisplayHelpers.Money(Currencies.Current)]
+            </a>
+            <a class="st-modal__link" asp-area="Member" asp-controller="Reports" asp-action="Index">@L["Reports.Later"]</a>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,109 @@
+@model AdminReportsViewModel
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Admin.Reports.Title"].Value;
+    var pager = new PagerViewModel(Model.Page, Model.TotalPages,
+        p => Url.Action("Index", "Reports", new { area = "Admin", q = Model.Q, page = p })!);
+    // US-54 — on garde la clé de ressource, pas le texte.
+    var meters = new (string Key, double Value, int Max, string Css)[0];
+    if (Model.Selected is not null)
+    {
+        meters = new (string Key, double Value, int Max, string Css)[]
+        {
+            ("Dashboard.Duration", Model.Selected.Data.AvgDuration, 40, "st-green"),
+            ("Nights.ShortQuality", Model.Selected.Data.AvgQuality, 30, "st-purple"),
+            ("Dashboard.Regularity", Model.Selected.Data.AvgRoutine, 30, "st-cyan")
+        };
+    }
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="admin-metrics st-metrics-3">
+    <section class="card purple">@L["Phase4.Reports"]<strong>@Model.TotalReports</strong></section>
+    <section class="card blue">@L["Admin.Reports.Last30"]<strong>@Model.ReportsLast30Days</strong></section>
+    <section class="card cyan">@L["Phase4.Credits"]<strong>@Model.CreditsSpent</strong></section>
+</div>
+
+<div class="st-two">
+    <section class="card">
+        <div class="st-head">
+            <h2>@L["Phase4.Reports"]</h2>
+            <form method="get" class="st-filter" role="search">
+                <label for="q" class="sr-only">@L["Admin.Reports.SearchLabel"]</label>
+                <input id="q" name="q" value="@Model.Q" placeholder="@L["Admin.Reports.SearchPlaceholder"]" />
+                <button type="submit" class="button">@L["Common.Search"]</button>
+            </form>
+        </div>
+
+        @if (Model.Items.Count == 0)
+        {
+            <p class="muted">@L["Admin.Reports.Empty"]</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="entries">
+                    <thead>
+                        <tr><th>@L["Admin.Reports.ColUser"]</th><th>@L["Admin.Reports.ColRange"]</th><th>@L["Reports.ColCreated"]</th><th>@L["Reports.ColScore"]</th><th aria-label="@L["Common.Actions"]"></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Items)
+                        {
+                            <tr class="@(Model.Selected?.Id == r.Id ? "st-selected" : "")">
+                                <td><strong>@r.UserEmail</strong></td>
+                                <td>@DisplayHelpers.Range(r.Start, r.End)</td>
+                                <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                                <td><span class="badge">@r.AvgTotal.ToString("0")</span></td>
+                                <td class="row-actions">
+                                    <a asp-area="Admin" asp-controller="Reports" asp-action="Download" asp-route-id="@r.Id">@L["Admin.Reports.Download"]</a>
+                                    <a asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-id="@r.Id" asp-route-q="@Model.Q">@L["Reports.View"]</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <partial name="_Pager" model="pager" />
+    </section>
+
+    <section class="card">
+        <h2>@L["Admin.Reports.Detail"]</h2>
+        @if (Model.Selected is null)
+        {
+            <p class="muted">@L["Admin.Reports.ChooseOne"]</p>
+        }
+        else
+        {
+            var s = Model.Selected;
+            <p class="st-sub">@s.UserEmail · @s.RangeLabel</p>
+            <div class="st-ring" style="margin:6px auto 22px" role="img" aria-label="@L["Reports.AvgAria", Math.Round(s.Data.AvgTotal)]">
+                <strong>@Math.Round(s.Data.AvgTotal)</strong>
+                <small>@L["Reports.Average"]</small>
+            </div>
+            foreach (var m in meters)
+            {
+                <div class="st-meter">
+                    <div class="st-meter__head"><span>@L[m.Key]</span><b>@m.Value.ToString("0")/@m.Max</b></div>
+                    <div class="st-meter__track" role="progressbar" aria-label="@L[m.Key]"
+                         aria-valuenow="@ReportDetailsViewModel.Pct(m.Value, m.Max)" aria-valuemin="0" aria-valuemax="100">
+                        <span class="st-meter__fill @m.Css" style="width:@(ReportDetailsViewModel.Pct(m.Value, m.Max))%"></span>
+                    </div>
+                </div>
+            }
+            <h3 class="st-h">@L["Reports.Recommendations"]</h3>
+            <ul class="st-dash">
+                @foreach (var rec in s.Recommendations)
+                {
+                    <li>@DisplayHelpers.Advice(L, rec)</li>
+                }
+            </ul>
+            <div class="st-actions" style="margin-top:22px">
+                <a class="button" asp-area="Admin" asp-controller="Reports" asp-action="Download" asp-route-id="@s.Id">@L["Admin.Reports.DownloadPdf"]</a>
+            </div>
+        }
+    </section>
+</div>

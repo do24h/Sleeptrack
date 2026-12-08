@@ -1,0 +1,41 @@
+@using Microsoft.Extensions.Localization
+@{ var activeController = ViewContext.RouteData.Values["controller"]?.ToString(); }
+<header class="public-header">
+    <a class="public-header__logo" asp-area="Public" asp-controller="Home" asp-action="Index">Sleeptrack</a>
+    <nav class="public-header__nav" aria-label="@L["Navigation.Main"]">
+        <a asp-area="Public" asp-controller="Home" asp-action="Index" asp-fragment="comment-ca-marche">@L["Home.HowItWorks"]</a>
+        <a asp-area="Public" asp-controller="Articles" asp-action="Index" aria-current="@(activeController == "Articles" ? "page" : null)">@L["Navigation.Articles"]</a>
+        <a asp-area="Public" asp-controller="Equipment" asp-action="Index" aria-current="@(activeController == "Equipment" ? "page" : null)">@L["Navigation.Equipment"]</a>
+    </nav>
+    <div class="public-header__actions">
+        <partial name="_LanguageSelector" />
+        @if (activeController == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+        {
+            <button type="button" class="public-header__theme" data-theme-toggle data-theme-save-url="/preferences/theme"
+                    aria-label="@L["Settings.Theme"]" title="@L["Settings.Theme"]">
+                <span class="public-header__moon" aria-hidden="true">☾</span>
+                <span class="public-header__sun" aria-hidden="true">☀</span>
+            </button>
+            <form id="theme-preference-antiforgery" hidden>@Html.AntiForgeryToken()</form>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            @if (User.IsInRole(AppRoles.User))
+            {
+                <a class="public-header__dashboard" href="/tableau-de-bord">@L["Navigation.Dashboard"]</a>
+            }
+            else if (User.IsInRole(AppRoles.Administrator))
+            {
+                <a class="public-header__dashboard" href="/admin">@L["Navigation.AdminArea"]</a>
+            }
+            <form asp-area="Public" asp-controller="Account" asp-action="Logout" method="post" class="public-header__logout" asp-antiforgery="true">
+                <button class="public-header__login" type="submit">@L["Common.SignOut"]</button>
+            </form>
+        }
+        else
+        {
+            <a class="public-header__login" asp-area="Public" asp-controller="Account" asp-action="Login">@L["Common.SignIn"]</a>
+            <a class="public-header__register" asp-area="Public" asp-controller="Account" asp-action="Register">@L["Common.Register"]</a>
+        }
+    </div>
+</header>

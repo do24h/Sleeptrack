@@ -1,0 +1,31 @@
+@model Order
+@using Sleeptrack_SaaS.Models
+@using Sleeptrack_SaaS.Models.Entities
+@using Sleeptrack_SaaS.Models.ViewModels
+@{
+    ViewData["Title"] = L["Credits.FakeTitle"].Value;
+}
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+<section class="card st-status">
+    <div class="st-status__icon st-status__icon--blue" aria-hidden="true">$</div>
+    <h2>@L["Credits.FakeTitle"]</h2>
+    <p class="muted">@L["Credits.FakeBody"]</p>
+    <div class="st-status__box">
+        <div>
+            <small>@L["Credits.OrderRef", Model.Id]</small>
+            <strong>@L["Common.CreditsCount", SleeptrackRules.CreditPackSize]</strong>
+        </div>
+        <strong>@DisplayHelpers.Money(Model.Amount, Model.Currency)</strong>
+    </div>
+    <div class="st-actions">
+        @* US-44 — les deux actions portent le numéro de la commande, et l'annulation
+           passe en POST : elle change un statut en base, ce n'est plus un simple lien. *@
+        <form asp-area="Member" asp-controller="Credits" asp-action="FakePay" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="button">@L["Credits.FakePay"]</button>
+        </form>
+        <form asp-area="Member" asp-controller="Credits" asp-action="CancelOrder" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="button neutral">@L["Common.Cancel"]</button>
+        </form>
+    </div>
+</section>

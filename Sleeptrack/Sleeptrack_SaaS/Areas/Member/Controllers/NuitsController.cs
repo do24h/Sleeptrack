@@ -1,0 +1,199 @@
+using System.Security.Claims;
+using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
+using Sleeptrack_SaaS.Data;
+using Sleeptrack_SaaS.Models.Entities;
+using Sleeptrack_SaaS.Models.ViewModels;
+using Sleeptrack_SaaS.Services;
+
+namespace Sleeptrack_SaaS.Areas.Member.Controllers;
+
+[Area("Member"), Authorize(Roles = AppRoles.User)]
+public class NuitsController(
+    AppDbContext db,
+    IStringLocalizer<SharedResource> localizer,
+    SleepJournalService journal) : Controller
+{
+    private string UserId => User.GetSleeptrackUserId()!;
+
+    private IQueryable<SleepEntry> Nights => db.SleepEntries.Where(entry => entry.UserId == UserId);
+    private IQueryable<SleepScore> Scores => db.SleepScores.Where(score => score.UserId == UserId);
+
+    [HttpGet("nuits")]
+    public async Task<IActionResult> Index(DateTime? date, string? search, CancellationToken ct, int days = 30, int page = 1)
+    {
+        var zone = await GetZoneAsync(ct);
+        var query = date.HasValue ? Nights.Where(entry => entry.Date == date.Value.Date) : Nights;
+        if (!HabitService.AllowedDays.Contains(days)) days = 30;
+        if (days > 0)
+        {
+            var start = Today(zone).AddDays(1 - days);
+            query = query.Where(entry => entry.Date >= start);
+        }
+
+        search = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        if (!string.IsNullOrEmpty(search))
+        {
+            if (DateTime.TryParse(search, out var searchedDate))
+                query = query.Where(entry => entry.Date == searchedDate.Date);
+            else
+                query = query.Where(entry => entry.Notes != null && entry.Notes.Contains(search));
+        }
+
+        var count = await query.CountAsync(ct);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(count / (double)HabitService.PageSize));
+        page = Math.Clamp(page, 1, totalPages);
+        var rows = await (
+            from entry in query.AsNoTracking()
+            join score in Scores.AsNoTracking() on entry.Date equals score.Date into matching
+            from score in matching.DefaultIfEmpty()
+            orderby entry.Date descending
+            select new { Entry = entry, Score = score }
+        ).Skip((page - 1) * HabitService.PageSize).Take(HabitService.PageSize).ToListAsync(ct);
+        return View(new SleepListViewModel(rows.Select(row => Night(row.Entry, row.Score, zone)).ToList(), date, search, days, page, totalPages));
+    }
+
+    [HttpGet("nuits/{id:int}")]
+    public async Task<IActionResult> Details(int id, CancellationToken ct)
+    {
+        var entry = await Nights.AsNoTracking().SingleOrDefaultAsync(night => night.Id == id, ct);
+        if (entry is null) return NotFound();
+        var score = await Scores.AsNoTracking().SingleOrDefaultAsync(item => item.Date == entry.Date, ct);
+        return View(Night(entry, score, await GetZoneAsync(ct)));
+    }
+
+    [HttpGet("nuits/nouvelle")]
+    public async Task<IActionResult> Create(CancellationToken ct)
+    {
+        var zone = await GetZoneAsync(ct);
+        var today = Today(zone);
+        SetCreateDateBounds(today);
+        return View("CreateInteractive", new SleepEntryFormViewModel
+        {
+            Date = today,
+            SleepOnsetMinutes = 0,
+            Awakenings = 0,
+            QualityRating = 7,
+            RefreshmentRating = 7
+        });
+    }
+
+    [HttpGet("nuits/nouvelle/react")]
+    public IActionResult CreateInteractive() => RedirectToAction(nameof(Create));
+
+    [HttpPost("nuits/nouvelle")]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Create(SleepEntryFormViewModel form, CancellationToken ct)
+        => SaveAsync(null, form, ct);
+
+    [HttpGet("nuits/{id:int}/modifier")]
+    public async Task<IActionResult> Edit(int id, CancellationToken ct)
+    {
+        var entry = await Nights.AsNoTracking().SingleOrDefaultAsync(night => night.Id == id, ct);
+        if (entry is null) return NotFound();
+        await SetEditScoreAsync(entry.Date, ct);
+        return View(new SleepEntryFormViewModel
+        {
+            Date = entry.Date,
+            Bedtime = TimeOnly.FromDateTime(entry.Bedtime),
+            WakeTime = TimeOnly.FromDateTime(entry.WakeTime),
+            SleepOnsetMinutes = entry.SleepOnsetMinutes,
+            Awakenings = entry.Awakenings,
+            QualityRating = entry.QualityRating,
+            RefreshmentRating = entry.RefreshmentRating,
+            Notes = entry.Notes
+        });
+    }
+
+    [HttpPost("nuits/{id:int}/modifier")]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Edit([FromRoute] int id, SleepEntryFormViewModel form, CancellationToken ct)
+        => SaveAsync(id, form, ct);
+
+    [HttpGet("nuits/{id:int}/supprimer")]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        var entry = await Nights.AsNoTracking().SingleOrDefaultAsync(night => night.Id == id, ct);
+        return entry is null ? NotFound() : View(entry);
+    }
+
+    [HttpPost("nuits/{id:int}/supprimer")]
+    [ActionName(nameof(Delete))]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
+    {
+        if (!await journal.DeleteAsync(UserId, id, ct)) return NotFound();
+        return RedirectToAction(nameof(Index));
+    }
+
+    private async Task<IActionResult> SaveAsync(int? id, SleepEntryFormViewModel form, CancellationToken ct)
+    {
+        var view = id.HasValue ? nameof(Edit) : nameof(Create);
+        if (id.HasValue)
+        {
+            var entry = await Nights.AsNoTracking().SingleOrDefaultAsync(night => night.Id == id, ct);
+            if (entry is null) return NotFound();
+            await SetEditScoreAsync(entry.Date, ct);
+        }
+        else
+        {
+            SetCreateDateBounds(Today(await GetZoneAsync(ct)));
+        }
+
+        if (!ModelState.IsValid) return View(view, form);
+        var result = await journal.SaveAsync(UserId, id, form, ct);
+        if (result.DuplicateDate)
+            AddError(nameof(form.Date), "Nights.DuplicateDate");
+        if (result.Errors is not null)
+        {
+            foreach (var (field, resource) in result.Errors)
+                AddError(field, resource);
+        }
+        if (!ModelState.IsValid) return View(view, form);
+        if (result.Entry is null) return NotFound();
+        TempData["NightSaved"] = localizer["Nights.Saved"].Value;
+        if (id.HasValue) return RedirectToAction(nameof(Details), new { result.Entry.Id });
+        return RedirectToAction(nameof(Index), new { days = 0 });
+    }
+
+    private async Task<TimeZoneInfo> GetZoneAsync(CancellationToken ct)
+    {
+        var zoneId = await db.Users.Where(user => user.Id == UserId)
+            .Select(user => user.Timezone)
+            .FirstOrDefaultAsync(ct);
+        return TimeZones.Find(zoneId) ?? TimeZoneInfo.Utc;
+    }
+
+    private async Task SetEditScoreAsync(DateTime date, CancellationToken ct)
+    {
+        ViewData["NightEditScore"] = await Scores.AsNoTracking()
+            .SingleOrDefaultAsync(score => score.Date == date, ct);
+    }
+
+    private void SetCreateDateBounds(DateTime today)
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        ViewData["NightDateMin"] = today.AddYears(-5).ToString("yyyy-MM-dd", culture);
+        ViewData["NightDateMax"] = today.ToString("yyyy-MM-dd", culture);
+    }
+
+    private static DateTime Today(TimeZoneInfo zone) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, zone).Date;
+
+    private void AddError(string field, string key) => ModelState.AddModelError(field, localizer[key]);
+
+    private static SleepNightViewModel Night(SleepEntry entry, SleepScore? score, TimeZoneInfo zone)
+    {
+        var insufficientData = false;
+        if (score is not null)
+        {
+            using var json = JsonDocument.Parse(score.ComponentsJson);
+            insufficientData = json.RootElement.TryGetProperty("routine", out var routine)
+                && routine.TryGetProperty("insufficientData", out var flag) && flag.ValueKind == JsonValueKind.True;
+        }
+        return new SleepNightViewModel(entry, score?.TotalScore, (int)SleepScoring.MinutesAsleep(entry, zone),
+            insufficientData, score?.DurationScore, score?.QualityScore, score?.RoutineScore);
+    }
+}

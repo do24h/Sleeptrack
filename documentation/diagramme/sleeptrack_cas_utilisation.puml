@@ -1,0 +1,77 @@
+@startuml sleeptrack_cas_utilisation
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BorderColor #444444
+  ArrowColor #444444
+}
+skinparam actor {
+  BorderColor #444444
+}
+
+actor Visiteur as V
+actor Utilisateur as U
+actor Administrateur as A
+
+rectangle "Système Sleeptrack" {
+
+  ' --- Visiteur ---
+  usecase "Consulter les articles" as UC1 #E1F5EE
+  usecase "Consulter le matériel" as UC2 #E1F5EE
+  usecase "S'inscrire / se connecter" as UC3 #E1F5EE
+  usecase "Changer la langue" as UC4 #E1F5EE
+
+  ' --- Utilisateur ---
+  usecase "Gérer son profil" as UC5 #EEEDFE
+  usecase "Saisir sommeil, habitudes" as UC6 #EEEDFE
+  usecase "Voir tableau de bord" as UC7 #EEEDFE
+  usecase "Générer un rapport" as UC8 #EEEDFE
+  usecase "Acheter des crédits" as UC9 #EEEDFE
+  usecase "Export/suppression compte" as UC10 #EEEDFE
+
+  ' --- Administrateur ---
+  usecase "Gérer les articles" as UC11 #FAECE7
+  usecase "Gérer le matériel" as UC12 #FAECE7
+  usecase "Gérer les utilisateurs" as UC13 #FAECE7
+  usecase "Voir rapports, crédits" as UC14 #FAECE7
+
+  ' --- Sous-cas ---
+  usecase "Calculer le score" as SC1 #F1EFE8
+  usecase "Diffuser via SignalR" as SC2 #F1EFE8
+  usecase "Résumé IA" as SC3 #F1EFE8
+  usecase "Envoyer PDF par courriel" as SC4 #F1EFE8
+  usecase "Paiement Stripe" as SC5 #F1EFE8
+}
+
+' Généralisation : Utilisateur hérite de Visiteur
+U --|> V
+
+' Visiteur
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+
+' Utilisateur
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+U --> UC10
+
+' Administrateur
+A --> UC11
+A --> UC12
+A --> UC13
+A --> UC14
+
+' Sous-cas
+UC6 ..> SC1 : <<include>>
+UC7 ..> SC2 : <<include>>
+UC8 ..> SC3 : <<include>>
+UC8 ..> SC4 : <<include>>
+UC9 ..> SC5 : <<include>>
+
+@enduml

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "SleepTrack",
+    "slug": "sleeptrack-mobile",
+    "version": "1.0.0",
+    "scheme": "com.sleeptrack.mobile",
+    "ios": {
+      "bundleIdentifier": "com.sleeptrack.mobile"
+    },
+    "android": {
+      "package": "com.sleeptrack.mobile"
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
+  }
+}

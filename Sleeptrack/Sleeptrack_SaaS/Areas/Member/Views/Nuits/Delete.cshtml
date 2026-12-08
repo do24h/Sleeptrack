@@ -1,0 +1,11 @@
+@model Sleeptrack_SaaS.Models.Entities.SleepEntry
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> L
+@{ ViewData["Title"] = L["Nights.Delete"]; }
+<section class="card">
+    <h1>@L["Nights.Delete"]</h1>
+    <p>@L["Nights.ConfirmDelete", Model.Date.ToString("D")]</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="button" type="submit">@L["Nights.Delete"]</button>
+        <a asp-action="Details" asp-route-id="@Model.Id">@L["Nights.Cancel"]</a>
+    </form>
+</section>
