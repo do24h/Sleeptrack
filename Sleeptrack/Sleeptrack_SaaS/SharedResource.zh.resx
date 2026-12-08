@@ -811,4 +811,12 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>全部会话</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>时钟颜色</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>与横幅一致</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>使用 Google 登录</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google 登录失败。请重试或使用电子邮箱登录。</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>此邮箱已注册。请使用邮箱登录，然后在个人资料中关联 Google。</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>关联我的 Google 账号</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Google 账号已关联。</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>无法关联此账号。请使用个人资料中相同的已验证邮箱。</value></data>
 </root>

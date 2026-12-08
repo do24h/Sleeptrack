@@ -211,6 +211,8 @@
 /* Groupes de champs */
 .field-group { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
 .field-group legend { margin-bottom: 8px; padding: 0; color: var(--muted, #53615c); font-size: 13px; }
+.clock-color-option { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.entry-form .clock-color-option select { width: auto; max-width: 100%; min-height: 36px; padding: 6px 12px; font-size: 14px; }
 
 /* Boutons à choix (Clair / Sombre / Auto, 24 h / 12 h, langues) */
 .segmented {

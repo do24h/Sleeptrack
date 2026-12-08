@@ -51,13 +51,8 @@ body.app[data-theme]:has(#react-dashboard) .pagehead__cloud {
     box-shadow: inset -12px -4px var(--dashboard-paper);
 }
 
-body.app[data-banner]:has(#react-dashboard) .banner {
+body.app:has(#react-dashboard) .banner {
     border-radius: 0 0 28px 28px;
-    background:
-        radial-gradient(2px 2px at 12% 25%, #fff9, transparent),
-        radial-gradient(2px 2px at 60% 72%, #fff9, transparent),
-        radial-gradient(ellipse at 85% 0, #3a3f93, transparent 70%),
-        linear-gradient(160deg, #12163a, #252a67);
 }
 
 #react-dashboard .welcome {

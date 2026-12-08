@@ -1,5 +1,6 @@
 @using Sleeptrack_SaaS.Models.ViewModels
 @model ProfileViewModel
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider AuthenticationSchemes
 @{
     ViewData["Title"] = L["Profile.Title"].Value;
 }
@@ -21,6 +22,16 @@
             <p class="muted">@L["Profile.Hint"]</p>
             <div class="form-actions"><button class="button" type="submit">@L["Common.Save"]</button><a class="button neutral" href="/settings/profile">@L["Common.Cancel"]</a></div>
         </form>
+        @if (await AuthenticationSchemes.GetSchemeAsync("Google") is not null)
+        {
+            @if (TempData["GoogleLinkResult"] is string result)
+            {
+                <p role="status">@L[result]</p>
+            }
+            <form method="post" asp-area="Public" asp-controller="Account" asp-action="LinkGoogle" asp-antiforgery="true">
+                <button class="button neutral" type="submit">@L["Account.GoogleLink"]</button>
+            </form>
+        }
     </section>
     <div class="stack profile-stack">
         <section class="card blue"><h2>@L["Credits.ColCredits"]</h2><strong class="huge">@Model.CreditBalance</strong><p><small>@L["Profile.CreditUnit"]</small></p></section>

@@ -40,6 +40,16 @@
                     <label class="banner-option"><input asp-for="Banner" type="radio" value="dawn" /><span class="swatch swatch--dawn"></span>@L["Settings.BannerDawn"]</label>
                 </div>
                 <span asp-validation-for="Banner" class="text-danger"></span>
+                <div class="clock-color-option">
+                    <label asp-for="ClockColor">@L["Settings.ClockColor"]</label>
+                    <select asp-for="ClockColor">
+                        <option value="match">@L["Settings.ClockColorMatch"]</option>
+                        <option value="rose">@L["Settings.BannerRose"]</option>
+                        <option value="night">@L["Settings.BannerNight"]</option>
+                        <option value="dawn">@L["Settings.BannerDawn"]</option>
+                    </select>
+                    <span asp-validation-for="ClockColor" class="text-danger"></span>
+                </div>
             </fieldset>
 
             <h2 class="section-title">@L["Settings.Clock"]</h2>

@@ -1479,4 +1479,12 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>Enter your bedtime and wake-up time, then rate your sleep quality and how rested you feel. You can also log your daily habits.</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calculates a score out of 100 using sleep duration, quality and schedule regularity.</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>Compare your nights over 7, 30 or 90 days and see how your schedule and scores change.</value></data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Clock color</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Match banner</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Sign in with Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google sign-in failed. Try again or sign in with your email.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>This email is already registered. Sign in with your email, then link Google in your profile.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Link my Google account</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Your Google account is linked.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Could not link this Google account. Use the same confirmed email as in your profile.</value></data>
 </root>

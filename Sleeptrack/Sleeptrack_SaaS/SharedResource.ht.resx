@@ -811,4 +811,12 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>Tout konvèsasyon</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Koulè revèy la</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Menm ak banyè a</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Konekte ak Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Koneksyon Google la echwe. Eseye ankò oswa sèvi ak imel ou.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>Imel sa a deja anrejistre. Konekte ak imel ou epi konekte Google nan pwofil ou.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Lye kont Google mwen</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Kont Google ou lye.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Nou pa t kapab lye kont lan. Sèvi ak menm imel verifye ki nan pwofil ou a.</value></data>
 </root>

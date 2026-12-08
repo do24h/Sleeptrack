@@ -84,6 +84,9 @@ switch (databaseProvider.Trim().ToLowerInvariant())
         builder.Services.AddDbContext<PostgreSqlAppDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreSql")));
         builder.Services.AddScoped<AppDbContext>(services => services.GetRequiredService<PostgreSqlAppDbContext>());
+        builder.Services.AddDataProtection()
+            .SetApplicationName("Sleeptrack")
+            .PersistKeysToDbContext<PostgreSqlAppDbContext>();
         identityBuilder.AddEntityFrameworkStores<PostgreSqlAppDbContext>();
         break;
     default:
@@ -103,7 +106,39 @@ builder.Services.AddIdentityServer(options =>
     .AddInMemoryClients(IdentityServerConfiguration.GetClients(identityAuthority))
     .AddAspNetIdentity<ApplicationUser>();
 
-builder.Services.AddAuthentication()
+var authentication = builder.Services.AddAuthentication();
+var googleClientId = builder.Configuration["Authentication:Google:ClientId"];
+var googleClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
+{
+    authentication.AddGoogle(options =>
+    {
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.ClientId = googleClientId;
+        options.ClientSecret = googleClientSecret;
+        options.UsePkce = true;
+        options.SaveTokens = false;
+        options.Events.OnCreatingTicket = context =>
+        {
+            if (!context.User.TryGetProperty("email_verified", out var verifiedEmail) ||
+                verifiedEmail.ValueKind != System.Text.Json.JsonValueKind.True)
+                throw new InvalidOperationException("Google did not confirm the email address.");
+            return Task.CompletedTask;
+        };
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.HandleResponse();
+            const string login = "/login?googleError=true";
+            var destination = context.Properties?.Items.TryGetValue("returnUrl", out var returnUrl) == true
+                && !string.IsNullOrEmpty(returnUrl)
+                ? Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(login, "returnUrl", returnUrl) : login;
+            context.Response.Redirect(destination);
+            return Task.CompletedTask;
+        };
+    });
+}
+
+authentication
     .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
     {
         options.Authority = identityAuthority;

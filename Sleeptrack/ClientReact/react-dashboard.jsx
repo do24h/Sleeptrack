@@ -187,10 +187,23 @@
         }, []);
 
         useEffect(() => {
+            const reloadWhenVisible = () => {
+                if (document.visibilityState === 'visible') refresh(value => value + 1);
+            };
+            const interval = window.setInterval(reloadWhenVisible, 30000);
+            document.addEventListener('visibilitychange', reloadWhenVisible);
+            return () => {
+                window.clearInterval(interval);
+                document.removeEventListener('visibilitychange', reloadWhenVisible);
+            };
+        }, []);
+
+        useEffect(() => {
             const request = new AbortController();
+            let retryTimer;
             setFailed(false);
             setAnnouncement('');
-            async function load() {
+            async function load(attempt = 0) {
                 try {
                     const response = await fetch(root.dataset.api + '?days=' + days, {
                         signal: request.signal, headers: { Accept: 'application/json' }
@@ -204,11 +217,19 @@
                         liveUpdate.current = false;
                     }
                 } catch {
-                    if (!request.signal.aborted) setFailed(true);
+                    if (request.signal.aborted) return;
+                    if (attempt < 2) {
+                        retryTimer = window.setTimeout(() => void load(attempt + 1), 1000 * (attempt + 1));
+                    } else {
+                        setFailed(true);
+                    }
                 }
             }
             void load();
-            return () => request.abort();
+            return () => {
+                window.clearTimeout(retryTimer);
+                request.abort();
+            };
         }, [days, revision]);
 
         let trendContent = <p role="status">{label('Dashboard.React.Loading')}</p>;

@@ -98,6 +98,7 @@ public class SettingsController : Controller
         {
             Theme = ValidCookie("Sleeptrack.Theme", ["light", "dark", "auto"], "light"),
             Banner = ValidCookie("Sleeptrack.Banner", ["rose", "night", "dawn"], "rose"),
+            ClockColor = ValidCookie("Sleeptrack.ClockColor", ["match", "rose", "night", "dawn"], "match"),
             ShowClock = !bool.TryParse(Request.Cookies["Sleeptrack.ShowClock"], out var showClock) || showClock,
             ClockFormat = ValidCookie("Sleeptrack.ClockFormat", ["12", "24"], "24"),
             Timezone = user.Timezone,
@@ -142,6 +143,7 @@ public class SettingsController : Controller
 
         SavePreferenceCookie("Sleeptrack.Theme", model.Theme);
         SavePreferenceCookie("Sleeptrack.Banner", model.Banner);
+        SavePreferenceCookie("Sleeptrack.ClockColor", model.ClockColor);
         SavePreferenceCookie("Sleeptrack.ShowClock", model.ShowClock ? "true" : "false");
         SavePreferenceCookie("Sleeptrack.ClockFormat", model.ClockFormat);
         SavePreferenceCookie("Sleeptrack.Timezone", model.Timezone);

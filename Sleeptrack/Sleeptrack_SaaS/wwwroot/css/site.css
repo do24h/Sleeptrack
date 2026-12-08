@@ -2082,7 +2082,7 @@ progress::-webkit-progress-value {
 .range-label output {
     float: right;
     font-weight: bold;
-    color: #182422
+    color: var(--text, inherit)
 }
 
 .range-label input {

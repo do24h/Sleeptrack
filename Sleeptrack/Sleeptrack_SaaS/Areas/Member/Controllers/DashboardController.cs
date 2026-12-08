@@ -107,11 +107,10 @@ public class DashboardController(AppDbContext db, ICurrentUser user, IStringLoca
         ).ToListAsync(ct);
         var mapped = current.ToDictionary(row => row.Score.Date, row =>
         {
-            using var json = JsonDocument.Parse(row.Score.ComponentsJson);
-            var routine = json.RootElement.TryGetProperty("routine", out var value) ? value : default;
+            var routine = ReadRoutine(row.Score.ComponentsJson);
             return new TrendPoint(row.Score.Date, row.Score.TotalScore,
                 row.Night is null ? null : SleepScoring.MinutesAsleep(row.Night, zone),
-                ReadDeviation(routine, "bedtimeStdDevMin"), ReadDeviation(routine, "wakeStdDevMin"));
+                routine.Bedtime, routine.Wake);
         });
         var points = Enumerable.Range(0, days).Select(offset =>
         {

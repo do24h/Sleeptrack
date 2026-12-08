@@ -1479,4 +1479,12 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>Indica a qué hora te acuestas y te levantas, y evalúa la calidad de tu sueño y cuánto has descansado. También puedes registrar tus hábitos diarios.</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calcula una puntuación sobre 100 según la duración y la calidad del sueño y la regularidad de tus horarios.</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>Compara tus noches durante 7, 30 o 90 días y observa cómo evolucionan tus horarios y puntuaciones.</value></data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Color del reloj</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Como el encabezado</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Iniciar sesión con Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>No se pudo iniciar sesión con Google. Inténtalo de nuevo o usa tu correo.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>Este correo ya está registrado. Inicia sesión con tu correo y vincula Google en tu perfil.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Vincular mi cuenta de Google</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Tu cuenta de Google está vinculada.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>No se pudo vincular la cuenta. Usa el mismo correo confirmado de tu perfil.</value></data>
 </root>

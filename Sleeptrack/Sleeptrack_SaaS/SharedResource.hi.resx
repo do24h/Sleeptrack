@@ -811,4 +811,12 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>सभी बातचीत</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>घड़ी का रंग</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>बैनर जैसा</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Google से साइन इन करें</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google से साइन इन नहीं हो सका। फिर कोशिश करें या ईमेल से साइन इन करें।</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>यह ईमेल पहले से पंजीकृत है। ईमेल से साइन इन करके प्रोफ़ाइल में Google जोड़ें।</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>मेरा Google खाता जोड़ें</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>आपका Google खाता जुड़ गया है।</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>खाता नहीं जुड़ा। प्रोफ़ाइल वाला सत्यापित ईमेल इस्तेमाल करें।</value></data>
 </root>

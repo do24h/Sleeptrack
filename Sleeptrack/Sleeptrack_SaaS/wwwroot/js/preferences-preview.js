@@ -27,6 +27,8 @@ if (preferencesForm) {
         if (clock && showClock) clock.hidden = !showClock.checked;
 
         if (clock) {
+            const clockColor = preferencesForm.elements.ClockColor.value;
+            clock.dataset.clockColor = clockColor === 'match' ? document.body.dataset.banner : clockColor;
             clock.dataset.clockFormat = selectedValue('ClockFormat') ?? clock.dataset.clockFormat;
             const useDeviceTimezone = preferencesForm.querySelector('[name="UseDeviceTimezone"]')?.checked;
             if (useDeviceTimezone) {

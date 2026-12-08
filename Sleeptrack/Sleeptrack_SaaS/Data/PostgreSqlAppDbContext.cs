@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Sleeptrack_SaaS.Models.Entities;
@@ -5,8 +6,11 @@ using Sleeptrack_SaaS.Models.Entities;
 namespace Sleeptrack_SaaS.Data;
 
 /// <summary>PostgreSQL model used by the container deployment. SQL Server remains the local default.</summary>
-public sealed class PostgreSqlAppDbContext(DbContextOptions<PostgreSqlAppDbContext> options) : AppDbContext(options)
+public sealed class PostgreSqlAppDbContext(DbContextOptions<PostgreSqlAppDbContext> options)
+    : AppDbContext(options), IDataProtectionKeyContext
 {
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
+
     protected override string CheckColumn(string name) => $"\"{name}\"";
 
     protected override void OnModelCreating(ModelBuilder builder)

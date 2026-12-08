@@ -1,6 +1,7 @@
 @using Sleeptrack_SaaS.Models.ViewModels
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> L
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider AuthenticationSchemes
 @model LoginViewModel
 @{
     ViewData["Title"] = L["Account.Login"].Value;
@@ -13,7 +14,7 @@
         <h1>Connexion</h1>
         <p class="muted">Content de vous revoir.</p>
         <form method="post" asp-area="Public" asp-controller="Account" asp-action="Login" asp-antiforgery="true">
-            <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <label asp-for="Email">
                 <span class="auth-field-label">@L["Account.Email"]</span>
@@ -33,6 +34,13 @@
             </div>
             <button class="button auth-submit" type="submit">@L["Account.SignIn"]</button>
         </form>
+        @if (await AuthenticationSchemes.GetSchemeAsync("Google") is not null)
+        {
+            <form method="post" asp-area="Public" asp-controller="Account" asp-action="GoogleLogin" asp-antiforgery="true">
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button class="button neutral auth-submit" type="submit">@L["Account.GoogleSignIn"]</button>
+            </form>
+        }
         <p class="muted">@L["Account.NoAccount"] <a href="/register">@L["Account.CreateAccount"]</a></p>
         <small>@L["Account.TwoFactorHint"]</small>
     </div>

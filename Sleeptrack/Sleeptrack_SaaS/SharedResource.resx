@@ -1483,4 +1483,12 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>Indiquez vos heures de coucher et de lever, puis évaluez votre qualité de sommeil et votre sensation de repos. Vous pouvez aussi noter vos habitudes de la journée.</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calcule un score sur 100 à partir de la durée du sommeil, de sa qualité et de la régularité de vos horaires.</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>Comparez vos nuits sur 7, 30 ou 90 jours. Consultez les tendances pour voir comment vos horaires et vos scores évoluent.</value></data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Couleur de l’horloge</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Comme la bannière</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Se connecter avec Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>La connexion Google a échoué. Réessaie ou utilise ton courriel.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>Ce courriel est déjà inscrit. Connecte-toi par courriel, puis lie Google dans ton profil.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Lier mon compte Google</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Ton compte Google est lié.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Impossible de lier ce compte Google. Utilise la même adresse confirmée que dans ton profil.</value></data>
 </root>

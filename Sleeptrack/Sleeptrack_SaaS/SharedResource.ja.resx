@@ -811,4 +811,12 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>すべての会話</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>時計の色</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>バナーと同じ</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Google でログイン</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google ログインに失敗しました。再試行するか、メールでログインしてください。</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>このメールは登録済みです。メールでログインし、プロフィールで Google を連携してください。</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Google アカウントを連携</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Google アカウントを連携しました。</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>連携できませんでした。プロフィールと同じ確認済みメールを使用してください。</value></data>
 </root>
