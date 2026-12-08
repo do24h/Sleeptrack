@@ -70,6 +70,27 @@ public sealed class CriticalFlowsTests : IDisposable
     }
 
     [Fact]
+    public async Task La_configuration_2FA_affiche_un_QR_local_sans_mise_en_cache()
+    {
+        await SignInNewMemberAsync();
+
+        using var setup = await _client.GetAsync("/settings/2fa");
+        setup.EnsureSuccessStatusCode();
+        Assert.True(setup.Headers.CacheControl?.NoStore);
+        var html = await setup.Content.ReadAsStringAsync();
+        var image = Regex.Match(html, "src=\"data:image/png;base64,([^\"]+)\"");
+        Assert.True(image.Success);
+        var png = Convert.FromBase64String(WebUtility.HtmlDecode(image.Groups[1].Value));
+        Assert.Equal(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }, png[..8]);
+        Assert.Contains("id=\"copy-authenticator-key\"", html);
+
+        using var invalid = await PostFormAsync("/settings/2fa", "/settings/2fa", new() { ["Code"] = "invalid" });
+        invalid.EnsureSuccessStatusCode();
+        Assert.True(invalid.Headers.CacheControl?.NoStore);
+        Assert.Contains(image.Value, await invalid.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task Google_inscrit_le_courriel_verifie_et_conserve_le_retour_mobile()
     {
         using var factory = _factory.WithWebHostBuilder(builder =>

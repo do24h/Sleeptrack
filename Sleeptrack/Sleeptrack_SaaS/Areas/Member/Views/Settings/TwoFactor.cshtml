@@ -1,5 +1,6 @@
 @using Sleeptrack_SaaS.Models.ViewModels
 @using Microsoft.Extensions.Localization
+@using QRCoder
 @inject IStringLocalizer<SharedResource> L
 @model EnableTwoFactorViewModel
 @{
@@ -24,6 +25,14 @@
             <p class="muted">@L["TwoFactor.EnabledBody"]</p>
 
             <h2 class="step-title">@L["TwoFactor.StepSetup"]</h2>
+            @if (!string.IsNullOrEmpty(Model.QrCodeUri))
+            {
+                var png = PngByteQRCodeHelper.GetQRCode(Model.QrCodeUri, QRCodeGenerator.ECCLevel.M, 5);
+                <div class="authenticator-qr">
+                    <img src="data:image/png;base64,@Convert.ToBase64String(png)" width="225" height="225" alt="@L["TwoFactor.ScanQr"]" />
+                    <p class="muted">@L["TwoFactor.ScanQr"]</p>
+                </div>
+            }
             <p class="muted">@L["TwoFactor.SetupInstructions"]</p>
             <div class="authenticator-key">
                 <span class="muted">@L["TwoFactor.KeyLabel"]</span>

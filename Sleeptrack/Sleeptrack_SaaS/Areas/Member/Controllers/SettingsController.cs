@@ -200,6 +200,7 @@ public class SettingsController : Controller
     }
 
     [HttpGet("settings/2fa")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> TwoFactor()
     {
         var user = await _users.GetUserAsync(User);
@@ -211,14 +212,14 @@ public class SettingsController : Controller
         {
             var reset = await _users.ResetAuthenticatorKeyAsync(user);
             if (!reset.Succeeded) return BadRequest();
+            await _signIn.RefreshSignInAsync(user);
             key = await _users.GetAuthenticatorKeyAsync(user);
         }
-        var email = UrlEncoder.Default.Encode(user.Email ?? user.UserName ?? "Sleeptrack");
-        var issuer = UrlEncoder.Default.Encode("Sleeptrack");
-        return View(new EnableTwoFactorViewModel { SharedKey = key ?? "", QrCodeUri = $"otpauth://totp/{issuer}:{email}?secret={key}&issuer={issuer}&digits=6" });
+        return TwoFactorSetup(user, key);
     }
 
     [HttpPost("settings/2fa"), ValidateAntiForgeryToken]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> TwoFactor(EnableTwoFactorViewModel model)
     {
         var user = await _users.GetUserAsync(User);
@@ -227,20 +228,28 @@ public class SettingsController : Controller
         if (!ModelState.IsValid || !await _users.VerifyTwoFactorTokenAsync(user, _users.Options.Tokens.AuthenticatorTokenProvider, code))
         {
             ModelState.AddModelError(nameof(model.Code), _localizer["TwoFactor.InvalidCode"]);
-            var key = await _users.GetAuthenticatorKeyAsync(user) ?? "";
-            model.SharedKey = key;
-            var email = UrlEncoder.Default.Encode(user.Email ?? user.UserName ?? "Sleeptrack");
-            model.QrCodeUri = $"otpauth://totp/Sleeptrack:{email}?secret={key}&issuer=Sleeptrack&digits=6";
-            return View(model);
+            return TwoFactorSetup(user, await _users.GetAuthenticatorKeyAsync(user));
         }
         var enabled = await _users.SetTwoFactorEnabledAsync(user, true);
         if (!enabled.Succeeded)
         {
             foreach (var error in enabled.Errors) ModelState.AddModelError(string.Empty, error.Description);
-            return View(model);
+            return TwoFactorSetup(user, await _users.GetAuthenticatorKeyAsync(user));
         }
         model.RecoveryCodes = (await _users.GenerateNewTwoFactorRecoveryCodesAsync(user, 8))?.ToList() ?? [];
+        await _signIn.RefreshSignInAsync(user);
         return View("TwoFactorRecovery", model);
+    }
+
+    private IActionResult TwoFactorSetup(ApplicationUser user, string? key)
+    {
+        var email = UrlEncoder.Default.Encode(user.Email ?? user.UserName ?? "Sleeptrack");
+        return View(nameof(TwoFactor), new EnableTwoFactorViewModel
+        {
+            SharedKey = key ?? "",
+            QrCodeUri = string.IsNullOrWhiteSpace(key) ? ""
+                : $"otpauth://totp/Sleeptrack:{email}?secret={key}&issuer=Sleeptrack&digits=6"
+        });
     }
 
     [HttpGet("settings/export")]

@@ -819,4 +819,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>Google アカウントを連携</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>Google アカウントを連携しました。</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>連携できませんでした。プロフィールと同じ確認済みメールを使用してください。</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>認証アプリでこの QR コードをスキャンしてください。</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>または</value></data>
 </root>

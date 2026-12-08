@@ -643,9 +643,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>الأرصدة الممنوحة</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>مشتريات Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>الإيرادات</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>معاملات الأرصدة (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>معاملات الأرصدة</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>المرجع</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>طلبات Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>طلبات Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>الحالة</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>لا توجد طلبات.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>للقراءة فقط: السجلّ محفوظ للتدقيق.</value></data>
@@ -819,4 +819,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>ربط حساب Google</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>تم ربط حساب Google الخاص بك.</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>تعذر ربط الحساب. استخدم البريد الإلكتروني المؤكد نفسه في ملفك الشخصي.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>امسح رمز الاستجابة السريعة باستخدام تطبيق المصادقة.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>أو</value></data>
 </root>

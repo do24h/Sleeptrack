@@ -1313,9 +1313,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Crédits octroyés</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Achats Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revenus</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Transactions de crédits (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Transactions de crédits</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Référence</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Commandes Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Commandes Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Statut</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>Aucune commande.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Lecture seule : historique conservé pour audit.</value></data>
@@ -1491,4 +1491,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>Lier mon compte Google</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>Ton compte Google est lié.</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Impossible de lier ce compte Google. Utilise la même adresse confirmée que dans ton profil.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Scannez ce code QR avec votre application d’authentification.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>ou</value></data>
 </root>

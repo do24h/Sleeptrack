@@ -1309,9 +1309,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Credits granted</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe purchases</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revenue</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Credit transactions (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Credit transactions</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Reference</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe orders (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe orders</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Status</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>No orders.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Read-only: history kept for audit.</value></data>
@@ -1487,4 +1487,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>Link my Google account</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>Your Google account is linked.</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Could not link this Google account. Use the same confirmed email as in your profile.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Scan this QR code with your authenticator app.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>or</value></data>
 </root>

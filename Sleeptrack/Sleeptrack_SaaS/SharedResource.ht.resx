@@ -643,9 +643,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Kredi bay</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Acha Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revni</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Tranzaksyon kredi (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Tranzaksyon kredi</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Referans</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Kòmand Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Kòmand Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Estati</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>Pa gen kòmand.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Lekti sèlman: istorik konsève pou odit.</value></data>
@@ -819,4 +819,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>Lye kont Google mwen</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>Kont Google ou lye.</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Nou pa t kapab lye kont lan. Sèvi ak menm imel verifye ki nan pwofil ou a.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Eskane kòd QR sa a ak aplikasyon otantifikasyon ou.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>oswa</value></data>
 </root>

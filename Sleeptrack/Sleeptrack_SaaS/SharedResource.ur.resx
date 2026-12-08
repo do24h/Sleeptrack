@@ -643,9 +643,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>دیے گئے کریڈٹ</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe خریداریاں</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>آمدنی</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>کریڈٹ لین دین (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>کریڈٹ لین دین</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>حوالہ</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe آرڈرز (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe آرڈرز</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>حالت</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>کوئی آرڈر نہیں۔</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>صرف پڑھنے کے لیے: آڈٹ کے لیے تاریخ محفوظ رکھی گئی ہے۔</value></data>
@@ -819,4 +819,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>میرا Google اکاؤنٹ جوڑیں</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>آپ کا Google اکاؤنٹ جڑ گیا ہے۔</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>اکاؤنٹ نہیں جڑ سکا۔ پروفائل والی تصدیق شدہ ای میل استعمال کریں۔</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>اپنی تصدیقی ایپ سے یہ QR کوڈ اسکین کریں۔</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>یا</value></data>
 </root>

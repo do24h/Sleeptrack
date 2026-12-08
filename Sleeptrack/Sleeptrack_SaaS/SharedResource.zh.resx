@@ -819,4 +819,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>关联我的 Google 账号</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>Google 账号已关联。</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>无法关联此账号。请使用个人资料中相同的已验证邮箱。</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>用你的身份验证应用扫描此二维码。</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>或</value></data>
 </root>

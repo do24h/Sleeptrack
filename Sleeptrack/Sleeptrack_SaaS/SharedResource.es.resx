@@ -1309,9 +1309,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Créditos otorgados</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Compras Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Ingresos</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Transacciones de créditos (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Transacciones de créditos</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Referencia</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Pedidos Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Pedidos Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Estado</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>No hay pedidos.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Solo lectura: historial conservado para auditoría.</value></data>
@@ -1487,4 +1487,6 @@
   <data name="Account.GoogleLink" xml:space="preserve"><value>Vincular mi cuenta de Google</value></data>
   <data name="Account.GoogleLinked" xml:space="preserve"><value>Tu cuenta de Google está vinculada.</value></data>
   <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>No se pudo vincular la cuenta. Usa el mismo correo confirmado de tu perfil.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Escanea este código QR con tu aplicación de autenticación.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>o</value></data>
 </root>

@@ -102,6 +102,38 @@
 .auth-split .validation-summary-errors ul { list-style: none; padding-left: 0; }
 .register-side { display: flex; flex-direction: column; gap: 16px; }
 
+.authenticator-qr { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 12px; }
+.authenticator-qr img { display: block; width: min(100%, 225px); height: auto; border-radius: 8px; image-rendering: pixelated; }
+.authenticator-qr p { margin: 0; }
+.google-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #747775;
+    border-radius: 999px;
+    background: #fff;
+    color: #1f1f1f;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.google-action:hover { background: #eef3fc; }
+.google-action:focus-visible { outline: 3px solid #4285f4; outline-offset: 3px; }
+.google-action img { flex: none; }
+.auth-google-action { width: 100%; min-height: 50px; justify-content: center; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin-block: 12px; }
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid currentColor;
+    opacity: .25;
+}
+
 .authenticator-key {
     display: grid;
     gap: 10px;
