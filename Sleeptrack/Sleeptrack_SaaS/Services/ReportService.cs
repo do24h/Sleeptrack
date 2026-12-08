@@ -25,7 +25,7 @@ public interface IReportService
     Task<AdminReportsViewModel> GetAdminAsync(string? q, int? id, int page = 1, CancellationToken ct = default);
 }
 
-public class ReportService(AppDbContext db, ICreditService credits, IAiSummaryService ai) : IReportService
+public class ReportService(AppDbContext db, ICreditService credits, IAiSummaryService ai, LocalAiSummaryService localSummary) : IReportService
 {
     public const int PageSize = 20;
 
@@ -108,6 +108,8 @@ public class ReportService(AppDbContext db, ICreditService credits, IAiSummarySe
         // chiffres. Si le service échoue ou n'est pas configuré, SummarizeAsync rend
         // null et le rapport sort sans résumé — le crédit a été débité, il doit sortir.
         data.AiSummary = await ai.SummarizeAsync(data, ct);
+        if (ai is not LocalAiSummaryService && !string.IsNullOrWhiteSpace(data.AiSummary))
+            data.AiSummaryLanguage = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
         var report = new Report
         {
@@ -168,6 +170,9 @@ public class ReportService(AppDbContext db, ICreditService credits, IAiSummarySe
             .SingleOrDefaultAsync(ct) ?? string.Empty;
 
         var data = ReportJson.ReadData(report.ScoresJson);
+        var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        if (string.IsNullOrWhiteSpace(data.AiSummary) || data.AiSummaryLanguage != language)
+            data.AiSummary = await localSummary.SummarizeAsync(data, ct);
 
         return new ReportDetailsViewModel
         {

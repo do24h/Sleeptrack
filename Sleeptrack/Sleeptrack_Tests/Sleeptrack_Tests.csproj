@@ -23,4 +23,10 @@
 		<ProjectReference Include="..\Sleeptrack_SaaS\Sleeptrack_SaaS.csproj" />
 	</ItemGroup>
 
+
+	<!-- Le build de l’application produit le satellite ht, que MSBuild ne copie pas via ProjectReference. -->
+	<ItemGroup>
+		<None Include="..\Sleeptrack_SaaS\bin\$(Configuration)\$(TargetFramework)\ht\Sleeptrack_SaaS.resources.dll"
+		      Link="ht\Sleeptrack_SaaS.resources.dll" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>
