@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -756,5 +756,59 @@
   </data>
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>スコアはアプリケーションが計算しており、アシスタントではありません。回答は医療上の助言ではありません。</value>
+  </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>就寝時刻と起床時刻を入力し、睡眠の質と休めたと感じる度合いを評価します。日中の習慣も記録できます。</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrackは、睡眠時間、睡眠の質、就寝・起床時刻の規則性をもとに、100点満点でスコアを算出します。</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>7日間、30日間、90日間の睡眠を比較できます。傾向を見て、就寝・起床時刻やスコアの変化を確認しましょう。</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>メッセージ管理</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Sleeptrack チームにメッセージを送れます。返信はこの画面にリアルタイムで届きます。</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>メッセージを入力</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Sleeptrack チーム</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>まずメッセージを入力してください。</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>まだメッセージはありません。</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>メッセージを送信できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>会話はありません。</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>最新のメッセージ</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>日時</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>未読</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>すべての会話</value>
   </data>
 </root>

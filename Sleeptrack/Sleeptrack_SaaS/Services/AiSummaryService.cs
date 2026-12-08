@@ -24,8 +24,6 @@ public sealed class HttpAiSummaryService(
         var cle = configuration["Ai:ApiKey"];
         var adresse = configuration["Ai:Endpoint"];
 
-        // Seule l'adresse est obligatoire : un modèle local servi par Ollama écoute sur
-        // http://localhost:11434/v1/chat/completions et n'attend aucune clé.
         if (string.IsNullOrWhiteSpace(adresse)) return null;
 
         var corps = new
@@ -140,8 +138,6 @@ public sealed class LocalAiSummaryService(IStringLocalizer<SharedResource> local
     }
 }
 
-// Enchaîne le service distant et le repli local : si le modèle ne répond pas, le
-// rapport sort quand même avec un résumé composé localement et annoncé comme tel.
 public sealed class FallbackAiSummaryService(
     IAiSummaryService distant,
     IAiSummaryService local,

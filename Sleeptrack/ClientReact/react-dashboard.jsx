@@ -50,7 +50,17 @@
                         </>
                     ) : (
                         <>
-                            <div className="score-ring" dir="ltr"><strong>{wholeNumber.format(sleepScore)}</strong><small>/100</small></div>
+                            <div className="dashboard-score-dial" dir="ltr">
+                                <svg viewBox="0 0 160 160" aria-hidden="true">
+                                    <circle className="dashboard-score-dial__track" cx="80" cy="80" r="64" />
+                                    <circle className="dashboard-score-dial__fill" cx="80" cy="80" r="64"
+                                        pathLength="100" strokeDasharray="100" strokeDashoffset={100 - sleepScore}
+                                        transform="rotate(-90 80 80)" />
+                                </svg>
+                                <div className="dashboard-score-dial__value">
+                                    <strong>{wholeNumber.format(sleepScore)}</strong><small>/100</small>
+                                </div>
+                            </div>
                             <progress max="100" value={sleepScore} aria-label={label('Dashboard.SleepScore')} />
                             <small>{display.scoreDate}</small>
                         </>
@@ -164,7 +174,7 @@
 
         useEffect(() => {
             if (!window.signalR) return;
-            const connection = new signalR.HubConnectionBuilder().withUrl('/hubs/dashboard')
+            const connection = new signalR.HubConnectionBuilder().withUrl('/tableau-de-bord/actualisations')
                 .withAutomaticReconnect().build();
             const reload = () => refresh(value => value + 1);
             connection.on('ScoresUpdated', () => {

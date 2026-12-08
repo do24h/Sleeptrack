@@ -1,4 +1,4 @@
-﻿.assistant {
+.assistant {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -7,7 +7,7 @@
 
 .assistant__intro {
     margin: 0;
-    color: #53615c;
+    color: var(--muted, #53615c);
 }
 
 .assistant__fil {
@@ -19,7 +19,7 @@
     overflow-y: auto;
     padding: 18px;
     border-radius: 18px;
-    background: rgba(15, 32, 28, .04);
+    background: var(--surface-alt, #efecfa);
     scroll-behavior: smooth;
 }
 
@@ -41,7 +41,7 @@
     font-weight: 600;
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: #6c7a74;
+    color: var(--muted, #6c7a74);
 }
 
 .assistant__texte {
@@ -51,17 +51,18 @@
     line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    background: #fff;
+    background: var(--surface, #fff);
+    color: var(--text, #171a3d);
     box-shadow: 0 6px 18px rgba(16, 32, 26, .07);
 }
 
 .assistant__tour--user .assistant__texte {
-    background: #3e5ce1;
-    color: #fff;
+    background: var(--brand-primary, #383e87);
+    color: var(--brand-on-primary, #fff);
 }
 
 .assistant__tour.is-attente .assistant__texte {
-    color: #6c7a74;
+    color: var(--muted, #6c7a74);
     font-style: italic;
 }
 
@@ -76,46 +77,28 @@
     min-width: 0;
     padding: 13px 16px;
     border-radius: 14px;
-    border: 1px solid #cfd8d3;
-    background: #fff;
+    border: 1px solid var(--border, #e2ddf2);
+    background: var(--surface, #fff);
+    color: var(--text, #171a3d);
     font: inherit;
     transition: border-color 220ms ease, box-shadow 260ms ease;
 }
 
 .assistant__saisie input:focus-visible {
-    border-color: #3e5ce1;
-    box-shadow: 0 0 0 4px rgba(62, 92, 225, .16);
+    border-color: var(--brand-focus, #6650b5);
+    box-shadow: 0 0 0 4px rgba(102, 80, 181, .22);
     outline: none;
 }
 
 .assistant__saisie input:disabled {
-    background: rgba(15, 32, 28, .05);
-    color: #8b958f;
+    background: var(--surface-alt, #efecfa);
+    color: var(--muted, #585d79);
 }
 
 .assistant__avis {
     margin: 0;
     font-size: 13px;
-    color: #6c7a74;
-}
-
-[data-theme="dark"] .assistant__fil {
-    background: rgba(255, 255, 255, .05);
-}
-
-[data-theme="dark"] .assistant__texte {
-    background: #1d2a27;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
-}
-
-[data-theme="dark"] .assistant__tour--user .assistant__texte {
-    background: #4f6bf0;
-}
-
-[data-theme="dark"] .assistant__intro,
-[data-theme="dark"] .assistant__avis,
-[data-theme="dark"] .assistant__qui {
-    color: #9fada7;
+    color: var(--muted, #6c7a74);
 }
 
 @keyframes assistant-arrive {
@@ -145,4 +128,132 @@
 .banner .assistant-lien .st-icon {
     width: 18px;
     height: 18px;
+}
+
+.assistant__tour,
+.messagerie__tour {
+    animation-delay: calc(var(--st-i, 0) * 60ms);
+}
+
+.assistant__texte,
+.messagerie__texte {
+    transition:
+        transform 320ms cubic-bezier(.16, 1, .3, 1),
+        box-shadow 320ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.assistant__tour:hover .assistant__texte,
+.messagerie__tour:hover .messagerie__texte {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(16, 32, 26, .12);
+}
+
+.assistant__saisie button,
+.messagerie__saisie button {
+    transition: transform 160ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.assistant__saisie button:hover:not(:active),
+.messagerie__saisie button:hover:not(:active) {
+    transform: translateY(-2px);
+}
+
+.assistant__saisie input,
+.messagerie__saisie input {
+    transition:
+        border-color 220ms ease,
+        box-shadow 260ms ease,
+        transform 260ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.assistant__saisie input:focus-visible,
+.messagerie__saisie input:focus-visible {
+    transform: translateY(-1px);
+}
+
+.assistant__tour.is-attente .assistant__texte {
+    animation: assistant-attente 1.4s ease-in-out infinite;
+}
+
+@keyframes assistant-attente {
+    0%, 100% {
+        opacity: .55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .assistant__texte,
+    .messagerie__texte,
+    .assistant__saisie button,
+    .messagerie__saisie button,
+    .messages-badge {
+        transition: none;
+    }
+
+    .assistant__tour.is-attente .assistant__texte,
+    .messages-badge.is-pop {
+        animation: none;
+    }
+
+    .assistant__tour:hover .assistant__texte,
+    .messagerie__tour:hover .messagerie__texte {
+        transform: none;
+    }
+}
+
+.assistant,
+.messagerie {
+    animation:
+        st-carre-pop 820ms cubic-bezier(.34, 1.56, .64, 1) backwards,
+        st-carre-flotte 7s ease-in-out 1s infinite alternate;
+    transition:
+        translate 340ms cubic-bezier(.16, 1, .3, 1),
+        box-shadow 340ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.assistant:focus-within,
+.messagerie:focus-within {
+    animation-play-state: running, paused;
+}
+
+.assistant:hover,
+.messagerie:hover {
+    translate: 0 -4px;
+    box-shadow: 0 24px 50px rgba(16, 32, 26, .14);
+}
+
+@keyframes st-carre-pop {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(.94);
+    }
+}
+
+@keyframes st-carre-flotte {
+    from {
+        transform: translateY(-3px);
+    }
+
+    to {
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .assistant,
+    .messagerie {
+        animation: none;
+        transition: none;
+    }
+
+    .assistant:hover,
+    .messagerie:hover {
+        translate: none;
+    }
 }

@@ -175,9 +175,6 @@ builder.Services.AddHttpClient();
 var aiConfigured = !string.IsNullOrWhiteSpace(builder.Configuration["Ai:Endpoint"])
                    || !string.IsNullOrWhiteSpace(builder.Configuration["Ai:ApiKey"]);
 
-// Les deux implémentations sont inscrites : en développement, ASP.NET construit
-// chaque service au démarrage pour valider le graphe, et un service créé avec new
-// à l'intérieur d'une fabrique lui reste invisible.
 builder.Services.AddScoped<LocalAiSummaryService>();
 builder.Services.AddScoped<HttpAiSummaryService>();
 
@@ -192,8 +189,7 @@ builder.Services.AddScoped<IAiSummaryService>(services =>
         services.GetRequiredService<ILogger<FallbackAiSummaryService>>());
 });
 
-// Assistant conversationnel. Avec Ai:Endpoint renseigné (Ollama en local, par
-// exemple), on interroge le modèle ; sinon la page le dit au lieu de rester muette.
+builder.Services.AddScoped<IMessageService, MessageService>();
 builder.Services.AddScoped<IMemberSleepContext, MemberSleepContext>();
 builder.Services.AddScoped<IChatAssistantService>(services =>
     string.IsNullOrWhiteSpace(builder.Configuration["Ai:Endpoint"])
@@ -294,6 +290,7 @@ app.MapHub<DashboardHub>("/tableau-de-bord/actualisations", options => options.C
             return handleRequest(context);
         };
     });
+app.MapHub<MessagingHub>("/hubs/messaging");
 
 app.MapControllerRoute(
     name: "default",

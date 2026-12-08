@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -1429,4 +1429,58 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>Les scores sont calculés par l'application, pas par l'assistant. Ses réponses ne remplacent pas un avis médical.</value>
   </data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>Messagerie</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Écrivez à l'équipe Sleeptrack. Une réponse vous arrive ici, en direct.</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>Votre message</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>Vous</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Équipe Sleeptrack</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>Membre</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>Écrivez d'abord un message.</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>Aucun message pour l'instant.</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>Le message n'a pas pu être envoyé. Réessayez.</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>Aucune conversation.</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>Dernier message</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>Quand</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>Non lus</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>Toutes les conversations</value>
+  </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>Indiquez vos heures de coucher et de lever, puis évaluez votre qualité de sommeil et votre sensation de repos. Vous pouvez aussi noter vos habitudes de la journée.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calcule un score sur 100 à partir de la durée du sommeil, de sa qualité et de la régularité de vos horaires.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>Comparez vos nuits sur 7, 30 ou 90 jours. Consultez les tendances pour voir comment vos horaires et vos scores évoluent.</value></data>
 </root>

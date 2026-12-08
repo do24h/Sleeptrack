@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -756,5 +756,59 @@
   </data>
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>Se aplikasyon an ki kalkile nòt yo, pa asistan an. Repons li yo pa ranplase konsèy yon doktè.</value>
+  </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>Antre lè ou al dòmi ak lè ou leve, epi evalye kalite dòmi ou ak jan ou santi ou repoze. Ou ka anrejistre abitid ou pandan jounen an tou.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack kalkile yon nòt sou 100 selon konbyen tan ou dòmi, kalite dòmi ou ak regilarite lè ou dòmi ak lè ou leve.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>Konpare nwit ou yo sou 7, 30 oswa 90 jou. Gade tandans yo pou wè kijan orè dòmi ou ak nòt ou yo chanje.</value></data>
+  <data name="Navigation.Messages" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Messages.Title" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="Messages.AdminTitle" xml:space="preserve">
+    <value>Mesajri</value>
+  </data>
+  <data name="Messages.Intro" xml:space="preserve">
+    <value>Ekri ekip Sleeptrack la. Repons lan rive isit la, an dirèk.</value>
+  </data>
+  <data name="Messages.Placeholder" xml:space="preserve">
+    <value>Mesaj ou</value>
+  </data>
+  <data name="Messages.Send" xml:space="preserve">
+    <value>Voye</value>
+  </data>
+  <data name="Messages.You" xml:space="preserve">
+    <value>Ou</value>
+  </data>
+  <data name="Messages.Support" xml:space="preserve">
+    <value>Ekip Sleeptrack</value>
+  </data>
+  <data name="Messages.Member" xml:space="preserve">
+    <value>Manm</value>
+  </data>
+  <data name="Messages.Empty" xml:space="preserve">
+    <value>Ekri yon mesaj anvan.</value>
+  </data>
+  <data name="Messages.Empty.Thread" xml:space="preserve">
+    <value>Pa gen mesaj pou kounye a.</value>
+  </data>
+  <data name="Messages.Error" xml:space="preserve">
+    <value>Mesaj la pa t kapab voye. Eseye ankò.</value>
+  </data>
+  <data name="Messages.NoThread" xml:space="preserve">
+    <value>Pa gen konvèsasyon.</value>
+  </data>
+  <data name="Messages.LastMessage" xml:space="preserve">
+    <value>Dènye mesaj</value>
+  </data>
+  <data name="Messages.When" xml:space="preserve">
+    <value>Kilè</value>
+  </data>
+  <data name="Messages.Unread" xml:space="preserve">
+    <value>Pa li</value>
+  </data>
+  <data name="Messages.BackToThreads" xml:space="preserve">
+    <value>Tout konvèsasyon</value>
   </data>
 </root>

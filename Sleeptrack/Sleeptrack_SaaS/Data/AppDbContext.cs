@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Sleeptrack_SaaS.Models.Entities;
 
@@ -18,6 +18,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Equipment> Equipment => Set<Equipment>();
     public DbSet<ArticleView> ArticleViews => Set<ArticleView>();
     public DbSet<EquipmentClick> EquipmentClicks => Set<EquipmentClick>();
+    public DbSet<Message> Messages => Set<Message>();
 
     public virtual Task LockSleepJournalAsync(string userId, CancellationToken ct) =>
         Database.ExecuteSqlInterpolatedAsync(
@@ -36,6 +37,16 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(u => u.PasswordResetCodeHash).HasMaxLength(500);
             e.Property(u => u.TargetSleepHours).HasPrecision(4, 1);
             e.Property(u => u.DateOfBirth).HasColumnType("date");
+        });
+
+        builder.Entity<Message>(e =>
+        {
+            e.Property(x => x.MemberUserId).HasMaxLength(450);
+            e.Property(x => x.AuthorUserId).HasMaxLength(450);
+            e.Property(x => x.Body).HasMaxLength(2000).IsRequired();
+            e.HasOne(x => x.MemberUser).WithMany().HasForeignKey(x => x.MemberUserId)
+             .OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(x => new { x.MemberUserId, x.CreatedAt });
         });
 
         builder.Entity<SleepEntry>(e =>
