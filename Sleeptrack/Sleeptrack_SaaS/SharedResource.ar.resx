@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -718,13 +718,43 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>الفئة مطلوبة.</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>رابط التسويق بالعمولة مطلوب.</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>صورة المعدّات مطلوبة. أدخل رابطًا أو اختر ملفًا.</value></data>
-  <data name="Home.HowDetail1" xml:space="preserve">
-    <value>أدخل وقت النوم والاستيقاظ، ثم قيّم جودة نومك وشعورك بالراحة. يمكنك أيضًا تسجيل عاداتك اليومية.</value>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>المساعد</value>
   </data>
-  <data name="Home.HowDetail2" xml:space="preserve">
-    <value>يحسب Sleeptrack درجة من 100 اعتمادًا على مدة النوم وجودته وانتظام مواعيده.</value>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>مساعد النوم</value>
   </data>
-  <data name="Home.HowDetail3" xml:space="preserve">
-    <value>قارن لياليك خلال 7 أو 30 أو 90 يومًا لتتابع تغيّر مواعيد نومك ودرجاتك.</value>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>اطرح سؤالاً عن لياليك أو نتائجك أو عاداتك. يقرأ المساعد آخر 14 ليلة مسجّلة.</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>سؤالك</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>المساعد</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>المساعد يفكّر…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>تعذّر على المساعد الإجابة. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>المساعد غير مهيّأ على هذا الخادم.</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>اكتب سؤالاً أولاً.</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>التطبيق هو من يحسب النتائج وليس المساعد. إجاباته ليست بديلاً عن استشارة طبية.</value>
   </data>
 </root>

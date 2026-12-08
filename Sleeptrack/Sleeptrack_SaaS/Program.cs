@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using Duende.IdentityModel;
 using Duende.IdentityServer.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -154,14 +154,36 @@ builder.Services.AddScoped<IPaymentService, StripePaymentService>();
 // US-63 — résumé narratif. Avec une clé, on appelle le service externe ; sans clé, un
 // repli local compose la phrase à partir des scores, en l'annonçant explicitement.
 builder.Services.AddHttpClient();
+var aiConfigured = !string.IsNullOrWhiteSpace(builder.Configuration["Ai:Endpoint"])
+                   || !string.IsNullOrWhiteSpace(builder.Configuration["Ai:ApiKey"]);
+
+// Les deux implémentations sont inscrites : en développement, ASP.NET construit
+// chaque service au démarrage pour valider le graphe, et un service créé avec new
+// à l'intérieur d'une fabrique lui reste invisible.
 builder.Services.AddScoped<LocalAiSummaryService>();
+builder.Services.AddScoped<HttpAiSummaryService>();
+
 builder.Services.AddScoped<IAiSummaryService>(services =>
-    string.IsNullOrWhiteSpace(builder.Configuration["Ai:ApiKey"])
-        ? services.GetRequiredService<LocalAiSummaryService>()
-        : new HttpAiSummaryService(
+{
+    var local = services.GetRequiredService<LocalAiSummaryService>();
+    if (!aiConfigured) return local;
+
+    return new FallbackAiSummaryService(
+        services.GetRequiredService<HttpAiSummaryService>(),
+        local,
+        services.GetRequiredService<ILogger<FallbackAiSummaryService>>());
+});
+
+// Assistant conversationnel. Avec Ai:Endpoint renseigné (Ollama en local, par
+// exemple), on interroge le modèle ; sinon la page le dit au lieu de rester muette.
+builder.Services.AddScoped<IMemberSleepContext, MemberSleepContext>();
+builder.Services.AddScoped<IChatAssistantService>(services =>
+    string.IsNullOrWhiteSpace(builder.Configuration["Ai:Endpoint"])
+        ? new UnavailableChatAssistantService(services.GetRequiredService<IStringLocalizer<SharedResource>>())
+        : new HttpChatAssistantService(
             services.GetRequiredService<IHttpClientFactory>(),
             services.GetRequiredService<IConfiguration>(),
-            services.GetRequiredService<ILogger<HttpAiSummaryService>>()));
+            services.GetRequiredService<ILogger<HttpChatAssistantService>>()));
 
 builder.Services.AddScoped<IReportPdfService, ReportPdfService>();
 builder.Services.AddScoped<IReportMailer>(services =>
