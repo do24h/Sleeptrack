@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 @{
     var theme = new[] { "light", "dark", "auto" }.Contains(Context.Request.Cookies["Sleeptrack.Theme"])
         ? Context.Request.Cookies["Sleeptrack.Theme"]!
@@ -17,6 +17,8 @@
            doit venir du gabarit, pas de chaque vue. *@
         <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/motion-plus.css" asp-append-version="true" />
+        <script src="~/js/motion-plus.js" asp-append-version="true" defer></script>
     </head>
 
     <body class="app admin-app" data-theme="@theme">
