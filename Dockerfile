@@ -10,11 +10,13 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/* \
-    && install -d -o app -g app /app/data/keys /app/data/photos
+    && install -d -o app -g app /app/data/keys /app/data/photos /app/data/article-photos
 COPY --from=build /out/ .
-ENV ASPNETCORE_HTTP_PORTS=8080 \
+ENV PORT=8080 \
+    ASPNETCORE_HTTP_PORTS=8080 \
     DataProtection__KeysPath=/app/data/keys \
-    EquipmentPhotos__Directory=/app/data/photos
+    EquipmentPhotos__Directory=/app/data/photos \
+    ArticlePhotos__Directory=/app/data/article-photos
 EXPOSE 8080
 USER app
 ENTRYPOINT ["dotnet", "Sleeptrack_SaaS.dll"]

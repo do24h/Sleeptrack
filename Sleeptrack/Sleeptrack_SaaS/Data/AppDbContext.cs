@@ -6,7 +6,7 @@ namespace Sleeptrack_SaaS.Data;
 
 public class AppDbContext : IdentityDbContext<ApplicationUser>
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public AppDbContext(DbContextOptions options) : base(options) { }
 
     public DbSet<SleepEntry> SleepEntries => Set<SleepEntry>();
     public DbSet<HabitEntry> HabitEntries => Set<HabitEntry>();
@@ -22,6 +22,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public virtual Task LockSleepJournalAsync(string userId, CancellationToken ct) =>
         Database.ExecuteSqlInterpolatedAsync(
             $"SELECT [Id] FROM [AspNetUsers] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {userId}", ct);
+
+    protected virtual string CheckColumn(string name) => $"[{name}]";
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -45,10 +47,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.HasIndex(x => new { x.UserId, x.Date }).IsUnique();   // une entrée par nuit
             e.ToTable(t =>
             {
-                t.HasCheckConstraint("CK_SleepEntry_Quality", "[QualityRating] BETWEEN 1 AND 10");
-                t.HasCheckConstraint("CK_SleepEntry_Refreshment", "[RefreshmentRating] BETWEEN 1 AND 10");
-                t.HasCheckConstraint("CK_SleepEntry_Times", "[WakeTime] > [Bedtime]");
-                t.HasCheckConstraint("CK_SleepEntry_Counts", "[SleepOnsetMinutes] >= 0 AND [Awakenings] >= 0");
+                t.HasCheckConstraint("CK_SleepEntry_Quality", $"{CheckColumn("QualityRating")} BETWEEN 1 AND 10");
+                t.HasCheckConstraint("CK_SleepEntry_Refreshment", $"{CheckColumn("RefreshmentRating")} BETWEEN 1 AND 10");
+                t.HasCheckConstraint("CK_SleepEntry_Times", $"{CheckColumn("WakeTime")} > {CheckColumn("Bedtime")}");
+                t.HasCheckConstraint("CK_SleepEntry_Counts", $"{CheckColumn("SleepOnsetMinutes")} >= 0 AND {CheckColumn("Awakenings")} >= 0");
             });
         });
 
@@ -61,9 +63,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.HasIndex(x => new { x.UserId, x.Date }).IsUnique();   // une entrée par jour
             e.ToTable(t =>
             {
-                t.HasCheckConstraint("CK_HabitEntry_Stress", "[StressLevel] BETWEEN 1 AND 10");
+                t.HasCheckConstraint("CK_HabitEntry_Stress", $"{CheckColumn("StressLevel")} BETWEEN 1 AND 10");
                 t.HasCheckConstraint("CK_HabitEntry_Counts",
-                    "[AlcoholDrinks] >= 0 AND [ScreenMinutesBeforeBed] >= 0 AND [ExerciseMinutes] >= 0 AND [NapMinutes] >= 0");
+                    $"{CheckColumn("AlcoholDrinks")} >= 0 AND {CheckColumn("ScreenMinutesBeforeBed")} >= 0 AND {CheckColumn("ExerciseMinutes")} >= 0 AND {CheckColumn("NapMinutes")} >= 0");
             });
         });
 
@@ -80,11 +82,11 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.HasIndex(x => new { x.UserId, x.Date }).IsUnique();   // recalcul idempotent
             e.ToTable(t =>
             {
-                t.HasCheckConstraint("CK_SleepScore_Duration", "[DurationScore] BETWEEN 0 AND 40");
-                t.HasCheckConstraint("CK_SleepScore_Quality", "[QualityScore] BETWEEN 0 AND 30");
-                t.HasCheckConstraint("CK_SleepScore_Routine", "[RoutineScore] BETWEEN 0 AND 30");
-                t.HasCheckConstraint("CK_SleepScore_Total", "[TotalScore] BETWEEN 0 AND 100");
-                t.HasCheckConstraint("CK_SleepScore_Habit", "[HabitScore] IS NULL OR [HabitScore] BETWEEN 0 AND 100");
+                t.HasCheckConstraint("CK_SleepScore_Duration", $"{CheckColumn("DurationScore")} BETWEEN 0 AND 40");
+                t.HasCheckConstraint("CK_SleepScore_Quality", $"{CheckColumn("QualityScore")} BETWEEN 0 AND 30");
+                t.HasCheckConstraint("CK_SleepScore_Routine", $"{CheckColumn("RoutineScore")} BETWEEN 0 AND 30");
+                t.HasCheckConstraint("CK_SleepScore_Total", $"{CheckColumn("TotalScore")} BETWEEN 0 AND 100");
+                t.HasCheckConstraint("CK_SleepScore_Habit", $"{CheckColumn("HabitScore")} IS NULL OR {CheckColumn("HabitScore")} BETWEEN 0 AND 100");
             });
         });
 
@@ -104,7 +106,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.HasOne(x => x.User).WithMany(u => u.CreditTransactions).HasForeignKey(x => x.UserId)
              .OnDelete(DeleteBehavior.Cascade);
             e.HasIndex(x => new { x.UserId, x.CreatedAt });
-            e.ToTable(t => t.HasCheckConstraint("CK_CreditTransaction_Balance", "[Balance] >= 0"));
+            e.ToTable(t => t.HasCheckConstraint("CK_CreditTransaction_Balance", $"{CheckColumn("Balance")} >= 0"));
         });
 
         builder.Entity<Order>(e =>

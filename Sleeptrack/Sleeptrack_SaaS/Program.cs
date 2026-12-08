@@ -71,12 +71,25 @@ builder.Services.AddSwaggerGen(options =>
     options.OperationFilter<AnonymousApiSecurityFilter>();
 });
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
-    .AddEntityFrameworkStores<AppDbContext>()
-    .AddDefaultTokenProviders();
+var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
+var identityBuilder = builder.Services.AddIdentity<ApplicationUser, IdentityRole>();
+switch (databaseProvider.Trim().ToLowerInvariant())
+{
+    case "sqlserver":
+        builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        identityBuilder.AddEntityFrameworkStores<AppDbContext>();
+        break;
+    case "postgresql":
+        builder.Services.AddDbContext<PostgreSqlAppDbContext>(options =>
+            options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreSql")));
+        builder.Services.AddScoped<AppDbContext>(services => services.GetRequiredService<PostgreSqlAppDbContext>());
+        identityBuilder.AddEntityFrameworkStores<PostgreSqlAppDbContext>();
+        break;
+    default:
+        throw new InvalidOperationException($"Database provider '{databaseProvider}' is not supported. Use SqlServer or PostgreSQL.");
+}
+identityBuilder.AddDefaultTokenProviders();
 
 builder.Services.AddIdentityServer(options =>
     {
@@ -130,6 +143,11 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/login";
     options.AccessDeniedPath = "/access-denied";
 });
+if (builder.Environment.IsProduction() && identityAuthority.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.Configure<CookiePolicyOptions>(options =>
+        options.Secure = CookieSecurePolicy.Always);
+}
 builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResource>>((options, localizer) =>
 {
     var messages = options.ModelBindingMessageProvider;
@@ -187,6 +205,16 @@ if (!string.IsNullOrWhiteSpace(knownProxy))
     app.UseForwardedHeaders(forwardedHeaders);
 }
 
+if (app.Configuration["VERCEL"] == "1")
+{
+    var publicScheme = new Uri(identityAuthority).Scheme;
+    app.Use((context, next) =>
+    {
+        context.Request.Scheme = publicScheme;
+        return next(context);
+    });
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -194,6 +222,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCookiePolicy();
 
 app.UseSleeptrackLocalization();
 

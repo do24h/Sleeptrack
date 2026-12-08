@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sleeptrack}
+      POSTGRES_USER: ${POSTGRES_USER:-sleeptrack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - sleeptrack-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sleeptrack} -d ${POSTGRES_DB:-sleeptrack}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: ../../.env
+        required: false
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: 8080
+      Database__Provider: PostgreSQL
+      Database__ApplyMigrations: "true"
+      ConnectionStrings__PostgreSql: Host=db;Port=5432;Database=${POSTGRES_DB:-sleeptrack};Username=${POSTGRES_USER:-sleeptrack};Password=${POSTGRES_PASSWORD}
+      DataProtection__KeysPath: /app/data/keys
+      EquipmentPhotos__Directory: /app/data/photos
+      ArticlePhotos__Directory: /app/data/article-photos
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - sleeptrack-keys:/app/data/keys
+      - sleeptrack-photos:/app/data/photos
+
+volumes:
+  sleeptrack-postgres:
+  sleeptrack-keys:
+  sleeptrack-photos:

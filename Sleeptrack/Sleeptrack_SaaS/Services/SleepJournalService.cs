@@ -1,5 +1,6 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
@@ -64,7 +65,8 @@ public sealed class SleepJournalService(AppDbContext db, IUserClock clock, IScor
         {
             await db.SaveChangesAsync(ct);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 }
+            or PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
         {
             return DuplicateDate();
         }
