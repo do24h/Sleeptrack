@@ -104,26 +104,37 @@
     }
 
     function Trends({ points, display }) {
+        const [activeMetric, setActiveMetric] = useState(0);
         useEffect(() => {
             renderSleepTrends();
             const chart = window.Chart?.getChart('sleep-trends');
             return () => chart?.destroy();
-        }, [points]);
+        }, [points, activeMetric]);
 
         if (points.length === 0) return <p>{label('Phase4.NoScores')}</p>;
         const chart = {
             labels: points.map(point => date(point.date)),
-            datasets: series.map(([key, property, yAxisID]) => ({
-                label: label(key), yAxisID,
+            datasets: series.map(([key, property, yAxisID], index) => ({
+                label: label(key), yAxisID, hidden: index !== activeMetric,
                 data: points.map(point => point[property] == null ? null :
                     yAxisID === 'hours' ? point[property] / 60 : point[property])
             }))
         };
         return (
             <>
+                <div className="sleep-trends-tabs" role="group" aria-label={label('Dashboard.Trends')}>
+                    {series.map(([key], index) => (
+                        <button key={key} type="button" aria-pressed={index === activeMetric}
+                            aria-controls="sleep-trends" onClick={() => setActiveMetric(index)}>
+                            {label(key)}
+                        </button>
+                    ))}
+                </div>
                 <div className="sleep-trends-chart">
                     <canvas id="sleep-trends" role="img" aria-label={label('Dashboard.Trends')}
-                        aria-describedby="sleep-trends-description" data-series={JSON.stringify(chart)} />
+                        aria-describedby="sleep-trends-description" data-series={JSON.stringify(chart)}
+                        data-score-axis={label('Phase4.ScoreAxis')} data-hours-axis={label('Phase4.HoursAxis')}
+                        data-date-axis={label('Nights.Date')} />
                 </div>
                 <p id="sleep-trends-description">{display.coverage} · {display.average}</p>
                 {display.comparison && <p>{display.comparison}</p>}

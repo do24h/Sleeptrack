@@ -2,8 +2,9 @@
 (() => {
   const root = document.getElementById("react-night-form");
   if (!window.React || !window.ReactDOM) return;
-  const settings = root.dataset;
-  const labels = JSON.parse(settings.labels);
+  const form = root.closest("form");
+  const back = root.querySelector(".form-actions a").href;
+  const labels = JSON.parse(root.dataset.labels);
   const { useEffect, useRef, useState } = React;
   const fields = Array.from(root.querySelectorAll(".form-grid label"), (label) => {
     const input = label.querySelector("input, textarea");
@@ -24,25 +25,29 @@
   function NightForm() {
     const [values, setValues] = useState(() => Object.fromEntries(fields.map((field) => [field.name, field.initialValue])));
     const [errors, setErrors] = useState({});
-    const [message, setMessage] = useState("");
     const [saving, setSaving] = useState(false);
-    const form = useRef(null);
     const pending = useRef(false);
     const showValidation = useRef(false);
     useEffect(() => {
       if (!showValidation.current) return;
       showValidation.current = false;
-      const firstInvalid = form.current.querySelector('[aria-invalid="true"]');
+      const firstInvalid = form.querySelector('[aria-invalid="true"]');
       if (!firstInvalid) return;
-      form.current.dispatchEvent(new Event("sleeptrack:validation-errors", { bubbles: true }));
+      form.dispatchEvent(new Event("sleeptrack:validation-errors", { bubbles: true }));
       if (!document.getElementById("stPopup")?.open) firstInvalid.focus();
     }, [errors]);
-    async function submit(event) {
-      event.preventDefault();
-      if (pending.current) return;
+    useEffect(() => {
+      form.addEventListener("submit", submit);
+      return () => form.removeEventListener("submit", submit);
+    }, []);
+    function submit(event) {
+      if (pending.current) {
+        event.preventDefault();
+        return;
+      }
       const fieldErrors = {};
       for (const { name, type, requiredMessage, rangeMessage, lengthMessage } of fields) {
-        const input = form.current.elements.namedItem(name);
+        const input = form.elements.namedItem(name);
         if (!input.validity.valid) {
           const validity = input.validity;
           let error = labels["Validation.Summary"];
@@ -61,59 +66,15 @@
         }
       }
       if (Object.keys(fieldErrors).length) {
-        setMessage("");
+        event.preventDefault();
         showValidation.current = true;
         setErrors(fieldErrors);
         return;
       }
       pending.current = true;
       setSaving(true);
-      setErrors({});
-      setMessage("");
-      try {
-        const token = await fetch(settings.tokenUrl, { cache: "no-store" });
-        if (!token.ok || token.redirected) throw new Error();
-        const { headerName, requestToken } = await token.json();
-        const payload = Object.fromEntries(fields.map(({ name, type }) => {
-          const value = values[name];
-          if (value === "") return [name, null];
-          if (type === "number" || type === "range") return [name, Number(value)];
-          if (type === "time") return [name, value + ":00"];
-          return [name, value];
-        }));
-        const result = await fetch(settings.saveUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", [headerName]: requestToken },
-          body: JSON.stringify(payload)
-        });
-        if (!result.redirected && result.status === 201) {
-          window.location.assign(settings.listUrl);
-          return;
-        }
-        if (result.status === 409) {
-          showValidation.current = true;
-          setErrors({ Date: [labels["Nights.DuplicateDate"]] });
-        } else if (result.status === 400 && result.headers.get("content-type")?.includes("json")) {
-          const problem = await result.json();
-          const mapped = {};
-          for (const [key, messages] of Object.entries(problem.errors || {})) {
-            const name = key.split(".").pop().toLowerCase();
-            const field = fields.find((item) => item.name.toLowerCase() === name);
-            if (field) mapped[field.name] = messages;
-          }
-          if (!Object.keys(mapped).length) throw new Error();
-          showValidation.current = true;
-          setErrors(mapped);
-        } else {
-          throw new Error();
-        }
-      } catch {
-        setMessage(labels["Nights.React.Failed"]);
-      }
-      pending.current = false;
-      setSaving(false);
     }
-    return /* @__PURE__ */ React.createElement("form", { ref: form, className: "card entry-form", noValidate: true, onSubmit: submit, "aria-busy": saving }, message && /* @__PURE__ */ React.createElement("p", { role: "alert" }, message), /* @__PURE__ */ React.createElement("div", { className: "form-grid" }, fields.map(({ name, type, label, constraints }) => {
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "form-grid" }, fields.map(({ name, type, label, constraints }) => {
       const id = "react-night-" + name;
       const range = type === "range";
       const className = range ? "wide range-label" : type === "textarea" ? "wide" : void 0;
@@ -139,7 +100,7 @@
         }
       };
       return /* @__PURE__ */ React.createElement("label", { key: name, htmlFor: id, className }, label, range && /* @__PURE__ */ React.createElement("output", { htmlFor: id }, /* @__PURE__ */ React.createElement("bdi", { dir: "ltr" }, values[name], "/10")), type === "textarea" ? /* @__PURE__ */ React.createElement("textarea", { ...props }) : /* @__PURE__ */ React.createElement("input", { ...props, type }), /* @__PURE__ */ React.createElement("span", { id: id + "-error", className: "st-error-text", "aria-live": "polite" }, errors[name]?.join(" ")));
-    })), /* @__PURE__ */ React.createElement("div", { className: "form-actions" }, /* @__PURE__ */ React.createElement("button", { className: "button", type: "submit", disabled: saving }, labels[saving ? "Nights.React.Sending" : "Nights.Save"]), /* @__PURE__ */ React.createElement("a", { className: "button neutral", href: settings.listUrl }, labels["Nights.Back"])));
+    })), /* @__PURE__ */ React.createElement("div", { className: "form-actions" }, /* @__PURE__ */ React.createElement("button", { className: "button", type: "submit", disabled: saving }, labels[saving ? "Nights.React.Sending" : "Nights.Save"]), /* @__PURE__ */ React.createElement("a", { className: "button neutral", href: back }, labels["Nights.Back"])));
   }
   ReactDOM.createRoot(root).render(/* @__PURE__ */ React.createElement(NightForm, null));
 })();

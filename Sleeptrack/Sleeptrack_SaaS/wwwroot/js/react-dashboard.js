@@ -50,28 +50,43 @@
     )), /* @__PURE__ */ React.createElement("div", { className: "dashboard-score-dial__value" }, /* @__PURE__ */ React.createElement("strong", null, wholeNumber.format(sleepScore)), /* @__PURE__ */ React.createElement("small", null, "/100"))), /* @__PURE__ */ React.createElement("progress", { max: "100", value: sleepScore, "aria-label": label("Dashboard.SleepScore") }), /* @__PURE__ */ React.createElement("small", null, display.scoreDate))), /* @__PURE__ */ React.createElement("section", { className: "card", "aria-labelledby": "duration-title" }, /* @__PURE__ */ React.createElement("p", { id: "duration-title" }, label("Dashboard.Duration")), /* @__PURE__ */ React.createElement("strong", { className: "metric" }, display.duration ? isolate(display.duration) : "—"), /* @__PURE__ */ React.createElement("p", { className: "muted" }, label("Dashboard.Goal"), ": ", /* @__PURE__ */ React.createElement("bdi", null, display.goal)), /* @__PURE__ */ React.createElement("progress", { max: "100", value: durationProgress, "aria-label": label("Dashboard.DurationProgress") }), /* @__PURE__ */ React.createElement("small", null, label("Dashboard.LatestNight"))), /* @__PURE__ */ React.createElement("section", { className: "card purple", "aria-labelledby": "regularity-title" }, /* @__PURE__ */ React.createElement("p", { id: "regularity-title" }, label("Dashboard.Regularity")), /* @__PURE__ */ React.createElement("strong", { className: "metric" }, display.regularity ? isolate(display.regularity) : "—"), display.regularity ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "muted" }, label("Dashboard.Last14Days")), /* @__PURE__ */ React.createElement("progress", { max: "100", value: regularityProgress, "aria-label": label("Dashboard.RegularityProgress") }), /* @__PURE__ */ React.createElement("small", null, display.regularityBreakdown)) : /* @__PURE__ */ React.createElement("p", null, label("Dashboard.NoRegularity"))), /* @__PURE__ */ React.createElement("section", { className: "card pink", "aria-labelledby": "habit-score-title" }, /* @__PURE__ */ React.createElement("p", { id: "habit-score-title" }, label("Dashboard.HabitsScore")), habitScore == null ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", null, label("Dashboard.NoHabitScore")), /* @__PURE__ */ React.createElement("a", { href: "/jours" }, label("Dashboard.LogHabits"))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("strong", { className: "metric" }, /* @__PURE__ */ React.createElement("bdi", { dir: "ltr" }, wholeNumber.format(habitScore), /* @__PURE__ */ React.createElement("small", null, "/100"))), /* @__PURE__ */ React.createElement("progress", { max: "100", value: habitScore, "aria-label": label("Dashboard.HabitsScore") }), /* @__PURE__ */ React.createElement("small", null, label("Dashboard.Informative")))));
   }
   function Trends({ points, display }) {
+    const [activeMetric, setActiveMetric] = useState(0);
     useEffect(() => {
       renderSleepTrends();
       const chart2 = window.Chart?.getChart("sleep-trends");
       return () => chart2?.destroy();
-    }, [points]);
+    }, [points, activeMetric]);
     if (points.length === 0) return /* @__PURE__ */ React.createElement("p", null, label("Phase4.NoScores"));
     const chart = {
       labels: points.map((point) => date(point.date)),
-      datasets: series.map(([key, property, yAxisID]) => ({
+      datasets: series.map(([key, property, yAxisID], index) => ({
         label: label(key),
         yAxisID,
+        hidden: index !== activeMetric,
         data: points.map((point) => point[property] == null ? null : yAxisID === "hours" ? point[property] / 60 : point[property])
       }))
     };
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "sleep-trends-chart" }, /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "sleep-trends-tabs", role: "group", "aria-label": label("Dashboard.Trends") }, series.map(([key], index) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key,
+        type: "button",
+        "aria-pressed": index === activeMetric,
+        "aria-controls": "sleep-trends",
+        onClick: () => setActiveMetric(index)
+      },
+      label(key)
+    ))), /* @__PURE__ */ React.createElement("div", { className: "sleep-trends-chart" }, /* @__PURE__ */ React.createElement(
       "canvas",
       {
         id: "sleep-trends",
         role: "img",
         "aria-label": label("Dashboard.Trends"),
         "aria-describedby": "sleep-trends-description",
-        "data-series": JSON.stringify(chart)
+        "data-series": JSON.stringify(chart),
+        "data-score-axis": label("Phase4.ScoreAxis"),
+        "data-hours-axis": label("Phase4.HoursAxis"),
+        "data-date-axis": label("Nights.Date")
       }
     )), /* @__PURE__ */ React.createElement("p", { id: "sleep-trends-description" }, display.coverage, " · ", display.average), display.comparison && /* @__PURE__ */ React.createElement("p", null, display.comparison), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, label("Phase4.ShowData")), /* @__PURE__ */ React.createElement("div", { className: "table-scroll" }, /* @__PURE__ */ React.createElement("table", { className: "entries" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { scope: "col" }, label("Nights.Date")), series.map(([key]) => /* @__PURE__ */ React.createElement("th", { key, scope: "col" }, label(key))))), /* @__PURE__ */ React.createElement("tbody", null, points.map((point) => /* @__PURE__ */ React.createElement("tr", { key: point.date }, /* @__PURE__ */ React.createElement("th", { scope: "row" }, date(point.date)), series.map(([, property, , format]) => /* @__PURE__ */ React.createElement("td", { key: property }, format(point[property]))))))))));
   }

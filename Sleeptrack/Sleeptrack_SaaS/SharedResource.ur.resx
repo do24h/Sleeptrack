@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>پچھلی مدت سے فرق: {0:+0.0;-0.0;0.0} پوائنٹ</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>گراف کا ڈیٹا دیکھیں</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>سونے کا دورانیہ (گھنٹے)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>سونے کے وقت کا معیاری انحراف (گھنٹے)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>جاگنے کے وقت کا معیاری انحراف (گھنٹے)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>سونے کے وقت میں تبدیلی (گھنٹے)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>جاگنے کے وقت میں تبدیلی (گھنٹے)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>اسکور /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>گھنٹے</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>نیند پر مضامین</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>مضامین دیکھیں</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>شائع شدہ مضامین یہاں دکھائے جائیں گے۔</value></data>

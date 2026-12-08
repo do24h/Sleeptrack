@@ -249,8 +249,7 @@ body.app .content .sleep-trends-chart canvas {
 }
 body.app[data-theme="dark"] .dashboard-side .card { padding: 20px 22px; }
 body.app[data-theme="dark"] .dashboard-side .card h2 { margin: 0 0 12px; }
-body.app[data-theme="dark"] .recent-night-list { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
-body.app[data-theme="dark"] .recent-night-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 12px; background: #202a25; color: #fff; }
+body.app[data-theme="dark"] #react-dashboard .recent-night-list li { background: #202a25; color: #fff; }
 body.app[data-theme="dark"] .recent-night-list time { color: rgba(255,255,255,.9); }
 body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; text-decoration: underline; }
 
@@ -386,8 +385,7 @@ body.app[data-theme="dark"] .recent-nights-link { color: #fff !important; text-d
     body.app[data-theme="auto"] .content .swatch--dawn { background-color: #f3d78b; }
     body.app[data-theme="auto"] .dashboard-side .card { padding: 20px 22px; }
     body.app[data-theme="auto"] .dashboard-side .card h2 { margin: 0 0 12px; }
-    body.app[data-theme="auto"] .recent-night-list { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
-    body.app[data-theme="auto"] .recent-night-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 12px; background: #202a25; color: #fff; }
+    body.app[data-theme="auto"] #react-dashboard .recent-night-list li { background: #202a25; color: #fff; }
     body.app[data-theme="auto"] .recent-night-list time { color: rgba(255,255,255,.9); }
     body.app[data-theme="auto"] .recent-nights-link { color: #fff !important; text-decoration: underline; }
 }

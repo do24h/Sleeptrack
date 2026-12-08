@@ -154,8 +154,8 @@ public class NuitsController(
         }
         if (!ModelState.IsValid) return View(view, form);
         if (result.Entry is null) return NotFound();
-        if (id.HasValue) return RedirectToAction(nameof(Details), new { result.Entry.Id });
         TempData["NightSaved"] = localizer["Nights.Saved"].Value;
+        if (id.HasValue) return RedirectToAction(nameof(Details), new { result.Entry.Id });
         return RedirectToAction(nameof(Index), new { days = 0 });
     }
 

@@ -1016,8 +1016,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>Change from previous period: {0:+0.0;-0.0;0.0} points</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>View chart data</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>Time asleep (h)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Bedtime deviation (h)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Wake time deviation (h)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Bedtime variability (h)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Wake time variability (h)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>Score /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>Hours</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>Sleep articles</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>Browse articles</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>Published articles will appear here.</value></data>

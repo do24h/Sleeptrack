@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>与上一期相比：{0:+0.0;-0.0;0.0}分</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>查看图表数据</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>睡眠时长（小时）</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>入睡时间标准差（小时）</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床时间标准差（小时）</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>入睡时间波动（小时）</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床时间波动（小时）</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>评分 /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>小时</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>睡眠相关文章</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>查看文章</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>已发布的文章将显示在这里。</value></data>

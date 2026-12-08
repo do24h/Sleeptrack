@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>前の期間との差：{0:+0.0;-0.0;0.0}ポイント</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>グラフのデータを表示</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>睡眠時間（時間）</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>就寝時刻の標準偏差（時間）</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床時刻の標準偏差（時間）</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>就寝時刻のばらつき（時間）</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床時刻のばらつき（時間）</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>スコア /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>時間</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>睡眠に関する記事</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>記事を見る</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>公開された記事がここに表示されます。</value></data>

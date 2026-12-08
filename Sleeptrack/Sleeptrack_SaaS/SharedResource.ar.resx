@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>الفرق عن الفترة السابقة: {0:+0.0;-0.0;0.0} نقطة</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>عرض بيانات الرسم البياني</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>مدة النوم (س)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>الانحراف المعياري لوقت النوم (س)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>الانحراف المعياري لوقت الاستيقاظ (س)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>تباين وقت النوم (س)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>تباين وقت الاستيقاظ (س)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>الدرجة من 100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>الساعات</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>مقالات عن النوم</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>عرض المقالات</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>ستظهر المقالات المنشورة هنا.</value></data>

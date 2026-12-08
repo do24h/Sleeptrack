@@ -6,6 +6,13 @@
     var entry = Model.Entry;
     var duration = L["Nights.DurationDisplay", Model.MinutesAsleep / 60, Model.MinutesAsleep % 60];
 }
+<link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+
+@if (TempData["NightSaved"] is string saved)
+{
+    <p class="st-flash st-flash--ok" role="status">@saved</p>
+}
+
 <div class="night-detail">
     <div class="night-detail-header">
         <div>

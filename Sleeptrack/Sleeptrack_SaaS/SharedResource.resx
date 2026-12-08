@@ -1020,8 +1020,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>Écart avec la période précédente : {0:+0.0;-0.0;0.0} points</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>Voir les données du graphique</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>Durée de sommeil (h)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Écart-type du coucher (h)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Écart-type du lever (h)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Variabilité du coucher (h)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Variabilité du lever (h)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>Score /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>Heures</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>Articles sur le sommeil</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>Voir les articles</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>Les articles publiés apparaîtront ici.</value></data>

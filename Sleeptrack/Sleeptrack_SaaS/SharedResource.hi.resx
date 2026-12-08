@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>पिछली अवधि से अंतर: {0:+0.0;-0.0;0.0} अंक</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>ग्राफ़ का डेटा देखें</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>सोने का समय (घं)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>सोने के समय का मानक विचलन (घं)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>जागने के समय का मानक विचलन (घं)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>सोने के समय में बदलाव (घं)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>जागने के समय में बदलाव (घं)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>स्कोर /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>घंटे</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>नींद पर लेख</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>लेख देखें</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>प्रकाशित लेख यहाँ दिखाई देंगे।</value></data>

@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>Diferans ak peryòd anvan an: {0:+0.0;-0.0;0.0} pwen</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>Wè done grafik la</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>Tan dòmi (è)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Eka tip lè kouche (è)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Eka tip lè leve (è)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Varyasyon lè kouche (è)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Varyasyon lè leve (è)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>Nòt sou 100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>Èdtan</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>Atik sou dòmi</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>Wè atik yo</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>Atik ki pibliye yo ap parèt isit la.</value></data>
