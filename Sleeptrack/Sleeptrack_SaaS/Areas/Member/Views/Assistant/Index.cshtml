@@ -1,0 +1,36 @@
+@{
+    var disponible = (bool)(ViewData["AssistantAvailable"] ?? false);
+}
+<h1>@L["Assistant.Title"]</h1>
+
+<section class="card assistant" data-assistant data-disponible="@disponible.ToString().ToLowerInvariant()">
+    <p class="assistant__intro">@L["Assistant.Intro"]</p>
+
+    @if (!disponible)
+    {
+        <p class="st-error-text" role="status">@L["Assistant.Unavailable"]</p>
+    }
+
+    <div class="assistant__fil" data-fil role="log" aria-live="polite"
+         aria-label="@L["Assistant.Title"]"></div>
+
+    <form class="assistant__saisie" method="post" asp-action="Message" data-form>
+        @Html.AntiForgeryToken()
+        <label class="sr-only" for="question">@L["Assistant.Placeholder"]</label>
+        <input id="question" name="question" type="text" autocomplete="off" maxlength="500"
+               placeholder="@L["Assistant.Placeholder"]" @(disponible ? null : "disabled") />
+        <button class="button" type="submit" @(disponible ? null : "disabled")>@L["Assistant.Send"]</button>
+        <button class="button neutral" type="button" data-vider>@L["Assistant.Clear"]</button>
+    </form>
+
+    <p class="assistant__avis">@L["Assistant.Disclaimer"]</p>
+</section>
+
+@section Scripts {
+    <script src="~/js/assistant.js" asp-append-version="true"
+            data-url="@Url.Action("Message", "Assistant", new { area = "Member" })"
+            data-vous="@L["Assistant.You"]"
+            data-bot="@L["Assistant.Bot"]"
+            data-reflechit="@L["Assistant.Thinking"]"
+            data-erreur="@L["Assistant.Error"]" defer></script>
+}

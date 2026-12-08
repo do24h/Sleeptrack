@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -1386,13 +1386,43 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>The category is required.</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>The affiliate link is required.</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>An equipment photo is required. Enter a URL or choose a file.</value></data>
-  <data name="Home.HowDetail1" xml:space="preserve">
-    <value>Enter your bedtime and wake time, then rate your sleep quality and how rested you feel. You can also log your daily habits.</value>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>Assistant</value>
   </data>
-  <data name="Home.HowDetail2" xml:space="preserve">
-    <value>Sleeptrack calculates a score out of 100 based on sleep duration, quality and the consistency of your schedule.</value>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>Sleep assistant</value>
   </data>
-  <data name="Home.HowDetail3" xml:space="preserve">
-    <value>Compare your nights over 7, 30 or 90 days to see how your schedule and scores change.</value>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>Ask a question about your nights, your scores or your habits. The assistant reads your last 14 recorded nights.</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>Your question</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>Assistant</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>The assistant is thinking…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>The assistant could not answer. Please try again shortly.</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>The assistant is not configured on this server.</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>Write a question first.</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>Scores are calculated by the application, not by the assistant. Its answers are not medical advice.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -718,13 +718,43 @@
   <data name="Admin.Equipment.CategoryRequired" xml:space="preserve"><value>类别为必填项。</value></data>
   <data name="Admin.Equipment.AffiliateUrlRequired" xml:space="preserve"><value>联盟链接为必填项。</value></data>
   <data name="Admin.Equipment.ImageRequired" xml:space="preserve"><value>设备照片为必填项。请输入网址或选择文件。</value></data>
-  <data name="Home.HowDetail1" xml:space="preserve">
-    <value>输入就寝和起床时间，再评价睡眠质量和休息感受。您也可以记录当天的习惯。</value>
+  <data name="Navigation.Assistant" xml:space="preserve">
+    <value>助手</value>
   </data>
-  <data name="Home.HowDetail2" xml:space="preserve">
-    <value>Sleeptrack 根据睡眠时长、睡眠质量和作息规律计算满分为 100 的评分。</value>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>睡眠助手</value>
   </data>
-  <data name="Home.HowDetail3" xml:space="preserve">
-    <value>比较 7 天、30 天或 90 天的记录，查看作息和评分的变化。</value>
+  <data name="Assistant.Intro" xml:space="preserve">
+    <value>可以询问你的夜间记录、评分或习惯。助手会读取你最近 14 晚的记录。</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>你的问题</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Assistant.Clear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="Assistant.You" xml:space="preserve">
+    <value>你</value>
+  </data>
+  <data name="Assistant.Bot" xml:space="preserve">
+    <value>助手</value>
+  </data>
+  <data name="Assistant.Thinking" xml:space="preserve">
+    <value>助手正在思考…</value>
+  </data>
+  <data name="Assistant.Error" xml:space="preserve">
+    <value>助手无法回答，请稍后再试。</value>
+  </data>
+  <data name="Assistant.Unavailable" xml:space="preserve">
+    <value>此服务器未配置助手。</value>
+  </data>
+  <data name="Assistant.EmptyQuestion" xml:space="preserve">
+    <value>请先输入问题。</value>
+  </data>
+  <data name="Assistant.Disclaimer" xml:space="preserve">
+    <value>评分由应用计算，而非助手。其回答不能替代医疗建议。</value>
   </data>
 </root>
