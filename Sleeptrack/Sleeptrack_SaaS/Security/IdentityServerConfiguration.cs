@@ -72,18 +72,6 @@ public static class IdentityServerConfiguration
         },
         new Client
         {
-            ClientId = MobileClientId,
-            ClientName = "Sleeptrack Mobile",
-            AllowedGrantTypes = GrantTypes.Code,
-            RequireClientSecret = false,
-            RequirePkce = true,
-            RequireConsent = false,
-            AccessTokenLifetime = 600,
-            RedirectUris = ["com.sleeptrack.mobile://auth"],
-            AllowedScopes = [IdentityServerConstants.StandardScopes.OpenId, ApiScope]
-        },
-        new Client
-        {
             ClientId = SwaggerClientId,
             ClientName = "Sleeptrack Swagger UI",
             AllowedGrantTypes = GrantTypes.Code,
