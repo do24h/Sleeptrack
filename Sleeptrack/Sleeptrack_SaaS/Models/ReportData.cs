@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
 namespace Sleeptrack_SaaS.Models { 
 
@@ -22,6 +22,9 @@ public class ReportData
 
     // Résumé narratif facultatif, stocké avec les données du rapport.
     public string? AiSummary { get; set; }
+
+    // Langue du texte fourni par le service externe. Les résumés locaux sont recréés à la lecture.
+    public string? AiSummaryLanguage { get; set; }
 }
 
 public static class ReportJson

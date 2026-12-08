@@ -95,11 +95,11 @@ public class ReportDetailsViewModel
     private string BuildLinePath() => TrendDots.Count == 0
         ? string.Empty
         : string.Join(" ", TrendDots.Select((point, index) =>
-            $"{(index == 0 ? "M" : "L")}{point.X:0.##} {point.Y:0.##}"));
+            FormattableString.Invariant($"{(index == 0 ? "M" : "L")}{point.X:0.##} {point.Y:0.##}")));
 
     private string BuildAreaPath() => TrendDots.Count == 0
         ? string.Empty
-        : $"{LinePath} L{TrendDots[^1].X:0.##} 245 L{TrendDots[0].X:0.##} 245 Z";
+        : FormattableString.Invariant($"{LinePath} L{TrendDots[^1].X:0.##} 245 L{TrendDots[0].X:0.##} 245 Z");
 }
 
 public record TrendDot(double X, double Y);

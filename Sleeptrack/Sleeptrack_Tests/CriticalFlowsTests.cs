@@ -110,6 +110,44 @@ public sealed class CriticalFlowsTests : IDisposable
         var spend = Assert.Single(entries, entry => entry.Type == CreditTransactionType.Spend);
         Assert.Equal(-1, spend.Amount);
         Assert.Equal(9, spend.Balance);
+
+        var data = Sleeptrack_SaaS.Models.ReportJson.ReadData(savedReport.ScoresJson);
+        data.AiSummary = "Ancien résumé enregistré en français.";
+        data.AiSummaryLanguage = null;
+        data.Points =
+        [
+            new(DateOnly.FromDateTime(savedReport.DateRangeStart), 1, 0, 0, 1, 0),
+            new(DateOnly.FromDateTime(savedReport.DateRangeEnd).AddDays(1), 99, 40, 30, 29, 0)
+        ];
+        savedReport.ScoresJson = Sleeptrack_SaaS.Models.ReportJson.Serialize(data);
+        await db.SaveChangesAsync();
+
+        var expectedSummaries = new (string Culture, string Title, string Text)[]
+        {
+            ("fr-CA", "Résumé IA", "votre score global moyen"),
+            ("en-CA", "AI summary", "your average overall score"),
+            ("es-ES", "Resumen con IA", "su puntuación media global"),
+            ("ar-MA", "ملخّص بالذكاء الاصطناعي", "متوسط نتيجتك الإجمالية"),
+            ("hi-IN", "AI सारांश", "आपका औसत कुल स्कोर"),
+            ("ht-HT", "Rezime IA", "nòt mwayèn global ou"),
+            ("ja-JP", "AIによる要約", "総合スコアの平均"),
+            ("ur-PK", "AI خلاصہ", "آپ کا اوسط مجموعی اسکور"),
+            ("zh-CN", "AI小结", "您的综合平均分")
+        };
+        foreach (var (culture, title, text) in expectedSummaries)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"/reports/{savedReport.Id}");
+            request.Headers.AcceptLanguage.ParseAdd(culture);
+            using var details = await _client.SendAsync(request);
+            details.EnsureSuccessStatusCode();
+            var html = WebUtility.HtmlDecode(await details.Content.ReadAsStringAsync());
+            Assert.Contains(title, html);
+            Assert.Contains(text, html);
+            Assert.DoesNotContain("Ancien résumé", html);
+            Assert.Contains("M10 242.85 L690 32.15", html);
+            Assert.Contains("cy=\"242.85\"", html);
+        }
+        Assert.Equal(2, await db.CreditTransactions.CountAsync(entry => entry.UserId == savedReport.UserId));
     }
 
     [Fact]

@@ -154,9 +154,10 @@ builder.Services.AddScoped<IPaymentService, StripePaymentService>();
 // US-63 — résumé narratif. Avec une clé, on appelle le service externe ; sans clé, un
 // repli local compose la phrase à partir des scores, en l'annonçant explicitement.
 builder.Services.AddHttpClient();
+builder.Services.AddScoped<LocalAiSummaryService>();
 builder.Services.AddScoped<IAiSummaryService>(services =>
     string.IsNullOrWhiteSpace(builder.Configuration["Ai:ApiKey"])
-        ? new LocalAiSummaryService(services.GetRequiredService<IStringLocalizer<SharedResource>>())
+        ? services.GetRequiredService<LocalAiSummaryService>()
         : new HttpAiSummaryService(
             services.GetRequiredService<IHttpClientFactory>(),
             services.GetRequiredService<IConfiguration>(),
