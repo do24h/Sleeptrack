@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -757,6 +757,9 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>Se aplikasyon an ki kalkile nòt yo, pa asistan an. Repons li yo pa ranplase konsèy yon doktè.</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>Antre lè ou al dòmi ak lè ou leve, epi evalye kalite dòmi ou ak jan ou santi ou repoze. Ou ka anrejistre abitid ou pandan jounen an tou.</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack kalkile yon nòt sou 100 selon konbyen tan ou dòmi, kalite dòmi ou ak regilarite lè ou dòmi ak lè ou leve.</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>Konpare nwit ou yo sou 7, 30 oswa 90 jou. Gade tandans yo pou wè kijan orè dòmi ou ak nòt ou yo chanje.</value></data>
   <data name="Navigation.Messages" xml:space="preserve">
     <value>Mesaj</value>
   </data>

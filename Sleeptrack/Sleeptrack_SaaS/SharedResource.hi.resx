@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -757,6 +757,9 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>अंक एप्लिकेशन द्वारा गिने जाते हैं, सहायक द्वारा नहीं। इसके उत्तर चिकित्सा सलाह नहीं हैं।</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>अपने सोने और जागने का समय दर्ज करें। फिर नींद की गुणवत्ता और आप कितना तरोताज़ा महसूस करते हैं, इसका आकलन करें। आप अपनी रोज़ की आदतें भी दर्ज कर सकते हैं।</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack नींद की अवधि, उसकी गुणवत्ता और आपके सोने-जागने के समय की नियमितता के आधार पर 100 में से स्कोर देता है।</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>7, 30 या 90 दिनों की अपनी रातों की तुलना करें। रुझानों में देखें कि आपके सोने-जागने का समय और स्कोर कैसे बदलते हैं।</value></data>
   <data name="Navigation.Messages" xml:space="preserve">
     <value>संदेश</value>
   </data>

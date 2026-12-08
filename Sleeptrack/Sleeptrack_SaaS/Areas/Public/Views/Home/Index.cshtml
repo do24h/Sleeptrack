@@ -15,7 +15,7 @@
                     <a class="st-landing__button" href="/register">@L["Common.StartFree"]</a>
                     <a class="st-landing__button st-landing__button--ghost" href="/login">@L["Common.SignIn"]</a>
                 </div>
-                <p class="st-landing__fine">@L["Home.CreditOffer", SleeptrackRules.FreeCreditsOnSignup] · FR · EN · ES · @L["Home.NoSensor"]</p>
+                <p class="st-landing__fine">@L["Home.CreditOffer", SleeptrackRules.FreeCreditsOnSignup]</p>
             </div>
             <div class="st-landing__dial">
                 <div class="st-landing__rings">
@@ -78,7 +78,7 @@
                     {
                         <li>
                             <h3>@L[$"Home.Step{step}Title"]</h3>
-                            <p>@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "fr" or "en" or "es" ? L[$"Home.HowDetail{step}"] : L[$"Home.Step{step}Text"])</p>
+                            <p>@L[$"Home.HowDetail{step}"]</p>
                         </li>
                     }
                 </ol>
@@ -129,6 +129,7 @@
 }
 
 @section Scripts {
+    <script src="~/js/screens.js" asp-append-version="true"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
     <script src="~/js/chart-motion.js" asp-append-version="true"></script>
     <script src="~/js/home-trends.js" asp-append-version="true"></script>

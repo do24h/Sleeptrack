@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -757,6 +757,9 @@
   <data name="Assistant.Disclaimer" xml:space="preserve">
     <value>スコアはアプリケーションが計算しており、アシスタントではありません。回答は医療上の助言ではありません。</value>
   </data>
+  <data name="Home.HowDetail1" xml:space="preserve"><value>就寝時刻と起床時刻を入力し、睡眠の質と休めたと感じる度合いを評価します。日中の習慣も記録できます。</value></data>
+  <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrackは、睡眠時間、睡眠の質、就寝・起床時刻の規則性をもとに、100点満点でスコアを算出します。</value></data>
+  <data name="Home.HowDetail3" xml:space="preserve"><value>7日間、30日間、90日間の睡眠を比較できます。傾向を見て、就寝・起床時刻やスコアの変化を確認しましょう。</value></data>
   <data name="Navigation.Messages" xml:space="preserve">
     <value>メッセージ</value>
   </data>

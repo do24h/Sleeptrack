@@ -148,3 +148,28 @@ body[data-theme="dark"] .st-landing {
     from { opacity: 0; transform: translateY(14px) scale(.94); }
     70% { opacity: 1; transform: scale(1.02); }
 }
+
+.public-header__theme {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    inline-size: 42px;
+    block-size: 42px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.public-header__theme:hover { border-color: var(--brand-primary); }
+.public-header__theme .public-header__sun { display: none; }
+body[data-theme="dark"] .public-header__theme .public-header__moon { display: none; }
+body[data-theme="dark"] .public-header__theme .public-header__sun { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+    body[data-theme="auto"] .public-header__theme .public-header__moon { display: none; }
+    body[data-theme="auto"] .public-header__theme .public-header__sun { display: inline; }
+}

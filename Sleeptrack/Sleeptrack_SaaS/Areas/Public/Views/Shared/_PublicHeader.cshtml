@@ -9,6 +9,15 @@
     </nav>
     <div class="public-header__actions">
         <partial name="_LanguageSelector" />
+        @if (activeController == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+        {
+            <button type="button" class="public-header__theme" data-theme-toggle data-theme-save-url="/preferences/theme"
+                    aria-label="@L["Settings.Theme"]" title="@L["Settings.Theme"]">
+                <span class="public-header__moon" aria-hidden="true">☾</span>
+                <span class="public-header__sun" aria-hidden="true">☀</span>
+            </button>
+            <form id="theme-preference-antiforgery" hidden>@Html.AntiForgeryToken()</form>
+        }
         @if (User.Identity?.IsAuthenticated == true)
         {
             @if (User.IsInRole(AppRoles.User))
