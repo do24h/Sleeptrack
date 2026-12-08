@@ -1,10 +1,14 @@
 using System.Globalization;
 using System.Net;
+using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -64,6 +68,95 @@ public sealed class CriticalFlowsTests : IDisposable
         Assert.True(user.EmailConfirmed);
         using var login = await LoginAsync();
         AssertRedirect(login, "/tableau-de-bord");
+    }
+
+    [Fact]
+    public async Task La_configuration_2FA_affiche_un_QR_local_sans_mise_en_cache()
+    {
+        await SignInNewMemberAsync();
+
+        using var setup = await _client.GetAsync("/settings/2fa");
+        setup.EnsureSuccessStatusCode();
+        Assert.True(setup.Headers.CacheControl?.NoStore);
+        var html = await setup.Content.ReadAsStringAsync();
+        var image = Regex.Match(html, "src=\"data:image/png;base64,([^\"]+)\"");
+        Assert.True(image.Success);
+        var png = Convert.FromBase64String(WebUtility.HtmlDecode(image.Groups[1].Value));
+        Assert.Equal(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }, png[..8]);
+        Assert.Contains("id=\"copy-authenticator-key\"", html);
+
+        using var invalid = await PostFormAsync("/settings/2fa", "/settings/2fa", new() { ["Code"] = "invalid" });
+        invalid.EnsureSuccessStatusCode();
+        Assert.True(invalid.Headers.CacheControl?.NoStore);
+        Assert.Contains(image.Value, await invalid.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task Google_inscrit_le_courriel_verifie_et_conserve_le_retour_mobile()
+    {
+        using var factory = _factory.WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("Authentication:Google:ClientId", "google-test-client");
+            builder.UseSetting("Authentication:Google:ClientSecret", "fake-test-secret");
+            builder.ConfigureTestServices(services => services.PostConfigure<GoogleOptions>("Google", options =>
+                options.Backchannel = new HttpClient(new GoogleTestBackchannel())));
+        });
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false
+        });
+        const string returnUrl = "/connect/authorize/callback?client_id=sleeptrack-mobile";
+        using var challenge = await PostFormAsync("/login", "/login/google", new() { ["returnUrl"] = returnUrl }, client);
+        Assert.Equal(HttpStatusCode.Redirect, challenge.StatusCode);
+        var googleUrl = Assert.IsType<Uri>(challenge.Headers.Location);
+        Assert.Equal("accounts.google.com", googleUrl.Host);
+        var query = QueryHelpers.ParseQuery(googleUrl.Query);
+        Assert.Equal("S256", query["code_challenge_method"].ToString());
+
+        using var callback = await client.GetAsync(QueryHelpers.AddQueryString("/signin-google", new Dictionary<string, string?>
+        {
+            ["state"] = query["state"].ToString(), ["code"] = "fake-google-code"
+        }));
+        AssertRedirect(callback, "/login/google/complete");
+        var registration = callback.Headers.Location!.OriginalString;
+        var fields = new Dictionary<string, string>
+        {
+            ["Email"] = "different@example.test", ["DateOfBirth"] = "2000-01-01", ["Timezone"] = "America/Toronto",
+            ["TargetSleepHours"] = "8", ["Goal"] = "Mieux dormir", ["ConsentData"] = "true",
+            ["AcknowledgeNotMedical"] = "true", ["returnUrl"] = returnUrl
+        };
+        using var invalid = await PostFormAsync(registration, "/register/google", new(fields)
+        {
+            ["DateOfBirth"] = "2100-01-01"
+        }, client);
+        Assert.Equal(HttpStatusCode.OK, invalid.StatusCode);
+        using var registered = await PostFormAsync(registration, "/register/google", fields, client);
+        AssertRedirect(registered, "/connect/authorize/callback");
+        Assert.Equal(returnUrl, registered.Headers.Location!.OriginalString);
+        await using var db = _database.CreateContext();
+        var user = await db.Users.SingleAsync(item => item.Email == Email);
+        Assert.True(user.EmailConfirmed);
+        Assert.NotNull(user.SensitiveDataConsentAt);
+        Assert.Null(await db.Users.SingleOrDefaultAsync(item => item.Email == "different@example.test"));
+        Assert.Equal(10, (await db.CreditTransactions.SingleAsync(item => item.UserId == user.Id)).Balance);
+        Assert.Null(_email.ConfirmationLink);
+    }
+
+    private sealed class GoogleTestBackchannel : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            var payload = request.RequestUri?.Host switch
+            {
+                "oauth2.googleapis.com" => """{"access_token":"fake-token","token_type":"Bearer"}""",
+                "www.googleapis.com" => """{"sub":"google-test-subject","email":"integration@example.test","email_verified":true}""",
+                _ => throw new InvalidOperationException("Unexpected Google request.")
+            };
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(payload, Encoding.UTF8, "application/json")
+            });
+        }
     }
 
     [Fact]
@@ -140,12 +233,20 @@ public sealed class CriticalFlowsTests : IDisposable
             request.Headers.AcceptLanguage.ParseAdd(culture);
             using var details = await _client.SendAsync(request);
             details.EnsureSuccessStatusCode();
-            var html = WebUtility.HtmlDecode(await details.Content.ReadAsStringAsync());
+            var markup = await details.Content.ReadAsStringAsync();
+            var html = WebUtility.HtmlDecode(markup);
             Assert.Contains(title, html);
             Assert.Contains(text, html);
             Assert.DoesNotContain("Ancien résumé", html);
-            Assert.Contains("M10 242.85 L690 32.15", html);
-            Assert.Contains("cy=\"242.85\"", html);
+            var series = Regex.Match(markup, """<canvas id="sleep-trends"[^>]*data-series="([^"]+)"[^>]*>""");
+            Assert.True(series.Success, "Les données du graphique du rapport sont absentes.");
+            using var chart = JsonDocument.Parse(WebUtility.HtmlDecode(series.Groups[1].Value));
+            Assert.Equal(2, chart.RootElement.GetProperty("labels").GetArrayLength());
+            var dataset = Assert.Single(chart.RootElement.GetProperty("datasets").EnumerateArray());
+            Assert.Equal("score", dataset.GetProperty("yAxisID").GetString());
+            Assert.Equal(new[] { 1, 99 }, dataset.GetProperty("data").EnumerateArray().Select(point => point.GetInt32()).ToArray());
+            Assert.Contains("1/100", html);
+            Assert.Contains("99/100", html);
         }
         Assert.Equal(2, await db.CreditTransactions.CountAsync(entry => entry.UserId == savedReport.UserId));
     }
@@ -330,16 +431,17 @@ public sealed class CriticalFlowsTests : IDisposable
     });
 
     private async Task<HttpResponseMessage> PostFormAsync(
-        string formPath, string postPath, Dictionary<string, string> fields)
+        string formPath, string postPath, Dictionary<string, string> fields, HttpClient? client = null)
     {
-        using var page = await _client.GetAsync(formPath);
+        client ??= _client;
+        using var page = await client.GetAsync(formPath);
         page.EnsureSuccessStatusCode();
         var html = await page.Content.ReadAsStringAsync();
         var token = Regex.Match(html, """name="__RequestVerificationToken"[^>]*value="([^"]+)"[^>]*>""");
         Assert.True(token.Success, $"Jeton anti-CSRF absent sur {formPath}.");
         fields.Add("__RequestVerificationToken", WebUtility.HtmlDecode(token.Groups[1].Value));
         using var content = new FormUrlEncodedContent(fields);
-        return await _client.PostAsync(postPath, content);
+        return await client.PostAsync(postPath, content);
     }
 
     private static void AssertRedirect(HttpResponseMessage response, string path)

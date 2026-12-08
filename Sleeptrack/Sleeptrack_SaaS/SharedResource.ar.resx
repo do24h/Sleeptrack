@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>الفرق عن الفترة السابقة: {0:+0.0;-0.0;0.0} نقطة</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>عرض بيانات الرسم البياني</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>مدة النوم (س)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>الانحراف المعياري لوقت النوم (س)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>الانحراف المعياري لوقت الاستيقاظ (س)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>تباين وقت النوم (س)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>تباين وقت الاستيقاظ (س)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>الدرجة من 100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>الساعات</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>مقالات عن النوم</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>عرض المقالات</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>ستظهر المقالات المنشورة هنا.</value></data>
@@ -643,9 +645,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>الأرصدة الممنوحة</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>مشتريات Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>الإيرادات</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>معاملات الأرصدة (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>معاملات الأرصدة</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>المرجع</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>طلبات Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>طلبات Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>الحالة</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>لا توجد طلبات.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>للقراءة فقط: السجلّ محفوظ للتدقيق.</value></data>
@@ -811,4 +813,14 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>كل المحادثات</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>لون الساعة</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>مثل اللافتة</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>تسجيل الدخول باستخدام Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>تعذر تسجيل الدخول باستخدام Google. حاول مجددًا أو استخدم بريدك الإلكتروني.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>هذا البريد مسجل بالفعل. سجّل الدخول ببريدك ثم اربط Google في ملفك الشخصي.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>ربط حساب Google</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>تم ربط حساب Google الخاص بك.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>تعذر ربط الحساب. استخدم البريد الإلكتروني المؤكد نفسه في ملفك الشخصي.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>امسح رمز الاستجابة السريعة باستخدام تطبيق المصادقة.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>أو</value></data>
 </root>

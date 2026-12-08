@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>Diferans ak peryòd anvan an: {0:+0.0;-0.0;0.0} pwen</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>Wè done grafik la</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>Tan dòmi (è)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Eka tip lè kouche (è)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Eka tip lè leve (è)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Varyasyon lè kouche (è)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Varyasyon lè leve (è)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>Nòt sou 100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>Èdtan</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>Atik sou dòmi</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>Wè atik yo</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>Atik ki pibliye yo ap parèt isit la.</value></data>
@@ -643,9 +645,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Kredi bay</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Acha Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revni</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Tranzaksyon kredi (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Tranzaksyon kredi</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Referans</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Kòmand Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Kòmand Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Estati</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>Pa gen kòmand.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Lekti sèlman: istorik konsève pou odit.</value></data>
@@ -811,4 +813,14 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>Tout konvèsasyon</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Koulè revèy la</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Menm ak banyè a</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Konekte ak Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Koneksyon Google la echwe. Eseye ankò oswa sèvi ak imel ou.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>Imel sa a deja anrejistre. Konekte ak imel ou epi konekte Google nan pwofil ou.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Lye kont Google mwen</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Kont Google ou lye.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Nou pa t kapab lye kont lan. Sèvi ak menm imel verifye ki nan pwofil ou a.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Eskane kòd QR sa a ak aplikasyon otantifikasyon ou.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>oswa</value></data>
 </root>

@@ -1020,8 +1020,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>Écart avec la période précédente : {0:+0.0;-0.0;0.0} points</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>Voir les données du graphique</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>Durée de sommeil (h)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Écart-type du coucher (h)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Écart-type du lever (h)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Variabilité du coucher (h)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Variabilité du lever (h)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>Score /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>Heures</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>Articles sur le sommeil</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>Voir les articles</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>Les articles publiés apparaîtront ici.</value></data>
@@ -1313,9 +1315,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Crédits octroyés</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Achats Stripe</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revenus</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Transactions de crédits (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Transactions de crédits</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Référence</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Commandes Stripe (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Commandes Stripe</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Statut</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>Aucune commande.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Lecture seule : historique conservé pour audit.</value></data>
@@ -1483,4 +1485,14 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>Indiquez vos heures de coucher et de lever, puis évaluez votre qualité de sommeil et votre sensation de repos. Vous pouvez aussi noter vos habitudes de la journée.</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calcule un score sur 100 à partir de la durée du sommeil, de sa qualité et de la régularité de vos horaires.</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>Comparez vos nuits sur 7, 30 ou 90 jours. Consultez les tendances pour voir comment vos horaires et vos scores évoluent.</value></data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Couleur de l’horloge</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Comme la bannière</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Se connecter avec Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>La connexion Google a échoué. Réessaie ou utilise ton courriel.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>Ce courriel est déjà inscrit. Connecte-toi par courriel, puis lie Google dans ton profil.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Lier mon compte Google</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Ton compte Google est lié.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Impossible de lier ce compte Google. Utilise la même adresse confirmée que dans ton profil.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Scannez ce code QR avec votre application d’authentification.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>ou</value></data>
 </root>

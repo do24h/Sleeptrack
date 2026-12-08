@@ -2132,7 +2132,7 @@ progress::-webkit-progress-value {
 .range-label output {
     float: right;
     font-weight: bold;
-    color: #182422
+    color: var(--text, inherit)
 }
 
 .range-label input {
@@ -5866,4 +5866,56 @@ body.public[data-theme="dark"]:has(:is(.articles-page, .article-detail, .equipme
         background-color: #ffc58a;
         color: #171a3d;
     }
+}
+
+.banner-actions {
+    display: contents;
+}
+
+.banner-actions > * {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.banner .banner-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .banner.banner--compact {
+        display: flex;
+        min-height: 0;
+        padding: 8px 14px;
+        gap: 8px;
+    }
+
+    .banner--compact .clock {
+        margin-inline-end: auto;
+    }
+
+    .banner.banner--compact .banner-menu-toggle {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        font-size: 26px;
+        line-height: 1;
+    }
+
+    .banner--compact .banner-actions {
+        display: none;
+        flex: 0 0 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .banner--compact .banner-menu-toggle[aria-expanded="true"] + .banner-actions {
+        display: grid;
+    }
+
 }

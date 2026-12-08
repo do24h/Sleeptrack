@@ -4,20 +4,27 @@
 @model RegisterViewModel
 @{
     ViewData["Title"] = L["Register.Title"];
+    var googleRegistration = ViewData["GoogleRegistration"] is true;
 }
 
 <section class="register-layout">
     <div class="auth-card auth-card--wide">
         <h1>@L["Register.Title"]</h1>
         <p class="muted">@L["Register.Intro"]</p>
-        <form method="post" asp-area="Public" asp-controller="Account" asp-action="Register" asp-antiforgery="true">
+        <form method="post" asp-area="Public" asp-controller="Account" asp-action="@(googleRegistration ? "RegisterGoogle" : "Register")" asp-antiforgery="true">
+            @if (googleRegistration)
+            {
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            }
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="register-grid">
                 <label asp-for="Email" class="span-2">
                     <span class="register-field-label">@L["Register.Email"]</span>
-                    <input asp-for="Email" type="email" autocomplete="email" placeholder="rose@example.com" />
+                    <input asp-for="Email" type="email" autocomplete="email" placeholder="rose@example.com" readonly="@googleRegistration" />
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </label>
+                @if (!googleRegistration)
+                {
                 <label asp-for="Password">
                     <span class="register-field-label">@L["Register.Password"]</span>
                     <input asp-for="Password" type="password" autocomplete="new-password" />
@@ -29,6 +36,7 @@
                     <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
                     <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                 </label>
+                }
                 <label asp-for="DateOfBirth">
                     <span class="register-field-label">@L["Register.DateOfBirth"]</span>
                     <input asp-for="DateOfBirth" aria-describedby="DateOfBirth-error" type="date" max="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />

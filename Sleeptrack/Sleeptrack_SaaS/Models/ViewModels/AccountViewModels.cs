@@ -93,6 +93,9 @@ public class PreferencesViewModel
     [Display(Name = "Settings.Banner"), RegularExpression("^(rose|night|dawn)$", ErrorMessage = "Settings.InvalidBanner")]
     public string Banner { get; set; } = "rose";
 
+    [RegularExpression("^(match|rose|night|dawn)$", ErrorMessage = "Settings.InvalidBanner")]
+    public string ClockColor { get; set; } = "match";
+
     [Display(Name = "Settings.ShowClock")]
     public bool ShowClock { get; set; } = true;
 

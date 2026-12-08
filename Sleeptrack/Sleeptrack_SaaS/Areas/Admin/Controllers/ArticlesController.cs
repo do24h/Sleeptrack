@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Microsoft.Extensions.Localization;
 using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
@@ -165,7 +166,8 @@ public class ArticlesController(AppDbContext db, IStringLocalizer<SharedResource
             photos.TryDelete(uploaded);
             return NotFound();
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 }
+            or PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
         {
             photos.TryDelete(uploaded);
             return DuplicateSlug(form);

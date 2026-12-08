@@ -861,3 +861,7 @@ textarea.input-validation-error {
 .st-error-text:empty {
     display: none;
 }
+
+.st-report-trend-data {
+    margin-top: 12px;
+}

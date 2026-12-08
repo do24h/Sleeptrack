@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>پچھلی مدت سے فرق: {0:+0.0;-0.0;0.0} پوائنٹ</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>گراف کا ڈیٹا دیکھیں</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>سونے کا دورانیہ (گھنٹے)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>سونے کے وقت کا معیاری انحراف (گھنٹے)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>جاگنے کے وقت کا معیاری انحراف (گھنٹے)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>سونے کے وقت میں تبدیلی (گھنٹے)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>جاگنے کے وقت میں تبدیلی (گھنٹے)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>اسکور /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>گھنٹے</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>نیند پر مضامین</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>مضامین دیکھیں</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>شائع شدہ مضامین یہاں دکھائے جائیں گے۔</value></data>
@@ -643,9 +645,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>دیے گئے کریڈٹ</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe خریداریاں</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>آمدنی</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>کریڈٹ لین دین (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>کریڈٹ لین دین</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>حوالہ</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe آرڈرز (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe آرڈرز</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>حالت</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>کوئی آرڈر نہیں۔</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>صرف پڑھنے کے لیے: آڈٹ کے لیے تاریخ محفوظ رکھی گئی ہے۔</value></data>
@@ -811,4 +813,14 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>تمام گفتگو</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>گھڑی کا رنگ</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>بینر جیسا</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Google سے سائن اِن کریں</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google سے سائن اِن نہیں ہوا۔ دوبارہ کوشش کریں یا ای میل استعمال کریں۔</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>یہ ای میل پہلے سے رجسٹرڈ ہے۔ ای میل سے سائن اِن کریں اور پروفائل میں Google جوڑیں۔</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>میرا Google اکاؤنٹ جوڑیں</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>آپ کا Google اکاؤنٹ جڑ گیا ہے۔</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>اکاؤنٹ نہیں جڑ سکا۔ پروفائل والی تصدیق شدہ ای میل استعمال کریں۔</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>اپنی تصدیقی ایپ سے یہ QR کوڈ اسکین کریں۔</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>یا</value></data>
 </root>

@@ -14,4 +14,9 @@ build-dotnet:
   script:
     - dotnet restore Sleeptrack/Sleeptrack.slnx
     - dotnet build Sleeptrack/Sleeptrack.slnx --configuration Release --no-restore
-    - dotnet test Sleeptrack/Sleeptrack.slnx --configuration Release --no-build --no-restore
+    - dotnet test Sleeptrack/Sleeptrack.slnx --configuration Release --no-build --no-restore --logger trx --results-directory "$CI_PROJECT_DIR/TestResults"
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - TestResults/

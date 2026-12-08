@@ -65,8 +65,8 @@ body.app[data-theme] .sidebar__nav a:is(.active, :hover) {
     color: var(--text);
 }
 
-body.app[data-banner="rose"] .banner {
-    background: linear-gradient(115deg, #eee5ff, #d7cdf6);
+body.app[data-theme][data-banner="rose"] .banner {
+    background: linear-gradient(115deg, #ffdbe8, #efa6c3);
 }
 body.app[data-banner="dawn"] .banner {
     background: linear-gradient(115deg, #ffe9c9, #f2c9b0);
@@ -74,10 +74,17 @@ body.app[data-banner="dawn"] .banner {
 body.app[data-banner="night"] .banner {
     background: radial-gradient(ellipse at top right, #3a3f93, transparent 72%), linear-gradient(145deg, #12163a, #252a67);
 }
-body.app[data-banner="rose"] .banner .clock > span,
-body.app[data-banner="dawn"] .banner .clock > span {
-    background-color: #3a3776;
+body.app[data-theme] .banner .clock[data-clock-color="night"] > span {
+    background: #3a3776;
     color: #fff;
+}
+body.app[data-theme] .banner .clock[data-clock-color="rose"] > span {
+    background: #f6a9c7;
+    color: #351727;
+}
+body.app[data-theme] .banner .clock[data-clock-color="dawn"] > span {
+    background: #ffd5a3;
+    color: #3d2517;
 }
 
 body:is(.public, .app) :is(.button, .public-header__register, .public-header__dashboard):not(.neutral, .danger, .pink) {

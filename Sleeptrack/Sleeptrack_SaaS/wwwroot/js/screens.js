@@ -61,6 +61,25 @@ document.querySelector('[data-night-form]')?.addEventListener('reset', event => 
         input.dispatchEvent(new Event('input'))));
 });
 
+const bannerMenu = document.querySelector('.banner-menu-toggle');
+if (bannerMenu) {
+    const banner = bannerMenu.closest('.banner');
+    const closeMenu = () => bannerMenu.setAttribute('aria-expanded', 'false');
+    banner.classList.add('banner--compact');
+    bannerMenu.addEventListener('click', () => {
+        bannerMenu.setAttribute('aria-expanded', String(bannerMenu.getAttribute('aria-expanded') !== 'true'));
+    });
+    banner.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && bannerMenu.getAttribute('aria-expanded') === 'true') {
+            closeMenu();
+            bannerMenu.focus();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!banner.contains(event.target)) closeMenu();
+    });
+}
+
 function updateClock() {
     const clock = document.querySelector('.clock[data-clock-format]');
     const h = document.querySelector('[data-hour]');

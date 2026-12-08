@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -5,7 +7,9 @@ using Sleeptrack_SaaS.Data;
 using Sleeptrack_SaaS.Models.Entities;
 using Sleeptrack_SaaS.Models.ViewModels;
 using Sleeptrack_SaaS.Services;
+using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
+using System.Security.Claims;
 
 namespace Sleeptrack_SaaS.Areas.Public.Controllers;
 
@@ -38,9 +42,10 @@ public class AccountController : Controller
     }
 
     [HttpGet("login")]
-    public IActionResult Login(string? returnUrl)
+    public IActionResult Login(string? returnUrl, bool googleError = false)
     {
         ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+        if (googleError) ModelState.AddModelError(string.Empty, _localizer["Account.GoogleFailed"]);
         return View();
     }
 
@@ -79,6 +84,82 @@ public class AccountController : Controller
         return View();
     }
 
+    [HttpPost("login/google")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GoogleLogin(string? returnUrl)
+    {
+        if (!await GoogleEnabledAsync()) return NotFound();
+        var destination = LocalReturnUrl(returnUrl);
+        var callback = Url.Action(nameof(GoogleCallback), new { returnUrl = destination });
+        var properties = _signInManager.ConfigureExternalAuthenticationProperties("Google", callback);
+        properties.Items["returnUrl"] = destination;
+        return Challenge(properties, "Google");
+    }
+
+    [HttpGet("login/google/complete")]
+    public async Task<IActionResult> GoogleCallback(string? returnUrl)
+    {
+        var info = await _signInManager.GetExternalLoginInfoAsync();
+        var email = info?.Principal.FindFirstValue(ClaimTypes.Email);
+        if (info is null || info.LoginProvider != "Google" || string.IsNullOrWhiteSpace(email))
+            return GoogleLoginError("Account.GoogleFailed", returnUrl);
+
+        var destination = LocalReturnUrl(returnUrl);
+        var result = await _signInManager.ExternalLoginSignInAsync(info.LoginProvider, info.ProviderKey,
+            isPersistent: false, bypassTwoFactor: false);
+        if (result.Succeeded) return LocalRedirect(destination);
+        if (result.RequiresTwoFactor)
+            return RedirectToAction("Login", "TwoFactor", new { rememberMe = false, returnUrl = destination });
+        if (result.IsLockedOut) return GoogleLoginError("Account.LoginLocked", returnUrl);
+        if (result.IsNotAllowed) return GoogleLoginError("Account.GoogleFailed", returnUrl);
+        if (await _userManager.FindByEmailAsync(email) is not null)
+            return GoogleLoginError("Account.GoogleAlreadyRegistered", returnUrl);
+
+        ViewData["GoogleRegistration"] = true;
+        ViewData["ReturnUrl"] = destination;
+        return View(nameof(Register), new RegisterViewModel { Email = email, Timezone = "America/Toronto", TargetSleepHours = 8 });
+    }
+
+    [Authorize(Roles = AppRoles.User)]
+    [HttpPost("settings/profile/google")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> LinkGoogle()
+    {
+        var userId = _userManager.GetUserId(User);
+        if (userId is null || !await GoogleEnabledAsync()) return NotFound();
+        var callback = Url.Action(nameof(LinkGoogleCallback));
+        return Challenge(_signInManager.ConfigureExternalAuthenticationProperties("Google", callback, userId), "Google");
+    }
+
+    [Authorize(Roles = AppRoles.User)]
+    [HttpGet("settings/profile/google/complete")]
+    public async Task<IActionResult> LinkGoogleCallback()
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user is null) return Challenge();
+
+        var info = await _signInManager.GetExternalLoginInfoAsync(user.Id);
+        var email = info?.Principal.FindFirstValue(ClaimTypes.Email);
+        var linked = info?.LoginProvider == "Google" && user.EmailConfirmed &&
+            string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase) &&
+            (await _userManager.AddLoginAsync(user, info)).Succeeded;
+        await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+        TempData["GoogleLinkResult"] = linked ? "Account.GoogleLinked" : "Account.GoogleLinkFailed";
+        return Redirect("/settings/profile");
+    }
+
+    private async Task<bool> GoogleEnabledAsync() =>
+        (await _signInManager.GetExternalAuthenticationSchemesAsync()).Any(scheme => scheme.Name == "Google");
+
+    private string LocalReturnUrl(string? returnUrl) => Url.IsLocalUrl(returnUrl) ? returnUrl! : "/tableau-de-bord";
+
+    private IActionResult GoogleLoginError(string resource, string? returnUrl)
+    {
+        ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+        ModelState.AddModelError(string.Empty, _localizer[resource]);
+        return View(nameof(Login));
+    }
+
     [HttpGet("register")]
     public IActionResult Register() => View(new RegisterViewModel
     {
@@ -88,7 +169,35 @@ public class AccountController : Controller
 
     [HttpPost("register")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Register(RegisterViewModel model)
+    public Task<IActionResult> Register(RegisterViewModel model) => RegisterAsync(model);
+
+    [HttpPost("register/google")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RegisterGoogle(RegisterViewModel model, string? returnUrl)
+    {
+        var info = await _signInManager.GetExternalLoginInfoAsync();
+        var email = info?.Principal.FindFirstValue(ClaimTypes.Email);
+        if (info is null || info.LoginProvider != "Google" || string.IsNullOrWhiteSpace(email))
+            return GoogleLoginError("Account.GoogleFailed", returnUrl);
+        if (await _userManager.FindByEmailAsync(email) is not null)
+            return GoogleLoginError("Account.GoogleAlreadyRegistered", returnUrl);
+
+        model.Email = email;
+        ModelState.Remove(nameof(model.Email));
+        ModelState.Remove(nameof(model.Password));
+        ModelState.Remove(nameof(model.ConfirmPassword));
+        if (ModelState.IsValid)
+        {
+            foreach (var error in model.Validate(new ValidationContext(model)))
+            foreach (var field in error.MemberNames)
+                ModelState.AddModelError(field, _localizer[error.ErrorMessage!]);
+        }
+        ViewData["GoogleRegistration"] = true;
+        ViewData["ReturnUrl"] = LocalReturnUrl(returnUrl);
+        return await RegisterAsync(model, info, returnUrl);
+    }
+
+    private async Task<IActionResult> RegisterAsync(RegisterViewModel model, ExternalLoginInfo? google = null, string? returnUrl = null)
     {
         if (!model.ConsentData)
             ModelState.AddModelError(nameof(model.ConsentData), _localizer["Register.ConsentRequired"]);
@@ -96,12 +205,13 @@ public class AccountController : Controller
         if (!model.AcknowledgeNotMedical)
             ModelState.AddModelError(nameof(model.AcknowledgeNotMedical), _localizer["Register.MedicalNoticeRequired"]);
 
-        if (!ModelState.IsValid) return View(model);
+        if (!ModelState.IsValid) return View(nameof(Register), model);
 
         var user = new ApplicationUser
         {
             UserName = model.Email,
             Email = model.Email,
+            EmailConfirmed = google is not null,
             DateOfBirth = model.DateOfBirth!.Value,
             Timezone = model.Timezone,
             TargetSleepHours = model.TargetSleepHours!.Value,
@@ -113,19 +223,20 @@ public class AccountController : Controller
         // Tout ou rien : le compte et les 10 crédits gratuits sont créés ensemble.
         await using var tx = await _db.Database.BeginTransactionAsync();
 
-        var result = await _userManager.CreateAsync(user, model.Password);
+        var result = google is null ? await _userManager.CreateAsync(user, model.Password) : await _userManager.CreateAsync(user);
+        if (result.Succeeded && google is not null) result = await _userManager.AddLoginAsync(user, google);
         if (!result.Succeeded)
         {
             foreach (var error in result.Errors)
                 ModelState.AddModelError(string.Empty, error.Description);
-            return View(model);
+            return View(nameof(Register), model);
         }
 
         var roleResult = await _userManager.AddToRoleAsync(user, AppRoles.User);
         if (!roleResult.Succeeded)
         {
             ModelState.AddModelError(string.Empty, _localizer["Account.RoleAssignmentFailed"]);
-            return View(model);
+            return View(nameof(Register), model);
         }
 
         _db.CreditTransactions.Add(new CreditTransaction
@@ -137,6 +248,13 @@ public class AccountController : Controller
         });
         await _db.SaveChangesAsync();
         await tx.CommitAsync();
+
+        if (google is not null)
+        {
+            await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+            await _signInManager.SignInAsync(user, isPersistent: false, authenticationMethod: google.LoginProvider);
+            return LocalRedirect(LocalReturnUrl(returnUrl));
+        }
 
         try
         {

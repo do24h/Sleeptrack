@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>与上一期相比：{0:+0.0;-0.0;0.0}分</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>查看图表数据</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>睡眠时长（小时）</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>入睡时间标准差（小时）</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床时间标准差（小时）</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>入睡时间波动（小时）</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床时间波动（小时）</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>评分 /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>小时</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>睡眠相关文章</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>查看文章</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>已发布的文章将显示在这里。</value></data>
@@ -811,4 +813,14 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>全部会话</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>时钟颜色</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>与横幅一致</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>使用 Google 登录</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google 登录失败。请重试或使用电子邮箱登录。</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>此邮箱已注册。请使用邮箱登录，然后在个人资料中关联 Google。</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>关联我的 Google 账号</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Google 账号已关联。</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>无法关联此账号。请使用个人资料中相同的已验证邮箱。</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>用你的身份验证应用扫描此二维码。</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>或</value></data>
 </root>

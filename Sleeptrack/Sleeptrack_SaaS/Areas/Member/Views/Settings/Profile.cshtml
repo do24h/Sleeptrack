@@ -1,29 +1,45 @@
 @using Sleeptrack_SaaS.Models.ViewModels
 @model ProfileViewModel
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider AuthenticationSchemes
 @{
     ViewData["Title"] = L["Profile.Title"].Value;
 }
 <div class="form-layout profile-layout">
-    <section class="card entry-form profile-form">
-        <h2>@L["Profile.MyInfo"]</h2>
-        @if (TempData["ProfileSaved"] is not null) { <p role="status">@L["Profile.Saved"]</p> }
-        <form method="post" novalidate asp-area="Member" asp-controller="Settings" asp-action="Profile">
-            @Html.AntiForgeryToken()
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-grid">
-                <label class="wide">@L["Account.Email"]<input type="email" value="@Model.Email" readonly /></label>
-                <label class="wide">@L["Profile.Name"]<input asp-for="Name" maxlength="100" autocomplete="name" /></label>
-                <label class="profile-joined">@L["Admin.Users.Created"]<input type="text" value="@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")" readonly aria-readonly="true" /></label>
-                <label>@L["Register.DateOfBirth"]<input asp-for="DateOfBirth" type="date" required /><span asp-validation-for="DateOfBirth" class="text-danger"></span></label>
-                <label>@L["Profile.TargetSleep"]<input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required /><span asp-validation-for="TargetSleepHours" class="text-danger"></span></label>
-                <label>@L["Register.Goal"]<input asp-for="Goal" type="text" maxlength="200" /><span asp-validation-for="Goal" class="text-danger"></span></label>
-            </div>
-            <p class="muted">@L["Profile.Hint"]</p>
-            <div class="form-actions"><button class="button" type="submit">@L["Common.Save"]</button><a class="button neutral" href="/settings/profile">@L["Common.Cancel"]</a></div>
-        </form>
-    </section>
+    <div class="stack">
+        <section class="card entry-form profile-form">
+            <h2>@L["Profile.MyInfo"]</h2>
+            @if (TempData["ProfileSaved"] is not null) { <p role="status">@L["Profile.Saved"]</p> }
+            <form method="post" novalidate asp-area="Member" asp-controller="Settings" asp-action="Profile">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <div class="form-grid">
+                    <label class="wide">@L["Account.Email"]<input type="email" value="@Model.Email" readonly /></label>
+                    <label class="wide">@L["Profile.Name"]<input asp-for="Name" maxlength="100" autocomplete="name" /></label>
+                    <label class="profile-joined">@L["Admin.Users.Created"]<input type="text" value="@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")" readonly aria-readonly="true" /></label>
+                    <label>@L["Register.DateOfBirth"]<input asp-for="DateOfBirth" type="date" required /><span asp-validation-for="DateOfBirth" class="text-danger"></span></label>
+                    <label>@L["Profile.TargetSleep"]<input asp-for="TargetSleepHours" type="number" min="4" max="12" step="0.5" required /><span asp-validation-for="TargetSleepHours" class="text-danger"></span></label>
+                    <label>@L["Register.Goal"]<input asp-for="Goal" type="text" maxlength="200" /><span asp-validation-for="Goal" class="text-danger"></span></label>
+                </div>
+                <p class="muted">@L["Profile.Hint"]</p>
+                <div class="form-actions"><button class="button" type="submit">@L["Common.Save"]</button><a class="button neutral" href="/settings/profile">@L["Common.Cancel"]</a></div>
+            </form>
+        </section>
+    </div>
     <div class="stack profile-stack">
         <section class="card blue"><h2>@L["Credits.ColCredits"]</h2><strong class="huge">@Model.CreditBalance</strong><p><small>@L["Profile.CreditUnit"]</small></p></section>
+        @if (await AuthenticationSchemes.GetSchemeAsync("Google") is not null)
+        {
+            @if (TempData["GoogleLinkResult"] is string result)
+            {
+                <p role="status">@L[result]</p>
+            }
+            <form method="post" asp-area="Public" asp-controller="Account" asp-action="LinkGoogle" asp-antiforgery="true">
+                <button class="google-action" type="submit">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="" />
+                    <span>@L["Account.GoogleLink"]</span>
+                </button>
+            </form>
+        }
     </div>
 </div>
 

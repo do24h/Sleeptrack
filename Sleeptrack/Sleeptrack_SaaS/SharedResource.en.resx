@@ -1016,8 +1016,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>Change from previous period: {0:+0.0;-0.0;0.0} points</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>View chart data</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>Time asleep (h)</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Bedtime deviation (h)</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Wake time deviation (h)</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>Bedtime variability (h)</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>Wake time variability (h)</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>Score /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>Hours</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>Sleep articles</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>Browse articles</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>Published articles will appear here.</value></data>
@@ -1309,9 +1311,9 @@
   <data name="Admin.Credits.Awarded" xml:space="preserve"><value>Credits granted</value></data>
   <data name="Admin.Credits.StripePurchases" xml:space="preserve"><value>Stripe purchases</value></data>
   <data name="Admin.Credits.Revenue" xml:space="preserve"><value>Revenue</value></data>
-  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Credit transactions (CreditTransaction)</value></data>
+  <data name="Admin.Credits.TransactionsTitle" xml:space="preserve"><value>Credit transactions</value></data>
   <data name="Admin.Credits.ColReference" xml:space="preserve"><value>Reference</value></data>
-  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe orders (Order)</value></data>
+  <data name="Admin.Credits.OrdersTitle" xml:space="preserve"><value>Stripe orders</value></data>
   <data name="Admin.Credits.ColStatus" xml:space="preserve"><value>Status</value></data>
   <data name="Admin.Credits.EmptyOrders" xml:space="preserve"><value>No orders.</value></data>
   <data name="Admin.Credits.ReadOnly" xml:space="preserve"><value>Read-only: history kept for audit.</value></data>
@@ -1479,4 +1481,14 @@
   <data name="Home.HowDetail1" xml:space="preserve"><value>Enter your bedtime and wake-up time, then rate your sleep quality and how rested you feel. You can also log your daily habits.</value></data>
   <data name="Home.HowDetail2" xml:space="preserve"><value>Sleeptrack calculates a score out of 100 using sleep duration, quality and schedule regularity.</value></data>
   <data name="Home.HowDetail3" xml:space="preserve"><value>Compare your nights over 7, 30 or 90 days and see how your schedule and scores change.</value></data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>Clock color</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>Match banner</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Sign in with Google</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google sign-in failed. Try again or sign in with your email.</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>This email is already registered. Sign in with your email, then link Google in your profile.</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Link my Google account</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Your Google account is linked.</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>Could not link this Google account. Use the same confirmed email as in your profile.</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>Scan this QR code with your authenticator app.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>or</value></data>
 </root>

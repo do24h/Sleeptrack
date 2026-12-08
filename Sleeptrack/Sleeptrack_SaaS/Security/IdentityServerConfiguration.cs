@@ -4,7 +4,7 @@ using Duende.IdentityServer.Models;
 
 namespace Sleeptrack_SaaS.Security;
 
-// In-memory configuration for the first-party Sleeptrack API and browser clients.
+// In-memory configuration for the first-party Sleeptrack API and clients.
 // User accounts remain in the existing ASP.NET Identity database.
 public static class IdentityServerConfiguration
 {
@@ -38,6 +38,19 @@ public static class IdentityServerConfiguration
     [
         new Client
         {
+            ClientId = MobileClientId,
+            ClientName = "Sleeptrack Mobile",
+            AllowedGrantTypes = GrantTypes.Code,
+            RequireClientSecret = false,
+            RequirePkce = true,
+            RequireConsent = false,
+            AllowOfflineAccess = false,
+            AccessTokenLifetime = 600,
+            RedirectUris = ["com.sleeptrack.mobile://auth"],
+            AllowedScopes = [IdentityServerConstants.StandardScopes.OpenId, ApiScope]
+        },
+        new Client
+        {
             ClientId = ReactClientId,
             ClientName = "Sleeptrack React",
             AllowedGrantTypes = GrantTypes.Code,
@@ -56,18 +69,6 @@ public static class IdentityServerConfiguration
                 IdentityServerConstants.StandardScopes.Email,
                 ApiScope
             ]
-        },
-        new Client
-        {
-            ClientId = MobileClientId,
-            ClientName = "Sleeptrack Mobile",
-            AllowedGrantTypes = GrantTypes.Code,
-            RequireClientSecret = false,
-            RequirePkce = true,
-            RequireConsent = false,
-            AccessTokenLifetime = 600,
-            RedirectUris = ["com.sleeptrack.mobile://auth"],
-            AllowedScopes = [IdentityServerConstants.StandardScopes.OpenId, ApiScope]
         },
         new Client
         {

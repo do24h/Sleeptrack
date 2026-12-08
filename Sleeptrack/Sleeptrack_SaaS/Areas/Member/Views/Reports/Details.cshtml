@@ -1,3 +1,4 @@
+@using System.Text.Json
 @model ReportDetailsViewModel
 @using Sleeptrack_SaaS.Models
 @using Sleeptrack_SaaS.Models.ViewModels
@@ -24,7 +25,7 @@
 <div class="st-two">
     <div class="st-stack">
         <section class="card">
-            <h2>@L["Reports.ReportHeading", Model.RangeLabel, Model.Report.DateRangeEnd.Year]</h2>
+            <h2>@L["Reports.DetailsTitle", Model.RangeLabel]</h2>
             <p class="st-sub">@L["Reports.GeneratedOn", Model.Report.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd"), SleeptrackRules.ReportCost]</p>
             <div class="st-score">
                 <div class="st-ring" role="img" aria-label="@L["Reports.AvgAria", Math.Round(d.AvgTotal)]">
@@ -48,18 +49,37 @@
 
         <section class="card">
             <h2>@L["Reports.TrendTitle"]</h2>
-            <svg class="trend" viewBox="0 0 700 250" role="img" aria-label="@L["Reports.TrendAria"]" style="height:220px;margin:8px 0">
-                <path class="grid" d="M10 30H690 M10 85H690 M10 140H690 M10 195H690 M10 245H690" />
-                <path class="area" d="@Model.AreaPath" />
-                <path class="line" d="@Model.LinePath" />
-                <g class="dots">
-                    @foreach (var p in Model.TrendDots)
-                    {
-                        <circle cx="@FormattableString.Invariant($"{p.X:0.##}")" cy="@FormattableString.Invariant($"{p.Y:0.##}")" r="5" />
-                    }
-                </g>
-            </svg>
-            <small>@L["Reports.TrendCaption", (d.TrendDelta >= 0 ? "+" : "") + d.TrendDelta.ToString("0.#")]</small>
+            @{ var points = d.Points.OrderBy(point => point.Date).ToArray(); }
+            @if (points.Length == 0)
+            {
+                <p>@L["Phase4.NoScores"]</p>
+            }
+            else
+            {
+                var chart = new
+                {
+                    labels = points.Select(point => point.Date.ToString("d")),
+                    datasets = new[] { new { label = L["Dashboard.SleepScore"].Value, yAxisID = "score", data = points.Select(point => point.Total) } }
+                };
+                <div class="sleep-trends-chart">
+                    <canvas id="sleep-trends" role="img" aria-label="@L["Reports.TrendAria"]"
+                            aria-describedby="report-trend-caption" data-series="@JsonSerializer.Serialize(chart)"
+                            data-score-axis="@L["Phase4.ScoreAxis"]" data-date-axis="@L["Nights.Date"]"></canvas>
+                </div>
+                <small id="report-trend-caption">@L["Reports.TrendCaption", (d.TrendDelta >= 0 ? "+" : "") + d.TrendDelta.ToString("0.#")]</small>
+                <details class="st-report-trend-data">
+                    <summary>@L["Phase4.ShowData"]</summary>
+                    <table class="entries">
+                        <thead><tr><th scope="col">@L["Nights.Date"]</th><th scope="col">@L["Phase4.ScoreAxis"]</th></tr></thead>
+                        <tbody>
+                            @foreach (var point in points)
+                            {
+                                <tr><th scope="row">@point.Date.ToString("d")</th><td>@point.Total/100</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </details>
+            }
         </section>
 
         <section class="card">
@@ -105,3 +125,8 @@
         <small>@L["Reports.Disclaimer"]</small>
     </div>
 </div>
+@section Scripts {
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@@4.5.1/dist/chart.umd.min.js"></script>
+    <script defer src="~/js/chart-motion.js" asp-append-version="true"></script>
+    <script defer src="~/js/sleep-trends.js" asp-append-version="true"></script>
+}

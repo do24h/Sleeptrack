@@ -385,8 +385,10 @@
   <data name="Phase4.Comparison" xml:space="preserve"><value>前の期間との差：{0:+0.0;-0.0;0.0}ポイント</value></data>
   <data name="Phase4.ShowData" xml:space="preserve"><value>グラフのデータを表示</value></data>
   <data name="Phase4.DurationHours" xml:space="preserve"><value>睡眠時間（時間）</value></data>
-  <data name="Phase4.BedDeviation" xml:space="preserve"><value>就寝時刻の標準偏差（時間）</value></data>
-  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床時刻の標準偏差（時間）</value></data>
+  <data name="Phase4.BedDeviation" xml:space="preserve"><value>就寝時刻のばらつき（時間）</value></data>
+  <data name="Phase4.WakeDeviation" xml:space="preserve"><value>起床時刻のばらつき（時間）</value></data>
+  <data name="Phase4.ScoreAxis" xml:space="preserve"><value>スコア /100</value></data>
+  <data name="Phase4.HoursAxis" xml:space="preserve"><value>時間</value></data>
   <data name="Phase4.Articles" xml:space="preserve"><value>睡眠に関する記事</value></data>
   <data name="Phase4.SeeArticles" xml:space="preserve"><value>記事を見る</value></data>
   <data name="Phase4.NoArticles" xml:space="preserve"><value>公開された記事がここに表示されます。</value></data>
@@ -811,4 +813,14 @@
   <data name="Messages.BackToThreads" xml:space="preserve">
     <value>すべての会話</value>
   </data>
+  <data name="Settings.ClockColor" xml:space="preserve"><value>時計の色</value></data>
+  <data name="Settings.ClockColorMatch" xml:space="preserve"><value>バナーと同じ</value></data>
+  <data name="Account.GoogleSignIn" xml:space="preserve"><value>Google でログイン</value></data>
+  <data name="Account.GoogleFailed" xml:space="preserve"><value>Google ログインに失敗しました。再試行するか、メールでログインしてください。</value></data>
+  <data name="Account.GoogleAlreadyRegistered" xml:space="preserve"><value>このメールは登録済みです。メールでログインし、プロフィールで Google を連携してください。</value></data>
+  <data name="Account.GoogleLink" xml:space="preserve"><value>Google アカウントを連携</value></data>
+  <data name="Account.GoogleLinked" xml:space="preserve"><value>Google アカウントを連携しました。</value></data>
+  <data name="Account.GoogleLinkFailed" xml:space="preserve"><value>連携できませんでした。プロフィールと同じ確認済みメールを使用してください。</value></data>
+  <data name="TwoFactor.ScanQr" xml:space="preserve"><value>認証アプリでこの QR コードをスキャンしてください。</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>または</value></data>
 </root>

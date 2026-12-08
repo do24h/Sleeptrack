@@ -62,9 +62,6 @@ public class ReportDetailsViewModel
     public ReportData Data { get; set; } = new();
     public string Email { get; set; } = string.Empty;
     public string RangeLabel { get; set; } = string.Empty;
-    public string LinePath => BuildLinePath();
-    public string AreaPath => BuildAreaPath();
-    public IReadOnlyList<TrendDot> TrendDots => BuildTrendDots();
     public int Id { get; set; }
     public DateTime Start { get; set; }
     public DateTime End { get; set; }
@@ -82,27 +79,7 @@ public class ReportDetailsViewModel
     public static int Pct(double value, int max) => max <= 0
         ? 0
         : (int)Math.Clamp(Math.Round(value / max * 100), 0, 100);
-
-    private IReadOnlyList<TrendDot> BuildTrendDots()
-    {
-        if (Data.Points.Count == 0) return Array.Empty<TrendDot>();
-        var lastIndex = Math.Max(1, Data.Points.Count - 1);
-        return Data.Points.Select((point, index) => new TrendDot(
-            10 + 680d * index / lastIndex,
-            245 - Math.Clamp(point.Total, 0, 100) * 2.15d)).ToList();
-    }
-
-    private string BuildLinePath() => TrendDots.Count == 0
-        ? string.Empty
-        : string.Join(" ", TrendDots.Select((point, index) =>
-            FormattableString.Invariant($"{(index == 0 ? "M" : "L")}{point.X:0.##} {point.Y:0.##}")));
-
-    private string BuildAreaPath() => TrendDots.Count == 0
-        ? string.Empty
-        : FormattableString.Invariant($"{LinePath} L{TrendDots[^1].X:0.##} 245 L{TrendDots[0].X:0.##} 245 Z");
 }
-
-public record TrendDot(double X, double Y);
 
 public class AdminReportsViewModel
 {
