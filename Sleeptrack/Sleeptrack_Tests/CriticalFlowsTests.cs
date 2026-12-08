@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Hosting;
@@ -232,12 +233,20 @@ public sealed class CriticalFlowsTests : IDisposable
             request.Headers.AcceptLanguage.ParseAdd(culture);
             using var details = await _client.SendAsync(request);
             details.EnsureSuccessStatusCode();
-            var html = WebUtility.HtmlDecode(await details.Content.ReadAsStringAsync());
+            var markup = await details.Content.ReadAsStringAsync();
+            var html = WebUtility.HtmlDecode(markup);
             Assert.Contains(title, html);
             Assert.Contains(text, html);
             Assert.DoesNotContain("Ancien résumé", html);
-            Assert.Contains("M10 242.85 L690 32.15", html);
-            Assert.Contains("cy=\"242.85\"", html);
+            var series = Regex.Match(markup, """<canvas id="sleep-trends"[^>]*data-series="([^"]+)"[^>]*>""");
+            Assert.True(series.Success, "Les données du graphique du rapport sont absentes.");
+            using var chart = JsonDocument.Parse(WebUtility.HtmlDecode(series.Groups[1].Value));
+            Assert.Equal(2, chart.RootElement.GetProperty("labels").GetArrayLength());
+            var dataset = Assert.Single(chart.RootElement.GetProperty("datasets").EnumerateArray());
+            Assert.Equal("score", dataset.GetProperty("yAxisID").GetString());
+            Assert.Equal(new[] { 1, 99 }, dataset.GetProperty("data").EnumerateArray().Select(point => point.GetInt32()).ToArray());
+            Assert.Contains("1/100", html);
+            Assert.Contains("99/100", html);
         }
         Assert.Equal(2, await db.CreditTransactions.CountAsync(entry => entry.UserId == savedReport.UserId));
     }
