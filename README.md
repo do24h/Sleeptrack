@@ -1,5 +1,59 @@
 # Sleeptrack
 
+**Application full-stack de suivi du sommeil**, développée en équipe dans le cadre du DEC en Techniques de l’informatique au Cégep de Rosemont. Sleeptrack permet de mieux comprendre ses habitudes de sommeil sans capteur connecté.
+
+## Fonctionnalités
+
+- Journal des nuits et des habitudes quotidiennes.
+- Tableau de bord interactif : scores, statistiques et tendances de sommeil.
+- Actualisation des scores en temps réel avec SignalR.
+- Articles et catalogue d’équipements liés au sommeil.
+- Rapports PDF, système de crédits et intégration Stripe.
+- Authentification, gestion des rôles et espace administrateur.
+- Première version mobile avec React Native et Expo.
+
+> Sleeptrack est un outil informatif, et non un dispositif de diagnostic médical.
+
+## Technologies
+
+| Domaine | Technologies |
+| --- | --- |
+| Front-end | React, JavaScript/JSX, Razor, Bootstrap |
+| Back-end | C#, ASP.NET Core MVC (.NET 10), API REST, Swagger |
+| Temps réel | SignalR |
+| Données | Entity Framework Core, SQL Server, PostgreSQL |
+| Authentification | ASP.NET Core Identity, Duende IdentityServer, JWT |
+| Mobile | React Native, Expo |
+| Qualité et déploiement | xUnit, GitLab CI/CD, Docker Compose |
+
+## Mes contributions — Doha Hajji
+
+- **React et API REST :** développement du tableau de bord interactif et de la saisie des nuits, avec récupération et enregistrement des données via l’API (ticket #158).
+- **SignalR :** intégration de la mise à jour des scores de sommeil en temps réel (ticket #156).
+- **Tests d’intégration :** validation des parcours d’inscription, de saisie des nuits et de gestion des crédits, notamment le refus de générer un rapport sans crédit (ticket #164).
+- **Travail en équipe :** collaboration avec GitLab, branches, revues de code et intégration des fonctionnalités.
+
+## Aperçu de la conception
+
+Maquettes du projet utilisées pour concevoir l’interface.
+
+**Tableau de bord**
+
+![Maquette du tableau de bord Sleeptrack](documentation/maquette/Users/mode_clair/1_tableau_de_bord.png)
+
+**Saisie d’une nuit**
+
+![Maquette du formulaire de saisie d’une nuit](documentation/maquette/Users/mode_clair/2_saisie_nuit_formulaire.png)
+
+## Structure du projet
+
+- [`Sleeptrack_SaaS`](Sleeptrack/Sleeptrack_SaaS) : application ASP.NET Core et API.
+- [`ClientReact`](Sleeptrack/ClientReact) : composants React du tableau de bord et de la saisie des nuits.
+- [`Sleeptrack_Mobile`](Sleeptrack/Sleeptrack_Mobile) : application mobile React Native.
+- [`Sleeptrack_Tests`](Sleeptrack/Sleeptrack_Tests) : tests automatisés.
+- [`documentation`](documentation) : analyse, architecture et maquettes.
+
+
 ## Lancer l’application avec Docker et PostgreSQL
 
 Docker Compose démarre PostgreSQL 15 et Sleeptrack, construit l’image depuis le `Dockerfile` à la racine et applique les migrations PostgreSQL au premier lancement. Les données PostgreSQL, les clés d’authentification et les photos sont conservées dans des volumes Docker.
